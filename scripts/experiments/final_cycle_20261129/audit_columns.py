@@ -21,6 +21,7 @@ def gp_mean(model, x):
 
 
 def balanced_brier(prediction, targets, weights):
+    prediction=np.clip(np.asarray(prediction,float),0,1)
     loss=[]
     for j in range(targets.shape[1]):
         loss.append(np.mean([np.mean((prediction[targets[:,j]==v,j]-v)**2)

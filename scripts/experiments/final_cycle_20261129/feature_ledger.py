@@ -28,8 +28,8 @@ DEFINITIONS={
 'lane_weighted_probability':'Lane probability weighted by predicted lane support;0 if no predicted lane.',
 'lane_drivable_disagreement':'Mean predicted lane support times(1-predicted drivable support); no GT.',
 'top_entropy':'Mean highest10% normalized four-class entropy on unpadded360x640 float softmax.',
-'internal_gap':'Largest empty-row run inside occupied lane row span, normalized by span.',
-'soft_outside':'Fraction of ROI pixels where lane softmax>.2 but lane argmax is absent.'
+'internal_gap':'Largest empty-row run between occupied rows (at least2 predicted lane pixels), divided by all active ROI rows; not divided by occupied span.',
+'soft_outside':'Fraction of ROI pixels where white+yellow softmax is at least0.20 but lane argmax is absent.'
 }
 def purpose(region,kind):
  if region=='near_minus_far':return 'Near-minus-far difference of model descriptors; not a difference of measured ROI IoUs.'
@@ -69,13 +69,21 @@ def main():
   d=read(a.q_permutation);qp={v['column']:v['delta_dev_mae']for v in d.get('permutation',[])}
  if a.error_permutation:
   d=read(a.error_permutation);ep={v['column']:v['balanced_brier_delta']for v in d['columns']}
+ split_usage={name:{kind:0 for kind in env.models}for name in env.hist_columns}
+ for kind,model in env.models.items():
+  for feature,count in zip(*np.unique(model.features[model.left>=0],return_counts=True)):
+   split_usage[env.hist_columns[int(feature)]][kind]=int(count)
  rows=[]
  for name,layers in uses.items():
   region,stat=name.split('.');hist='_bin'in stat
   definition=DEFINITIONS.get(stat,'')
   if hist:
    channel,binno=stat.split('_bin')
-   definition=f'Fraction of native10x10 block descriptors in {channel} histogram bin{binno}/10..{int(binno)+1}/10; normalized within the fixed ROI.'
+   channel_definition={'minimum_intensity':'mean of darkest10 gray pixels in each100-pixel block',
+    'contrast':'(brightest10 mean - darkest10 mean)/max(1/255, their sum)',
+    'hue':'saturation-weighted circular mean hue of each block, scaled to[0,1)',
+    'saturation':'mean HSV saturation/255 of each block','sharpness':'mean normalized Sobel magnitude, clipped at1'}[channel]
+   definition=f'Fraction of native10x10 blocks in {channel} bin{binno}/10..{int(binno)+1}/10; block ownership by center pixel; normalized within ROI. Descriptor: {channel_definition}.'
   if not definition:raise ValueError('missing purpose/definition: '+name)
   if region=='near_minus_far':definition='Pooled near descriptor minus pooled far descriptor: '+definition
   variation=variance.get(name)
@@ -83,6 +91,7 @@ def main():
   rows.append(dict(feature=name,model_use=';'.join(layers),region=region,intent=purpose(region,'histogram'if hist else'model'),
    definition=definition,online_gt_required=False,fit_standard_deviation=variation,constant_on_fit=variation==0 if variation is not None else None,
    quality_dev_permutation_mae_delta=qp.get(name),error_dev_permutation_brier_delta=ep.get(name),
+   environment_tree_split_references=json.dumps(split_usage[name],sort_keys=True)if name in split_usage else None,
    evidence_scope=evidence,status=a.status,
    limitation='An image region is not semantic segmentation; darkness/weather proxy is not physical failure or visibility GT.'))
  with(a.output/'feature_ledger.csv').open('w',newline='')as f:
@@ -92,6 +101,9 @@ def main():
   model_fitting_constants=[n for n in modelcols if variance[n]==0],
   environment_embedding_representation=env.representation,environment_embedding_active_dimensions=len(env.active),
   histogram_bins_not_individually_ablated=True,all_named_columns_have_intent=True,
+  environment_histogram_columns_used_by_any_tree=sum(any(v.values())for v in split_usage.values()),
+  environment_histogram_columns_unused_by_trees=[n for n,v in split_usage.items()if not any(v.values())],
+  environment_constants_on_quality_fit_subset=[n for n in env.columns if variance.get(n)==0],
   input_sha256={key:sha256_file(path)for key,path in dict(fit=a.fit_pack,schema=a.schema,quality=a.quality_record,error=a.error_record,environment=a.environment_bundle/'environment_manifest.json').items()},
   ledger_sha256=sha256_file(a.output/'feature_ledger.csv'),source_sha256=sha256_file(Path(__file__)))
  summary['diagnostic_input_sha256']={key:sha256_file(path)for key,path in dict(quality_permutation=a.q_permutation,error_permutation=a.error_permutation,histograms=a.histogram_pack).items()if path is not None}
