@@ -122,7 +122,9 @@ def main():
         np.savez_compressed(a.output/(name+'_predictions.npz'),ids=data['ids'],**pred)
         prepared[name]=(candidate,model,data,pred,selected)
     selections={name:sha256_file(a.output/(name+'_RGB_selection.json'))for name in prepared}
-    save(a.output/'all_RGB_selections_frozen.json',dict(selection_sha256=selections,GT_read=False,created_utc=datetime.now(timezone.utc).isoformat()))
+    prediction_hashes={name:sha256_file(a.output/(name+'_predictions.npz'))for name in prepared}
+    save(a.output/'all_RGB_selections_frozen.json',dict(selection_sha256=selections,
+        prediction_sha256=prediction_hashes,GT_read=False,created_utc=datetime.now(timezone.utc).isoformat()))
     # Phase2: fixed offline GT assessment. Random/GT-oracle diagnostics below
     # cannot change the already written admissions, models or policies.
     results={};reference_gt=None
@@ -173,7 +175,8 @@ def main():
             support_by_weather_hour={str(int(w))+'_'+str(int(h)):support_summary(selected,target,(data['weather']==w)&(data['hour']==h))for w,h in sorted(set(zip(data['weather'],data['hour'])))},
             environment=environment_summary(model,pred,data,target),uncertainty=uncertainty_summary(pred,target,model.error_kind),
             policy=model.policy,selected_ids=data['ids'][selected].tolist(),source_pack_sha256=sha256_file(candidate['pack']),
-            source_bundle_sha256=candidate['bundle_manifest_sha256'],selection_sha256=selections[name])
+            source_bundle_sha256=candidate['bundle_manifest_sha256'],selection_sha256=selections[name],
+            predictions_sha256=prediction_hashes[name])
         model.verify_unchanged()
         print('FROZEN REVIEW',name,results[name]['supported_quality_macro_mae'],value['utility_recall'],results[name]['review_gate'],flush=True)
     parent=results[freeze['parent_review_name']];gate=freeze['gates']['quality']

@@ -92,6 +92,8 @@ def main():
     save(fig,'04_environment_context')
     candidate=next(v for v in freeze['review_candidates']if v['name']=='primary')
     path=Path(candidate['pack']);predpath=a.review.parent/'primary_predictions.npz'
+    if sha256_file(predpath)!=result['predictions_sha256'] or sha256_file(path)!=result['source_pack_sha256']:
+        raise ValueError('quality figure source changed after assessment')
     with np.load(path)as z:target=support_aware_targets(z['counts'])['whole_frame_iou'];hours=z['hour'].copy();ids=z['ids'].tolist()
     with np.load(predpath)as z:
         if z['ids'].tolist()!=ids:raise ValueError('quality figure pairs different source frames')
@@ -101,6 +103,35 @@ def main():
     ax.plot([0,1],[0,1],color='#777777',ls='--');ax.set(xlabel='Offline whole-frame lane IoU',ylabel='Estimated whole-frame IoU',
         title='Preselected primary quality head: fresh confirmation (JPEG90 approximation)',xlim=(0,1),ylim=(0,1))
     fig.colorbar(scatter,ax=ax,label='SDK capture hour (diagnostic label only)');save(fig,'05_quality_scatter')
+    # These are post-freeze diagnostics, not a new uncertainty-based selector.
+    gp=candidates['GP_only'];candidate=next(v for v in freeze['review_candidates']if v['name']=='GP_only')
+    predpath=a.review.parent/'GP_only_predictions.npz';path=Path(candidate['pack'])
+    if sha256_file(predpath)!=gp['predictions_sha256'] or sha256_file(path)!=gp['source_pack_sha256']:
+        raise ValueError('uncertainty figure source changed after assessment')
+    with np.load(path)as z:
+        target=support_aware_targets(z['counts']);ids=z['ids'].tolist()
+    with np.load(predpath)as z:
+        if z['ids'].tolist()!=ids:raise ValueError('uncertainty figure population differs')
+        sd=z['utility_latent_sd'].copy();estimate=z['utility_raw_mean'].copy()
+    near=target['near'];far=target['far']
+    retained=(near['gt_pixels']>=50)&(near['predicted_pixels']>=50)&~near['error']
+    groups=[near['error']|target['offroad']['false_positive'],retained&far['error'],target['review_utility']==0]
+    labels=['Near/offroad\nerror','Near retained,\nfar error','No supported\nerror']
+    fig,axes=plt.subplots(1,2,figsize=(16,9),layout='constrained')
+    present=[i for i,mask in enumerate(groups)if mask.any()]
+    if present:
+        axes[0].boxplot([sd[groups[i]]for i in present],positions=present,showfliers=False)
+    axes[0].set_xticks(range(3),[label+'\n(n='+str(int(mask.sum()))+')'for label,mask in zip(labels,groups)])
+    axes[0].set(title='GP utility uncertainty by offline error pattern',ylabel='Latent utility standard deviation',ylim=(0,None))
+    axes[1].scatter(sd,np.abs(estimate-target['review_utility']),s=18,alpha=.4,color='#5368b6')
+    axes[1].set(title='Uncertainty versus realized utility residual',xlabel='Latent utility standard deviation',
+        ylabel='Absolute utility prediction error')
+    auc=gp['uncertainty']['near_error_auc']
+    axes[1].text(.02,.98,'Near-error AUC of SD: '+('undefined'if auc is None else format(auc,'.3f'))+
+        '\nSD is not an error probability.',transform=axes[1].transAxes,va='top')
+    fig.suptitle('Frozen GP family control: uncertainty diagnostic, no threshold retuning',fontsize=21)
+    fig.supxlabel('Groups can overlap; boxes omit outlier markers. Image bands and offline errors are not physical visibility labels.',fontsize=13)
+    save(fig,'06_gp_uncertainty_diagnostic')
     manifest=dict(version='final-cycle-figures-1',artifacts=artifacts,source_sha256=sha256_file(Path(__file__)),
         inputs_sha256={key:sha256_file(path)for key,path in dict(freeze=a.freeze,neural=a.neural,review=a.review,decision=a.decision).items()},
         native_camera_raster_aspect='16:9; charts1600x900, case composites1280x720 are exported separately',
