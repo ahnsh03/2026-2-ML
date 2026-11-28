@@ -36,5 +36,11 @@ class EvidenceMetricsTests(unittest.TestCase):
         for values in [[0.]*29, [np.nan]*40]:
             with self.assertRaises(ValueError): conservative_upper_cutoff(values, .1)
 
+    def test_cutoff_does_not_turn_batch_rounding_of_a_tie_into_a_trigger(self):
+        normals=np.full(100,.2)
+        cutoff=conservative_upper_cutoff(normals,.1)
+        self.assertGreater(cutoff,np.nextafter(.2,np.inf))
+        self.assertLess(cutoff,.2+1e-8)
+
 
 if __name__ == '__main__': unittest.main()

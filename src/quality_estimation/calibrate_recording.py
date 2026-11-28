@@ -15,13 +15,19 @@ from .review_targets import support_aware_targets, gaussian_utility
 from .spatial_identity import validate_pack_perception
 from .support_aware_review import SupportAwareReview
 
+SCORE_TIE_MARGIN = 1e-10
+
 
 def conservative_upper_cutoff(normal_scores, maximum_rate=.1):
     values = np.asarray(normal_scores, float)
     if values.ndim != 1 or len(values) < 30 or not np.isfinite(values).all() or not 0 < maximum_rate < 1:
         raise ValueError('at least30 finite calibration normals and a valid target rate required')
     rank = min(len(values), math.ceil((len(values)+1)*(1-maximum_rate)))
-    return float(np.nextafter(np.sort(values)[rank-1], np.inf))
+    # A single nextafter step is too small to distinguish a score tie from
+    # harmless dot-product rounding between a Cal batch and live batch1.
+    cutoff = float(np.nextafter(np.sort(values)[rank-1], np.inf)) + SCORE_TIE_MARGIN
+    if not math.isfinite(cutoff):raise ValueError('calibration cutoff is not finite')
+    return cutoff
 
 
 def main():
@@ -71,7 +77,8 @@ def main():
     policy = dict(version='review-recording-policy-1', created_utc=utc(),
         perception_checkpoint_sha256=model.identity['checkpoint_sha256'],
         bundle_manifest_sha256=sha256_file(args.bundle/'bundle_manifest.json'),
-        entry_score=cutoff, consecutive_frames=2, cooldown_seconds=30.,
+        entry_score=cutoff, floating_point_score_tie_margin=SCORE_TIE_MARGIN,
+        consecutive_frames=2, cooldown_seconds=30.,
         maximum_prediction_gap_seconds=3., calibration=report,
         calibration_pack_sha256=sha256_file(args.cal_pack), schema_sha256=sha256_file(args.schema),
         source_sha256=sha256_file(Path(__file__)), uses_online_ground_truth=False,
