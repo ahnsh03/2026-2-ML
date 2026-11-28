@@ -27,6 +27,8 @@ def main():
     if a.output.exists():raise ValueError('preserve an existing draw/role audit')
     protocol=read(s/'protocol/training_matched.json');selection=read(s/'bank_selection/selection.json')
     replay=lines(s/'protocol/full_r2_replay_cached.jsonl');replay_ids,replay_pixels=unique(replay)
+    original=[row for row in replay if row.get('source_role')=='f0_train']
+    if len(original)!=protocol['original_replay_rows']:raise ValueError('the full original replay pool is not preserved')
     quality=read(s/'protocol/quality_fit2500_mixed_index.json')['quality_fit']['rows']
     quality_ids,quality_pixels=unique(quality)
     reservation=read(s/'protocol/quality_fit_reservation_frozen.json')
@@ -57,6 +59,12 @@ def main():
         if reference_replay is not None and reference_replay!=digest:raise ValueError('replay sequence differs between arms')
         reference_replay=digest
         if counts.min()==0:raise ValueError('the declared complete training pools are not covered')
+        replay_draws=counts[len(new):]
+        distributions={}
+        for field in ['view','source_role']:
+            keys=sorted({str(row.get(field,'unknown'))for row in replay})
+            distributions[field]={key:dict(pool_rows=sum(str(row.get(field,'unknown'))==key for row in replay),
+                draws=int(sum(int(draw)for row,draw in zip(replay,replay_draws)if str(row.get(field,'unknown'))==key)))for key in keys}
         admission=lines(s/'bank_selection'/(arm+'_rgb_admissions.jsonl'))
         quotas=Counter((row['group'],row['weather'],row['hour'])for row in admission)
         if len(quotas)!=192 or set(quotas.values())!={16}:raise ValueError('environment quotas differ')
@@ -65,6 +73,7 @@ def main():
             new_visits_histogram={str(k):v for k,v in Counter(counts[:len(new)].tolist()).items()},
             replay_visits_histogram={str(k):v for k,v in Counter(counts[len(new):].tolist()).items()},
             identical_replay_sequence_sha256=digest,conditions=len(quotas),quota_per_condition=16,
+            replay_distributions=distributions,
             bank_sha256=sha256_file(s/'protocol'/(arm+'_cached.jsonl')),
             GT_used_in_draw_audit=False)
     report=dict(version='final-cycle-training-roles-audit-1',passes=True,arms=results,
@@ -74,6 +83,9 @@ def main():
         sampler_source_sha256=sha256_file(Path(__file__).resolve().parents[3]/'src/quality_estimation/retrain_streaming.py'),
         source_sha256=sha256_file(Path(__file__)),
         source_frame_overlap_checked=True,all_collected_evaluation_rows_checked=True,
+        original_replay_by_view=dict(Counter(row.get('view','unknown')for row in original)),
+        original_rows_with_direct_weather_hour_tags=sum(row.get('weather')is not None and row.get('hour')is not None for row in original),
+        original_environment_balance_scope='All original source members remain present and receive cycling visits. Original replay rows without direct weather/hour tags are not assigned inferred metadata or claimed to be exactly environment-balanced.',
         scope='Exact source-ID/pixel exclusions and actual sampler coverage. Does not establish geographic/FOV independence from original perception training or independent training seeds.')
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')

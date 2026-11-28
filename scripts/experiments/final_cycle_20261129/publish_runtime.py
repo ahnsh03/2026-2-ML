@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 import argparse
 import json
 import shutil
+import re
 
 from common.bridge import sha256_file
 from quality_estimation.perception_identity import identity_from_adaptation
@@ -68,6 +69,41 @@ def copy_bundle(source, destination, identity):
     SupportAwareReview(destination, perception_identity=identity).verify_unchanged()
 
 
+def ensure_perception(root,registry,ready,identity,version,freeze_sha,decision_sha,allow_new):
+    matches=[(name,entry)for name,entry in registry['releases'].items()
+        if entry.get('checkpoint_sha256')==identity['checkpoint_sha256']
+        and entry.get('adaptation_run_sha256')==identity['adaptation_run_sha256']]
+    if matches:
+        name,entry=matches[0];relative=entry['repository_model_release']
+        release=checked_path(root,relative)
+        if (sha256_file(release/'release.json')!=entry['repository_release_manifest_sha256']
+                or sha256_file(release/'checkpoint.pt')!=identity['checkpoint_sha256']):
+            raise ValueError('registered perception release changed')
+        return name,relative
+    if not allow_new or version in registry['releases']:
+        raise ValueError('a new perception release requires its own accepted neural update')
+    relative='models/perception/'+version;directory=checked_path(root,relative)
+    if directory.exists():raise ValueError('preserve an existing perception release')
+    directory.mkdir(parents=True)
+    shutil.copyfile(Path(ready['perception_run'])/'checkpoint.pt',directory/'checkpoint.pt')
+    if sha256_file(directory/'checkpoint.pt')!=identity['checkpoint_sha256']:
+        raise ValueError('perception source bytes changed')
+    run=read(Path(ready['perception_run'])/'run.json')
+    save(directory/'release.json',dict(schema_version='public-perception-release-1',
+        version=version,architecture='TwinLiteNetPlus Medium',checkpoint='checkpoint.pt',
+        perception_weights='model_state_dict',inference_only=True,perception_identity=identity,
+        parent_version='m-v6-r2-20261128',training_rows=run['new_rows']+run['replay_rows'],
+        original_adoption_decision_sha256=decision_sha,
+        checkpoint_storage='Exact inference-only endpoint bytes; no optimizer or membership ledger',
+        scope='Neural-only same-map confirmation. Review acceptance and online use are separate; continued training needs the complete external replay ledger.'))
+    registry['releases'][version]=dict(kind='adaptation',checkpoint_sha256=identity['checkpoint_sha256'],
+        adaptation_run_sha256=identity['adaptation_run_sha256'],parent_version='m-v6-r2-20261128',
+        repository_model_release=relative,repository_release_manifest_sha256=sha256_file(directory/'release.json'),
+        confirmation=dict(freeze_sha256=freeze_sha,decision_sha256=decision_sha),
+        scope='Prospectively selected neural endpoint; review and online acceptance are independent.')
+    return version,relative
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ['repo', 'freeze', 'neural', 'review', 'decision', 'selected-ready', 'parent-ready']:
@@ -76,6 +112,9 @@ def main():
     parser.add_argument('--perception-version', default='m-v6-r3-20261129')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
+    if any(not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,95}',value)
+           for value in [args.runtime_version,args.perception_version]):
+        raise ValueError('release versions must be simple names inside the repository')
     root = args.repo.resolve()
     freeze, neural, review, decision = validate_reports(args.freeze,args.neural,args.review,args.decision)
     if args.output.exists():
@@ -85,8 +124,29 @@ def main():
     recomputed=choose(freeze,neural,review)
     if any(decision.get(key)!=value for key,value in recomputed.items()):
         raise ValueError('publication decision differs from the assessment gates')
+    registry_path=root/'config/perception_releases.json';registry=read(registry_path)
+    development_release=None
+    if decision['neural_development_promotion']:
+        development=read(args.selected_ready)
+        if sha256_file(args.selected_ready)!=freeze['models_ready_sha256']:
+            raise ValueError('development-ready source changed after freeze')
+        dev_identity=identity_from_adaptation(development['perception_run'])
+        if (dev_identity!=decision['accepted_perception_identity']
+                or dev_identity!=development['perception_identity']):
+            raise ValueError('accepted neural endpoint differs')
+        dev_version,development_release=ensure_perception(root,registry,development,dev_identity,
+            args.perception_version,sha256_file(args.freeze),sha256_file(args.decision),True)
+        registry['active_development_version']=dev_version
     if not decision['new_online_pipeline_accepted']:
-        raise ValueError('no new accepted runtime: retain the previous release explicitly')
+        if development_release:save(registry_path,registry)
+        save(args.output,dict(version='runtime-publication-receipt-1',
+            published_utc=datetime.now(timezone.utc).isoformat(),online_runtime_unchanged=True,
+            new_online_pipeline_accepted=False,development_release=development_release,
+            active_development_version=registry['active_development_version'],
+            source_decision_sha256=sha256_file(args.decision),source_sha256=sha256_file(Path(__file__)),
+            scope='Only an independently accepted neural improvement may be exported. Existing online identity and review head remain unchanged.'))
+        print('RETAIN PREVIOUS ONLINE RUNTIME; accepted neural release',development_release,flush=True)
+        return
     name = decision['online_review_name']
     if name not in [freeze['primary_review_name'], freeze['parent_review_name']]:
         raise ValueError('diagnostic controls cannot be published as the primary')
@@ -106,42 +166,9 @@ def main():
     if sha256_file(event_source) != decision['recording_policy']['sha256']:
         raise ValueError('recording policy changed after freeze')
     verify_recording(event_source, bundle)
-    registry_path = root/'config/perception_releases.json'
-    registry = read(registry_path)
-    matches = [(version, entry) for version, entry in registry['releases'].items()
-               if entry.get('checkpoint_sha256') == identity['checkpoint_sha256']
-               and entry.get('adaptation_run_sha256') == identity['adaptation_run_sha256']]
-    if matches:
-        version, entry = matches[0]
-        release_relative = entry['repository_model_release']
-        if sha256_file(root/release_relative/'release.json') != entry['repository_release_manifest_sha256']:
-            raise ValueError('registered perception release changed')
-    else:
-        version = args.perception_version
-        if not decision['neural_development_promotion'] or version in registry['releases']:
-            raise ValueError('a new perception release requires its own accepted neural update')
-        release_relative = 'models/perception/'+version
-        directory = root/release_relative
-        if directory.exists():
-            raise ValueError('preserve an existing perception release')
-        directory.mkdir(parents=True)
-        shutil.copyfile(Path(ready['perception_run'])/'checkpoint.pt', directory/'checkpoint.pt')
-        if sha256_file(directory/'checkpoint.pt') != identity['checkpoint_sha256']:
-            raise ValueError('perception source bytes changed')
-        run = read(Path(ready['perception_run'])/'run.json')
-        save(directory/'release.json', dict(schema_version='public-perception-release-1',
-            version=version, architecture='TwinLiteNetPlus Medium', checkpoint='checkpoint.pt',
-            perception_weights='model_state_dict', inference_only=True, perception_identity=identity,
-            parent_version='m-v6-r2-20261128', training_rows=run['new_rows']+run['replay_rows'],
-            original_adoption_decision_sha256=sha256_file(args.decision),
-            checkpoint_storage='Exact inference-only endpoint bytes; no optimizer or membership ledger',
-            scope='Same-map offline-confirmed inference release. Continued training needs the complete external replay ledger.'))
-        registry['releases'][version] = dict(kind='adaptation', checkpoint_sha256=identity['checkpoint_sha256'],
-            adaptation_run_sha256=identity['adaptation_run_sha256'], parent_version='m-v6-r2-20261128',
-            repository_model_release=release_relative,
-            repository_release_manifest_sha256=sha256_file(directory/'release.json'),
-            confirmation=dict(freeze_sha256=sha256_file(args.freeze), decision_sha256=sha256_file(args.decision)),
-            scope='Prospectively selected neural endpoint; same-map confirmation, not a new-city guarantee.')
+    version,release_relative=ensure_perception(root,registry,ready,identity,args.perception_version,
+        sha256_file(args.freeze),sha256_file(args.decision),
+        decision['neural_development_promotion']and identity==decision['accepted_perception_identity'])
     review_relative = 'models/review/'+args.runtime_version
     review_root = root/review_relative
     if review_root.exists():
@@ -175,7 +202,8 @@ def main():
         reference_adoption=review_relative+'/adoption.json', historical_runtimes=history,
         comparison_review_bundles={k:v for k,v in bundle_pins.items() if k!='primary'},
         reference_status='Offline accepted, identity-matched final-cycle release. Live integration is recorded separately.')
-    registry['active_development_version'] = version
+    if not decision['neural_development_promotion']:
+        registry['active_development_version']=version
     save(registry_path, registry)
     save(catalog_path, catalog)
     manifest = dict(version='online-review-runtime-1', runtime_version=args.runtime_version,
@@ -188,6 +216,7 @@ def main():
     save(root/'models/online/current.json', manifest)
     save(args.output, dict(version='runtime-publication-receipt-1',
         published_utc=datetime.now(timezone.utc).isoformat(), perception_version=version,
+        active_development_version=registry['active_development_version'],development_release=development_release,
         runtime_version=args.runtime_version, perception_identity=identity,
         catalog_sha256=sha256_file(catalog_path), registry_sha256=sha256_file(registry_path),
         online_manifest_sha256=sha256_file(root/'models/online/current.json'),
