@@ -7,6 +7,7 @@ from unittest.mock import patch
 from common.bridge import sha256_file
 from scripts.experiments.final_cycle_20261129.decide_adoption import choose
 from scripts.experiments.final_cycle_20261129.publish_runtime import main
+from scripts.experiments.final_cycle_20261129.report import validate
 
 
 class RuntimePublicationGateTests(unittest.TestCase):
@@ -64,8 +65,12 @@ class RuntimePublicationGateTests(unittest.TestCase):
             review_path=write('review.json',review)
             decision=dict(choose(freeze,neural,review),source_freeze_sha256=sha256_file(freeze_path),
                 source_neural_report_sha256=sha256_file(neural_path),source_review_report_sha256=sha256_file(review_path))
+            decision_path=write('decision.json',decision)
+            validate(freeze_path,neural_path,review_path,decision_path)
             decision['new_online_pipeline_accepted']=True
             decision_path=write('decision.json',decision)
+            with self.assertRaisesRegex(ValueError,'differs from the assessment gates'):
+                validate(freeze_path,neural_path,review_path,decision_path)
             arguments=['publish_runtime','--repo',str(root),'--freeze',str(freeze_path),'--neural',str(neural_path),
                 '--review',str(review_path),'--decision',str(decision_path),
                 '--selected-ready',str(root/'unused-selected'),'--parent-ready',str(root/'unused-parent'),

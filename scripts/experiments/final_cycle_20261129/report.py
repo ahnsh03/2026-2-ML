@@ -1,6 +1,6 @@
 """Render hash-matched results without fixed population counts or success claims."""
 from pathlib import Path
-import argparse,json
+import argparse,json,math
 from common.bridge import sha256_file
 
 
@@ -10,6 +10,14 @@ def read(path):return json.loads(Path(path).read_text())
 
 def validate(freeze_path,neural_path,review_path,decision_path):
     freeze,neural,review,decision=map(read,[freeze_path,neural_path,review_path,decision_path])
+    def finite(value):
+        if isinstance(value,float) and not math.isfinite(value):
+            raise ValueError('nonfinite report metric')
+        if isinstance(value,dict):
+            for part in value.values():finite(part)
+        elif isinstance(value,list):
+            for part in value:finite(part)
+    for document in [freeze,neural,review,decision]:finite(document)
     digest=sha256_file(freeze_path)
     if(neural['source_freeze_sha256']!=digest or review['confirmation_freeze_sha256']!=digest
        or decision['source_freeze_sha256']!=digest
@@ -24,6 +32,10 @@ def validate(freeze_path,neural_path,review_path,decision_path):
         if result['quality']['rows']<result['quality']['defined_rows']:raise ValueError('quality population count differs')
         near=result['review']['near_review']
         if near['selected_events']>min(near['event_rows'],near['selected_rows']):raise ValueError('impossible review count')
+    try:from .decide_adoption import choose
+    except ImportError:from decide_adoption import choose
+    if any(decision.get(key)!=value for key,value in choose(freeze,neural,review).items()):
+        raise ValueError('report decision differs from the assessment gates')
     return freeze,neural,review,decision
 
 
