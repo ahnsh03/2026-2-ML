@@ -12,6 +12,12 @@ import shutil
 from common.bridge import sha256_file
 from quality_estimation.perception_identity import identity_from_adaptation
 from quality_estimation.support_aware_review import SupportAwareReview
+try:
+    from .report import validate as validate_reports
+    from .decide_adoption import choose
+except ImportError:
+    from report import validate as validate_reports
+    from decide_adoption import choose
 
 
 def read(path):
@@ -46,6 +52,8 @@ def verify_recording(policy_path, bundle):
 
 def copy_bundle(source, destination, identity):
     model = SupportAwareReview(source, perception_identity=identity)
+    if (source/'_SUCCESS').read_text().strip()!=sha256_file(source/'bundle_manifest.json'):
+        raise ValueError('source review bundle is not complete')
     if destination.exists():
         raise ValueError('preserve an existing runtime release')
     # Copy the verified inference inventory only, without fit arrays or ledgers.
@@ -62,18 +70,21 @@ def copy_bundle(source, destination, identity):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ['repo', 'freeze', 'decision', 'selected-ready', 'parent-ready']:
+    for name in ['repo', 'freeze', 'neural', 'review', 'decision', 'selected-ready', 'parent-ready']:
         parser.add_argument('--'+name, type=Path, required=True)
     parser.add_argument('--runtime-version', required=True)
     parser.add_argument('--perception-version', default='m-v6-r3-20261129')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     root = args.repo.resolve()
-    freeze, decision = read(args.freeze), read(args.decision)
+    freeze, neural, review, decision = validate_reports(args.freeze,args.neural,args.review,args.decision)
     if args.output.exists():
         raise ValueError('preserve a previous publication receipt')
     if decision['source_freeze_sha256'] != sha256_file(args.freeze):
         raise ValueError('adoption decision belongs to a different freeze')
+    recomputed=choose(freeze,neural,review)
+    if any(decision.get(key)!=value for key,value in recomputed.items()):
+        raise ValueError('publication decision differs from the assessment gates')
     if not decision['new_online_pipeline_accepted']:
         raise ValueError('no new accepted runtime: retain the previous release explicitly')
     name = decision['online_review_name']
