@@ -4,16 +4,16 @@ outputs/
 data/
 *.pt
 # Verified inference releases explicitly authorized for team pull-and-run use.
-!models/perception/m-v6-r2-20261128/checkpoint.pt
+!models/perception/*/checkpoint.pt
 *.pth
 *.onnx
 *.npz
-!models/review/m-v6-r2-20261128/primary/*.npz
-!models/review/m-v6-r2-20261128/primary/environment/*.npz
-!models/review/m-v6-r2-20261128/GP_only/*.npz
-!models/review/m-v6-r2-20261128/GP_only/environment/*.npz
-!models/review/m-v6-r2-20261128/RF_only/*.npz
-!models/review/m-v6-r2-20261128/RF_only/environment/*.npz
+!models/review/*/primary/*.npz
+!models/review/*/primary/environment/*.npz
+!models/review/*/GP_only/*.npz
+!models/review/*/GP_only/environment/*.npz
+!models/review/*/RF_only/*.npz
+!models/review/*/RF_only/environment/*.npz
 *.npy
 *.parquet
 *.bag
