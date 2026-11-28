@@ -75,8 +75,10 @@ def main():
         lines.append(f"| {name} | {near['population']} | {near['event_rows']} | {near['selected_rows']} / {near['selected_events']} | {number(near['recall'])} | {number(near.get('window_only_recall_upper_bound',near['recall_ceiling_at_budget']))} | {number(result['review']['utility_recall'])} | {number(result['random100_mean']['utility_recall'])} |")
     policy=primary['policy']
     lines+=['',f"The preselected primary policy is `{policy['mode']}` / `{policy['grouping']}`, beta={policy['beta']}, information fraction={policy['information_fraction']}.",
-        'Model/policy comparisons and thresholds were selected on Dev/Cal before these results. A higher-scoring control is reported without being substituted. Quality fitting and review assessment approximate the native ROS JPEG90 domain; received JPEG is not recompressed online.','',
-        '## RGB environment context','',
+        'Model/policy comparisons and thresholds were selected on Dev/Cal before these results. A higher-scoring control is reported without being substituted. Quality fitting and review assessment approximate the native ROS JPEG90 domain; received JPEG is not recompressed online.','']
+    if freeze.get('prior_runtime_retention'):
+        lines+=['The previous deployed runtime is an additional frozen reference, evaluated on the same JPEG90 inputs. Replacement heads must also pass its prespecified quality/utility/near-recall retention guards. A native-trained historical head consuming JPEG is an operational shift diagnostic, not a newly trained candidate.','']
+    lines+=['## RGB environment context','',
         '| Candidate | Weather classifier BA | SDK-hour lighting BA | Marking-presence BA | Cluster weather BA | OOD fraction |',
         '|---|---:|---:|---:|---:|---:|']
     for name,result in review['results'].items():

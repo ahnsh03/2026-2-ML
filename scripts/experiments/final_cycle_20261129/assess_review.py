@@ -49,6 +49,27 @@ def uncertainty_summary(pred,target,kind):
         scope='Post-freeze diagnostic of latent utility SD. No new threshold, feature, probability calibration or selector is fitted on confirmation.')
 
 
+def apply_prior_runtime_guards(results,rules):
+    reference=results[rules['reference_name']]
+    for name,result in results.items():
+        if name==rules['reference_name']:continue
+        quality=result['quality_gate'];review=result['review_gate']
+        if (result['supported_quality_macro_mae']>reference['supported_quality_macro_mae']
+                +rules['maximum_supported_quality_macro_mae_increase']+1e-12):
+            quality['failed_gates'].append('previous_runtime_quality_retention')
+        for metric,limit,reason in [
+                ('utility_road_macro','maximum_utility_road_macro_recall_loss','previous_runtime_utility_retention'),
+                ('near_error_road_macro','maximum_near_road_macro_recall_loss','previous_runtime_near_retention')]:
+            before=reference['review'][metric];after=result['review'][metric]
+            if before is not None and (after is None or after<before-rules[limit]-1e-12):
+                review['failed_gates'].append(reason)
+        quality['passes']=not quality['failed_gates'];review['passes']=not review['failed_gates']
+        result['previous_runtime_comparison']=dict(
+            reference_name=rules['reference_name'],
+            supported_quality_macro_mae_delta=result['supported_quality_macro_mae']-reference['supported_quality_macro_mae'],
+            scope=rules['scope'])
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for key in ['freeze','source-index','environment-features','schema','output']:
@@ -77,7 +98,16 @@ def main():
         if data['ids'].tolist()!=ids or data['pixel_sha256'].tolist()!=pixels or not np.all(data['cohort']=='confirmation'):
             raise ValueError('confirmation membership differs')
         model=SupportAwareReview(bundle,perception_identity=candidate['perception_identity'])
-        if receipt.get('rgb_input_transform',{'kind':'native'})!=model.spec.get('training_rgb_input_transform',{'kind':'native'}):raise ValueError('frozen review camera encoding differs')
+        evaluation_encoding=receipt.get('rgb_input_transform',{'kind':'native'})
+        training_encoding=model.spec.get('training_rgb_input_transform',{'kind':'native'})
+        if evaluation_encoding!=training_encoding:
+            rules=freeze.get('prior_runtime_retention',{})
+            if (not candidate.get('diagnostic_only')or not candidate.get('operational_encoding_shift')
+                    or name!=rules.get('reference_name')
+                    or candidate['bundle_manifest_sha256']!=rules.get('reference_bundle_manifest_sha256')
+                    or evaluation_encoding!=rules.get('reference_evaluation_transform')
+                    or training_encoding!={'kind':'native'}):
+                raise ValueError('frozen review camera encoding differs')
         x=feature_matrix(data,schema,model.columns);env=environment_vectors(data,a.environment_features,schema,model.environment)
         pred=model.predict(x,env);selected=[];details=[]
         for w in windows:
@@ -152,6 +182,8 @@ def main():
         if result['supported_quality_macro_mae']>parent['supported_quality_macro_mae']+gate['maximum_macro_mae_increase_vs_parent_pipeline']+1e-12:failed.append('quality_mae_retention')
         if result['supported_interval90_macro_coverage']<gate['minimum_interval90_macro_coverage']-1e-12:failed.append('interval90_coverage')
         result['quality_gate']=dict(passes=not failed,failed_gates=failed)
+    if freeze.get('prior_runtime_retention'):
+        apply_prior_runtime_guards(results,freeze['prior_runtime_retention'])
     document=dict(version='final-cycle-windowed-confirmation-1',results=results,
         confirmation_freeze_sha256=sha256_file(a.freeze),source_index_sha256=sha256_file(a.source_index),
         environment_features_sha256=sha256_file(a.environment_features),source_sha256=sha256_file(Path(__file__)),

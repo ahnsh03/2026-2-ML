@@ -47,12 +47,12 @@ def main():
     axes[1].set(title='Gain versus r2 on the same frames',ylabel='Lane IoU change');axes[1].legend(loc='best')
     fig.suptitle('Original baseline and matched updates: balanced conditions, full replay, one seed',fontsize=21)
     save(fig,'01_matched_perception_endpoints')
-    candidates=review['results'];order=[v for v in ['primary','GP_only','RF_only','parent_r2']if v in candidates]
-    short={'primary':'Preselected primary','GP_only':'GP family control','RF_only':'RF family control','parent_r2':'Parent pipeline'}
+    candidates=review['results'];order=[v for v in ['primary','GP_only','RF_only','parent_r2','previous_runtime']if v in candidates]
+    short={'primary':'Preselected primary','GP_only':'GP family control','RF_only':'RF family control','parent_r2':'Parent refit','previous_runtime':'Previous runtime'}
     positions=np.arange(len(order));tick=[short[n]for n in order]
     fig,axes=plt.subplots(1,2,figsize=(16,9),layout='constrained')
     values=[candidates[n]['supported_quality_macro_mae']for n in order]
-    bars=axes[0].bar(tick,values,color=['#178282','#5368b6','#bb8857','#657385'][:len(order)])
+    bars=axes[0].bar(tick,values,color=['#178282','#5368b6','#bb8857','#657385','#a95350'][:len(order)])
     axes[0].bar_label(bars,fmt='%.4f',padding=4);axes[0].set(title='Supported-link whole-frame IoU error',ylabel='Macro MAE (IoU scale)')
     values=[candidates[n]['supported_interval90_macro_coverage']for n in order]
     bars=axes[1].bar(tick,values,color='#5368b6');axes[1].bar_label(bars,fmt='%.3f',padding=4)

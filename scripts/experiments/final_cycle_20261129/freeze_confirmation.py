@@ -43,6 +43,18 @@ def main():
             candidates.append(dict(name=name,bundle=str(bundle),pack=str(pack),
                 perception_identity=model.identity,bundle_manifest_sha256=sha256_file(bundle/'bundle_manifest.json')))
     protocol=s/'protocol/training_matched.json';training=read(protocol)
+    retention_path=s/'protocol/review_retention_amendment_frozen.json'
+    retention=read(retention_path)
+    previous_bundle=Path(retention['reference_bundle'])
+    if (retention['reference_name']!='previous_runtime'
+            or not retention['reference_is_diagnostic_only']
+            or sha256_file(previous_bundle/'bundle_manifest.json')!=retention['reference_bundle_manifest_sha256']):
+        raise ValueError('previous runtime reference changed')
+    previous=SupportAwareReview(previous_bundle,perception_identity=parent['perception_identity'])
+    candidates.append(dict(name='previous_runtime',bundle=str(previous_bundle),
+        pack=str(s/'confirmation/packs_parent/confirmation.npz'),
+        perception_identity=previous.identity,bundle_manifest_sha256=retention['reference_bundle_manifest_sha256'],
+        diagnostic_only=True,operational_encoding_shift=True))
     baseline=s/'protocol/original_v6_checkpoint.pt';baseline_id=baseline_identity()
     if sha256_file(baseline)!=baseline_id['checkpoint_sha256']:raise ValueError('original v6 comparison bytes differ')
     neural={'baseline_v6':dict(checkpoint=str(baseline),perception_identity=baseline_id,diagnostic_only=True),
@@ -69,6 +81,7 @@ def main():
         camera_encoding_amendment_sha256=sha256_file(s/'protocol/camera_encoding_amendment_frozen.json'),
         original_v6_comparison_amendment_sha256=sha256_file(s/'protocol/v6_baseline_comparison_amendment_frozen.json'),
         environment_choice_sha256=sha256_file(s/'reports/environment_choice_ready.json'),
+        prior_runtime_retention=retention,prior_runtime_retention_sha256=sha256_file(retention_path),
         recording_policies={name:dict(path=report['recording_policy'],sha256=sha256_file(report['recording_policy']))for name,report in [('primary',ready),('parent_r2',parent)]},
         marked_confirmation_sites=[r['route_id']for r in plan['routes']if r['expected_support_stratum']=='marked'],
         review_candidates=candidates,perception_models=neural,
