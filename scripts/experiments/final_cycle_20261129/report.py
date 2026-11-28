@@ -74,9 +74,17 @@ def main():
         '## Live observer','']
     if a.online:
         live=read(a.online)
+        if decision['new_online_pipeline_accepted']:
+            if(live.get('perception_identity')!=decision['online_perception_identity']
+                or live.get('bundle_manifest_sha256')!=decision['online_bundle_manifest_sha256']):
+                raise ValueError('live evidence uses a different accepted runtime')
         lines+=[f"Actual CUDA test: **{live['actual_gpu_test']}**; actual simulator: **{live['actual_simulator']}**.",
             f"Received {live['received_messages']} messages; scored {live['scored_frames']} frames; saved {live['clips']} event clips.",
             f"Observer vehicle commands: **{live['observer_emits_vehicle_commands']}**. Manual physical-wheel input test: `{live['physical_wheel_input_test']}`."]
+        identity=live.get('perception_identity')
+        if identity:
+            lines += [f"Live perception checkpoint SHA256: `{identity['checkpoint_sha256']}`; review bundle: `{live['bundle_manifest_sha256']}`.",
+                'This operational test identifies the actual runtime pair. It does not create additional GT accuracy evidence.']
     else:lines+=['Live integration is pending. Offline adoption alone does not certify a working ROS connection or recording trigger.']
     lines+=['','## Limits','',
         '- Controlled weather/hour sweeps on new same-map segments, with correlated frames and limited road diversity.',
