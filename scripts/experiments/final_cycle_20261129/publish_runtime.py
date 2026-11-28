@@ -174,17 +174,23 @@ def main():
     if review_root.exists():
         raise ValueError('preserve an existing review runtime')
     bundle_pins = {}
+    confirmed_controls={(v['name'],v['bundle_manifest_sha256'])for v in freeze['review_candidates']
+        if v['perception_identity']==identity}
     for family, source in ready['bundles'].items():
         source = Path(source)
         copy_bundle(source, review_root/family, identity)
         bundle_pins[family] = dict(path=review_relative+'/'+family,
-            bundle_manifest_sha256=sha256_file(source/'bundle_manifest.json'))
+            bundle_manifest_sha256=sha256_file(source/'bundle_manifest.json'),
+            independent_confirmation_evaluated=(family,sha256_file(source/'bundle_manifest.json'))in confirmed_controls
+                or family=='primary',
+            control_scope='Diagnostic comparison only; never substitutes for the accepted primary.')
     shutil.copyfile(event_source, review_root/'recording_policy.json')
     verify_recording(review_root/'recording_policy.json', review_root/'primary')
     save(review_root/'adoption.json', dict(version='published-adoption-projection-1',
         online_review_name=name, perception_identity=identity,
         new_online_pipeline_accepted=True, source_decision_sha256=sha256_file(args.decision),
         source_freeze_sha256=sha256_file(args.freeze), publication_only=True,
+        comparison_status={k:v['independent_confirmation_evaluated']for k,v in bundle_pins.items()if k!='primary'},
         live_connection_completed=False, automatic_training_admission=False))
     catalog_path = root/'models/catalog.json'
     catalog = read(catalog_path)
