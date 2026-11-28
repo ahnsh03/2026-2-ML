@@ -29,21 +29,23 @@ def main():
         plt.close(fig)
     plt.rcParams.update({'font.size':15,'axes.titlesize':20,'axes.labelsize':16,
         'axes.spines.top':False,'axes.spines.right':False,'figure.facecolor':'white'})
-    names=['parent_r2','RF3072','GP3072','Random3072']
-    labels=['Existing r2','RF-selected +3,072','GP-selected +3,072','Random +3,072']
-    colors=['#657385','#178282','#5368b6','#bb8857']
+    updates=['RF3072','GP3072','Random3072']
+    names=(['baseline_v6']if'baseline_v6'in neural['scores']else[])+['parent_r2']+updates
+    labels={'baseline_v6':'Original v6 (EMA)','parent_r2':'Existing r2',
+        'RF3072':'RF-selected +3,072','GP3072':'GP-selected +3,072','Random3072':'Random +3,072'}
+    colors={'baseline_v6':'#a95350','parent_r2':'#657385','RF3072':'#178282','GP3072':'#5368b6','Random3072':'#bb8857'}
     fig,axes=plt.subplots(1,2,figsize=(16,9),layout='constrained')
     values=[neural['scores'][name]['marked_macro']for name in names]
-    bars=axes[0].bar(labels,values,color=colors);axes[0].bar_label(bars,fmt='%.4f',padding=4)
+    bars=axes[0].bar([labels[n]for n in names],values,color=[colors[n]for n in names]);axes[0].bar_label(bars,fmt='%.4f',padding=4)
     axes[0].set(title='Matched perception endpoints',ylabel='Marked-link macro lane IoU',ylim=(0,1))
     axes[0].tick_params(axis='x',labelrotation=20)
-    for i,name in enumerate(names[1:]):
+    for name in updates:
         before=neural['scores']['parent_r2']['marked_by_segment'];after=neural['scores'][name]['marked_by_segment']
         roads=sorted(before);deltas=[after[k]-before[k]for k in roads]
-        axes[1].plot(range(len(roads)),deltas,'o-',label=labels[i+1],color=colors[i+1])
+        axes[1].plot(range(len(roads)),deltas,'o-',label=labels[name],color=colors[name])
     axes[1].axhline(0,color='#777777',lw=1);axes[1].set_xticks(range(len(roads)),['Marked link '+str(i+1)for i in range(len(roads))])
     axes[1].set(title='Gain versus r2 on the same frames',ylabel='Lane IoU change');axes[1].legend(loc='best')
-    fig.suptitle('Fixed same-parent updates: balanced conditions, full replay, one optimizer seed',fontsize=21)
+    fig.suptitle('Original baseline and matched updates: balanced conditions, full replay, one seed',fontsize=21)
     save(fig,'01_matched_perception_endpoints')
     candidates=review['results'];order=[v for v in ['primary','GP_only','RF_only','parent_r2']if v in candidates]
     short={'primary':'Preselected primary','GP_only':'GP family control','RF_only':'RF family control','parent_r2':'Parent pipeline'}
