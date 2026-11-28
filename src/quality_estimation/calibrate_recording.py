@@ -36,6 +36,8 @@ def main():
     receipt = json.loads(args.cal_pack.with_suffix('.json').read_text())
     if receipt.get('role')!='calibration_only':raise ValueError('recording thresholds require an explicitly separate Cal pack')
     validate_pack_perception(receipt, model.identity, 'model_state_dict')
+    if receipt.get('rgb_input_transform',{'kind':'native'})!=model.spec.get('training_rgb_input_transform',{'kind':'native'}):
+        raise ValueError('recording calibration camera encoding differs')
     if receipt['sha256'] != sha256_file(args.cal_pack): raise ValueError('calibration pack changed')
     with np.load(args.cal_pack) as source: data = {k: source[k] for k in source.files}
     if len(np.unique(data['site'])) < 2: raise ValueError('separate calibration road segments required')
@@ -52,6 +54,7 @@ def main():
         from .scene_environment import PHOTO_COLUMNS
         with np.load(args.cal_environment)as h:
             if h['ids'].tolist()!=data['ids'].tolist():raise ValueError('calibration environment IDs differ')
+            if 'input_pixel_sha256'in data and('input_pixel_sha256'not in h.files or h['input_pixel_sha256'].tolist()!=data['input_pixel_sha256'].tolist()):raise ValueError('calibration environment encoding pixels differ')
             names=h['columns'].tolist();hist=h['X'][:,[names.index(n)for n in model.environment.hist_columns]]
         environment=np.c_[hist,data['rgb'][:,[schema['rgb'].index(n)for n in PHOTO_COLUMNS]]]
         score=model.predict(feature_matrix(data,schema,model.columns),environment)['review_score']

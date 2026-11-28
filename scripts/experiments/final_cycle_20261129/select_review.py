@@ -27,6 +27,8 @@ def pack(path,identity):
 def environment_vectors(data,path,schema,model):
  with np.load(path)as z:
   if z['ids'].tolist()!=data['ids'].tolist()or z['columns'].tolist()!=model.hist_columns:raise ValueError('environment descriptors differ')
+  if 'input_pixel_sha256'in data:
+   if 'input_pixel_sha256'not in z.files or z['input_pixel_sha256'].tolist()!=data['input_pixel_sha256'].tolist():raise ValueError('RGB/environment encoding pixels differ')
   hist=z['X'].copy()
  return np.c_[hist,data['rgb'][:,[schema['rgb'].index(n)for n in PHOTO_COLUMNS]]]
 def metrics(selected,data,target):
@@ -87,6 +89,8 @@ def main():
  a.output.mkdir(parents=True)
  fit=read(a.models/'fit_complete.json');identity=fit['perception_identity'];schema=read(a.schema);rules=read(a.rules)
  dev=pack(a.dev_pack,identity);cal=pack(a.cal_pack,identity)
+ for path in [a.dev_pack,a.cal_pack]:
+  if read(path.with_suffix('.json')).get('rgb_input_transform',{'kind':'native'})!=fit.get('rgb_input_transform',{'kind':'native'}):raise ValueError('fit/Dev/Cal camera encoding differs')
  if not np.all(dev['cohort']=='development'):raise ValueError('only new development rows are allowed here')
  if read(a.cal_pack.with_suffix('.json')).get('role')!='calibration_only':raise ValueError('separate Cal receipt required')
  for field in ['ids','pixel_sha256']:

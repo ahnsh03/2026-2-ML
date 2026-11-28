@@ -1,6 +1,7 @@
 import copy
 import unittest
 from scripts.experiments.final_cycle_20261129.select_review import choose
+from scripts.experiments.final_cycle_20261129.choose_perception import judge
 
 
 class FinalReviewDecisionTests(unittest.TestCase):
@@ -26,6 +27,31 @@ class FinalReviewDecisionTests(unittest.TestCase):
         records,rules=self.inputs();cases=[self.candidate('RF'),self.candidate('GP',.42,information_fraction=.1)]
         selected,_=choose(cases,records,rules)
         self.assertEqual(selected['tag'],'GP');self.assertEqual(selected['policy']['information_fraction'],.1)
+
+
+class NeuralAdoptionGateTests(unittest.TestCase):
+    def inputs(self):
+        parent=dict(new_road_macro=.7,new_by_road={'a':.7,'b':.7},
+            original_pooled={h:.8 for h in ['lane','drivable','white','yellow','stopline']},
+            original_by_view={v:{h:.8 for h in ['lane','drivable']}for v in ['front','left','right']},
+            new_near_event_rate=.2,original_near_event_rate=.1)
+        candidate=copy.deepcopy(parent);candidate['new_road_macro']=.72;candidate['new_by_road']={'a':.72,'b':.72}
+        design=dict(neural_dev_selection=dict(minimum_new_dev_iou_gain=.005,new_road_max_iou_drop=.03,
+            old_retention_lane_iou_max_drop=.005,old_retention_drivable_iou_max_drop=.003,
+            old_retention_marking_class_max_drop=.01),
+            confirmation_gates=dict(supported_near_event_rate_max_increase=.01))
+        return parent,candidate,design
+    def test_large_average_gain_cannot_hide_a_bad_road(self):
+        p,c,d=self.inputs();c['new_by_road']={'a':.85,'b':.66};c['new_road_macro']=.755
+        self.assertIn('worst_new_road',judge(p,c,d)['failed_gates'])
+    def test_whole_image_gain_cannot_hide_more_near_errors(self):
+        p,c,d=self.inputs();c['new_near_event_rate']=.212
+        self.assertIn('new_near_event_rate',judge(p,c,d)['failed_gates'])
+    def test_retention_loss_blocks_an_improved_new_environment(self):
+        p,c,d=self.inputs();c['original_pooled']['lane']=.794
+        self.assertIn('original_lane',judge(p,c,d)['failed_gates'])
+    def test_improvement_with_retention_and_near_guards_passes(self):
+        self.assertTrue(judge(*self.inputs())['passes'])
 
 
 if __name__=='__main__':unittest.main()

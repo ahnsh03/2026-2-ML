@@ -68,6 +68,9 @@ def main():
     metadata=dict(status='complete',perception_identity=identity,checkpoint_sha256=sha256_file(checkpoint),perception_weights=loaded.weights,
                   manifest_sha256=sha256_file(a.manifest),source_sha256=sha256_file(Path(__file__)),role=a.role,rows=len(records),
                   metrics=summarize(records),grouped=grouped,elapsed_seconds=time.monotonic()-start,device=str(device),precision='FP32; TF32 off; deterministic cuDNN',
+                  gpu=torch.cuda.get_device_name(device)if device.type=='cuda'else None,
+                  gpu_capability=torch.cuda.get_device_capability(device)if device.type=='cuda'else None,
+                  torch=torch.__version__,cuda=torch.version.cuda,
                   scope='Newly captured frozen confirmation; no post-test retuning or safety/visibility claim.'if a.role=='confirmation'else'Previously opened cohorts excluded from new adaptation; paired diagnostic, not independent safety/visibility truth.')
     write_json(a.output/'summary.json',metadata);(a.output/'_SUCCESS').write_text(sha256_file(a.output/'summary.json')+'\n')
 if __name__=='__main__':main()

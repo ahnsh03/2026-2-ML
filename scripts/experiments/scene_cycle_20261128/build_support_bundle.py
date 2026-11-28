@@ -41,6 +41,9 @@ def main():
         raise ValueError('fitted error target definition differs')
     identity=quality['perception_identity'];schema=read(args.schema);cal_receipt=read(args.cal_pack.with_suffix('.json'))
     validate_pack_perception(cal_receipt,identity,'model_state_dict')
+    transform=quality.get('rgb_input_transform',{'kind':'native'})
+    if transform!=errors.get('rgb_input_transform',{'kind':'native'})or transform!=cal_receipt.get('rgb_input_transform',{'kind':'native'}):
+        raise ValueError('quality/error/Cal camera encoding differs')
     if cal_receipt['sha256']!=sha256_file(args.cal_pack):raise ValueError('calibration pack changed')
     settings=read(args.policy)
     if settings.get('perception_identity',identity)!=identity:raise ValueError('policy settings belong to a different perception model')
@@ -84,6 +87,7 @@ def main():
     write(out/'policy.json',policy)
     manifest=dict(version='support-aware-review-bundle-1',purpose=args.purpose,perception_identity=identity,
         review_target_definition=review_target_definition(),review_target_definition_sha256=review_target_definition_sha256(),
+        training_rgb_input_transform=transform,runtime_rgb_transform='Decode received camera bytes once; do not reencode JPEG online.',
         perception_weights='model_state_dict',checkpoint_sha256=identity['checkpoint_sha256'],
         profile=schema['profile'],regions_sha256=schema['regions_sha256'],quality_kind=quality['kind'],error_kind=errors['kind'],
         quality_columns=quality['columns'],error_columns=errors['columns'],ordered_features=list(dict.fromkeys(quality['columns']+errors['columns'])),

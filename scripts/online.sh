@@ -4,8 +4,11 @@ set -euo pipefail
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 command="${1:-help}";[[ $# -eq 0 ]] || shift
 case "$command" in
-bridge|status|stop)
+bridge|status)
   "$repo/scripts/shadow.sh" "$command" "$@" ;;
+stop)
+  "$repo/scripts/online.sh" conditions-stop
+  "$repo/scripts/shadow.sh" stop "$@" ;;
 start)
   config="${ML_LOCAL_ENV:-$repo/config/local.env}";root_override="${ML_SHADOW_ROOT:-}";gpu_override="${ML_GPU_PROFILE:-}"
   if [[ -f "$config" ]];then set -a;source "$config";set +a;fi
@@ -72,7 +75,7 @@ conditions-stop)
 ./scripts/online.sh start --seconds 600        # manual-wheel RGB observer + event clips
 ./scripts/online.sh start --compare            # additionally log GP/RF controls
 ./scripts/online.sh status
-./scripts/online.sh stop
+./scripts/online.sh stop                     # flush clips, stop our weather sweep
 ./scripts/online.sh conditions --weather 0 1 3 --hours 7 13 21 --dwell 30
 ./scripts/online.sh conditions-stop            # restore initial weather/hour
 

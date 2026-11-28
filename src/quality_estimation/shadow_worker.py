@@ -80,6 +80,8 @@ def main():
         camera=dict(view='front',width=1280,height=720,profile=scorer.reviews['primary'].profile.version,regions_sha256=scorer.reviews['primary'].profile.regions_sha256),
         runtime_hardware=dict(device=str(scorer.device),cuda_runtime=torch.version.cuda,gpu_name=torch.cuda.get_device_name(scorer.device)if scorer.device.type=='cuda'else None,capability=list(torch.cuda.get_device_capability(scorer.device))if scorer.device.type=='cuda'else None),uses_ground_truth=False,emits_vehicle_commands=False,automatic_training_admission=False,queue='bounded_latest_batch'if a.watch else'complete_replay',source_sha256=source_digest)
     context['review_target_definition']=review_target_definition()
+    context['quality_training_rgb_input_transform']=scorer.reviews['primary'].spec.get('training_rgb_input_transform',{'kind':'native'})
+    context['runtime_rgb_transform']='Decode original received bytes once; never apply the offline JPEG approximation twice.'
     context['review_target_definition_sha256']=review_target_definition_sha256()
     context['review_target_binding']={name:'declared'if 'review_target_definition_sha256'in model.spec else'legacy_default_recorded'for name,model in scorer.reviews.items()}
     gate=None;trigger_stream=None

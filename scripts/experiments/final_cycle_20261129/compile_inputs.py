@@ -51,7 +51,7 @@ def main():
    removed=np.array(columns)[np.setdiff1d(np.arange(len(columns)),keep)].tolist(),mean_max_difference=mean_delta,
    observation_covariance_max_difference=cov_delta,latent_covariance_max_difference=latent_delta,
    source_training_view_unchanged=True))
- save(a.output/'fit_complete.json',dict(records=exported,perception_identity=fit['perception_identity'],
+ save(a.output/'fit_complete.json',dict(records=exported,perception_identity=fit['perception_identity'],rgb_input_transform=fit.get('rgb_input_transform',{'kind':'native'}),
   fit_pack_sha256=fit['fit_pack_sha256'],source_fit_complete_sha256=sha256_file(a.models/'fit_complete.json'),
   scope='Lossless inference projection only; original fitting/HPO/training widths preserved in every record.'))
  save(a.output/'projection_proof.json',dict(records=proof,verification_pack_sha256=sha256_file(a.verification_pack),GT_used=False,

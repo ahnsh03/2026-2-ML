@@ -66,3 +66,24 @@ class NativeSamples(Dataset):
                 "target": target, "gt_valid": valid, "native_target": native,
                 "hashes": {"rgb": rgb_sha, "semantic": semantic_sha},
                 "pixel_sha256": pixel_sha, "dhash64": perceptual_fingerprint(rgb)}
+
+
+class JpegNativeSamples(NativeSamples):
+    """Approximate native ROS JPEG inputs while preserving source/GT lineage.
+
+    pixel_sha256 continues to identify the original source for exposure checks;
+    input_pixel_sha256 separately identifies the transformed model input.
+    """
+    def __init__(self,root,rows,quality=90):
+        from .rgb_encoding import input_transform
+        super().__init__(root,rows)
+        self.transform=input_transform(quality);self.quality=quality
+
+    def __getitem__(self,index):
+        from .rgb_encoding import jpeg_roundtrip_rgb
+        item=super().__getitem__(index)
+        rgb=jpeg_roundtrip_rgb(item['rgb'],self.quality)
+        image,geometry=letterbox_bgr(cv2.cvtColor(rgb,cv2.COLOR_RGB2BGR),(384,640))
+        if geometry!=item['geometry']:raise ValueError('JPEG changed source/GT geometry')
+        item.update(rgb=rgb,image=image,input_pixel_sha256=decoded_pixel_sha256(rgb))
+        return item

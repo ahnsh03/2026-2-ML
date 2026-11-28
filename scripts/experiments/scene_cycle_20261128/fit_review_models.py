@@ -6,6 +6,7 @@ import json
 import sys
 import time
 import numpy as np
+import sklearn,scipy
 from sklearn.ensemble import RandomForestRegressor
 
 from quality_estimation.region_feature_views import feature_matrix
@@ -53,6 +54,7 @@ def main():
     parser.add_argument('--search-methods',nargs='+',choices=['random','fixed_ei','botorch_logei'],default=['random','fixed_ei','botorch_logei'])
     args=parser.parse_args();out=args.output;out.mkdir(parents=True,exist_ok=True);(out/'models').mkdir(exist_ok=True)
     context=dict(fit_pack_sha256=sha(args.fit_pack),schema_sha256=sha(args.schema),identity_sha256=sha(args.identity),
+                 numpy=np.__version__,sklearn=sklearn.__version__,scipy=scipy.__version__,
                  review_target_definition_sha256=review_target_definition_sha256(),
                  view_config_sha256=sha(args.view_config)if args.view_config else None,
                  base_features_sha256=sha(args.base_features),budget=args.budget,search_seeds=args.search_seeds,search_methods=args.search_methods,
@@ -67,6 +69,7 @@ def main():
     z=np.load(args.fit_pack);data={k:z[k]for k in z.files};schema=read(args.schema)
     identity_doc=read(args.identity);identity=identity_doc.get('perception_identity',identity_doc)
     fit_receipt=read(args.fit_pack.with_suffix('.json'))
+    camera_transform=fit_receipt.get('rgb_input_transform',{'kind':'native'})
     validate_pack_perception(fit_receipt,identity,'model_state_dict')
     if fit_receipt['sha256']!=sha(args.fit_pack):raise ValueError('fitting pack changed')
     base=read(args.base_features)['selected']['GP']['columns'];views=make_views(schema,base)
@@ -152,12 +155,12 @@ def main():
                         files.append(path)
                 rec=dict(tag=tag,view=view,task=task,kind=kind,columns=columns,targets=names,parameters=grid[best],cv_loss=cache[best]['loss'],
                          fitted_rows=int(defined.sum()),perception_identity=identity,models=[str(p.relative_to(out))for p in files],model_sha256={str(p.relative_to(out)):sha(p)for p in files},
-                         fit_pack_sha256=sha(args.fit_pack),review_target_definition_sha256=review_target_definition_sha256(),source_sha256=sha(__file__))
+                         fit_pack_sha256=sha(args.fit_pack),rgb_input_transform=camera_transform,review_target_definition_sha256=review_target_definition_sha256(),source_sha256=sha(__file__))
                 search=dict(query_budget_per_method_per_seed=budget,search_seeds=args.search_seeds,histories=histories,selected_index=best,
                             selected_from='All evaluated BO/random controls; original frozen policy is never overwritten.',unique_cv_trials=len(cache))
                 dump(completed,rec);dump(out/(tag+'_search.json'),search);records.append(rec);all_search[tag]=search
                 dump(out/'records_partial.json',dict(records=records,search=all_search));print('MODEL COMPLETE',tag,rec['cv_loss'],flush=True)
-    dump(out/'fit_complete.json',dict(records=records,search=all_search,perception_identity=identity,fit_pack_sha256=sha(args.fit_pack),
+    dump(out/'fit_complete.json',dict(records=records,search=all_search,perception_identity=identity,fit_pack_sha256=sha(args.fit_pack),rgb_input_transform=camera_transform,
          scope='Fit/CV only. New Dev/Cal selection and independent confirmation remain separate.',source_sha256=sha(__file__)))
     (out/'_SUCCESS').write_text(sha(out/'fit_complete.json')+'\n')
 

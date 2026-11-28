@@ -14,7 +14,8 @@ from quality_estimation.perception_identity import (
 )
 from quality_estimation.build_dataset import collate, worker_init
 from quality_estimation.labels import build_label
-from quality_estimation.native import NativeSamples
+from quality_estimation.native import NativeSamples,JpegNativeSamples
+from quality_estimation.rgb_encoding import input_transform
 from quality_estimation.region_candidates import candidate_schema, extract_candidates
 from quality_estimation.road_structure_features import (
     extract_road_structure,
@@ -40,7 +41,14 @@ def main():
     ap.add_argument("--keys", nargs="+")
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--jpeg-quality",type=int,help="Offline JPEG roundtrip before RGB features and perception; source pixels/GT remain immutable")
     a = ap.parse_args()
+    transform=input_transform(a.jpeg_quality)
+    repo=Path(__file__).resolve().parents[3]
+    component_names=['src/quality_estimation/'+name+'.py'for name in
+        ['native','rgb_encoding','region_candidates','roi10','spatial_features','road_structure_features','labels','image_io','build_dataset']]
+    component_names+=['src/camera_semantic_perception/geometry.py','src/common/bridge.py']
+    implementation={name:sha256_file(repo/name)for name in component_names}
     checkpoint, identity, _ = resolve_quality_perception(a.adaptation_run, a.checkpoint, release=a.perception_release)
     weights = "ema_state_dict" if identity["kind"] == "baseline" else "model_state_dict"
     device = torch.device(a.device)
@@ -84,6 +92,7 @@ def main():
                 or receipt.get("perception_identity", baseline_identity()) != identity
                 or receipt.get("perception_weights", "ema_state_dict") != weights
                 or receipt["index_sha256"] != sha256_file(a.index)
+                or receipt.get('rgb_input_transform',input_transform()) != transform
             ):
                 raise ValueError(
                     "existing pack belongs to different inputs/perception; use a separate output"
@@ -92,7 +101,7 @@ def main():
             continue
         start = time.monotonic()
         records = index[key]["rows"]
-        dataset = NativeSamples(a.data_root, records)
+        dataset = NativeSamples(a.data_root, records)if a.jpeg_quality is None else JpegNativeSamples(a.data_root,records,a.jpeg_quality)
         loader = DataLoader(
             dataset,
             batch_size=a.batch_size,
@@ -133,6 +142,7 @@ def main():
                 counts,
                 truth["lane_iou"] if truth["label_defined"] else np.nan,
                 record["pixel_sha256"],
+                record.get('input_pixel_sha256',record['pixel_sha256']),
             )
 
         with torch.inference_mode(), ThreadPoolExecutor(max_workers=4) as pool:
@@ -153,10 +163,13 @@ def main():
             ids=np.asarray([r["sample_id"] for r in records]),
             pixel_sha256=np.asarray([r[3] for r in results]),
         )
+        if a.jpeg_quality is not None:arrays['input_pixel_sha256']=np.asarray([r[4]for r in results])
         for name in ["group", "site", "cohort", "weather", "hour", "xy"]:
             arrays[name] = np.asarray([r[name] for r in records])
         for name in ["rgb", "output", "relations", "uncertainty", "morphology"]:
             assert np.isfinite(arrays[name]).all()
+        if any(sha256_file(repo/name)!=digest for name,digest in implementation.items()):
+            raise ValueError('feature/label/encoding implementation changed during extraction; preserve this attempt and use a new output')
         temp = dest.with_suffix(".tmp.npz")
         np.savez_compressed(temp, **arrays)
         temp.replace(dest)
@@ -169,11 +182,13 @@ def main():
             perception_weights=loaded.weights,
             index_sha256=sha256_file(a.index),
             source_sha256=sha256_file(Path(__file__)),
+            component_sha256=implementation,
             torch=torch.__version__,
             numpy=np.__version__,
             opencv=cv2.__version__,
             device=str(device),
             batch_size=a.batch_size,
+            rgb_input_transform=transform,
             precision="float32; TF32 off; deterministic cuDNN",
             gpu=torch.cuda.get_device_name(device) if device.type == "cuda" else None,
             capability=torch.cuda.get_device_capability(device)
