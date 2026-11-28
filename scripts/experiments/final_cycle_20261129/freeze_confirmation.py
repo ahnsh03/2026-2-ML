@@ -3,7 +3,7 @@ from pathlib import Path
 from datetime import datetime,timezone
 import argparse,json,subprocess
 from common.bridge import sha256_file
-from quality_estimation.perception_identity import identity_from_adaptation
+from quality_estimation.perception_identity import identity_from_adaptation,baseline_identity
 from quality_estimation.support_aware_review import SupportAwareReview
 
 
@@ -43,7 +43,10 @@ def main():
             candidates.append(dict(name=name,bundle=str(bundle),pack=str(pack),
                 perception_identity=model.identity,bundle_manifest_sha256=sha256_file(bundle/'bundle_manifest.json')))
     protocol=s/'protocol/training_matched.json';training=read(protocol)
-    neural={'parent_r2':dict(run=parent['perception_run'],perception_identity=parent['perception_identity'])}
+    baseline=s/'protocol/original_v6_checkpoint.pt';baseline_id=baseline_identity()
+    if sha256_file(baseline)!=baseline_id['checkpoint_sha256']:raise ValueError('original v6 comparison bytes differ')
+    neural={'baseline_v6':dict(checkpoint=str(baseline),perception_identity=baseline_id,diagnostic_only=True),
+        'parent_r2':dict(run=parent['perception_run'],perception_identity=parent['perception_identity'])}
     for arm in training['selection_arms']:
         run=s/'runs'/(arm+'_s291129');metadata=read(run/'run.json')
         if(metadata['steps']!=training['steps']or metadata['new_rows']!=3072 or metadata['replay_rows']!=31121
@@ -64,6 +67,7 @@ def main():
         confirmation_plan_sha256=sha256_file(confirmation/'plan_frozen.json'),
         quality_reservation_sha256=sha256_file(s/'protocol/quality_fit_reservation_frozen.json'),
         camera_encoding_amendment_sha256=sha256_file(s/'protocol/camera_encoding_amendment_frozen.json'),
+        original_v6_comparison_amendment_sha256=sha256_file(s/'protocol/v6_baseline_comparison_amendment_frozen.json'),
         environment_choice_sha256=sha256_file(s/'reports/environment_choice_ready.json'),
         recording_policies={name:dict(path=report['recording_policy'],sha256=sha256_file(report['recording_policy']))for name,report in [('primary',ready),('parent_r2',parent)]},
         marked_confirmation_sites=[r['route_id']for r in plan['routes']if r['expected_support_stratum']=='marked'],
