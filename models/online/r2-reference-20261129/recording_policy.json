@@ -1,0 +1,27 @@
+{
+  "version": "review-recording-policy-1",
+  "created_utc": "2026-11-28T20:46:20.079338+00:00",
+  "perception_checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+  "bundle_manifest_sha256": "874cd2c15d39b41fe80beb61ece0619bbb95c3f47fa02b846ddcb4141cb60a14",
+  "entry_score": 0.1807101557620448,
+  "consecutive_frames": 2,
+  "cooldown_seconds": 30.0,
+  "maximum_prediction_gap_seconds": 3.0,
+  "calibration": {
+    "calibration_rows": 835,
+    "normal_rows": 192,
+    "normal_frame_trigger_rate": 0.09375,
+    "error_frame_trigger_rate": 0.9984447900466563,
+    "target_normal_frame_rate": 0.1,
+    "scope": "Finite-sample upper score quantile on offline-defined normal Cal frames. Consecutive gating and temporal dependence mean clip rates require live evaluation. This is not a safety false-alarm guarantee."
+  },
+  "calibration_pack_sha256": "57b43cf5521bcda6bd2341724f963e5f2134d49302172cdc948958f095355124",
+  "schema_sha256": "d4b108571a88f8c81b5e543c6d5e36b250d50d68315783b6ebe2c9eb89aae1c8",
+  "source_sha256": "88b9488ec441257e86abaaebd6f9a7e5c5e144330c71c6a2215176ab12e230e4",
+  "uses_online_ground_truth": false,
+  "review_policy_sha256": "66cf64b3771fe6b492ffa4c5ffb56dd85a44b19467b26e81a3a7626852df06f2",
+  "environment_calibration_sha256": null,
+  "priority_definition": "review_score + beta * utility_latent_sd for supported utility; empirical low-quality score otherwise",
+  "automatic_training_admission": false,
+  "score_definition": "supported-error weighted utility, not a probability or IoU"
+}

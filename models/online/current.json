@@ -1,0 +1,26 @@
+{
+  "version": "online-review-runtime-1",
+  "runtime_version": "r2-retained-reference-20261129",
+  "perception_release": "models/perception/m-v6-r2-20261128",
+  "review_root": "models/review/m-v6-r2-20261128",
+  "event_policy": "models/online/r2-reference-20261129/recording_policy.json",
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+  },
+  "bundle_manifest_sha256": "874cd2c15d39b41fe80beb61ece0619bbb95c3f47fa02b846ddcb4141cb60a14",
+  "recording_policy_sha256": "8b010799ec3821ebb504e1a61a8ccb698160814fea721928082ddbceb1dfb184",
+  "source_adoption_decision_sha256": "293b5ca3557bff437d543751cb38eb87d41e1a4a6bb12c2d6680651c60e8e60c",
+  "preexisting_reference_runtime": true,
+  "new_final_cycle_acceptance": false,
+  "training_rgb_input_transform": {
+    "kind": "native"
+  },
+  "runtime_camera": "Native ROS JPEG90; operational evaluation is separate from the prior native-PNG calibration.",
+  "automatic_training_admission": false,
+  "uses_online_ground_truth": false
+}
