@@ -31,6 +31,8 @@ def main():
     if len(original)!=protocol['original_replay_rows']:raise ValueError('the full original replay pool is not preserved')
     quality=read(s/'protocol/quality_fit2500_mixed_index.json')['quality_fit']['rows']
     quality_ids,quality_pixels=unique(quality)
+    if quality_ids&replay_ids or quality_pixels&replay_pixels:
+        raise ValueError('quality fitting overlaps existing perception training')
     reservation=read(s/'protocol/quality_fit_reservation_frozen.json')
     if len(quality)!=2500 or reservation['new_rows']!=1152:raise ValueError('quality fitting reservation changed')
     role_summary={};evaluation=[]
@@ -83,6 +85,7 @@ def main():
         sampler_source_sha256=sha256_file(Path(__file__).resolve().parents[3]/'src/quality_estimation/retrain_streaming.py'),
         source_sha256=sha256_file(Path(__file__)),
         source_frame_overlap_checked=True,all_collected_evaluation_rows_checked=True,
+        quality_fit_excluded_from_all_perception_training=True,
         original_replay_by_view=dict(Counter(row.get('view','unknown')for row in original)),
         original_rows_with_direct_weather_hour_tags=sum(row.get('weather')is not None and row.get('hour')is not None for row in original),
         original_environment_balance_scope='All original source members remain present and receive cycling visits. Original replay rows without direct weather/hour tags are not assigned inferred metadata or claimed to be exactly environment-balanced.',
