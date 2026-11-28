@@ -4,9 +4,12 @@ Zero means no supported error event under this review definition, not proof of
 safe or normal perception. Whole-frame IoU remains a separate physical target.
 """
 import numpy as np
+import hashlib
+import json
 
 ERROR_TARGET_NAMES = ('near_supported_error', 'far_supported_error', 'offroad_supported_fp')
 UTILITY_WEIGHTS = np.array([1., .25, .5])
+IMAGE_BANDS={'near':(6,7),'far':(4,5),'offroad':(0,1,2,3,8)}
 
 
 def support_aware_targets(counts, support_pixels=50, correct_fraction=.8):
@@ -25,13 +28,27 @@ def support_aware_targets(counts, support_pixels=50, correct_fraction=.8):
         return dict(gt_pixels=gt_,predicted_pixels=pred,false_negative=missed,false_positive=false,
                     supported=(gt_>=support_pixels)|(pred>=support_pixels),error=missed|false)
 
-    near=band([6,7]);far=band([4,5]);offroad=band([0,1,2,3,8])
+    near=band(list(IMAGE_BANDS['near']));far=band(list(IMAGE_BANDS['far']));offroad=band(list(IMAGE_BANDS['offroad']))
     errors=np.column_stack([near['error'],far['error'],offroad['false_positive']]).astype(float)
     utility=errors@UTILITY_WEIGHTS
     scene=np.where(near['gt_pixels']>=support_pixels,2,np.where(gt>=100,1,0)).astype(int)
     return dict(whole_frame_iou=quality,error_targets=errors,review_utility=utility,
                 scene_gt_class=scene,whole_gt_pixels=gt,near=near,far=far,offroad=offroad,
                 target_names=ERROR_TARGET_NAMES)
+
+
+def review_target_definition():
+    support,correct=support_aware_targets.__defaults__
+    return dict(version='supported-error-target-definition-1',profile='roi9-front-v1',
+        count_grid_hw=[360,640],support_pixels=support,correct_fraction=correct,
+        bands={name:list(indices)for name,indices in IMAGE_BANDS.items()},
+        targets=list(ERROR_TARGET_NAMES),whole_frame_target='white+yellow lane IoU; empty union undefined',
+        near_far_event='supported recall below correct_fraction OR supported precision below correct_fraction',
+        offroad_event='supported precision below correct_fraction; image bands are not semantic road masks')
+
+
+def review_target_definition_sha256():
+    return hashlib.sha256(json.dumps(review_target_definition(),sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
 
 def gaussian_utility(mean, covariance, weights=UTILITY_WEIGHTS):

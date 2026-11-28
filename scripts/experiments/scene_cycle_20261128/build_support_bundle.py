@@ -11,7 +11,7 @@ from quality_estimation.region_feature_views import feature_matrix
 from quality_estimation.spatial_gp import SpatialQualityGP
 from quality_estimation.portable_forest import PortableForest
 from quality_estimation.spatial_identity import validate_pack_perception
-from quality_estimation.review_targets import support_aware_targets
+from quality_estimation.review_targets import support_aware_targets,review_target_definition,review_target_definition_sha256
 from quality_estimation.support_aware_review import SupportAwareReview
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'environment_cycle_20261127'))
 from fit_interval_envelope import fit_bounds
@@ -37,6 +37,8 @@ def main():
     quality=records[args.quality_tag];errors=records[args.error_tag]
     if quality['task']!='quality'or errors['task']!='errors'or quality['perception_identity']!=errors['perception_identity']:
         raise ValueError('quality/error task or perception version differs')
+    if errors.get('review_target_definition_sha256',review_target_definition_sha256())!=review_target_definition_sha256():
+        raise ValueError('fitted error target definition differs')
     identity=quality['perception_identity'];schema=read(args.schema);cal_receipt=read(args.cal_pack.with_suffix('.json'))
     validate_pack_perception(cal_receipt,identity,'model_state_dict')
     if cal_receipt['sha256']!=sha256_file(args.cal_pack):raise ValueError('calibration pack changed')
@@ -81,6 +83,7 @@ def main():
                 adopted=False,purpose=args.purpose)
     write(out/'policy.json',policy)
     manifest=dict(version='support-aware-review-bundle-1',purpose=args.purpose,perception_identity=identity,
+        review_target_definition=review_target_definition(),review_target_definition_sha256=review_target_definition_sha256(),
         perception_weights='model_state_dict',checkpoint_sha256=identity['checkpoint_sha256'],
         profile=schema['profile'],regions_sha256=schema['regions_sha256'],quality_kind=quality['kind'],error_kind=errors['kind'],
         quality_columns=quality['columns'],error_columns=errors['columns'],ordered_features=list(dict.fromkeys(quality['columns']+errors['columns'])),

@@ -11,11 +11,18 @@ from quality_estimation.scene_environment import SceneEnvironment,PHOTO_COLUMNS
 from quality_estimation.spatial_features import SpatialProfile
 from quality_estimation.spatial_gp import SpatialQualityGP
 from quality_estimation.spatial_identity import bind_model_perception
-from quality_estimation.review_targets import ERROR_TARGET_NAMES
+from quality_estimation.review_targets import ERROR_TARGET_NAMES,review_target_definition,review_target_definition_sha256
 from quality_estimation.support_aware_review import SupportAwareReview
 
 
 class SupportAwareReviewTests(unittest.TestCase):
+    def test_new_bundles_reject_a_different_supported_error_definition(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);self.fixture(root,'RF');path=root/'bundle_manifest.json';spec=json.loads(path.read_text())
+            spec.update(review_target_definition=review_target_definition(),review_target_definition_sha256=review_target_definition_sha256())
+            path.write_text(json.dumps(spec));SupportAwareReview(root)
+            spec['review_target_definition']['correct_fraction']=.7;path.write_text(json.dumps(spec))
+            with self.assertRaisesRegex(ValueError,'target definition'):SupportAwareReview(root)
     def fixture(self,root,error_kind='GP'):
         rng=np.random.default_rng(7);x=rng.uniform(0,1,(36,2));hist=rng.uniform(0,1,(36,4));raw=rng.uniform(0,1,(36,8))
         env=root/'environment';env.mkdir();profile=SpatialProfile.load();cols=['hood.intensity','near_left.lane_fraction']

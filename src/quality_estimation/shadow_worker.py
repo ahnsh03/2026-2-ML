@@ -16,6 +16,8 @@ from .roi10 import reduce_heads
 from .selected_region_features import extract_selected_features
 from .runtime_catalog import verify_repository_bundle
 from .shadow_replay import validate_batch_plan
+from .event_recording import ReviewTrigger,recording_priority
+from .review_targets import ERROR_TARGET_NAMES,review_target_definition,review_target_definition_sha256
 
 
 class PersistentReviewScorer:
@@ -44,7 +46,9 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ['archive','output','perception-release','bundle']:p.add_argument('--'+k,type=Path,required=True)
     p.add_argument('--manifest',type=Path,help='Optional immutable RGB subset for exact processed-population replay');p.add_argument('--replay-batches',type=Path,help='Original live batch membership; offline replay only');p.add_argument('--gp-bundle',type=Path);p.add_argument('--rf-bundle',type=Path);p.add_argument('--device',default='cuda');p.add_argument('--batch-size',type=int,default=4);p.add_argument('--window',type=int,default=100);p.add_argument('--fraction',type=float,default=.1);p.add_argument('--watch',action='store_true');p.add_argument('--maximum-seconds',type=float,default=3600);p.add_argument('--input-timeout',type=float,default=60)
+    p.add_argument('--event-policy',type=Path,help='Calibrated, model-bound live recording gate; ROS receiver stores clips')
     a=p.parse_args()
+    if a.event_policy and not a.watch:raise ValueError('recording triggers require a live receiver')
     if a.batch_size<1 or a.window<1 or not 0<a.fraction<=1 or a.maximum_seconds<=0 or a.input_timeout<=0:raise ValueError('invalid runtime bounds')
     batch_plan=None;replay_sizes=None;replay_batch=0;replay_manifest_sha=None;batch_plan_sha=None
     if a.replay_batches:
@@ -66,12 +70,25 @@ def main():
                 'src/quality_estimation/support_aware_review.py','src/quality_estimation/support_review_selection.py',
                 'src/quality_estimation/scene_environment.py','src/quality_estimation/spatial_gp.py',
                 'src/quality_estimation/portable_forest.py','src/quality_estimation/roi10.py',
-                'src/quality_estimation/road_structure_features.py','src/camera_semantic_perception/geometry.py','src/quality_estimation/shadow_replay.py']
+                'src/quality_estimation/road_structure_features.py','src/camera_semantic_perception/geometry.py','src/quality_estimation/shadow_replay.py',
+                'src/quality_estimation/event_recording.py','src/quality_estimation/runtime_catalog.py',
+                'src/quality_estimation/perception_identity.py','src/quality_estimation/spatial_features.py','src/common/bridge.py',
+                'src/quality_estimation/review_targets.py']
     implementation_sha256={name:sha256_file(repo_root/name)for name in components}
     context=dict(code_git_head=git_head(repo_root),implementation_sha256=implementation_sha256,schema='persistent-review-shadow-1',started_utc=utc(),perception_identity=identity,bundle_manifest_sha256=scorer.bundle_hashes,
         warmup_seconds=warmup_seconds,feature_columns=scorer.columns,window=a.window,budget_fraction=a.fraction,device=a.device,torch=torch.__version__,numpy=np.__version__,opencv=cv2.__version__,replay_batch_plan_sha256=batch_plan_sha,
         camera=dict(view='front',width=1280,height=720,profile=scorer.reviews['primary'].profile.version,regions_sha256=scorer.reviews['primary'].profile.regions_sha256),
         runtime_hardware=dict(device=str(scorer.device),cuda_runtime=torch.version.cuda,gpu_name=torch.cuda.get_device_name(scorer.device)if scorer.device.type=='cuda'else None,capability=list(torch.cuda.get_device_capability(scorer.device))if scorer.device.type=='cuda'else None),uses_ground_truth=False,emits_vehicle_commands=False,automatic_training_admission=False,queue='bounded_latest_batch'if a.watch else'complete_replay',source_sha256=source_digest)
+    context['review_target_definition']=review_target_definition()
+    context['review_target_definition_sha256']=review_target_definition_sha256()
+    context['review_target_binding']={name:'declared'if 'review_target_definition_sha256'in model.spec else'legacy_default_recorded'for name,model in scorer.reviews.items()}
+    gate=None;trigger_stream=None
+    if a.event_policy:
+        policy=json.loads(a.event_policy.read_text());policy_sha=sha256_file(a.event_policy)
+        gate=ReviewTrigger(policy,dict(perception_checkpoint_sha256=identity['checkpoint_sha256'],
+            bundle_manifest_sha256=scorer.bundle_hashes['primary']))
+        context['event_policy_sha256']=policy_sha;context['event_policy']=policy
+        trigger_stream=(a.output/'triggers.jsonl').open('x',buffering=1)
     atomic_json(a.output/'context.json',context);atomic_json(a.output/'READY.json',dict(utc=utc(),context_sha256=sha256_file(a.output/'context.json')))
     atomic_json(a.output/'status.json',dict(status='waiting_input',updated_utc=utc(),context_sha256=sha256_file(a.output/'context.json')))
     seen=0;processed=0;skipped=0;windows=0;buffer=[];features=[];all_features=[];ids=[];latencies=[];reason='end_of_archive';error=None
@@ -116,6 +133,14 @@ def main():
                         batch_seconds=duration,batch_rows=len(batch),review={name:{key:value[i].tolist()for key,value in pp.items()}for name,pp in pred.items()},
                         uses_ground_truth=False,admission_approved=False,perception_identity=identity)
                     streams['predictions'].write(json.dumps(result,allow_nan=False)+'\n');streams['processed_rgb'].write(json.dumps(row,allow_nan=False)+'\n')
+                    if gate and not (a.archive/'STOP').exists() and not (a.archive/'receiver_done.json').exists():
+                        pp=result['review']['primary'];event=gate.update(item['sample_id'],recording_priority(pp,scorer.reviews['primary'].policy),time.monotonic()-started,
+                            metadata=dict(estimated_iou=pp['estimated_iou'],error_task_scores=pp['error_task_scores'],error_task_names=list(ERROR_TARGET_NAMES),
+                                dominant_predicted_review_component=ERROR_TARGET_NAMES[int(np.argmax(np.asarray(pp['error_task_scores'])*scorer.reviews['primary'].weights))],
+                                predicted_weather=pp['predicted_weather'],predicted_lighting=pp['predicted_lighting'],
+                                environment_cluster=pp['environment_cluster'],environment_ood=pp['environment_ood'],
+                                rgb_sha256=item['sha256'],event_policy_sha256=policy_sha))
+                        if event:trigger_stream.write(json.dumps(event,allow_nan=False)+'\n')
                     buffer.append(result);features.append(x[i:i+1]);all_features.append(x[i:i+1]);ids.append(item['sample_id'])
                     if len(buffer)==a.window:flush()
                 seen+=len(batch);processed+=len(batch);latencies.append(duration/len(batch))
@@ -129,12 +154,14 @@ def main():
         flush()
         if all_features:np.savez_compressed(a.output/'features.npz',X=np.concatenate(all_features),ids=np.array(ids),ordered_features=np.array(scorer.columns))
         for r in scorer.reviews.values():r.verify_unchanged()
+        if a.event_policy and sha256_file(a.event_policy)!=policy_sha:raise ValueError('event policy changed during session')
         if any(sha256_file(repo_root/name)!=value for name,value in implementation_sha256.items()):raise ValueError('runtime implementation changed during session')
         if sha256_file(Path(__file__))!=source_digest:raise ValueError('worker source changed during execution')
         if replay_sizes and(replay_batch!=len(replay_sizes)or sha256_file(a.manifest)!=replay_manifest_sha or sha256_file(a.replay_batches)!=batch_plan_sha):raise ValueError('replay inputs changed or planned batches were not completed')
     except BaseException as e:error=dict(type=type(e).__name__,message=str(e));reason='worker_error';raise
     finally:
         for s in streams.values():s.close()
+        if trigger_stream:trigger_stream.close()
         status=dict(status='failed'if error else'complete'if processed else'no_input',reason=reason,processed=processed,inference_skipped=skipped,archive_rows_seen=seen,selection_windows=windows,seconds=time.monotonic()-started,
                     mean_processing_seconds_per_frame=float(np.mean(latencies))if latencies else None,error=error,finished_utc=utc(),context_sha256=sha256_file(a.output/'context.json'),input_manifest_sha256=sha256_file(a.manifest or a.archive/'rgb.jsonl')if(a.manifest or a.archive/'rgb.jsonl').exists()else None)
         atomic_json(a.output/'status.json',status);atomic_json(a.output/'run.json',status)

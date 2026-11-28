@@ -26,6 +26,8 @@ def read_completed(root):
 
 
 def compare(actual, reference, tolerance=1e-4):
+    if not np.isfinite(tolerance) or tolerance < 0:
+        raise ValueError("comparison tolerance must be finite and nonnegative")
     left, predictions, candidates = read_completed(actual)
     right, expected, expected_candidates = read_completed(reference)
     failures, numeric = [], {}
@@ -64,7 +66,13 @@ def compare(actual, reference, tolerance=1e-4):
             failures.append("feature schema mismatch")
         else:
             for name in a.files:
+                if a[name].shape != b[name].shape or a[name].dtype.kind != b[name].dtype.kind:
+                    failures.append("features."+name+".shape_or_type")
+                    continue
                 if a[name].dtype.kind=="f":
+                    if not np.isfinite(a[name]).all() or not np.isfinite(b[name]).all():
+                        failures.append("features."+name+".nonfinite")
+                        continue
                     delta=float(np.max(abs(a[name]-b[name])))
                     feature_difference[name]=delta
                     if delta>tolerance:

@@ -85,6 +85,10 @@ def main():
                   final_test_accessed=False,quality_regressor_recalibrated_for_f1=False,
                   selection='fixed optimizer step; no test/checkpoint selection',strict_bitwise_determinism=False,
                   precision=protocol['precision'],allowed_nondeterministic_operations=['adaptive_avg_pool2d_backward_cuda'])
+    metadata['runtime_hardware']=dict(torch=torch.__version__,numpy=np.__version__,opencv=cv2.__version__,
+        cuda_runtime=torch.version.cuda,gpu_name=torch.cuda.get_device_name(0)if torch.cuda.is_available()else None,
+        compute_capability=list(torch.cuda.get_device_capability(0))if torch.cuda.is_available()else None,
+        gpu_memory_bytes=int(torch.cuda.get_device_properties(0).total_memory)if torch.cuda.is_available()else None)
     if parent_identity is not None:
         metadata.update(parent_perception_identity=parent_identity,training_start_checkpoint_sha256=sha256_file(checkpoint),
                         cumulative_membership=lineage,update_mode='cumulative_parent_update')

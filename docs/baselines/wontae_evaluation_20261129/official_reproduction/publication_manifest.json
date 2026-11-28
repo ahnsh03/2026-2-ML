@@ -3,7 +3,7 @@
   "files": {
     "TEAM_HANDOFF.txt": {
       "original_sha256": "d38060e82745eccc67a3cf3e73bf3a332fe431142e6bbc1a79df1ca4a2b252fa",
-      "published_sha256": "d38060e82745eccc67a3cf3e73bf3a332fe431142e6bbc1a79df1ca4a2b252fa"
+      "published_sha256": "1eb35aeccbfc1666c87825517e12ce301d040eb5f922dae5132ac26e2bf4edc3"
     },
     "quality_comparison.csv": {
       "original_sha256": "fb7f4c828af74c39577564df15b83d5336006edfb207461209f13b6f32f19856",
@@ -27,5 +27,5 @@
     }
   },
   "scope": "Small aggregate evidence only; raw data, predictions, fitted models and local environments remain outside git.",
-  "publication_transforms": "Personal local paths replaced in text reports; CSV line endings normalized to LF. Original hashes remain unchanged."
+  "publication_transforms": "Private data root redacted in TEAM_HANDOFF.txt; CSV line endings normalized to LF. Original hashes remain unchanged."
 }

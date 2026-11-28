@@ -21,6 +21,9 @@ def main():
     parser.add_argument('--cohort',choices=['development','calibration','confirmation','adaptation'],required=True)
     parser.add_argument('--fit-pack',type=Path,required=True)
     parser.add_argument('--original-ego',type=Path)
+    parser.add_argument('--source-phase',default='after_r1_training')
+    parser.add_argument('--source-key-prefix',default='scene28')
+    parser.add_argument('--frames-per-condition',type=int,default=0,help='Optional equal-size deterministic geometry-only evaluation subset per drive')
     args=parser.parse_args();study=args.study.resolve();root=study/args.cohort;registry=root/'registry'
     if registry.exists():raise ValueError('cohort registry already exists; preserve the frozen index')
     complete=read(root/'COLLECTION_COMPLETE.json');plan=read(root/'plan_frozen.json');digest=sha(root/'plan_frozen.json')
@@ -47,8 +50,8 @@ def main():
             pixels=decoded_pixel_sha256(cv2.cvtColor(bgr,cv2.COLOR_BGR2RGB))
             role='candidate_pool'if args.cohort=='adaptation'else args.cohort
             all_rows.append(dict(row,image='e/'+study.name+'/'+row['image'],semantic='e/'+study.name+'/'+row['semantic'],
-                expected_pixel_sha256=pixels,pixel_sha256=pixels,adaptation_role=role,source_role='after_r1_training',
-                source_key='scene28_'+args.cohort+'_'+row['site'],parent_session_id=summary['run_id'],
+                expected_pixel_sha256=pixels,pixel_sha256=pixels,adaptation_role=role,source_role=args.source_phase,
+                source_key=args.source_key_prefix+'_'+args.cohort+'_'+row['site'],parent_session_id=summary['run_id'],
                 simulator_release='26.R1',original_hw=[720,1280],collection_plan_sha256=digest,
                 expected_support_stratum=routes[summary['route_id']]['expected_support_stratum'],
                 role_origin='Frozen before model evaluation; scout-presence support only.'))
@@ -63,6 +66,15 @@ def main():
         for row in [r for r in all_rows if r['parent_session_id']==summary['run_id']]:
             xy=np.array(row['xy'])
             if last is None or np.linalg.norm(xy-last)>=3:thinned.append(row);last=xy
+    if args.frames_per_condition:
+        if args.frames_per_condition<2:raise ValueError('at least two evaluation frames per condition required')
+        balanced=[]
+        for summary in summaries:
+            part=[r for r in thinned if r['parent_session_id']==summary['run_id']]
+            if len(part)<args.frames_per_condition:raise ValueError('insufficient geometry-thinned frames for equal condition counts')
+            take=np.linspace(0,len(part)-1,args.frames_per_condition).round().astype(int)
+            balanced.extend(part[i]for i in take)
+        thinned=balanced
     fit=np.load(args.fit_pack);distance=cKDTree(fit['xy']).query(np.array([r['xy']for r in all_rows]))[0]
     if distance.min()<25:raise ValueError('cohort overlaps quality-fit spatial buffer')
     original=None
@@ -79,7 +91,8 @@ def main():
                 maximum_speed_mps=max(s['maximum_speed_mps']for s in summaries),all_successful_epochs_restored=True,
                 index_sha256=sha(registry/'index_frozen.json'),plan_sha256=digest,source_sha256=sha(__file__),
                 semantic_labels_inspected_for_membership=False,model_predictions_inspected_for_membership=False,
-                scope='3m XY thinning only. Same-map qualified segments; original perception-training proximity is reported without claiming complete geographic/FOV independence. Scout frames are excluded.')
+                frames_per_condition=args.frames_per_condition or None,
+                scope='3m XY thinning; optional equal per-drive deterministic spread, without labels/predictions. Same-map qualified segments; original perception-training proximity is reported without claiming complete geographic/FOV independence. Scout frames are excluded.')
     (registry/'audit.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report),flush=True)
 
 

@@ -12,7 +12,7 @@ from quality_estimation.region_feature_views import feature_matrix
 from quality_estimation.spatial_gp import SpatialQualityGP
 from quality_estimation.spatial_identity import bind_model_perception,validate_pack_perception
 from quality_estimation.portable_forest import PortableForest
-from quality_estimation.review_targets import support_aware_targets,ERROR_TARGET_NAMES
+from quality_estimation.review_targets import support_aware_targets,ERROR_TARGET_NAMES,review_target_definition_sha256
 from quality_estimation.bounded_bo import next_expected_improvement
 from quality_estimation.botorch_search import next_log_expected_improvement
 
@@ -47,11 +47,14 @@ def main():
     parser.add_argument('--identity',type=Path,required=True)
     parser.add_argument('--base-features',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--view-config',type=Path,help='Explicit named feature views with columns and optional allowed tasks; defaults preserve the historical two-view study')
     parser.add_argument('--budget',type=int,default=10)
     parser.add_argument('--search-seeds',type=int,nargs='+',default=[281128,281129,281130])
     parser.add_argument('--search-methods',nargs='+',choices=['random','fixed_ei','botorch_logei'],default=['random','fixed_ei','botorch_logei'])
     args=parser.parse_args();out=args.output;out.mkdir(parents=True,exist_ok=True);(out/'models').mkdir(exist_ok=True)
     context=dict(fit_pack_sha256=sha(args.fit_pack),schema_sha256=sha(args.schema),identity_sha256=sha(args.identity),
+                 review_target_definition_sha256=review_target_definition_sha256(),
+                 view_config_sha256=sha(args.view_config)if args.view_config else None,
                  base_features_sha256=sha(args.base_features),budget=args.budget,search_seeds=args.search_seeds,search_methods=args.search_methods,
                  source_sha256=sha(__file__))
     import quality_estimation.botorch_search as bo_source
@@ -67,6 +70,13 @@ def main():
     validate_pack_perception(fit_receipt,identity,'model_state_dict')
     if fit_receipt['sha256']!=sha(args.fit_pack):raise ValueError('fitting pack changed')
     base=read(args.base_features)['selected']['GP']['columns'];views=make_views(schema,base)
+    allowed_tasks={name:['quality','errors']for name in views}
+    if args.view_config:
+        configured=read(args.view_config)
+        if not configured:raise ValueError('empty feature study')
+        views={name:spec['columns']for name,spec in configured.items()}
+        allowed_tasks={name:spec.get('tasks',['quality','errors'])for name,spec in configured.items()}
+        if any(not set(tasks)<= {'quality','errors'}or not tasks for tasks in allowed_tasks.values()):raise ValueError('invalid feature-view tasks')
     target=support_aware_targets(data['counts']);targets=dict(quality=target['whole_frame_iou'][:,None],errors=target['error_targets'])
     split=folds(data['xy']);records=[];all_search={}
     if not 1000<=len(data['ids'])<=2500:raise ValueError('common exact-GP/RF fitting population differs')
@@ -74,6 +84,7 @@ def main():
         x=feature_matrix(data,schema,columns)
         groups=['rgb'if name in schema['rgb']else'relation'if name in schema['relations']else'prediction'for name in columns]
         for task,y in targets.items():
+            if task not in allowed_tasks[view]:continue
             for kind in ['GP','RF']:
                 tag=f'{view}_{task}_{kind}';completed=out/(tag+'_record.json')
                 if completed.exists():
@@ -141,7 +152,7 @@ def main():
                         files.append(path)
                 rec=dict(tag=tag,view=view,task=task,kind=kind,columns=columns,targets=names,parameters=grid[best],cv_loss=cache[best]['loss'],
                          fitted_rows=int(defined.sum()),perception_identity=identity,models=[str(p.relative_to(out))for p in files],model_sha256={str(p.relative_to(out)):sha(p)for p in files},
-                         fit_pack_sha256=sha(args.fit_pack),source_sha256=sha(__file__))
+                         fit_pack_sha256=sha(args.fit_pack),review_target_definition_sha256=review_target_definition_sha256(),source_sha256=sha(__file__))
                 search=dict(query_budget_per_method_per_seed=budget,search_seeds=args.search_seeds,histories=histories,selected_index=best,
                             selected_from='All evaluated BO/random controls; original frozen policy is never overwritten.',unique_cv_trials=len(cache))
                 dump(completed,rec);dump(out/(tag+'_search.json'),search);records.append(rec);all_search[tag]=search

@@ -109,7 +109,7 @@ class Session:
     if time.monotonic()>stop:raise RuntimeError(f'condition readback differs: field={field}, requested={target}, observed={observed}')
     time.sleep(.2)
    receipt.append(dict(field=field,requested=target,rpc=code,observations=observations))
-  time.sleep(1.5)
+  time.sleep(float(getattr(self.args,'condition_settle_seconds',4.)))
   return receipt
  def restore(self,initial):
   result={}
@@ -216,7 +216,9 @@ def main():
  p.add_argument('--routes',nargs='+');p.add_argument('--roles',nargs='+');p.add_argument('--condition',nargs=2,type=int,action='append');p.add_argument('--target-kph',type=float,default=4);p.add_argument('--steering-range-deg',type=float,default=20);p.add_argument('--native-velocity-divisor',type=float,choices=[1.,3.6],default=3.6);p.add_argument('--capture-interval',type=float,default=1.2);p.add_argument('--hard-stop-utc',default='2026-11-26T05:00:00+00:00')
  p.add_argument('--reuse-prefix',nargs='*',default=[])
  p.add_argument('--udp-relay',type=Path);p.add_argument('--max-new-runs',type=int,default=0)
+ p.add_argument('--condition-settle-seconds',type=float,default=4.,help='Additional photometric settling after SDK weather/time readback')
  a=p.parse_args();assert 0<a.target_kph<=5 and .8<=a.capture_interval<=4 and 10<=a.steering_range_deg<=45
+ if not math.isfinite(a.condition_settle_seconds) or not 1.5<=a.condition_settle_seconds<=30:raise ValueError('condition settling must be between1.5 and30seconds')
  a.plan_snapshot_bytes=a.plan.read_bytes();a.plan_sha256=hashlib.sha256(a.plan_snapshot_bytes).hexdigest()
  a.output.mkdir(parents=True,exist_ok=True);(a.output/'runs').mkdir(exist_ok=True)
  session=Session(a);weather=session.environment.GetWeather(Empty(),timeout=5);initial=dict(utc=utc(),ego=message(session.state()),mode=message(session.actor.GetVehicleControlMode(session.ego,timeout=5)),weather=message(weather),weather_type=weather.type,time=message(session.environment.GetTime(Empty(),timeout=5)))

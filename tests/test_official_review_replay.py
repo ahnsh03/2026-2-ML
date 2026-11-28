@@ -65,6 +65,20 @@ class OfficialReplayComparisonTests(unittest.TestCase):
         self.assertEqual(result["status"],"matched")
         self.assertAlmostEqual(result["max_numeric_differences"]["estimated_iou"],5e-7)
 
+    def test_nonfinite_feature_cannot_be_reported_as_matching(self):
+        np.savez(self.actual/'features.npz',X=np.array([[np.nan],[.2]],dtype=np.float32),ids=['a','b'],ordered_features=['x'])
+        self.publish(self.actual)
+        self.assertIn('features.X.nonfinite',compare(self.actual,self.reference)['failures'])
+
+    def test_broadcastable_shape_difference_is_not_silently_accepted(self):
+        np.savez(self.actual/'features.npz',X=np.array([[[.1],[.2]]],dtype=np.float32),ids=['a','b'],ordered_features=['x'])
+        self.publish(self.actual)
+        self.assertIn('features.X.shape_or_type',compare(self.actual,self.reference)['failures'])
+
+    def test_tolerance_must_be_finite_and_nonnegative(self):
+        for value in [np.nan,np.inf,-1]:
+            with self.assertRaises(ValueError):compare(self.actual,self.reference,value)
+
 
 if __name__=="__main__":
     unittest.main()

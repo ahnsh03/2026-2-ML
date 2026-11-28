@@ -13,7 +13,7 @@ from .spatial_identity import validate_model_perception
 from .perception_identity import validate_identity
 from .portable_forest import PortableForest
 from .scene_environment import SceneEnvironment
-from .review_targets import ERROR_TARGET_NAMES,gaussian_utility
+from .review_targets import ERROR_TARGET_NAMES,gaussian_utility,review_target_definition,review_target_definition_sha256
 from .environment_selection import calibrated_priority,thresholds
 from .support_review_selection import select_supported_review
 
@@ -25,6 +25,10 @@ class SupportAwareReview:
     def __init__(self,bundle,*,perception_identity=None):
         self.root=Path(bundle).resolve();self.spec=json.loads((self.root/'bundle_manifest.json').read_text())
         if self.spec['version']!='support-aware-review-bundle-1':raise ValueError('unknown support-aware bundle')
+        if 'review_target_definition_sha256'in self.spec:
+            if(self.spec['review_target_definition_sha256']!=review_target_definition_sha256()
+                    or self.spec.get('review_target_definition')!=review_target_definition()):
+                raise ValueError('supported-error target definition differs from the fitted bundle')
         self.identity=validate_identity(self.spec['perception_identity'])
         if self.spec.get('perception_weights')!=('ema_state_dict'if self.identity['kind']=='baseline'else'model_state_dict'):
             raise ValueError('support-aware perception weight state differs')
