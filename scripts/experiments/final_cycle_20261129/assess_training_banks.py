@@ -53,6 +53,19 @@ def main():
             condition=(data['weather']==weather)&(data['hour']==hour)
             conditions[str(int(weather))+'_'+str(int(hour))]=metrics(mask&condition,eligible&condition)
         results[arm]=dict(overall=metrics(mask,eligible),by_road=byroad,by_weather_hour=conditions)
+    strata={}
+    for i in np.flatnonzero(eligible):
+        strata.setdefault((str(data['site'][i]),int(data['weather'][i]),int(data['hour'][i])),[]).append(int(i))
+    if len(strata)!=192:raise ValueError('matched-bank strata changed')
+    rng=np.random.default_rng(291129);random_reference=[];utility_oracle=[]
+    for _ in range(100):
+        indices=np.concatenate([rng.choice(strata[key],16,replace=False)for key in sorted(strata)])
+        random_reference.append(dict(near_errors=int(target['near']['error'][indices].sum()),
+            mean_utility=float(target['review_utility'][indices].mean())))
+    for key in sorted(strata):
+        indices=np.asarray(strata[key],int)
+        utility_oracle.extend(indices[np.argsort(-target['review_utility'][indices],kind='stable')[:16]].tolist())
+    bound=sum(min(16,int(target['near']['error'][indices].sum()))for indices in strata.values())
     pairs={};rng=np.random.default_rng(291129)
     for left,right in [('RF3072','Random3072'),('GP3072','Random3072'),('GP3072','RF3072')]:
         delta=np.array([results[left]['by_road'][str(road)]['mean_supported_error_utility']-
@@ -65,6 +78,11 @@ def main():
         target_definition_sha256=review_target_definition_sha256(),perception_identity=selection['parent_perception_identity'],
         pool_rows=len(eligible),eligible_rows=int(eligible.sum()),quality_reserved_rows=int((~eligible).sum()),
         training_bank_fraction=selection['training_bank_fraction'],results=results,paired_utility_differences=pairs,
+        random100_quota_matched_reference={key:dict(mean=float(np.mean([v[key]for v in random_reference])),
+            standard_deviation=float(np.std([v[key]for v in random_reference],ddof=1)),
+            central95=np.quantile([v[key]for v in random_reference],[.025,.975]).tolist())for key in ['near_errors','mean_utility']},
+        GT_only_oracle=dict(mean_supported_error_utility=float(target['review_utility'][utility_oracle].mean()),
+            maximum_near_errors_under_condition_quotas=bound,uses_GT=True,never_admitted_to_training=True),
         banks_unchanged=True,retuning_performed=False,
         scope='Post-admission GT diagnostic of the future neural training pool, using nativePNG parent-r2 outputs. This is not the independent final confirmation, not a10% review-budget test and not evidence that retraining will improve. Four fixed roads and one random bank limit inference.')
     a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
