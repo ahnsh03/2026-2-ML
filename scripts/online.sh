@@ -18,15 +18,12 @@ start)
   manifest="${ML_ONLINE_MANIFEST:-$repo/models/online/current.json}"
   if ! runtime_data="$(python3 - "$repo" "$manifest" <<'PY'
 from pathlib import Path
-import json,sys
-root=Path(sys.argv[1]).resolve();d=json.loads(Path(sys.argv[2]).read_text())
-if d['version']!='online-review-runtime-1':raise ValueError('unknown online runtime')
+import sys
+root=Path(sys.argv[1]).resolve();sys.path.insert(0,str(root/'src'))
+from quality_estimation.runtime_catalog import online_runtime
+d,paths=online_runtime(sys.argv[2],root)
 for key in ['perception_release','review_root','event_policy']:
- p=(root/d[key]).resolve();p.relative_to(root)
- if not p.exists():raise ValueError('online artifact missing: '+key)
- print(d[key] if key!='event_policy' else str(p))
-if json.loads((root/d['event_policy']).read_text()).get('test_only'):
- raise ValueError('controlled fixture policy cannot be an online release')
+ print(d[key] if key!='event_policy' else str(paths[key]))
 PY
 )";then echo 'A verified online runtime manifest is required.' >&2;exit 2;fi
   mapfile -t runtime <<< "$runtime_data"

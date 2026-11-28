@@ -102,6 +102,12 @@ def main():
         if reference_gt is not None and not np.array_equal(reference_gt,gt):raise ValueError('cross-version GT support differs')
         reference_gt=gt;target=support_aware_targets(counts);data['counts']=counts
         value=metrics(selected,data,target)
+        positives=int(target['near']['error'].sum())
+        window_bound=sum(min(int(target['near']['error'][w].sum()),math.ceil(len(w)*freeze['fraction']))for w in windows)
+        value['near_review'].update(window_only_event_upper_bound=window_bound,
+            window_only_recall_upper_bound=window_bound/positives if positives else None,
+            fraction_of_window_upper_bound=value['near_review']['selected_events']/window_bound if window_bound else None,
+            ceiling_scope='Window-only oracle bound; ignores fixed random-audit and environment-floor constraints. The ordinary budget ceiling is an unconstrained count bound.')
         value.update(near_error_positives=int(target['near']['error'].sum()),
             near_error_positive_roads=sum(bool(target['near']['error'][data['site']==road].any())for road in np.unique(data['site'])))
         rng=np.random.default_rng(291129);random=[]

@@ -24,6 +24,36 @@ def verify_repository_bundle(path,repo_root=None):
     if relative not in pins or sha256_file(path/'bundle_manifest.json')!=pins[relative]:raise ValueError('repository runtime bundle is not the pinned catalog release')
 
 
+def online_runtime(manifest, repo_root=None):
+    """Resolve one model-bound recording runtime before starting any process."""
+    root=(Path(repo_root)if repo_root is not None else Path(__file__).resolve().parents[2]).resolve()
+    spec=json.loads(Path(manifest).read_text())
+    if spec.get('version')!='online-review-runtime-1':raise ValueError('unknown online runtime')
+    paths={}
+    for key in ['perception_release','review_root','event_policy']:
+        path=(root/spec[key]).resolve();path.relative_to(root)
+        if not path.exists():raise ValueError('online artifact missing: '+key)
+        paths[key]=path
+    event=json.loads(paths['event_policy'].read_text())
+    if event.get('test_only'):raise ValueError('controlled fixture policy cannot be an online release')
+    from .perception_identity import resolve_public_perception
+    _,identity,_=resolve_public_perception(paths['perception_release'],root/'config/perception_releases.json')
+    bundle=paths['review_root']/'primary'
+    verify_repository_bundle(bundle,root)
+    digest=sha256_file(bundle/'bundle_manifest.json')
+    bundle_spec=json.loads((bundle/'bundle_manifest.json').read_text())
+    if (spec['perception_identity']!=identity or bundle_spec['perception_identity']!=identity
+        or spec['bundle_manifest_sha256']!=digest
+        or spec['recording_policy_sha256']!=sha256_file(paths['event_policy'])
+        or event['bundle_manifest_sha256']!=digest
+        or event['perception_checkpoint_sha256']!=identity['checkpoint_sha256']
+        or event['review_policy_sha256']!=sha256_file(bundle/'policy.json')
+        or event.get('uses_online_ground_truth')is not False
+        or event.get('automatic_training_admission')is not False):
+        raise ValueError('online manifest/model/recording identity differs')
+    return spec,paths
+
+
 def resolve_replay_runtime(context,repo_root=None):
     """Replay the recorded version/families, even after a new default is adopted."""
     root=Path(repo_root)if repo_root is not None else Path(__file__).resolve().parents[2]
