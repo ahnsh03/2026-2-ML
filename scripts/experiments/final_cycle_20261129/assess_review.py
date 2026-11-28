@@ -121,7 +121,8 @@ def main():
         covered=(quality>=pred['interval90_lower'])&(quality<=pred['interval90_upper'])
         byroad={str(road):dict(rows=int(((data['site']==road)&supported).sum()),
             mae=float(np.abs(quality[(data['site']==road)&supported]-pred['estimated_iou'][(data['site']==road)&supported]).mean()),
-            interval90_coverage=float(covered[(data['site']==road)&supported].mean()))
+            interval90_coverage=float(covered[(data['site']==road)&supported].mean()),
+            mean_interval90_width=float((pred['interval90_upper']-pred['interval90_lower'])[(data['site']==road)&supported].mean()))
             for road in np.unique(data['site'])if ((data['site']==road)&supported).any()}
         if not byroad:raise ValueError('no supported quality population')
         mask=np.zeros(len(ids),bool);mask[selected]=True
@@ -132,6 +133,7 @@ def main():
             quality=quality_summary(quality,pred['estimated_iou'],data['site']),supported_quality_by_road=byroad,
             supported_quality_macro_mae=float(np.mean([v['mae']for v in byroad.values()])),
             supported_interval90_macro_coverage=float(np.mean([v['interval90_coverage']for v in byroad.values()])),
+            supported_interval90_macro_mean_width=float(np.mean([v['mean_interval90_width']for v in byroad.values()])),
             interval90_coverage=float(covered[valid].mean())if valid.any()else None,
             interval90_mean_width=float(np.mean(pred['interval90_upper']-pred['interval90_lower'])),
             review=value,random100_mean=random_mean,oracle_windowed=metrics(oracle,data,target),

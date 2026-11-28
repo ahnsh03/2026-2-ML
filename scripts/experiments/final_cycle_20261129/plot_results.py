@@ -76,7 +76,7 @@ def main():
     for ax in axes:ax.tick_params(axis='x',labelrotation=20)
     fig.suptitle(str(review['window'])+'-frame windows / '+str(round(review['budget_fraction']*100))+'% review budget',fontsize=22)
     save(fig,'03_windowed_data_review')
-    result=candidates['primary'];context=result['environment'];matrix=np.asarray(context['classifier']['weather']['confusion'])
+    result=candidates['primary'];context=result['environment'];matrix=np.asarray(context['classifier']['weather']['confusion_matrix'])
     fig,axes=plt.subplots(1,2,figsize=(16,9),layout='constrained')
     image=axes[0].imshow(matrix,cmap='Blues');weather=['Sunny','Cloudy','Foggy','Storm','Rainy','Snowy']
     axes[0].set_xticks(range(6),weather,rotation=35);axes[0].set_yticks(range(6),weather)

@@ -9,7 +9,10 @@
 ./scripts/online.sh start --seconds 600
 ./scripts/online.sh status
 ./scripts/online.sh stop
+./scripts/online.sh export /path/to/session
 ```
+
+`export`는 원본 JPEG를 복사하지 않고 후속 특징 재추출·주석 작업용 RGB 목록과 검증된 MP4를 만든다. RGB 목록은 GT 대기·학습 미승인 상태다. 같은 픽셀의 서로 다른 수신 프레임도 시각 정보를 보존하며, 데이터셋 분할 전에 중복 그룹을 처리해야 한다. 기록된 SDK 상태를 시간 정합이 검증된 GT로 간주하지 않는다.
 
 전방 카메라의 Capture Mode를 끄고 ROS로 연결한 뒤 수동 휠 주행에서도 RGB 관측기로 실행한다. 선택적으로 `./scripts/online.sh conditions --weather 0 1 4 5 --hours 5 7 13 21 --dwell 30`으로 날씨·시간만 바꿀 수 있다. 주행 명령은 발행하지 않는다. 별도 자동 수집 주행기는 연구 도구이며 이 실행기의 기능이 아니다.
 

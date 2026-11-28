@@ -50,10 +50,10 @@ def main():
     lines+=['',f"The preselected endpoint changed marked-link macro IoU by **{number(neural['marked_macro_gain'])}** versus r2. The paired condition-block 95% interval is [{number(interval[0])}, {number(interval[1])}].",
         'There is one optimizer seed per arm. The intervals are conditional on these fixed links; they are not new-city or repeated-training evidence. Neural evaluation uses canonical PNG inputs.','',
         '## Whole-frame quality and data review','',
-        '| Frozen candidate | Q family / exported columns | Review family / exported columns | Supported-link MAE |90% interval coverage |',
-        '|---|---|---|---:|---:|']
+        '| Frozen candidate | Q family / exported columns | Review family / exported columns | Supported-link MAE |90% interval coverage | Mean interval width |',
+        '|---|---|---|---:|---:|---:|']
     for name,result in review['results'].items():
-        lines.append(f"| {name} | {result['quality_kind']} / {result['quality_columns']} | {result['error_kind']} / {result['error_columns']} | {number(result['supported_quality_macro_mae'])} | {number(result['supported_interval90_macro_coverage'])} |")
+        lines.append(f"| {name} | {result['quality_kind']} / {result['quality_columns']} | {result['error_kind']} / {result['error_columns']} | {number(result['supported_quality_macro_mae'])} | {number(result['supported_interval90_macro_coverage'])} | {number(result.get('supported_interval90_macro_mean_width'))} |")
     lines+=['','These are compiled inference widths. Original fitting widths remain in each model record. Constant/unused fitted inputs are removed only with an exact function-equivalence check. Empty IoU unions remain undefined.','',
         f"Review is evaluated in windows of {review['window']} frames with a {number(review['budget_fraction']*100,1)}% budget and the same partial-window rule as online. All RGB selections were frozen before GT was attached.",'',
         '| Candidate | Frames | Near events | Selected / found | Near recall | Window-only oracle bound | Utility recall | Random utility recall |',

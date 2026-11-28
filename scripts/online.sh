@@ -66,6 +66,21 @@ conditions-stop)
   [[ -z "$root_override" ]] || ML_SHADOW_ROOT="$root_override"
   root="${ML_SHADOW_ROOT:-${ML_OUTPUT_ROOT:-$repo/../outputs}/shadow}"
   mkdir -p "$root";touch "$root/SWEEP_STOP" ;;
+export)
+  [[ $# -eq 1 ]] || { echo 'Usage: ./scripts/online.sh export /path/to/stopped-session' >&2;exit 2; }
+  session="$(realpath "$1")"
+  [[ -f "$session/archive/receiver_done.json" ]] || { echo 'Stop the receiver before export.' >&2;exit 2; }
+  profile_override="${ML_GPU_PROFILE:-}";config="${ML_LOCAL_ENV:-$repo/config/local.env}"
+  if [[ -f "$config" ]];then set -a;source "$config";set +a;fi
+  [[ -z "$profile_override" ]] || ML_GPU_PROFILE="$profile_override"
+  source "$repo/scripts/gpu_profiles.sh";ml_resolve_gpu_profile "${ML_GPU_PROFILE:-auto}"
+  name="$(date -u +%Y%m%dT%H%M%S)-$$";output="$session/exports/$name";mkdir -p "$output"
+  base=(docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1
+    -e PYTHONPATH=/workspace/src -v "$repo":/workspace:ro -v "$session":/session:ro -v "$output":/export
+    -w /workspace "$ML_RESOLVED_IMAGE" python3 -B -m)
+  "${base[@]}" quality_estimation.export_clip_candidates --session /session --output /export/candidate_rgb.jsonl
+  "${base[@]}" quality_estimation.export_recordings --session /session --output /export/videos
+  echo "Original-JPEG annotation index and verified videos: $output" ;;
 *)
   cat <<'TXT'
 ./scripts/online.sh bridge                    # once, then connect front camera ROS
@@ -75,6 +90,7 @@ conditions-stop)
 ./scripts/online.sh stop                     # flush clips, stop our weather sweep
 ./scripts/online.sh conditions --weather 0 1 3 --hours 7 13 21 --dwell 30
 ./scripts/online.sh conditions-stop            # restore initial weather/hour
+./scripts/online.sh export /path/to/session     # GT-pending RGB index + MP4
 
 Use config/local.env: ML_SHADOW_ROOT, ML_GPU_PROFILE, optional ML_SIM_PROTO_ROOT.
 The observer does not change weather or vehicle control. conditions is optional
