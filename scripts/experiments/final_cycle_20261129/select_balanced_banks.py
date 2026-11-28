@@ -66,8 +66,16 @@ def main():
     if len(strata)!=192:raise ValueError('the frozen study requires192 conditions')
     eligible,held=reserve_quality(strata);assert len(held)==1152
     oldrows=read(a.old_quality_index)['quality_fit']['rows'];oldtake=balanced_old_rows(oldrows,1348)
-    with np.load(a.old_quality_pack)as z:oldids=z['ids'].copy()
+    oldreceipt=read(a.old_quality_pack.with_suffix('.json'))
+    if oldreceipt['sha256']!=sha256_file(a.old_quality_pack)or oldreceipt['perception_identity']!=identity:
+        raise ValueError('old quality pack identity changed')
+    with np.load(a.old_quality_pack)as z:oldids=z['ids'].copy();oldpixels=z['pixel_sha256'].copy()
     if oldids.tolist()!=[row['sample_id']for row in oldrows]:raise ValueError('old quality source order differs')
+    # Early raw indices predate decoded-pixel hashes. Join only RGB identity
+    # metadata from the already hash-verified aligned pack; never infer a hash.
+    if any(row.get('pixel_sha256',str(pixel))!=str(pixel)for row,pixel in zip(oldrows,oldpixels)):
+        raise ValueError('old quality source pixel identity differs')
+    oldrows=[dict(row,pixel_sha256=str(pixel))for row,pixel in zip(oldrows,oldpixels)]
     newrows=[dict(rows[i],previous_role='adaptation',cohort='quality_fit',adaptation_role='quality_fit',
                  role_transition='Prospective RGB-only reservation excluded from every new neural bank.')for i in held]
     fitrows=[oldrows[i]for i in oldtake]+newrows
