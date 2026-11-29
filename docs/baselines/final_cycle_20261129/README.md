@@ -67,6 +67,12 @@ Separate driving session: 4 bounded links,161 scored frames/4 clips; 3 trigger s
 
 [Actual runtime/counters](reports/actual_online.json) · [Sealed exact replay](reports/actual_online_exact_replay.json) · [Clip/export hashes](reports/actual_online_exports.json) · [Limited wheel-mode check](reports/wheel_mode_invariance.json) · [Code validation](reports/code_validation.json)
 
+## Actual video assets for the project page
+
+[Five H.264 previews and captions](videos/README.md) are included for direct team handoff. They preserve the original clip duration and frame count, use yuv420p with a faststart index, and add no audio or generated imagery. Browser playback itself remains to be checked during page integration.
+
+The [video QA receipt](reports/online_video_qa.json) verifies all 19 source MP4s and 2,243 original JPEGs across the three successful sessions. [First/middle/last contact sheets](figures/online_video_qa) expose weather and original-pose transitions in some pre/post recording windows. A trigger occurring during steady driving does not make the entire clip a single-condition experiment. These videos are operational examples with GT pending, not new accuracy evidence. Source clips, frozen models, policies and adoption results are unchanged.
+
 ## Figures for slides and project page
 
 PNG and SVG scientific figures preserve aspect ratio;  use full 16:9 frames without cropping true GT panels. Model outputs and true Semantic GT are explicitly distinguished.

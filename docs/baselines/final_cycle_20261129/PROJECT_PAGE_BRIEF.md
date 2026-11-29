@@ -35,6 +35,8 @@ On RTX5070Ti and MORAI 26R1, a four-link low-speed demonstration traveled 122.67
 
 The default observer samples at up to 1 Hz and records original-JPEG event clips at up to 10 Hz, with five seconds before and ten seconds after a trigger. Version-bound model artifacts, recording policies, source IDs, exports and replay receipts are preserved. [Execution guide](../../guides/온라인_녹화_실행.md)
 
+A separate optional three-family ROS integration scored 176 frames and saved two primary clips, also with exact replay. The three successful sessions therefore total 888 scored frames and 19 clips; they are separate operating scopes, not a pooled accuracy experiment. [Five H.264 video previews](videos/README.md) and [contact sheets](figures/online_video_qa) are ready for page integration. Some full recording windows include weather changes and original-pose restoration; preserve those captions. All videos remain GT-pending. Browser playback and final public-page editing remain follow-up tasks.
+
 ## Scope and remaining work
 
 These results cover correlated scenes on one map and one optimizer seed per retraining arm. Simulator error labels do not establish physical visibility or safety. Normal marked night support remains limited. The strict parked GameWheel test stopped after a native P-to-N change and slight roll, also reproduced without the observer. Human wheel/brake validation and actual RTX40 testing remain follow-up tasks.
