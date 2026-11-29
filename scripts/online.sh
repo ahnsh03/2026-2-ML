@@ -22,6 +22,8 @@ import sys
 root=Path(sys.argv[1]).resolve();sys.path.insert(0,str(root/'src'))
 from quality_estimation.runtime_catalog import online_runtime
 d,paths=online_runtime(sys.argv[2],root)
+if d.get('exploration_policy'):
+ raise SystemExit('This event-only GP release uses: roslaunch ml_quality_monitor online.launch (inside ml-quality-ros). The historical archive runner is not compatible.')
 for key in ['perception_release','review_root','event_policy']:
  print(d[key] if key!='event_policy' else str(paths[key]))
 PY
@@ -113,6 +115,8 @@ PY
 ./scripts/online.sh export /path/to/session   # optional historical session
 
 Use config/local.env: ML_SHADOW_ROOT, ML_GPU_PROFILE, optional ML_SIM_PROTO_ROOT.
+New event-only GP releases use roslaunch ml_quality_monitor online.launch
+inside ml-quality-ros. This runner is retained for historical archive replay.
 The observer does not change weather or vehicle control. conditions is optional
 and changes weather/hour only, while preserving the driver's wheel control.
 RGB and clips stay outside Git. Review triggers do not admit training data.

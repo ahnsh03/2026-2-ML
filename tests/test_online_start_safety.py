@@ -8,6 +8,22 @@ import shlex
 
 
 class OnlineEntrySafetyTests(unittest.TestCase):
+    def test_event_only_release_cannot_start_the_historical_idle_archive(self):
+        repo=Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory()as directory:
+            root=Path(directory);tools=root/'bin';tools.mkdir()
+            docker=tools/'docker';docker.write_text('#!/bin/sh\ntouch '+shlex.quote(str(root/'docker_called'))+'\nexit 97\n');docker.chmod(0o755)
+            runtime=json.loads((repo/'models/online/current.json').read_text())
+            runtime['exploration_policy']=runtime.get('exploration_policy','event-only-marker')
+            manifest=root/'runtime.json';manifest.write_text(json.dumps(runtime))
+            env=dict(os.environ,ML_LOCAL_ENV=str(root/'absent.env'),ML_ONLINE_MANIFEST=str(manifest),
+                ML_SHADOW_ROOT=str(root/'sessions'),PATH=str(tools)+':'+os.environ['PATH'])
+            result=subprocess.run(['bash',str(repo/'scripts/online.sh'),'start'],env=env,capture_output=True,text=True,timeout=10)
+            self.assertEqual(result.returncode,2,result.stderr)
+            self.assertIn('roslaunch ml_quality_monitor online.launch',result.stderr)
+            self.assertFalse((root/'docker_called').exists())
+            self.assertFalse((root/'sessions').exists())
+
     def test_latest_export_respects_root_override_and_checks_session_before_docker(self):
         repo=Path(__file__).resolve().parents[1]
         for stopped,expected in [(False,'Stop the receiver'),(True,'no event-recording policy')]:
