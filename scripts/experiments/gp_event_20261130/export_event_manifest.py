@@ -19,17 +19,26 @@ def export(session, data_root, output):
     if status.get('status') != 'stopped':
         raise ValueError('seal the observer before exporting the corpus')
     context = read(session / 'review/context.json')
+    if status['idle_RGB_files_written']!=0:raise ValueError('event-only session reports idle RGB writes')
     by_id, duplicate_files, verified_bytes = {}, 0, 0
+    expected_image_files=set()
     for manifest in sorted((session / 'archive/events').glob('episode_*/frames.jsonl')):
         receipt = read(manifest.parent / 'clip.json')
         if not receipt['original_bytes_preserved'] or receipt['uses_ground_truth']:
             raise ValueError('expected original GT-free event clips')
+        if not receipt.get('triggers'):raise ValueError('RGB clip has no recording trigger')
+        for trigger in receipt['triggers']:
+            if (trigger['context']['bundle_manifest_sha256']!=context['bundle_manifest_sha256']['primary']
+                    or trigger['context']['perception_checkpoint_sha256']!=context['perception_identity']['checkpoint_sha256']
+                    or trigger['uses_ground_truth']or trigger['automatic_training_admission']):
+                raise ValueError('clip trigger changed model identity or GT-free recording semantics')
         rows = [json.loads(line) for line in manifest.read_text().splitlines()]
         if len(rows) != receipt['frames']:
             raise ValueError('clip frame count changed')
         for row in rows:
             path = (manifest.parent / row['image']).resolve()
             path.relative_to(session)
+            expected_image_files.add(path)
             relative = str(path.relative_to(data_root))
             if sha256_file(path) != row['sha256'] or path.stat().st_size != row['bytes']:
                 raise ValueError('original RGB bytes changed')
@@ -52,6 +61,9 @@ def export(session, data_root, output):
                 source_rgb_encoding='received_original_jpeg',offline_reencode_forbidden=True,
                 GT_available=False,automatic_training_admission=False,
                 source_perception_identity=context['perception_identity'])
+    actual_image_files={p.resolve()for p in session.rglob('*')if p.is_file()and p.suffix.lower()in ['.jpg','.jpeg','.png']}
+    if actual_image_files!=expected_image_files:
+        raise ValueError('unreferenced or missing image files: idle RGB must not be saved outside triggered clips')
     rows = sorted(by_id.values(),key=lambda r:(r['receiver_elapsed_seconds'],r['sample_id']))
     output.mkdir(parents=True)
     manifest = output / 'rgb.jsonl'
@@ -59,6 +71,8 @@ def export(session, data_root, output):
     receipt = dict(version='event-RGB-corpus-1',unique_source_frames=len(rows),
         overlapping_clip_duplicate_files=duplicate_files,physical_JPEG_bytes_verified=verified_bytes,
         RGB_bytes_copied=0,GT_available=False,automatic_training_admission=False,
+        dataset_image_files_verified=len(expected_image_files),unexpected_idle_image_files=0,
+        every_RGB_file_belongs_to_a_model_bound_triggered_clip=True,
         source_context_sha256=sha256_file(session/'review/context.json'),
         source_final_status_sha256=sha256_file(session/'status.json'),manifest_sha256=sha256_file(manifest),
         source_sha256=sha256_file(Path(__file__)),
