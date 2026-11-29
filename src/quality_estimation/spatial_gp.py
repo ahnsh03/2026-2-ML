@@ -33,8 +33,9 @@ class SpatialQualityGP:
         self.kernel_group_weights = kernel_group_weights
 
     def kernel(self, a, b):
-        if self.kernel_mode == "additive":
+        if self.kernel_mode in ("additive", "product", "additive_product"):
             value = np.zeros((len(a), len(b)))
+            product = np.ones_like(value)
             for group, weight in enumerate(self.kernel_weights_):
                 indices = self.kernel_groups_ == group
                 radius = (
@@ -42,7 +43,14 @@ class SpatialQualityGP:
                     * cdist(a[:, indices], b[:, indices])
                     / (self.length_multiplier * np.sqrt(indices.sum()))
                 )
+                component = (1 + radius) * np.exp(-radius)
+                # Preserve the established additive model's operation order.
                 value += weight * (1 + radius) * np.exp(-radius)
+                product *= component
+            if self.kernel_mode == "product":
+                return product
+            if self.kernel_mode == "additive_product":
+                return .5 * value + .5 * product
             return value
         distance = cdist(a, b) / self.length_
         r = np.sqrt(3) * distance
@@ -73,7 +81,7 @@ class SpatialQualityGP:
             or self.length_multiplier <= 0
             or self.noise_variance <= 0
             or not 0 <= self.task_correlation < 1
-            or self.kernel_mode not in ("isotropic", "additive")
+            or self.kernel_mode not in ("isotropic", "additive", "product", "additive_product")
         ):
             raise ValueError("invalid GP hyperparameters")
         self.n_features_in_ = x.shape[1]
@@ -112,8 +120,8 @@ class SpatialQualityGP:
                         "positive additive weights must match sorted nonconstant feature groups"
                     )
                 self.kernel_weights_ = weights / weights.sum()
-        elif self.kernel_mode == "additive":
-            raise ValueError("additive kernel requires explicit feature groups")
+        elif self.kernel_mode != "isotropic":
+            raise ValueError("group kernel requires explicit feature groups")
         x = x[:, self.selected_]
         self.x_mean_ = x.mean(0)
         self.x_scale_ = x.std(0)
@@ -300,7 +308,10 @@ class SpatialQualityGP:
             if hasattr(self, n)
         ]
         metadata = dict(
-            version="spatial-quality-gp-1",
+            # Older runtimes must reject interaction models rather than
+            # silently evaluating them as an isotropic kernel.
+            version=("spatial-quality-gp-2" if self.kernel_mode in
+                     ("product", "additive_product") else "spatial-quality-gp-1"),
             length_multiplier=self.length_multiplier,
             noise_variance=self.noise_variance,
             task_correlation=self.task_correlation,
@@ -316,8 +327,12 @@ class SpatialQualityGP:
     def load(cls, path):
         with np.load(path, allow_pickle=False) as z:
             meta = json.loads(str(z["metadata"]))
-            if meta.pop("version") != "spatial-quality-gp-1":
+            version=meta.pop("version")
+            if version not in ("spatial-quality-gp-1", "spatial-quality-gp-2"):
                 raise ValueError("unknown GP artifact version")
+            if ((version=="spatial-quality-gp-2") !=
+                    (meta.get('kernel_mode') in ("product", "additive_product"))):
+                raise ValueError('GP kernel requires the matching artifact version')
             model = cls(**meta)
             for name in z.files:
                 if name != "metadata":

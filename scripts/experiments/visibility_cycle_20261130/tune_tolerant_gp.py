@@ -18,6 +18,7 @@ from quality_estimation.spatial_identity import bind_model_perception, validate_
 from quality_estimation.support_aware_review import SupportAwareReview
 from quality_estimation.tolerant_review import tolerant_targets, tolerant_review_definition
 from quality_estimation.visibility_targets import visibility_definition_sha256
+from quality_estimation.review_feature_recipe import resolve_review_features, review_implementation_snapshot
 
 
 def main():
@@ -25,8 +26,14 @@ def main():
     for name in ['reference-bundle', 'fit-pack', 'fit-index', 'target-pack', 'schema', 'output']:
         p.add_argument('--' + name, type=Path, required=True)
     p.add_argument('--radius', type=int, default=1)
+    p.add_argument('--feature-recipe', type=Path)
+    p.add_argument('--compact-grid', action='store_true',
+                   help='Compare the two previously specified short/long kernel recipes')
+    p.add_argument('--interaction-grid', action='store_true',
+                   help='Compare sums/products of group kernels, using the fitting folds only')
     p.add_argument('--retain', type=int, default=3)
     a = p.parse_args()
+    implementation=review_implementation_snapshot()
     if a.output.exists() or not 1 <= a.retain <= 3:
         raise ValueError('preserve a bounded GP tuning run')
     model = SupportAwareReview(a.reference_bundle)
@@ -46,17 +53,25 @@ def main():
                 raise ValueError('target membership or RGB differs')
         target = tolerant_targets(z['stats_r' + str(a.radius)])
     schema = json.loads(a.schema.read_text())
-    x = feature_matrix(data, schema, model.error_columns)
+    columns, feature_groups = resolve_review_features(model, schema, a.feature_recipe)
+    x = feature_matrix(data, schema, columns)
     groups = data['group']
     folds = list(GroupKFold(3).split(x, groups=groups))
     critical = target['error_targets'][:, [0, 2]].astype(bool).any(1)
     if len(np.unique(critical)) != 2:
         raise ValueError('fitting data need critical and review-normal scenes')
     a.output.mkdir(parents=True)
-    base = dict(feature_groups=model.errors.feature_groups,
+    base = dict(feature_groups=feature_groups,
                 task_correlation=0., kernel_group_weights=None)
     candidates = []
     grid = list(itertools.product(['additive', 'isotropic'], [1.4, 2.8, 5.6], [.01, .03, .1]))
+    if a.compact_grid:
+        grid = [('additive', 1.4, .1), ('additive', 2.8, .03)]
+    if a.interaction_grid:
+        if a.compact_grid:
+            raise ValueError('choose one bounded tuning grid')
+        grid = [('additive', 1.4, .1)] + list(itertools.product(
+            ['product', 'additive_product'], [1.4, 2.8], [.03, .1]))
     for mode in ['binary_events', 'continuous_severity']:
         y = target['error_targets'] if mode == 'binary_events' else target['severity']
         ranked = []
@@ -86,7 +101,9 @@ def main():
                 name = mode + '_rank' + str(rank + 1)
                 definition = tolerant_review_definition(a.radius, mode)
                 gp = SpatialQualityGP(**record['parameters']).fit(x, y)
-                gp.feature_names_ = np.array(model.error_columns)
+                if implementation!=review_implementation_snapshot():
+                    raise ValueError('GP/target implementation changed during tuning; preserve and rerun')
+                gp.feature_names_ = np.array(columns)
                 gp.target_names_ = np.array(definition['error_target_names'])
                 gp.profile_version_ = np.array(schema['profile'])
                 gp.regions_sha256_ = np.array(schema['regions_sha256'])
@@ -101,7 +118,9 @@ def main():
                     execution_environment=dict(python=sys.version.split()[0],numpy=np.__version__,
                         scipy=scipy.__version__,sklearn=sklearn.__version__),
                     definition=definition, target_definition_sha256=visibility_definition_sha256(definition),
-                    fitted_rows=len(x), columns=model.error_columns,
+                    fitted_rows=len(x), columns=columns,
+                    feature_recipe_sha256=sha256_file(a.feature_recipe)if a.feature_recipe else None,
+                    implementation_sha256=implementation,
                     perception_identity=model.identity, fitting_pack_sha256=sha256_file(a.fit_pack),
                     role_index_sha256=role_sha, target_pack_sha256=sha256_file(a.target_pack),
                     source_sha256=sha256_file(Path(__file__)), whole_IoU_target_changed=False)
@@ -114,6 +133,8 @@ def main():
             validation_groups=sorted(set(groups[v].tolist()))) for t,v in folds],
         fitting_role_index_sha256=role_sha, source_sha256=sha256_file(Path(__file__)),
         Dev_or_Cal_used=False, whole_frame_IoU_model_retrained=False)
+    if implementation!=review_implementation_snapshot():
+        raise ValueError('GP/target implementation changed during tuning; preserve and rerun')
     (a.output / 'complete.json').write_text(json.dumps(report, indent=2, allow_nan=False) + '\n')
 
 

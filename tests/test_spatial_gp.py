@@ -133,6 +133,37 @@ class SpatialGPTests(unittest.TestCase):
                 atol=0,
             )
 
+    def test_group_interaction_kernels_are_PSD_and_preserve_saved_posterior(self):
+        # Product covariance lets the same perception descriptor have a
+        # different effect in distinct RGB contexts. Check it against the
+        # mathematical component construction, including task posterior PSD.
+        from scipy.spatial.distance import cdist
+        rng=np.random.default_rng(301130)
+        x=rng.normal(size=(23,4));y=rng.uniform(size=(23,3))
+        test=rng.normal(size=(7,4))
+        for mode in ['product','additive_product']:
+            model=SpatialQualityGP(1.4,.1,0.,feature_groups=['rgb']*2+['prediction']*2,
+                kernel_mode=mode).fit(x,y)
+            components=[]
+            for take in [slice(0,2),slice(2,4)]:
+                radius=np.sqrt(3)*cdist(model.X_[:,take],model.X_[:,take])/(1.4*np.sqrt(2))
+                components.append((1+radius)*np.exp(-radius))
+            product=components[0]*components[1]
+            expected=product if mode=='product' else .5*product+.25*(components[0]+components[1])
+            np.testing.assert_allclose(model.kernel(model.X_,model.X_),expected,atol=1e-14)
+            self.assertGreaterEqual(np.linalg.eigvalsh(expected).min(),-1e-12)
+            mean,cov=model.predict(test,observation=False)
+            self.assertGreaterEqual(np.linalg.eigvalsh(cov).min(),-1e-12)
+            joint=model.posterior_cross_covariance(test,test)
+            np.testing.assert_allclose(joint[np.arange(7),:,np.arange(7),:],cov,atol=1e-12)
+            with tempfile.TemporaryDirectory()as d:
+                path=Path(d)/'GP.npz';model.save(path);loaded=SpatialQualityGP.load(path)
+                import json
+                with np.load(path)as z:
+                    self.assertEqual(json.loads(str(z['metadata']))['version'],'spatial-quality-gp-2')
+                np.testing.assert_array_equal(loaded.predict(test,observation=False)[0],mean)
+                np.testing.assert_array_equal(loaded.predict(test,observation=False)[1],cov)
+
 
 if __name__ == "__main__":
     unittest.main()

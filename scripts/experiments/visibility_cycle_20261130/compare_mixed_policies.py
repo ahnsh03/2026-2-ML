@@ -133,15 +133,17 @@ def main():
     for entry in entries:
         name=entry['name'];path=Path(entry['model'])if entry['model']else model.root/model.error_files[0]
         gp=SpatialQualityGP.load(path);validate_model_perception(gp,model.spec)
-        if gp.feature_names_.tolist()!=model.error_columns:raise ValueError('error GP columns differ')
+        columns=gp.feature_names_.tolist()
+        if not columns or len(set(columns))!=len(columns):raise ValueError('invalid error GP columns')
         predictions[name]={}
         for role in data:
-            error,cov=gp.predict(feature_matrix(data[role],schema,model.error_columns),observation=False)
+            error,cov=gp.predict(feature_matrix(data[role],schema,columns),observation=False)
             predictions[name][role]=error
             np.savez_compressed(a.output/'predictions'/('GP_'+name+'_'+role+'.npz'),
                 ids=data[role]['ids'],error=error,latent_covariance=cov,estimated_iou=quality[role])
         metadata=json.loads(path.with_suffix('.json').read_text())if entry['model']else None
-        model_records[name]=dict(model=str(path),model_sha256=sha256_file(path),target_record=metadata)
+        model_records[name]=dict(model=str(path),model_sha256=sha256_file(path),target_record=metadata,
+                                feature_columns=columns)
         print('GP PREDICTIONS COMPLETE',name,flush=True)
     results={};policies={};summary_rows=[]
     for role in data:
@@ -156,7 +158,7 @@ def main():
             ce=environment[env_name]['calibration'];cc=predictions[model_name]['calibration']
             for far_weight in spec.get('far_weights',[0.,.25]):
                 weights=np.array([1.,far_weight,.5]);cal_score=cc@weights
-                for grouping in ['global','cluster','appearance','cluster_appearance']:
+                for grouping in spec.get('groupings',['global','cluster','appearance','cluster_appearance']):
                     for guard in [False,True]:
                         name='__'.join([model_name,env_name,'far'+str(far_weight),grouping,'guard'if guard else'plain'])
                         gate=fit_conditioned_gate(cal_score,cc[:,0],normal,ce,data['calibration']['site'],
