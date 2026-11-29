@@ -1,5 +1,7 @@
 # 26R1 RGB shadow 실행
 
+> 이 문서는 과거 shadow 세션 재현용이다. 현재 수동 주행 관찰기는 [event-only ROS 런치](온라인_녹화_실행.md)를 사용한다.
+
 현재 실행은 **final-cycle-20261129**, 인지 **m-v6-r2-20261128**, Q **GP49**, 오류 **RF49**다. 새 검수 번들 채택. 입력 순서·버전의 정본은 [실행 manifest](../../models/online/current.json)와 그 번들이다. [11월29일 최종 결과](../baselines/final_cycle_20261129/README.md)
 
 현재 수동 휠·자동 clip의 권장 시작점은 [online.sh](온라인_녹화_실행.md)다. 아래 shadow 명령은 버퍼 선별·가족 대조/과거 재생용이다.
