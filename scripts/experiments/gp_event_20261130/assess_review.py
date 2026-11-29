@@ -36,7 +36,7 @@ def judge(quality, coverage, recall, random_recall, support, gates):
     if (recall is None or random_recall is None or not np.isfinite([recall,random_recall]).all()
             or random_recall <= 0 or recall < random_recall * gates['review']['minimum_weighted_error_recall_to_random_mean_ratio']):
         failed.append('weighted_recall_vs_random')
-    if any(n < gates['neural']['minimum_whole_quality_supported_rows_per_road'] for n in support.values()):
+    if not support or any(n < gates['neural']['minimum_whole_quality_supported_rows_per_road'] for n in support.values()):
         failed.append('supported_quality_rows_per_road')
     return dict(passes=not failed, failed_gates=failed)
 

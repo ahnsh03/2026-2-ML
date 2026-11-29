@@ -20,3 +20,7 @@ class GPEventReviewGatesTest(unittest.TestCase):
     def test_undefined_baseline_and_nan_quality_cannot_be_adopted(self):
         value=judge(float('nan'),.9,.2,0,dict(a=100,b=100),self.gates)
         self.assertEqual(value['failed_gates'],['quality_macro_MAE','weighted_recall_vs_random'])
+
+    def test_an_empty_support_inventory_cannot_pass(self):
+        value=judge(.06,.9,.22,.1,{},self.gates)
+        self.assertEqual(value['failed_gates'],['supported_quality_rows_per_road'])

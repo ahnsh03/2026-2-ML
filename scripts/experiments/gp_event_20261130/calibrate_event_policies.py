@@ -58,7 +58,8 @@ def main():
         information_gain_threshold_nats=float(np.quantile(information,.95)),
         cooldown_seconds=60.,quota_period_seconds=600.,maximum_requests_per_period=4,consecutive_frames=2,
         pending_anchor_limit=16,calibration_rows=len(information),
-        criterion='0.5*log(1+conditional latent whole-IoU variance/physical label-noise variance)',
+        criterion='0.5*log(1+conditional latent whole-IoU variance/assumed GP residual-noise variance in IoU-squared units)',
+        noise_variance_assumption='Fitted GP residual noise, not measured GT annotation noise; no GT is observed online.',
         declares_perception_failure=False,GT_labels_observed_online=False,
         scope='Independent annotation exploration. Recorded review/audit anchors are planned future labels; acquisition covariance discounts their redundancy, while predictive means stay frozen until offline GT/refitting.')
     a.output.mkdir(parents=True)
