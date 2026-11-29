@@ -1,0 +1,43 @@
+import numpy as np
+from quality_estimation.conditioned_review import fit_conditioned_gate, conditioned_review_score
+
+
+def data():
+    score = np.r_[np.linspace(.1, .3, 100), np.linspace(.5, .7, 100)]
+    env = dict(environment_cluster=np.repeat([0, 1], 100),
+               appearance_bin=np.repeat([0, 1], 100), environment_ood=np.zeros(200, bool))
+    return score, env, np.tile(np.repeat(['road_a', 'road_b'], 50), 2)
+
+
+def test_group_normalization_preserves_same_context_scale():
+    score, env, roads = data()
+    spec = fit_conditioned_gate(score, score, np.ones(200, bool), env, roads,
+                                grouping='cluster', shrinkage=0)
+    assert spec['groups']['0']['entry_score'] < spec['groups']['1']['entry_score']
+    assert spec['groups']['0']['eligible']
+
+
+def test_ood_and_unknown_context_fall_back_to_global():
+    score, env, roads = data()
+    spec = fit_conditioned_gate(score, score, np.ones(200, bool), env, roads,
+                                grouping='cluster', shrinkage=0)
+    env['environment_ood'][0] = True;env['environment_cluster'][1] = 999
+    result = conditioned_review_score(score, score, env, spec)
+    assert result['effective_entry_score'][0] == spec['global_entry_score']
+    assert result['effective_entry_score'][1] == spec['global_entry_score']
+
+
+def test_single_road_group_cannot_claim_conditional_calibration():
+    score, env, roads = data()
+    roads[:100] = 'road_a'
+    spec = fit_conditioned_gate(score, score, np.ones(200, bool), env, roads, grouping='cluster')
+    assert not spec['groups']['0']['eligible']
+    assert spec['groups']['0']['entry_score'] == spec['global_entry_score']
+
+
+def test_near_override_survives_a_lenient_context_threshold():
+    score, env, roads = data()
+    spec = fit_conditioned_gate(score, score, np.ones(200, bool), env, roads,
+                                grouping='cluster', near_override=True)
+    result = conditioned_review_score(np.zeros(200), np.full(200, spec['near_override_cutoff'] * 2), env, spec)
+    assert (result['normalized_review_score'] >= 2).all()
