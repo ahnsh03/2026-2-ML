@@ -1,0 +1,132 @@
+{
+  "version": "gp-environment-ablation-1",
+  "created_utc": "2026-11-29T12:59:24.853230+00:00",
+  "rf_protocol_sha256": "c0c50254e348659d3d3e01a38bf517e27c5dde5ad674a65f44d548a99783a6d5",
+  "context_artifacts_sha256": "9b0aebf2b228a32d792e2d46d18d2f51fa0e20345e3e7ed75605878c71bc5fcf",
+  "rows": {
+    "fit": 2500,
+    "development": 334,
+    "confirmation": 590
+  },
+  "columns": [
+    "near_left.chroma",
+    "near_left.blue_minus_red",
+    "near_left.edge_density",
+    "near_right.median_residual",
+    "hood.intensity",
+    "hood.dark_channel",
+    "hood.dark_fraction",
+    "hood.intensity_median",
+    "hood.blue_minus_red",
+    "hood.edge_density",
+    "near_left.drivable_fraction",
+    "near_left.lane_fraction",
+    "near_left.lane_probability",
+    "near_left.lane_weighted_entropy",
+    "near_left.lane_weighted_probability",
+    "near_right.drivable_fraction",
+    "near_right.lane_fraction",
+    "near_right.lane_probability",
+    "near_right.lane_weighted_entropy",
+    "near_right.lane_weighted_probability",
+    "global.lane_fraction",
+    "global.lane_probability",
+    "global.lane_weighted_entropy",
+    "global.lane_weighted_probability",
+    "global.top_entropy",
+    "near_minus_far.lane_fraction",
+    "near_minus_far.lane_probability",
+    "near_minus_far.lane_drivable_disagreement",
+    "upper_top_left.intensity",
+    "upper_top_left.intensity_std",
+    "upper_top_left.dark_fraction",
+    "upper_top_left.intensity_p90_minus_p10",
+    "upper_top_left.saturation_median",
+    "upper_top_left.blue_minus_red",
+    "upper_top_left.hue_cos",
+    "upper_top_left.hue_sin",
+    "upper_top_right.intensity",
+    "upper_top_right.intensity_std",
+    "upper_top_right.dark_fraction",
+    "upper_top_right.intensity_p90_minus_p10",
+    "upper_top_right.saturation_median",
+    "upper_top_right.blue_minus_red",
+    "upper_top_right.hue_cos",
+    "upper_top_right.hue_sin",
+    "hood.intensity_std",
+    "hood.intensity_p90_minus_p10",
+    "hood.saturation_median",
+    "hood.hue_cos",
+    "hood.hue_sin"
+  ],
+  "seeds": [
+    281128,
+    281129,
+    281130
+  ],
+  "arms": [
+    "baseline",
+    "photo12",
+    "emeans",
+    "kmeans"
+  ],
+  "tasks": [
+    "quality",
+    "errors"
+  ],
+  "gp_parameters": {
+    "quality": {
+      "length_multiplier": 2.8,
+      "noise_variance": 0.03,
+      "task_correlation": 0.0,
+      "kernel_mode": "isotropic"
+    },
+    "errors": {
+      "length_multiplier": 2.8,
+      "noise_variance": 0.03,
+      "task_correlation": 0.5,
+      "kernel_mode": "isotropic"
+    }
+  },
+  "reference_model_sha256": {
+    "quality": "ee8c595a12767f02247cfc4526cb1fac077f426e233399232138c5c88b5e17cc",
+    "errors": "703a8eb801ea0d4f252c1e4e4036f06b7933515a1190802a45cddc6d0e385db5"
+  },
+  "grouping": "Base RGB/prediction/relation groups; appended features form one context group. Group-balanced isotropic kernel, no weight tuning.",
+  "seeds_scope": "Baseline/photo12 have one deterministic fit reused for3 selection seeds. Cluster arms use3 frozen paired cluster seeds.",
+  "intervals": "Uncalibrated Gaussian observation mean +/-1.6448536269514722 SD, clipped to[0,1]. Not deployed calibrated envelopes.",
+  "targets": "Q whole-image IoU; separate3-output near/far/offroad supported-error GP. Same49 baseline columns for RF comparison; deployed errorGP69 not replayed.",
+  "scope": "Historical r2 native-input diagnostics; all evaluation data previously inspected; no fit on evaluation and no runtime change.",
+  "review": {
+    "weights": [
+      1.0,
+      0.25,
+      0.5
+    ],
+    "budget": 0.1,
+    "audit_fraction": 0.1,
+    "grouping": "global",
+    "modes": [
+      "global",
+      "window100"
+    ]
+  },
+  "role_audit": {
+    "fit__development": {
+      "id_overlap": 0,
+      "pixel_overlap": 0,
+      "minimum_position_distance_m": 29.278545076590262
+    },
+    "fit__confirmation": {
+      "id_overlap": 0,
+      "pixel_overlap": 0,
+      "minimum_position_distance_m": 46.28289056863196
+    },
+    "development__confirmation": {
+      "id_overlap": 0,
+      "pixel_overlap": 0,
+      "minimum_position_distance_m": 40.02199291981679
+    }
+  },
+  "no_tuning": true
+}

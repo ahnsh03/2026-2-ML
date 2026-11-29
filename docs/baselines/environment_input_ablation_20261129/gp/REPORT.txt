@@ -1,0 +1,31 @@
+GP에 환경 정보를 추가한 비교 · 2026-11-29
+
+기본49특징 / photo12추가 / e-means 군집표시16+거리16추가 / KMeans 동일추가.
+RF 실험의 학습2500/개발334/기존확인590 및 train-only cross-fitted 환경표현과 동일한 군집 중심을 그대로 재사용했다.
+현재 GP 품질 모델의 고정 hyperparameter와 오류GP의 고정 hyperparameter를 가져와 각 과제에 동일 적용했다.
+오류GP도 비교를 위해49기본열을 사용하므로 현재 운영 오류GP69 모델의 재생은 아니다. Q와 오류는 별개 GP로 학습했다.
+RGB/인지/관계/추가환경 묶음의 균형을 반영한 isotropic Matérn3/2. 환경블록 가중치는 튜닝하지 않았다.
+기본/photo12 GP는 결정적이므로 한 번 적합하고3개 검수 seed에 재사용. 군집 GP는 각3개 중심 seed로 적합했다.
+
+3시드 평균 결과: Q오차/오류점수 오차는 낮을수록 좋고, 발견 수는 높을수록 좋다.
+
+development
+baseline: IoU macro MAE=0.046542, Brier=0.122991, 오류발견=30.00/47, 검수=34/334, 구간포함률=0.9373, 폭=0.1985
+photo12: IoU macro MAE=0.046048, Brier=0.112988, 오류발견=29.00/47, 검수=34/334, 구간포함률=0.9375, 폭=0.2032
+emeans: IoU macro MAE=0.047671, Brier=0.113260, 오류발견=29.00/47, 검수=34/334, 구간포함률=0.9424, 폭=0.2036
+kmeans: IoU macro MAE=0.047685, Brier=0.111364, 오류발견=29.00/47, 검수=34/334, 구간포함률=0.9404, 폭=0.2035
+
+confirmation
+baseline: IoU macro MAE=0.031364, Brier=0.180792, 오류발견=50.67/107, 검수=59/590, 구간포함률=0.9640, 폭=0.1913
+photo12: IoU macro MAE=0.027990, Brier=0.174095, 오류발견=52.00/107, 검수=59/590, 구간포함률=0.9657, 폭=0.2005
+emeans: IoU macro MAE=0.030304, Brier=0.179012, 오류발견=52.00/107, 검수=59/590, 구간포함률=0.9612, 폭=0.1997
+kmeans: IoU macro MAE=0.030155, Brier=0.177831, 오류발견=51.67/107, 검수=59/590, 구간포함률=0.9624, 폭=0.2004
+
+해석 범위
+구간은 보정하지 않은 Gaussian 관측평균±1.64485SD를0~1로 제한한 참조 구간이다. 현재 배포 Cal 잔차 외피와 다르며90% 보장/실패확률이 아니다.
+오류GP의 회귀평균은 Brier 계산에서0~1로 clip하고 검수 순위는 원래 평균의 가중합1/.25/.5를 사용했다. sigma를 검수 우선순위에 추가하지 않았다.
+전체풀 검수와 저장pack순100행 블록 검수를 구분했다. 후자는 실제 시간순 ROS 주행 시험이 아니다.
+과거 native r2 입력이며 최신 JPEG90 평가가 아니다. 이미 조회한 자료의 새 입력 대조 진단이며 재선택·재튜닝·배포변경은 없다.
+3seed는 독립도로 수가 아니다. 같은 지도/구간 의존성과 인지학습 노출, cross-fit/전체분류기 표현 차이는 RF 실험과 동일한 한계다.
+
+재실행: PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 scripts/run_gp_environment_ablation.py --rf-study RF_STUDY --reference-gp models/review/final-cycle-20261129/GP_only --output NEW_RUN
