@@ -1,0 +1,31 @@
+{
+  "created_utc": "2026-11-29T13:32:28.782724+00:00",
+  "perception_checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+  "bundle_manifest_sha256": "d2a5d6a4f52edb1b72557527b7e8cbf1f04f07fda1182e2a21e6b375b76cbfa1",
+  "calibration_pack_sha256": "4b7c66d5a69d4f989c5be5e78af8aefde84335ca83a75aebc4dfac4a28a66782",
+  "schema_sha256": "d4b108571a88f8c81b5e543c6d5e36b250d50d68315783b6ebe2c9eb89aae1c8",
+  "source_sha256": "2b7a88445e3034075600a41fb6c8f9947c5420e09b026a7d39aca5e96407dd45",
+  "uses_online_ground_truth": false,
+  "automatic_training_admission": false,
+  "version": "review-recording-policy-1",
+  "entry_score": 0.6119999794683029,
+  "exit_score": 0.27836965078153725,
+  "exit_consecutive_frames": 3,
+  "consecutive_frames": 2,
+  "cooldown_seconds": 0.0,
+  "maximum_prediction_gap_seconds": 3.0,
+  "continuous_failure_recording": true,
+  "review_policy_sha256": "68ee5a9b3860d5d69d0269fd430e25ac978fae5eb0c337bb9374af491467331f",
+  "priority_definition": "untruncated GP supported-error mean @ [1,.25,.5]; uncertainty is a separate GT-audit request",
+  "score_definition": "supported-error weighted review utility, not a probability or IoU",
+  "calibration": {
+    "calibration_rows": 1219,
+    "normal_rows": 212,
+    "normal_frame_trigger_rate": 0.04245283018867924,
+    "error_frame_trigger_rate": 0.09930486593843098,
+    "target_normal_frame_rate": 0.05,
+    "exit_normal_quantile": 0.8,
+    "scope": "Pointwise finite-sample calibration; temporal hysteresis and continuous segment rates require live evaluation. No safety false-alarm guarantee."
+  },
+  "recording_semantics": "Start after consecutive high scores, extend through a persistent episode, roll bounded segments without losing the prebuffer, end after consecutive low scores and post-context."
+}

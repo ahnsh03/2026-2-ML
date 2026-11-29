@@ -1,24 +1,24 @@
 {
   "schema_version": "team-runtime-model-catalog-1",
-  "perception_version": "m-v6-r2-20261128",
-  "perception_release": "models/perception/m-v6-r2-20261128",
-  "reference_review_bundle": "models/review/final-cycle-20261129/primary",
-  "reference_adoption": "models/review/final-cycle-20261129/adoption.json",
-  "review_bundle_manifest_sha256": "bfff0480b64aafe8b722f4a9a4ff256e3585d606a0498f0f53d31553e1adcc97",
-  "reference_status": "Offline accepted, identity-matched final-cycle release. Live integration is recorded separately.",
+  "perception_version": "m-v6-r3-20261130",
+  "perception_release": "models/perception/m-v6-r3-20261130",
+  "reference_review_bundle": "models/review/gp-event-20261130/primary",
+  "reference_adoption": "models/review/gp-event-20261130/adoption.json",
+  "review_bundle_manifest_sha256": "d2a5d6a4f52edb1b72557527b7e8cbf1f04f07fda1182e2a21e6b375b76cbfa1",
+  "reference_status": "GP-default pair accepted on fresh same-map data; native event-only monitoring and actual hardware evidence are separate.",
   "default_demo_manifest": "models/examples/rgb.jsonl",
   "comparison_review_bundles": {
     "GP_only": {
-      "path": "models/review/final-cycle-20261129/GP_only",
-      "bundle_manifest_sha256": "b1dfee297415dfe63eb314e14d723561a3c70410eebcfb83b72836d8ffe990ff",
+      "path": "models/review/gp-event-20261130/GP_only",
+      "bundle_manifest_sha256": "d2a5d6a4f52edb1b72557527b7e8cbf1f04f07fda1182e2a21e6b375b76cbfa1",
       "independent_confirmation_evaluated": true,
-      "control_scope": "Diagnostic comparison only; never substitutes for the accepted primary."
+      "control_scope": "GP_only aliases the accepted GP pair; RF_only is a diagnostic comparison and cannot replace the GP default."
     },
     "RF_only": {
-      "path": "models/review/final-cycle-20261129/RF_only",
-      "bundle_manifest_sha256": "d8e98cb2fedcd7b27df887404d4a647f18fb2a6636dd3657d822250bde2c3866",
+      "path": "models/review/gp-event-20261130/RF_only",
+      "bundle_manifest_sha256": "db087bdc336b23ef1e2d3f5e4b33702f74a96a9665dbcb3070fb71d68dada8c1",
       "independent_confirmation_evaluated": true,
-      "control_scope": "Diagnostic comparison only; never substitutes for the accepted primary."
+      "control_scope": "GP_only aliases the accepted GP pair; RF_only is a diagnostic comparison and cannot replace the GP default."
     }
   },
   "historical_runtimes": [
@@ -36,6 +36,27 @@
         "RF": {
           "path": "models/review/m-v6-r2-20261128/RF_only",
           "bundle_manifest_sha256": "1355653335a1e0d2ddc77efe23cf81b2424555174b74dc4a5bbe5b914d311efd"
+        }
+      }
+    },
+    {
+      "perception_release": "models/perception/m-v6-r2-20261128",
+      "review_bundles": {
+        "primary": {
+          "path": "models/review/final-cycle-20261129/primary",
+          "bundle_manifest_sha256": "bfff0480b64aafe8b722f4a9a4ff256e3585d606a0498f0f53d31553e1adcc97"
+        },
+        "GP": {
+          "path": "models/review/final-cycle-20261129/GP_only",
+          "bundle_manifest_sha256": "b1dfee297415dfe63eb314e14d723561a3c70410eebcfb83b72836d8ffe990ff",
+          "independent_confirmation_evaluated": true,
+          "control_scope": "Diagnostic comparison only; never substitutes for the accepted primary."
+        },
+        "RF": {
+          "path": "models/review/final-cycle-20261129/RF_only",
+          "bundle_manifest_sha256": "d8e98cb2fedcd7b27df887404d4a647f18fb2a6636dd3657d822250bde2c3866",
+          "independent_confirmation_evaluated": true,
+          "control_scope": "Diagnostic comparison only; never substitutes for the accepted primary."
         }
       }
     }

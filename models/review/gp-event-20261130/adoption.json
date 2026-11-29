@@ -1,0 +1,28 @@
+{
+  "version": "published-GP-event-adoption-1",
+  "review_name": "selected_GP",
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+  },
+  "GP_default_is_user_directed": true,
+  "source_decision_sha256": "f8a57484b1a633209ac8598f30d112cc01106677858e6cbb3060b7f1b91f8001",
+  "source_freeze_sha256": "a41e40a009232d15185736b69c5543ad6b00c70e1b32ba7a7a782ee7fefbac8b",
+  "supported_quality_road_macro_MAE": 0.039148761295286695,
+  "supported_interval90_coverage": 0.9809027777777777,
+  "weighted_error_recall": 0.18446601941747573,
+  "selected_supported_error_precision": 1.0,
+  "gates": {
+    "passes": true,
+    "failed_gates": []
+  },
+  "quality_columns": 49,
+  "error_columns": 69,
+  "default_GT_audit_recording_enabled": false,
+  "automatic_training_admission": false,
+  "live_connection_validation_recorded_separately": true
+}

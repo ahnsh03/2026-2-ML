@@ -1,0 +1,48 @@
+{
+  "schema_version": "public-perception-release-1",
+  "version": "m-v6-r3-20261130",
+  "architecture": "TwinLiteNetPlus Medium",
+  "checkpoint": "checkpoint.pt",
+  "perception_weights": "model_state_dict",
+  "inference_only": true,
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+  },
+  "parent_version": "m-v6-r2-20261128",
+  "training_rows": 34193,
+  "original_adoption_decision_sha256": "f8a57484b1a633209ac8598f30d112cc01106677858e6cbb3060b7f1b91f8001",
+  "checkpoint_storage": "Exact inference-only endpoint bytes; no optimizer or membership ledger",
+  "scope": "Dev-selected checkpoint passed prospectively frozen same-map neural confirmation. Complete original replay membership remains external. Online GP pair acceptance and human-wheel/hardware checks are separate.",
+  "selected_checkpoint_step": 18000,
+  "completed_source_execution_steps": 18000,
+  "available_new_rows": 3072,
+  "available_replay_rows": 31121,
+  "unique_selected_checkpoint_rows_seen": 34193,
+  "unique_new_rows_seen": 3072,
+  "unique_replay_rows_seen": 31121,
+  "optimizer_new_draws": 144000,
+  "optimizer_replay_draws": 144000,
+  "training_rows_definition": "Available unique cumulative manifest rows; actual selected-checkpoint exposure is separately counted.",
+  "training_selection_arm": "Random3072",
+  "training_seed": 301129,
+  "selection_arm_uses_GT_for_ranking": false,
+  "completed_source_training_elapsed_seconds": 3091.364711801987,
+  "selected_checkpoint_training_elapsed_seconds": 3091.364711801987,
+  "training_bitwise_deterministic": false,
+  "source_training_implementation_sha256": {
+    "retrain_streaming.py": "dddc104cda8dcb73955c530b137865dce4abd73a02e6a79a5b9ef728b9d26947",
+    "adaptation_cache.py": "c6a8ca41c3021b2dadb0a1405cad92eca0ca2528b390b9cfc010d310bc17a001",
+    "adaptation_lineage.py": "2d9e59def7e50f842d251bcffcf70dd0a8888d247afa3eeb40d14b0d56901947"
+  },
+  "source_new_manifest_sha256": "51b339a12e65a4123fb50113e3e811f3a9f2a07e1525b4c1c6f832d6ce990747",
+  "loss_intervention": {
+    "road_marking_tversky_alpha": 0.5
+  },
+  "source_protocol_sha256": "9bb8fa248d35efa43521d176ff618b929db242ab7edb1126c59707b072a6b3db",
+  "source_exposure_selected_ID_sha256": "0add329aa5954b9b5a5a481edd35983eb5af2130a2275baf0236a88692534e49"
+}
