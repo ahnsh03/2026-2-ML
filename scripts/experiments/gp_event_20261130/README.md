@@ -9,6 +9,9 @@
 5. `refit_selected_review.py`: 선택한 인지 버전으로 X/y를 다시 생성한다. Q 학습 레시피49열과 검수49/69열을 GP·RF에서 비교하며, 같은 Dev의 오류·근거리 회수 차이가 충분히 작으면 작은 검수 입력을 고른다. RGB 환경 모델은 검증한 바이트를 재사용한다.
 6. `freeze_confirmation.py` → 별도의 실제 수집 → `assess_review.py`: 모델·정책을 먼저 동결하고, RGB 선별을 봉인한 뒤 GT를 평가한다. 새 확인 자료로 다른 checkpoint나 RF를 사후 채택하지 않는다.
 7. `replay_event_anchors.py`: 실제 기록된 trigger anchor의 원본 JPEG·특징·GP 예측·계획된 GT 표본 공분산을 재생한다. 평상시 RGB는 저장하지 않으므로 전체 프레임 재현이라고 주장하지 않는다.
+8. `report.py`: 동결된 수치에서 인지 gate와 게시 결정을 다시 확인하고, 개인 경로·선택 표본 ID를 제외한 영문 집계 보고서를 만든다. 원본 입력 해시와 공개 파일 해시를 별도로 남긴다.
+9. `make_figures.py`와 `make_cases.py`: 같은 결과의 영문 그림과 실제 RGB/GT/부모·자식 예측 사례를 생성한다. GT 사례는 정량 평가의 픽셀·카운트와 대조하며 시연 이미지나 가짜 GT로 대체하지 않는다.
+10. `record_debug_video.py`: 명시적으로 시연 HUD를 녹화한다. 벽시계 타임스탬프·실제 영상 길이·FFmpeg 신원을 검수한다. 이 발표용 영상과 event-only 원본 데이터 수집은 별개다.
 
 학습은 `quality_estimation.retrain_streaming`, 실시간 수동 주행은 `roslaunch ml_quality_monitor online.launch`를 사용한다. 실제 장비의 데이터 경로는 로컬 환경파일과 실험 원장에 둔다. 기본 런치는 오류 검수 구간만 녹화한다. GT 탐색 녹화는 `enable_gt_audit:=true`로 별도 활성화하며, 불확실성이 높다는 이유로 실패라고 부르지 않는다.
 
