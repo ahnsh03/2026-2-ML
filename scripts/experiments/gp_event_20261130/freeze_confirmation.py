@@ -76,6 +76,7 @@ def main():
     implementations = [
         'scripts/experiments/gp_event_20261130/choose_latest_perception.py',
         'scripts/experiments/gp_event_20261130/assess_review.py',
+        'scripts/experiments/gp_event_20261130/assess_neural.py',
         'scripts/experiments/gp_event_20261130/freeze_confirmation.py',
         'scripts/experiments/gp_event_20261130/calibrate_event_policies.py',
         'scripts/experiments/roi9_drive_20261126/collect.py',

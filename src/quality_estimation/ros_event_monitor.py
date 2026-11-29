@@ -58,6 +58,9 @@ def render_hud(source,response,status):
     else:label='MONITORING / RGB IN RAM';color=(120,220,120)
     cv2.rectangle(canvas,(0,0),(1279,55),(42,36,29),-1)
     text('GP PERCEPTION QUALITY MONITOR',18,35,.82,(240,240,240),2)
+    caption='%s | GP Q%s / E%s'%(status.get('perception_release','research'),status.get('quality_columns','?'),status.get('review_columns','?'))
+    width=cv2.getTextSize(caption,cv2.FONT_HERSHEY_SIMPLEX,.5,1)[0][0]
+    text(caption,max(510,1260-width),34,.5,(170,190,200))
     text(label,18,640,.8,color,2)
     text('Manual wheel control stays with the driver. No GT is read online.',18,678,.55)
     text('Overlay: model prediction, not ground truth.',18,704,.48,(170,180,190))
@@ -68,22 +71,25 @@ def render_hud(source,response,status):
     else:
         p=response['prediction'];a=response['acquisition']
         text('EST. '+format(p['estimated_iou'],'.3f'),x,y,.98,(255,220,90),2);y+=38
-        text('90% prediction interval',x,y,.48);y+=25
+        text('Empirical 90% interval',x,y,.48);y+=25
         text('[%.3f, %.3f]'%(p['interval90_lower'],p['interval90_upper']),x,y,.63);y+=35
         text('GP predictive SD %.3f'%p['quality_predictive_scale'],x,y,.48);y+=27
         text('REVIEW score %.3f'%p['review_score'],x,y,.55);y+=25
-        text('Recording gate %.3f'%status['recording_entry_score'],x,y,.48);y+=35
+        text('Review gate %.3f'%status['recording_entry_score'],x,y,.48);y+=35
         text('Raw GP error scores',x,y,.5);y+=25
         for title,value in zip(['Near','Far','Off-road FP'],p.get('raw_error_task_mean',p['error_task_scores'])):
             text('%s  %.3f'%(title,value),x,y,.51);y+=24
-        y+=12;text('GT AUDIT (not failure)',x,y,.5,(40,190,255));y+=26
+        y+=12;text('GT EXPLORATION [%s]'%('ON'if status.get('GT_audit_recording_enabled')else'OFF'),x,y,.5,(40,190,255));y+=26
         text('Information %.3f nats'%a['information_gain_nats'],x,y,.48);y+=25
         text('Pending GT anchors %d'%a['pending_audit_labels'],x,y,.48);y+=33
         text('Inferred environment',x,y,.5);y+=25
         weather=['sunny','cloudy','foggy','storm','rainy','snowy'][p['predicted_weather']]
         text('%s / cluster %s'%(weather,p['environment_cluster']),x,y,.48);y+=24
-        text('OOD: '+str(p['environment_ood']),x,y,.48);y+=30
+        lighting=['day','twilight','night'][p['predicted_lighting']]
+        text('%s | OOD %s'%(lighting,p['environment_ood']),x,y,.48);y+=30
         text('Source age %.2f s'%max(0,age or 0),x,y,.48)
+        latency=status.get('source_to_prediction_latency_seconds',{}).get('p95')
+        if latency is not None:text('%.2f Hz | P95 %.2f s'%(status.get('realized_inference_hz',0),latency),x,615,.44)
     text('Clips %d | Review %d | GT audit %d'%(status['episodes'],status['failure_review_requests'],status['GT_audit_requests']),978,642,.42)
     text('Idle RGB saved: 0',978,674,.51,(120,220,120))
     text('GT pending; no auto admission',978,702,.4,(180,190,200))

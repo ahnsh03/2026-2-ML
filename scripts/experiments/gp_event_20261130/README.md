@@ -6,7 +6,7 @@
 2. `acquisition_study.py`: 품질 GP의 조건부 정보량으로 GT를 확보하는 소규모 오프라인 실험이다. 탐색은 실패 판정과 구분한다.
 3. `select_gp_training_bank.py`: GT 수치를 읽지 않는 GP 선별을 먼저 봉인한 다음 별도로 GT를 연결한다. GT 환경 선별은 별도의 oracle 개입으로 표시한다.
 4. `materialize_milestone.py`와 `choose_latest_perception.py`: 사전 지정 snapshot을 최신 Dev와 기존 보존 자료로 고른다. 완료한 전체 실행과 선택한 가중치의 학습 step·실제 표본 노출을 구분한다.
-5. `refit_selected_review.py`: 선택한 인지 버전으로 X/y를 다시 생성하고, 고정 Q/검수 특징으로 GP와 RF 대조를 재학습한다. RGB 환경 모델은 검증한 바이트를 재사용한다.
+5. `refit_selected_review.py`: 선택한 인지 버전으로 X/y를 다시 생성한다. Q 학습 레시피49열과 검수49/69열을 GP·RF에서 비교하며, 같은 Dev의 오류·근거리 회수 차이가 충분히 작으면 작은 검수 입력을 고른다. RGB 환경 모델은 검증한 바이트를 재사용한다.
 6. `freeze_confirmation.py` → 별도의 실제 수집 → `assess_review.py`: 모델·정책을 먼저 동결하고, RGB 선별을 봉인한 뒤 GT를 평가한다. 새 확인 자료로 다른 checkpoint나 RF를 사후 채택하지 않는다.
 7. `replay_event_anchors.py`: 실제 기록된 trigger anchor의 원본 JPEG·특징·GP 예측·계획된 GT 표본 공분산을 재생한다. 평상시 RGB는 저장하지 않으므로 전체 프레임 재현이라고 주장하지 않는다.
 

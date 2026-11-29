@@ -59,11 +59,18 @@ def retention_metrics(evaluation):
     part = [r for r in rows if r['adaptation_role'] == 'retention']
     if not part:
         raise ValueError('original retention set is missing')
+    def pooled_head(part, name):
+        c = np.asarray([r['counts'][name] for r in part], np.int64).sum(0)
+        return float(c[0] / c.sum()) if c.sum() else None
     pooled = {}
     for name in ['lane', 'drivable', 'white', 'yellow', 'stopline']:
         c = np.asarray([r['counts'][name] for r in part], np.int64).sum(0)
         pooled[name] = float(c[0] / c.sum()) if c.sum() else None
-    return dict(pooled_pixel_iou=pooled, rows=len(part))
+    front = [r for r in part if r['view'] == 'front' and r.get('region_counts') is not None]
+    return dict(pooled_pixel_iou=pooled, rows=len(part),
+        by_view={view: {head: pooled_head([r for r in part if r['view']==view],head)
+            for head in ['lane','drivable']} for view in sorted({r['view']for r in part})},
+        near_supported_error_rate=float(support_aware_targets(np.asarray([r['region_counts']for r in front]))['near']['error'].mean())if front else None)
 
 
 def judge(base, candidate, base_retention, retention, gates):
@@ -86,6 +93,21 @@ def judge(base, candidate, base_retention, retention, gates):
         limit = gates['original_pooled_' + head + '_iou_max_drop']
         if before is not None and (after is None or after < before - limit):
             failures.append('original_retention_' + head)
+    if 'original_pooled_marking_class_iou_max_drop' in gates:
+        for head in ['white','yellow','stopline']:
+            before=base_retention['pooled_pixel_iou'][head];after=retention['pooled_pixel_iou'][head]
+            if before is not None and(after is None or after<before-gates['original_pooled_marking_class_iou_max_drop']):
+                failures.append('original_retention_'+head)
+    if 'original_per_view_lane_drivable_iou_max_drop' in gates:
+        for view,heads in base_retention['by_view'].items():
+            for head,before in heads.items():
+                after=retention['by_view'][view][head]
+                if before is not None and(after is None or after<before-gates['original_per_view_lane_drivable_iou_max_drop']):
+                    failures.append('original_retention_'+view+'_'+head)
+    if 'original_near_supported_event_rate_max_increase' in gates:
+        before=base_retention['near_supported_error_rate'];after=retention['near_supported_error_rate']
+        if before is not None and(after is None or after>before+gates['original_near_supported_event_rate_max_increase']):
+            failures.append('original_retention_near_supported_error_increase')
     return dict(passes=not failures, failed_gates=failures, latest_macro_gain=gain,
                 road_deltas=deltas, nonworse_road_fraction=fraction)
 

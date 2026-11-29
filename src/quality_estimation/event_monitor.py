@@ -205,6 +205,9 @@ class EventOnlyMonitor:
                 p95=latency[int((len(latency)-1)*.95)]if latency else None,
                 maximum=max(latency)if latency else None)
             return dict(version='event-only-monitor-status-1',updated_utc=utc(),
+                perception_release=self.context.get('perception_release','research'),
+                quality_columns=self.context.get('quality_columns'),review_columns=self.context.get('review_columns'),
+                realized_inference_hz=self.scored/max(time.monotonic()-self.started,1e-6),
                 recording=self.recorder.active is not None,episodes=self.recorder.episodes,
                 recording_purposes=sorted({e['metadata'].get('recording_purpose','review')
                     for e in self.recorder.active['triggers']})if self.recorder.active else[],
