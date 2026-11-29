@@ -1,0 +1,33 @@
+{
+  "records": [
+    {
+      "arm": "parent_r2",
+      "run": "<r2-study>/runs/Coverage2048_s281128",
+      "evaluation": "<final-study>/perception_evaluations/parent_r2",
+      "completed_utc": "2026-11-28T22:10:29.787562+00:00",
+      "summary_sha256": "21d641ffb3a8a878fe046d3f831433b77ae3d12be7b9c46cf6bef8833d1ed382"
+    },
+    {
+      "arm": "RF3072",
+      "run": "<final-study>/runs/RF3072_s291129",
+      "evaluation": "<final-study>/perception_evaluations/RF3072",
+      "completed_utc": "2026-11-28T23:38:34.847302+00:00",
+      "summary_sha256": "4e9fd58a64d09b354f98a6534fcf4737240b23cdb88aea032d6c16b43dc0eec6"
+    },
+    {
+      "arm": "GP3072",
+      "run": "<final-study>/runs/GP3072_s291129",
+      "evaluation": "<final-study>/perception_evaluations/GP3072",
+      "completed_utc": "2026-11-29T00:51:56.326539+00:00",
+      "summary_sha256": "f0eedb95dadfda6959e7ad616d25fc233704dd1ca15ecd9609da32b2970119f9"
+    },
+    {
+      "arm": "Random3072",
+      "run": "<final-study>/runs/Random3072_s291129",
+      "evaluation": "<final-study>/perception_evaluations/Random3072",
+      "completed_utc": "2026-11-29T02:05:46.923028+00:00",
+      "summary_sha256": "bd762c987b6f4b248bc7fb27ed55dc4ee10ce337c6762e6d5311093fccd88049"
+    }
+  ],
+  "confirmation_accessed": false
+}

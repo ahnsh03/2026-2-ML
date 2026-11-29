@@ -1,0 +1,19 @@
+{
+  "status": "failed",
+  "error": "RuntimeError('GameWheel mode/P-or-N/standstill envelope changed')",
+  "samples": 4,
+  "tested_mode": "VEHICLE_CONTROL_GAME_WHEEL",
+  "physical_wheel_input_test": false,
+  "observer_emits_vehicle_commands": false,
+  "mode_check_helper_changes_mode": true,
+  "throttle_or_steer_commands_emitted_by_helper": false,
+  "restored_keyboard_park": true,
+  "maximum_speed_mps": 0.02025117338799392,
+  "allowed_gears": [
+    "P",
+    "N"
+  ],
+  "gear_is_not_forced_by_observer": true,
+  "scope": "New operational question: native GameWheel mode preservation with P/N input and<0.02m/s envelope; compare no-observer control separately. Prior strict constant-P failure is preserved. No physical wheel-input actuation proof; helper restores Keyboard/Park/zero velocity.",
+  "source_sha256": "834e8d0671caa79f5df4e71d307f2dc7cd14f72c0a89b49047612065cf4f3454"
+}

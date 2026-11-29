@@ -1,0 +1,989 @@
+{
+  "kind": "RF",
+  "baseline": 0.366513926867612,
+  "columns": [
+    {
+      "column": "near_left.chroma",
+      "mean_delta": 0.006983587495424622,
+      "repeats": [
+        0.0038434742656768273,
+        0.007453651432321795,
+        0.009653636788275244
+      ],
+      "balanced_brier_delta": 0.006983587495424622
+    },
+    {
+      "column": "near_left.blue_minus_red",
+      "mean_delta": 0.0015550611439298367,
+      "repeats": [
+        -0.001330035977938182,
+        0.0026177317499632147,
+        0.0033774876597644776
+      ],
+      "balanced_brier_delta": 0.0015550611439298367
+    },
+    {
+      "column": "near_left.edge_density",
+      "mean_delta": 0.001737142471112359,
+      "repeats": [
+        0.0021650897593785134,
+        0.0009729672689154367,
+        0.0020733703850431273
+      ],
+      "balanced_brier_delta": 0.001737142471112359
+    },
+    {
+      "column": "near_right.median_residual",
+      "mean_delta": -0.0003011769545202177,
+      "repeats": [
+        0.0016552034617937084,
+        -0.0015361929652775719,
+        -0.0010225413600767896
+      ],
+      "balanced_brier_delta": -0.0003011769545202177
+    },
+    {
+      "column": "hood.intensity",
+      "mean_delta": -0.004759586857610558,
+      "repeats": [
+        -0.0026876841634947968,
+        -0.003987335677824222,
+        -0.007603740731512654
+      ],
+      "balanced_brier_delta": -0.004759586857610558
+    },
+    {
+      "column": "hood.dark_channel",
+      "mean_delta": -0.0030839094499585475,
+      "repeats": [
+        -0.0023613704377559164,
+        -0.0021451249983209797,
+        -0.004745232913798747
+      ],
+      "balanced_brier_delta": -0.0030839094499585475
+    },
+    {
+      "column": "hood.dark_fraction",
+      "mean_delta": -0.0008705716330895674,
+      "repeats": [
+        -0.0010037211475719121,
+        -0.0004858457673149186,
+        -0.0011221479843818716
+      ],
+      "balanced_brier_delta": -0.0008705716330895674
+    },
+    {
+      "column": "hood.intensity_median",
+      "mean_delta": -0.0051631317003758,
+      "repeats": [
+        -0.002697689851663576,
+        -0.0032474351985748995,
+        -0.009544270050888926
+      ],
+      "balanced_brier_delta": -0.0051631317003758
+    },
+    {
+      "column": "hood.blue_minus_red",
+      "mean_delta": 0.001547053708476002,
+      "repeats": [
+        0.0017802860081608252,
+        0.0023423531156945843,
+        0.0005185220015725966
+      ],
+      "balanced_brier_delta": 0.001547053708476002
+    },
+    {
+      "column": "hood.edge_density",
+      "mean_delta": 0.00411383760852152,
+      "repeats": [
+        0.005544533272572927,
+        0.0034573477810065922,
+        0.003339631771985041
+      ],
+      "balanced_brier_delta": 0.00411383760852152
+    },
+    {
+      "column": "near_left.drivable_fraction",
+      "mean_delta": 0.0083794303773325,
+      "repeats": [
+        0.008712923178372078,
+        0.007457565403667987,
+        0.008967802549957438
+      ],
+      "balanced_brier_delta": 0.0083794303773325
+    },
+    {
+      "column": "near_left.lane_fraction",
+      "mean_delta": 0.00405184512225661,
+      "repeats": [
+        0.002724131236991889,
+        0.005779874600699231,
+        0.003651529529078712
+      ],
+      "balanced_brier_delta": 0.00405184512225661
+    },
+    {
+      "column": "near_left.lane_probability",
+      "mean_delta": 0.001425925136935476,
+      "repeats": [
+        0.0005296611203909896,
+        0.0025055667702246764,
+        0.001242547520190762
+      ],
+      "balanced_brier_delta": 0.001425925136935476
+    },
+    {
+      "column": "near_left.lane_weighted_entropy",
+      "mean_delta": 0.006441696308608895,
+      "repeats": [
+        0.009848935811819948,
+        0.005691226698325003,
+        0.003784926415681733
+      ],
+      "balanced_brier_delta": 0.006441696308608895
+    },
+    {
+      "column": "near_left.lane_weighted_probability",
+      "mean_delta": 0.0004426474315378422,
+      "repeats": [
+        0.0007575180449737595,
+        -0.0002750985007377027,
+        0.0008455227503774698
+      ],
+      "balanced_brier_delta": 0.0004426474315378422
+    },
+    {
+      "column": "near_right.drivable_fraction",
+      "mean_delta": 0.0009113514145977312,
+      "repeats": [
+        0.0008818111993674216,
+        0.0024345466237635227,
+        -0.0005823035793377507
+      ],
+      "balanced_brier_delta": 0.0009113514145977312
+    },
+    {
+      "column": "near_right.lane_fraction",
+      "mean_delta": -0.0019712147298745117,
+      "repeats": [
+        -0.0021861640520097203,
+        -0.0022452063135634526,
+        -0.001482273824050362
+      ],
+      "balanced_brier_delta": -0.0019712147298745117
+    },
+    {
+      "column": "near_right.lane_probability",
+      "mean_delta": -0.0009855905653702128,
+      "repeats": [
+        -0.00034725905009030944,
+        -0.0021709898446191644,
+        -0.0004385228014011644
+      ],
+      "balanced_brier_delta": -0.0009855905653702128
+    },
+    {
+      "column": "near_right.lane_weighted_entropy",
+      "mean_delta": -0.005539419169487451,
+      "repeats": [
+        -0.008446642504634172,
+        -0.0014497599788070303,
+        -0.006721855025021151
+      ],
+      "balanced_brier_delta": -0.005539419169487451
+    },
+    {
+      "column": "near_right.lane_weighted_probability",
+      "mean_delta": -0.002164774436606176,
+      "repeats": [
+        -0.0021747284457080407,
+        -0.001117924954373739,
+        -0.0032016699097367485
+      ],
+      "balanced_brier_delta": -0.002164774436606176
+    },
+    {
+      "column": "global.lane_fraction",
+      "mean_delta": 0.005826002675525577,
+      "repeats": [
+        0.0047992587529797626,
+        0.007715927997110628,
+        0.00496282127648634
+      ],
+      "balanced_brier_delta": 0.005826002675525577
+    },
+    {
+      "column": "global.lane_probability",
+      "mean_delta": 0.00096806820918612,
+      "repeats": [
+        0.0004526431228278338,
+        0.00012253210202123332,
+        0.002329029402709293
+      ],
+      "balanced_brier_delta": 0.00096806820918612
+    },
+    {
+      "column": "global.lane_weighted_entropy",
+      "mean_delta": -0.00025279404660869903,
+      "repeats": [
+        -0.0008725362498975264,
+        0.0030940228761283106,
+        -0.0029798687660568812
+      ],
+      "balanced_brier_delta": -0.00025279404660869903
+    },
+    {
+      "column": "global.lane_weighted_probability",
+      "mean_delta": 0.006576091007954421,
+      "repeats": [
+        0.007442086487805422,
+        0.007124969854715835,
+        0.005161216681342007
+      ],
+      "balanced_brier_delta": 0.006576091007954421
+    },
+    {
+      "column": "global.top_entropy",
+      "mean_delta": -0.0024969012069190146,
+      "repeats": [
+        0.002561323588294806,
+        0.0014123670404077582,
+        -0.011464394249459608
+      ],
+      "balanced_brier_delta": -0.0024969012069190146
+    },
+    {
+      "column": "near_minus_far.lane_fraction",
+      "mean_delta": -0.0006352559415261546,
+      "repeats": [
+        -0.004844776392245953,
+        0.003084229911598013,
+        -0.00014522134393052388
+      ],
+      "balanced_brier_delta": -0.0006352559415261546
+    },
+    {
+      "column": "near_minus_far.lane_probability",
+      "mean_delta": -0.0005162001574403238,
+      "repeats": [
+        -0.003034049115007764,
+        0.0017362891924042612,
+        -0.00025084054971746816
+      ],
+      "balanced_brier_delta": -0.0005162001574403238
+    },
+    {
+      "column": "near_minus_far.lane_drivable_disagreement",
+      "mean_delta": 0.0007396145188083477,
+      "repeats": [
+        0.001539142182303832,
+        0.003069436049889185,
+        -0.002389734675767974
+      ],
+      "balanced_brier_delta": 0.0007396145188083477
+    },
+    {
+      "column": "upper_top_left.intensity",
+      "mean_delta": 0.024750054953376437,
+      "repeats": [
+        0.024115652327379444,
+        0.02253479758850091,
+        0.027599714944248954
+      ],
+      "balanced_brier_delta": 0.024750054953376437
+    },
+    {
+      "column": "upper_top_left.intensity_std",
+      "mean_delta": 0.0017336170064588912,
+      "repeats": [
+        0.001310875661848565,
+        0.0017265224627766584,
+        0.0021634528947514498
+      ],
+      "balanced_brier_delta": 0.0017336170064588912
+    },
+    {
+      "column": "upper_top_left.dark_fraction",
+      "mean_delta": -0.0005232944249656627,
+      "repeats": [
+        -0.0005305453470792476,
+        -0.00045459914195183915,
+        -0.0005847387858659014
+      ],
+      "balanced_brier_delta": -0.0005232944249656627
+    },
+    {
+      "column": "upper_top_left.intensity_p90_minus_p10",
+      "mean_delta": 0.00034028993297587534,
+      "repeats": [
+        0.0006676940180974644,
+        0.00013676448157801113,
+        0.00021641129925215052
+      ],
+      "balanced_brier_delta": 0.00034028993297587534
+    },
+    {
+      "column": "upper_top_left.saturation_median",
+      "mean_delta": 0.0008585547680641606,
+      "repeats": [
+        0.0004240721813971171,
+        0.0009454960669959545,
+        0.0012060960557994105
+      ],
+      "balanced_brier_delta": 0.0008585547680641606
+    },
+    {
+      "column": "upper_top_left.blue_minus_red",
+      "mean_delta": -0.00018932237208533578,
+      "repeats": [
+        0.0019313280209440342,
+        0.0008422951945523116,
+        -0.003341590331752353
+      ],
+      "balanced_brier_delta": -0.00018932237208533578
+    },
+    {
+      "column": "upper_top_left.hue_cos",
+      "mean_delta": 0.005584215220052387,
+      "repeats": [
+        0.006382826429352617,
+        0.004020634424902636,
+        0.0063491848059019085
+      ],
+      "balanced_brier_delta": 0.005584215220052387
+    },
+    {
+      "column": "upper_top_left.hue_sin",
+      "mean_delta": 0.0049465950443140505,
+      "repeats": [
+        0.0041129989293066105,
+        0.005002210635759896,
+        0.005724575567875645
+      ],
+      "balanced_brier_delta": 0.0049465950443140505
+    },
+    {
+      "column": "upper_top_right.intensity",
+      "mean_delta": 0.00217572991796063,
+      "repeats": [
+        0.001961569131520624,
+        0.002198704595612666,
+        0.0023669160267486
+      ],
+      "balanced_brier_delta": 0.00217572991796063
+    },
+    {
+      "column": "upper_top_right.intensity_std",
+      "mean_delta": -0.0015886324394304892,
+      "repeats": [
+        -0.0014018816677524581,
+        -0.001452960581721563,
+        -0.0019110550688174466
+      ],
+      "balanced_brier_delta": -0.0015886324394304892
+    },
+    {
+      "column": "upper_top_right.dark_fraction",
+      "mean_delta": -0.0012452736303679897,
+      "repeats": [
+        -0.0008811328476271973,
+        -0.0007814812261489057,
+        -0.002073206817327866
+      ],
+      "balanced_brier_delta": -0.0012452736303679897
+    },
+    {
+      "column": "upper_top_right.intensity_p90_minus_p10",
+      "mean_delta": 6.44529059155204e-05,
+      "repeats": [
+        -2.930460739242191e-05,
+        -4.3383360881332766e-05,
+        0.0002660466860203159
+      ],
+      "balanced_brier_delta": 6.44529059155204e-05
+    },
+    {
+      "column": "upper_top_right.saturation_median",
+      "mean_delta": 0.00045942414561330375,
+      "repeats": [
+        6.0275655812846995e-05,
+        0.00022251723815375213,
+        0.0010954795428733122
+      ],
+      "balanced_brier_delta": 0.00045942414561330375
+    },
+    {
+      "column": "upper_top_right.blue_minus_red",
+      "mean_delta": -0.0011399527660549784,
+      "repeats": [
+        0.0027358656947947813,
+        -0.0009707404503627726,
+        -0.005184983542596944
+      ],
+      "balanced_brier_delta": -0.0011399527660549784
+    },
+    {
+      "column": "upper_top_right.hue_cos",
+      "mean_delta": 0.0008347612208502072,
+      "repeats": [
+        0.0016017713850579596,
+        0.0009524414399411096,
+        -4.9929162448447695e-05
+      ],
+      "balanced_brier_delta": 0.0008347612208502072
+    },
+    {
+      "column": "upper_top_right.hue_sin",
+      "mean_delta": -0.0005045671228513146,
+      "repeats": [
+        -0.00028225574123508235,
+        7.60574411153847e-05,
+        -0.001307503068434246
+      ],
+      "balanced_brier_delta": -0.0005045671228513146
+    },
+    {
+      "column": "hood.intensity_std",
+      "mean_delta": 0.0008617597526676865,
+      "repeats": [
+        0.0012708414210475527,
+        -0.00024865106757387956,
+        0.001563088904529386
+      ],
+      "balanced_brier_delta": 0.0008617597526676865
+    },
+    {
+      "column": "hood.intensity_p90_minus_p10",
+      "mean_delta": 0.036310545829285945,
+      "repeats": [
+        0.03676983134414957,
+        0.032736799574488606,
+        0.039425006569219656
+      ],
+      "balanced_brier_delta": 0.036310545829285945
+    },
+    {
+      "column": "hood.saturation_median",
+      "mean_delta": 0.004509080338040168,
+      "repeats": [
+        0.0047772300506926935,
+        0.0035639429804104616,
+        0.005186067983017351
+      ],
+      "balanced_brier_delta": 0.004509080338040168
+    },
+    {
+      "column": "hood.hue_cos",
+      "mean_delta": -0.0022575913020277025,
+      "repeats": [
+        -0.0018409629199087063,
+        -0.002852417315981459,
+        -0.0020793936701929416
+      ],
+      "balanced_brier_delta": -0.0022575913020277025
+    },
+    {
+      "column": "hood.hue_sin",
+      "mean_delta": -0.0027473364872215855,
+      "repeats": [
+        -0.0020988158658441503,
+        -0.0026985402491351285,
+        -0.003444653346685478
+      ],
+      "balanced_brier_delta": -0.0027473364872215855
+    }
+  ],
+  "permutation": [
+    {
+      "column": "near_left.chroma",
+      "mean_delta": 0.006983587495424622,
+      "repeats": [
+        0.0038434742656768273,
+        0.007453651432321795,
+        0.009653636788275244
+      ],
+      "balanced_brier_delta": 0.006983587495424622
+    },
+    {
+      "column": "near_left.blue_minus_red",
+      "mean_delta": 0.0015550611439298367,
+      "repeats": [
+        -0.001330035977938182,
+        0.0026177317499632147,
+        0.0033774876597644776
+      ],
+      "balanced_brier_delta": 0.0015550611439298367
+    },
+    {
+      "column": "near_left.edge_density",
+      "mean_delta": 0.001737142471112359,
+      "repeats": [
+        0.0021650897593785134,
+        0.0009729672689154367,
+        0.0020733703850431273
+      ],
+      "balanced_brier_delta": 0.001737142471112359
+    },
+    {
+      "column": "near_right.median_residual",
+      "mean_delta": -0.0003011769545202177,
+      "repeats": [
+        0.0016552034617937084,
+        -0.0015361929652775719,
+        -0.0010225413600767896
+      ],
+      "balanced_brier_delta": -0.0003011769545202177
+    },
+    {
+      "column": "hood.intensity",
+      "mean_delta": -0.004759586857610558,
+      "repeats": [
+        -0.0026876841634947968,
+        -0.003987335677824222,
+        -0.007603740731512654
+      ],
+      "balanced_brier_delta": -0.004759586857610558
+    },
+    {
+      "column": "hood.dark_channel",
+      "mean_delta": -0.0030839094499585475,
+      "repeats": [
+        -0.0023613704377559164,
+        -0.0021451249983209797,
+        -0.004745232913798747
+      ],
+      "balanced_brier_delta": -0.0030839094499585475
+    },
+    {
+      "column": "hood.dark_fraction",
+      "mean_delta": -0.0008705716330895674,
+      "repeats": [
+        -0.0010037211475719121,
+        -0.0004858457673149186,
+        -0.0011221479843818716
+      ],
+      "balanced_brier_delta": -0.0008705716330895674
+    },
+    {
+      "column": "hood.intensity_median",
+      "mean_delta": -0.0051631317003758,
+      "repeats": [
+        -0.002697689851663576,
+        -0.0032474351985748995,
+        -0.009544270050888926
+      ],
+      "balanced_brier_delta": -0.0051631317003758
+    },
+    {
+      "column": "hood.blue_minus_red",
+      "mean_delta": 0.001547053708476002,
+      "repeats": [
+        0.0017802860081608252,
+        0.0023423531156945843,
+        0.0005185220015725966
+      ],
+      "balanced_brier_delta": 0.001547053708476002
+    },
+    {
+      "column": "hood.edge_density",
+      "mean_delta": 0.00411383760852152,
+      "repeats": [
+        0.005544533272572927,
+        0.0034573477810065922,
+        0.003339631771985041
+      ],
+      "balanced_brier_delta": 0.00411383760852152
+    },
+    {
+      "column": "near_left.drivable_fraction",
+      "mean_delta": 0.0083794303773325,
+      "repeats": [
+        0.008712923178372078,
+        0.007457565403667987,
+        0.008967802549957438
+      ],
+      "balanced_brier_delta": 0.0083794303773325
+    },
+    {
+      "column": "near_left.lane_fraction",
+      "mean_delta": 0.00405184512225661,
+      "repeats": [
+        0.002724131236991889,
+        0.005779874600699231,
+        0.003651529529078712
+      ],
+      "balanced_brier_delta": 0.00405184512225661
+    },
+    {
+      "column": "near_left.lane_probability",
+      "mean_delta": 0.001425925136935476,
+      "repeats": [
+        0.0005296611203909896,
+        0.0025055667702246764,
+        0.001242547520190762
+      ],
+      "balanced_brier_delta": 0.001425925136935476
+    },
+    {
+      "column": "near_left.lane_weighted_entropy",
+      "mean_delta": 0.006441696308608895,
+      "repeats": [
+        0.009848935811819948,
+        0.005691226698325003,
+        0.003784926415681733
+      ],
+      "balanced_brier_delta": 0.006441696308608895
+    },
+    {
+      "column": "near_left.lane_weighted_probability",
+      "mean_delta": 0.0004426474315378422,
+      "repeats": [
+        0.0007575180449737595,
+        -0.0002750985007377027,
+        0.0008455227503774698
+      ],
+      "balanced_brier_delta": 0.0004426474315378422
+    },
+    {
+      "column": "near_right.drivable_fraction",
+      "mean_delta": 0.0009113514145977312,
+      "repeats": [
+        0.0008818111993674216,
+        0.0024345466237635227,
+        -0.0005823035793377507
+      ],
+      "balanced_brier_delta": 0.0009113514145977312
+    },
+    {
+      "column": "near_right.lane_fraction",
+      "mean_delta": -0.0019712147298745117,
+      "repeats": [
+        -0.0021861640520097203,
+        -0.0022452063135634526,
+        -0.001482273824050362
+      ],
+      "balanced_brier_delta": -0.0019712147298745117
+    },
+    {
+      "column": "near_right.lane_probability",
+      "mean_delta": -0.0009855905653702128,
+      "repeats": [
+        -0.00034725905009030944,
+        -0.0021709898446191644,
+        -0.0004385228014011644
+      ],
+      "balanced_brier_delta": -0.0009855905653702128
+    },
+    {
+      "column": "near_right.lane_weighted_entropy",
+      "mean_delta": -0.005539419169487451,
+      "repeats": [
+        -0.008446642504634172,
+        -0.0014497599788070303,
+        -0.006721855025021151
+      ],
+      "balanced_brier_delta": -0.005539419169487451
+    },
+    {
+      "column": "near_right.lane_weighted_probability",
+      "mean_delta": -0.002164774436606176,
+      "repeats": [
+        -0.0021747284457080407,
+        -0.001117924954373739,
+        -0.0032016699097367485
+      ],
+      "balanced_brier_delta": -0.002164774436606176
+    },
+    {
+      "column": "global.lane_fraction",
+      "mean_delta": 0.005826002675525577,
+      "repeats": [
+        0.0047992587529797626,
+        0.007715927997110628,
+        0.00496282127648634
+      ],
+      "balanced_brier_delta": 0.005826002675525577
+    },
+    {
+      "column": "global.lane_probability",
+      "mean_delta": 0.00096806820918612,
+      "repeats": [
+        0.0004526431228278338,
+        0.00012253210202123332,
+        0.002329029402709293
+      ],
+      "balanced_brier_delta": 0.00096806820918612
+    },
+    {
+      "column": "global.lane_weighted_entropy",
+      "mean_delta": -0.00025279404660869903,
+      "repeats": [
+        -0.0008725362498975264,
+        0.0030940228761283106,
+        -0.0029798687660568812
+      ],
+      "balanced_brier_delta": -0.00025279404660869903
+    },
+    {
+      "column": "global.lane_weighted_probability",
+      "mean_delta": 0.006576091007954421,
+      "repeats": [
+        0.007442086487805422,
+        0.007124969854715835,
+        0.005161216681342007
+      ],
+      "balanced_brier_delta": 0.006576091007954421
+    },
+    {
+      "column": "global.top_entropy",
+      "mean_delta": -0.0024969012069190146,
+      "repeats": [
+        0.002561323588294806,
+        0.0014123670404077582,
+        -0.011464394249459608
+      ],
+      "balanced_brier_delta": -0.0024969012069190146
+    },
+    {
+      "column": "near_minus_far.lane_fraction",
+      "mean_delta": -0.0006352559415261546,
+      "repeats": [
+        -0.004844776392245953,
+        0.003084229911598013,
+        -0.00014522134393052388
+      ],
+      "balanced_brier_delta": -0.0006352559415261546
+    },
+    {
+      "column": "near_minus_far.lane_probability",
+      "mean_delta": -0.0005162001574403238,
+      "repeats": [
+        -0.003034049115007764,
+        0.0017362891924042612,
+        -0.00025084054971746816
+      ],
+      "balanced_brier_delta": -0.0005162001574403238
+    },
+    {
+      "column": "near_minus_far.lane_drivable_disagreement",
+      "mean_delta": 0.0007396145188083477,
+      "repeats": [
+        0.001539142182303832,
+        0.003069436049889185,
+        -0.002389734675767974
+      ],
+      "balanced_brier_delta": 0.0007396145188083477
+    },
+    {
+      "column": "upper_top_left.intensity",
+      "mean_delta": 0.024750054953376437,
+      "repeats": [
+        0.024115652327379444,
+        0.02253479758850091,
+        0.027599714944248954
+      ],
+      "balanced_brier_delta": 0.024750054953376437
+    },
+    {
+      "column": "upper_top_left.intensity_std",
+      "mean_delta": 0.0017336170064588912,
+      "repeats": [
+        0.001310875661848565,
+        0.0017265224627766584,
+        0.0021634528947514498
+      ],
+      "balanced_brier_delta": 0.0017336170064588912
+    },
+    {
+      "column": "upper_top_left.dark_fraction",
+      "mean_delta": -0.0005232944249656627,
+      "repeats": [
+        -0.0005305453470792476,
+        -0.00045459914195183915,
+        -0.0005847387858659014
+      ],
+      "balanced_brier_delta": -0.0005232944249656627
+    },
+    {
+      "column": "upper_top_left.intensity_p90_minus_p10",
+      "mean_delta": 0.00034028993297587534,
+      "repeats": [
+        0.0006676940180974644,
+        0.00013676448157801113,
+        0.00021641129925215052
+      ],
+      "balanced_brier_delta": 0.00034028993297587534
+    },
+    {
+      "column": "upper_top_left.saturation_median",
+      "mean_delta": 0.0008585547680641606,
+      "repeats": [
+        0.0004240721813971171,
+        0.0009454960669959545,
+        0.0012060960557994105
+      ],
+      "balanced_brier_delta": 0.0008585547680641606
+    },
+    {
+      "column": "upper_top_left.blue_minus_red",
+      "mean_delta": -0.00018932237208533578,
+      "repeats": [
+        0.0019313280209440342,
+        0.0008422951945523116,
+        -0.003341590331752353
+      ],
+      "balanced_brier_delta": -0.00018932237208533578
+    },
+    {
+      "column": "upper_top_left.hue_cos",
+      "mean_delta": 0.005584215220052387,
+      "repeats": [
+        0.006382826429352617,
+        0.004020634424902636,
+        0.0063491848059019085
+      ],
+      "balanced_brier_delta": 0.005584215220052387
+    },
+    {
+      "column": "upper_top_left.hue_sin",
+      "mean_delta": 0.0049465950443140505,
+      "repeats": [
+        0.0041129989293066105,
+        0.005002210635759896,
+        0.005724575567875645
+      ],
+      "balanced_brier_delta": 0.0049465950443140505
+    },
+    {
+      "column": "upper_top_right.intensity",
+      "mean_delta": 0.00217572991796063,
+      "repeats": [
+        0.001961569131520624,
+        0.002198704595612666,
+        0.0023669160267486
+      ],
+      "balanced_brier_delta": 0.00217572991796063
+    },
+    {
+      "column": "upper_top_right.intensity_std",
+      "mean_delta": -0.0015886324394304892,
+      "repeats": [
+        -0.0014018816677524581,
+        -0.001452960581721563,
+        -0.0019110550688174466
+      ],
+      "balanced_brier_delta": -0.0015886324394304892
+    },
+    {
+      "column": "upper_top_right.dark_fraction",
+      "mean_delta": -0.0012452736303679897,
+      "repeats": [
+        -0.0008811328476271973,
+        -0.0007814812261489057,
+        -0.002073206817327866
+      ],
+      "balanced_brier_delta": -0.0012452736303679897
+    },
+    {
+      "column": "upper_top_right.intensity_p90_minus_p10",
+      "mean_delta": 6.44529059155204e-05,
+      "repeats": [
+        -2.930460739242191e-05,
+        -4.3383360881332766e-05,
+        0.0002660466860203159
+      ],
+      "balanced_brier_delta": 6.44529059155204e-05
+    },
+    {
+      "column": "upper_top_right.saturation_median",
+      "mean_delta": 0.00045942414561330375,
+      "repeats": [
+        6.0275655812846995e-05,
+        0.00022251723815375213,
+        0.0010954795428733122
+      ],
+      "balanced_brier_delta": 0.00045942414561330375
+    },
+    {
+      "column": "upper_top_right.blue_minus_red",
+      "mean_delta": -0.0011399527660549784,
+      "repeats": [
+        0.0027358656947947813,
+        -0.0009707404503627726,
+        -0.005184983542596944
+      ],
+      "balanced_brier_delta": -0.0011399527660549784
+    },
+    {
+      "column": "upper_top_right.hue_cos",
+      "mean_delta": 0.0008347612208502072,
+      "repeats": [
+        0.0016017713850579596,
+        0.0009524414399411096,
+        -4.9929162448447695e-05
+      ],
+      "balanced_brier_delta": 0.0008347612208502072
+    },
+    {
+      "column": "upper_top_right.hue_sin",
+      "mean_delta": -0.0005045671228513146,
+      "repeats": [
+        -0.00028225574123508235,
+        7.60574411153847e-05,
+        -0.001307503068434246
+      ],
+      "balanced_brier_delta": -0.0005045671228513146
+    },
+    {
+      "column": "hood.intensity_std",
+      "mean_delta": 0.0008617597526676865,
+      "repeats": [
+        0.0012708414210475527,
+        -0.00024865106757387956,
+        0.001563088904529386
+      ],
+      "balanced_brier_delta": 0.0008617597526676865
+    },
+    {
+      "column": "hood.intensity_p90_minus_p10",
+      "mean_delta": 0.036310545829285945,
+      "repeats": [
+        0.03676983134414957,
+        0.032736799574488606,
+        0.039425006569219656
+      ],
+      "balanced_brier_delta": 0.036310545829285945
+    },
+    {
+      "column": "hood.saturation_median",
+      "mean_delta": 0.004509080338040168,
+      "repeats": [
+        0.0047772300506926935,
+        0.0035639429804104616,
+        0.005186067983017351
+      ],
+      "balanced_brier_delta": 0.004509080338040168
+    },
+    {
+      "column": "hood.hue_cos",
+      "mean_delta": -0.0022575913020277025,
+      "repeats": [
+        -0.0018409629199087063,
+        -0.002852417315981459,
+        -0.0020793936701929416
+      ],
+      "balanced_brier_delta": -0.0022575913020277025
+    },
+    {
+      "column": "hood.hue_sin",
+      "mean_delta": -0.0027473364872215855,
+      "repeats": [
+        -0.0020988158658441503,
+        -0.0026985402491351285,
+        -0.003444653346685478
+      ],
+      "balanced_brier_delta": -0.0027473364872215855
+    }
+  ],
+  "scope": "Dev diagnostic conditional on correlated features. A small or negative permutation score alone does not establish that a column can be deleted."
+}

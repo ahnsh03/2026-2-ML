@@ -1,0 +1,14 @@
+{
+  "status": "failed",
+  "error": "RuntimeError('observer or condition sweep did not preserve parked GameWheel mode')",
+  "samples": 2,
+  "tested_mode": "VEHICLE_CONTROL_GAME_WHEEL",
+  "physical_wheel_input_test": false,
+  "observer_emits_vehicle_commands": false,
+  "mode_check_helper_changes_mode": true,
+  "throttle_or_steer_commands_emitted_by_helper": false,
+  "restored_keyboard_park": false,
+  "maximum_speed_mps": 0.004306580532178406,
+  "scope": "SDK mode/gear invariance while RGB observer and optional weather changes run; no physical steering-wheel actuation proof.",
+  "source_sha256": "f15cc6b8bbbc16e8b1f29bae0e5097ff5510091e506716ed6b722c559b9c09d7"
+}

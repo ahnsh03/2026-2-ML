@@ -1,0 +1,39 @@
+{
+  "exports": {
+    "endurance": {
+      "export": "<online-archive>/sessions/20261129T054618-2125495/exports/20261129T055637-2130921",
+      "files": {
+        "candidate_rgb.jsonl": "a3a223516e6211db01de112f2e2339f0e0f0c713b32176f97f07b904a843436e",
+        "candidate_rgb.receipt.json": "5d469a6b8056c74f6f4662d99e5e63f370b2c87e091fa092ccbb6106ae719edf",
+        "videos/episode_00001.mp4": "288a814927df6ae7d14b1ce16a3d736c0e96a4c8aea680fce815f932ad5673da",
+        "videos/episode_00002.mp4": "3d6d64e9bd5059e8e185c5bef2cd162ac0e9420feaa0445aaad4d208c4e4332d",
+        "videos/episode_00003.mp4": "d3721714ff5a8f7468b5535601f21a1dd56c6a91d19d53c7152d84c583a270d5",
+        "videos/episode_00004.mp4": "368b4517b0d78648c95dd7071c7aedca76487414514a9e5af359b5672ff09fa9",
+        "videos/episode_00005.mp4": "a1042626de295d6ebca69ae86ad7c0080d7f6a210763e9f16e786ed25a04e4c8",
+        "videos/episode_00006.mp4": "328cecd20501d06f540cb4fd7f282e5bbdaec0b7b2d2c32d50611c0bc907ddc6",
+        "videos/episode_00007.mp4": "abe4b09a8258796ca55705b16f416175915fcffe92467af4d76422106979eef8",
+        "videos/episode_00008.mp4": "ac5fe999f7a451658cd53572be7e0dcd6c3242cfe8faaf54b58a2ced96066a40",
+        "videos/episode_00009.mp4": "40e33d87864aff725c16f7f3c166882813edb473f217a18c57521d36c779cb62",
+        "videos/episode_00010.mp4": "d7a12a836727689bcb3acb1e7ad6044513d2a198c9d6ffdaf9b53cc4f9e87a61",
+        "videos/episode_00011.mp4": "87e52aacce07af42dc5303104f6d5c94414af029353d78d00fa1c40e89df668a",
+        "videos/episode_00012.mp4": "20071ff0f84b86e4101f250a0be0df1a18d1a41135ce04969df1ee53746ca994",
+        "videos/episode_00013.mp4": "ca814e364d80e497610ff4326c0c3f09bd077e92a6500d228b817e43efb7ea7d",
+        "videos/export.json": "5369192b679b39ce3040529c0c86049d72df4953fe3315f7eb6acdbeec764d09"
+      }
+    },
+    "driving": {
+      "export": "<online-archive>/sessions/20261129T053718-2119313/exports/20261129T054120-2122217",
+      "files": {
+        "candidate_rgb.jsonl": "2619eef19e1f46dafd7c94828a6540273eb97e976dd41858eaa0d0ce159be650",
+        "candidate_rgb.receipt.json": "906247cf02639844b413be70ae3ae38beec7925e2a3c66d5d466ffac4d105dcf",
+        "videos/episode_00001.mp4": "2e4f231a29b1f79e4589077510db76165d21627c68f1b0bcd929de2025664cf7",
+        "videos/episode_00002.mp4": "3edae4b47b778a320f26b3efb43e2c2d2ca8edfa09b2a3d7e6320ed0c20ce7e4",
+        "videos/episode_00003.mp4": "8b468a57d1c4ba7b7b7a037c80e6e4df42cc1fee1f0c5ece4c6630702c99ddef",
+        "videos/episode_00004.mp4": "84dbd36d4b22d2a97a8f46906f661f0bf7fa98e439bdf3b2dd567d1033388352",
+        "videos/export.json": "b258a600d32fc335c547215b175dd73eb107cb5617209ba7a3e50997bfafff12"
+      }
+    }
+  },
+  "automatic_training_admission": false,
+  "uses_ground_truth": false
+}

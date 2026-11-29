@@ -1,0 +1,109 @@
+{
+  "roles": {
+    "adaptation": {
+      "successful_conditions": 192,
+      "source_frames": 7413,
+      "routes": 4,
+      "weather": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hours": [
+        5,
+        6,
+        7,
+        10,
+        13,
+        16,
+        18,
+        21
+      ],
+      "repeated_driven_distance_m": 5886.073525145303,
+      "maximum_cte_m": 0.16296600541009845,
+      "maximum_speed_mps": 1.5759240254179718,
+      "failed_capture_epochs": 0,
+      "failed_epoch_restoration_verified": true
+    },
+    "development": {
+      "successful_conditions": 48,
+      "source_frames": 1928,
+      "routes": 2,
+      "weather": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hours": [
+        5,
+        7,
+        13,
+        21
+      ],
+      "repeated_driven_distance_m": 1471.382778904655,
+      "maximum_cte_m": 0.10728137464993943,
+      "maximum_speed_mps": 1.562387215989895,
+      "failed_capture_epochs": 1,
+      "failed_epoch_restoration_verified": true
+    },
+    "calibration": {
+      "successful_conditions": 48,
+      "source_frames": 1894,
+      "routes": 2,
+      "weather": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hours": [
+        5,
+        7,
+        13,
+        21
+      ],
+      "repeated_driven_distance_m": 1471.5414993849236,
+      "maximum_cte_m": 0.10891879432878922,
+      "maximum_speed_mps": 1.559920734212001,
+      "failed_capture_epochs": 2,
+      "failed_epoch_restoration_verified": true
+    },
+    "confirmation": {
+      "successful_conditions": 144,
+      "source_frames": 5563,
+      "routes": 3,
+      "weather": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hours": [
+        5,
+        6,
+        7,
+        10,
+        13,
+        16,
+        18,
+        21
+      ],
+      "repeated_driven_distance_m": 4414.649298712586,
+      "maximum_cte_m": 0.136850089925389,
+      "maximum_speed_mps": 1.5658316508492254,
+      "failed_capture_epochs": 3,
+      "failed_epoch_restoration_verified": false
+    }
+  },
+  "scope": "Different fixed segments on the same map, not independent new-city roads. Repeated distance is not unique road length. All raw and failed partial captures stay local."
+}

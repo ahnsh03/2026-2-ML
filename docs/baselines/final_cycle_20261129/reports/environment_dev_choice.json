@@ -1,0 +1,464 @@
+{
+  "use_refreshed": true,
+  "failed_gates": [],
+  "weather_balanced_accuracy_gain": 0.046875,
+  "scores": {
+    "reference": {
+      "classifier": {
+        "weather": {
+          "balanced_accuracy": 0.7604166666666666,
+          "accuracy": 0.7604166666666666,
+          "recall_by_supported_class": {
+            "0": 0.515625,
+            "1": 0.875,
+            "2": 0.5,
+            "3": 0.828125,
+            "4": 0.84375,
+            "5": 1.0
+          },
+          "supported_classes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "class_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "confusion_matrix": [
+            [
+              33,
+              31,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              8,
+              56,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              32,
+              0,
+              24,
+              8
+            ],
+            [
+              7,
+              1,
+              0,
+              53,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0,
+              6,
+              54,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              64
+            ]
+          ]
+        },
+        "lighting": {
+          "balanced_accuracy": 0.845486111111111,
+          "accuracy": 0.8515625,
+          "recall_by_supported_class": {
+            "0": 1.0,
+            "1": 0.6666666666666666,
+            "2": 0.8697916666666666
+          },
+          "supported_classes": [
+            0,
+            1,
+            2
+          ],
+          "class_order": [
+            0,
+            1,
+            2
+          ],
+          "confusion_matrix": [
+            [
+              96,
+              0,
+              0
+            ],
+            [
+              32,
+              64,
+              0
+            ],
+            [
+              0,
+              25,
+              167
+            ]
+          ]
+        },
+        "presence": {
+          "balanced_accuracy": 0.9791666666666666,
+          "accuracy": 0.9791666666666666,
+          "recall_by_supported_class": {
+            "1": 0.9791666666666666
+          },
+          "supported_classes": [
+            1
+          ],
+          "class_order": [
+            0,
+            1
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              376
+            ]
+          ]
+        }
+      },
+      "weather_accuracy_by_road": {
+        "final29_s03": 0.9583333333333334,
+        "final29_s18": 0.5625
+      },
+      "cluster_weather": {
+        "balanced_accuracy": 0.7447916666666666,
+        "accuracy": 0.7447916666666666,
+        "recall_by_supported_class": {
+          "0": 0.5,
+          "1": 0.875,
+          "2": 0.859375,
+          "3": 0.921875,
+          "4": 0.578125,
+          "5": 0.734375
+        },
+        "supported_classes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "class_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "confusion_matrix": [
+          [
+            32,
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            56,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            55,
+            1,
+            8,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            59,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            26,
+            37,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            8,
+            0,
+            47
+          ]
+        ]
+      },
+      "ood_fraction": 0.4557291666666667
+    },
+    "refreshed": {
+      "classifier": {
+        "weather": {
+          "balanced_accuracy": 0.8072916666666666,
+          "accuracy": 0.8072916666666666,
+          "recall_by_supported_class": {
+            "0": 0.546875,
+            "1": 0.90625,
+            "2": 0.65625,
+            "3": 0.875,
+            "4": 0.859375,
+            "5": 1.0
+          },
+          "supported_classes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "class_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "confusion_matrix": [
+            [
+              35,
+              26,
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              5,
+              58,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              42,
+              13,
+              2,
+              7
+            ],
+            [
+              0,
+              0,
+              0,
+              56,
+              8,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              9,
+              55,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              64
+            ]
+          ]
+        },
+        "lighting": {
+          "balanced_accuracy": 0.8541666666666666,
+          "accuracy": 0.8880208333333334,
+          "recall_by_supported_class": {
+            "0": 1.0,
+            "1": 0.5729166666666666,
+            "2": 0.9895833333333334
+          },
+          "supported_classes": [
+            0,
+            1,
+            2
+          ],
+          "class_order": [
+            0,
+            1,
+            2
+          ],
+          "confusion_matrix": [
+            [
+              96,
+              0,
+              0
+            ],
+            [
+              41,
+              55,
+              0
+            ],
+            [
+              0,
+              2,
+              190
+            ]
+          ]
+        },
+        "presence": {
+          "balanced_accuracy": 0.9895833333333334,
+          "accuracy": 0.9895833333333334,
+          "recall_by_supported_class": {
+            "1": 0.9895833333333334
+          },
+          "supported_classes": [
+            1
+          ],
+          "class_order": [
+            0,
+            1
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              380
+            ]
+          ]
+        }
+      },
+      "weather_accuracy_by_road": {
+        "final29_s03": 1.0,
+        "final29_s18": 0.6145833333333334
+      },
+      "cluster_weather": {
+        "balanced_accuracy": 0.8307291666666666,
+        "accuracy": 0.8307291666666666,
+        "recall_by_supported_class": {
+          "0": 0.5,
+          "1": 1.0,
+          "2": 0.78125,
+          "3": 0.875,
+          "4": 0.828125,
+          "5": 1.0
+        },
+        "supported_classes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "class_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "confusion_matrix": [
+          [
+            32,
+            27,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            50,
+            12,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            56,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            11,
+            53,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            64
+          ]
+        ]
+      },
+      "ood_fraction": 0.2838541666666667
+    }
+  },
+  "cluster_seed_ari": 0.8610702450630563,
+  "selected_seed": 281128,
+  "selected_k": 16,
+  "rules_sha256": "190615f077d62782307ddf54949165b58aac2f3b3c10e2dd34fb707c46c3a9f9",
+  "dev_pack_sha256": "8c00085afa6fe7e0814dc790ce25dbdb49fce627c75bcf32ab44af62c4eba5bd",
+  "confirmation_accessed": false,
+  "scope": "Single fixed-recipe fit update. Old context is retained if any prespecified guard fails; Lloyd and other seeds are diagnostic only."
+}

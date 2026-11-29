@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-11-28T19:33:12.402478+00:00",
+  "new_Dev_not_collected": true,
+  "confirmation_not_collected": true,
+  "new_neural_training_not_started": true,
+  "basis": "Actual prior native ROS JPEG quantization matches OpenCVQ90; opened334 transport diagnostic showed IoU near-stable but near-error review recall.5900 to.4689 using existing PNG-trained heads.",
+  "quality_model_input": "Offline originalPNG -> in-memory OpenCV JPEG90 roundtrip -> decode -> perception and RGB/output features. No online reencoding. Source pixels/hashes/GT immutable.",
+  "environment_model_input": "Same JPEG90 roundtrip, pureRGB native400hist +8photo; validate input decoded-pixel hash against quality pack.",
+  "neural_banks": "Remain matched PNG source banks selected by the frozen parent. Neural training and its causal paired evaluation use canonical PNG; offline selection effect and online codec matching are reported separately.",
+  "selected_quality_extraction_backend": "Actual5070Ti CUDA/batch1 after all neural training; parent fallback precomputation CPU/batch16. Independent review uses CUDA/batch1 for both and therefore tests any backend transfer.",
+  "gates_unchanged": true,
+  "feature_controls_unchanged": [
+    "28",
+    "52",
+    "74",
+    "fitting-constant compact"
+  ],
+  "scope": "DQT match is an approximation of native JPEG encoding, not identical encoder/exposure proof. New quality targets are recomputed on encoded model inputs; no GT is used online."
+}

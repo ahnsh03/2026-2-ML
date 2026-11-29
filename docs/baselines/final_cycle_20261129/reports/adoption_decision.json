@@ -1,0 +1,62 @@
+{
+  "version": "final-cycle-adoption-decision-1",
+  "decided_utc": "2026-11-29T05:36:36.934651+00:00",
+  "neural_development_promotion": false,
+  "accepted_perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+  },
+  "online_review_name": "primary",
+  "new_online_pipeline_accepted": true,
+  "online_perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+  },
+  "online_bundle": "<final-study>/review_refit_parent_r2_jpeg90/bundles/primary",
+  "online_bundle_manifest_sha256": "bfff0480b64aafe8b722f4a9a4ff256e3585d606a0498f0f53d31553e1adcc97",
+  "recording_policy": {
+    "path": "<final-study>/review_refit_parent_r2_jpeg90/recording_policy.json",
+    "sha256": "b9100750539b9a10b79fbe8c19ca3564bc1242d84af55bcf7d6e01c3fd84f175"
+  },
+  "quality_kind": "GP",
+  "error_kind": "RF",
+  "fallback": "none",
+  "neural_failed_gates": [],
+  "review_gates": {
+    "primary": {
+      "review": {
+        "passes": true,
+        "failed_gates": []
+      },
+      "quality": {
+        "passes": true,
+        "failed_gates": []
+      }
+    },
+    "parent_r2": {
+      "review": {
+        "passes": true,
+        "failed_gates": []
+      },
+      "quality": {
+        "passes": true,
+        "failed_gates": []
+      }
+    }
+  },
+  "controls_cannot_replace_primary": true,
+  "automatic_training_admission": false,
+  "source_freeze_sha256": "f47653e5dcbad5443ad9a6853e980d275bc58e7232c84e75c8608cf160881d51",
+  "source_neural_report_sha256": "3c5bdd91ee65bc0dadbaac748e984933cc9f310043d0481c441e955beb5e6af2",
+  "source_review_report_sha256": "0828013d2ab5c04c0e7b915628022f13c0de514fc175be1ad57bc4369beb46e7",
+  "source_sha256": "28ea9210b49949b610ca02dbfddb04976f7167bd69f81cedcfb2dea855d4ee6c",
+  "scope": "Offline adoption decision only. Publishing artifacts and actual ROS integration need their own verification. Rejected family controls are never substituted after confirmation."
+}

@@ -1,30 +1,18 @@
 # 검증한 배포 모델
 
-팀원이 pull 후 같은 인지 가중치로 추론·X/y 가공을 시작하도록, 사용자가11월28일 명시한 범위에서 **검증된 배포 가중치만** 관리한다. 원본 데이터·optimizer·전체 replay/학습 원장은 포함하지 않는다.
+현재 실행은 **final-cycle-20261129**, 인지 **m-v6-r2-20261128**, Q **GP49**, 오류 **RF49**다. 새 검수 번들 채택. 입력 순서·버전의 정본은 [실행 manifest](online/current.json)와 그 번들이다. [11월29일 최종 결과](../docs/baselines/final_cycle_20261129/README.md)
 
-현재 [r2 체크포인트](perception/m-v6-r2-20261128/checkpoint.pt)는 약2MB이며 Git LFS가 필요 없다. [release manifest](perception/m-v6-r2-20261128/release.json)의 가중치는 기존 r2와 **바이트까지 동일**하다. [등록부](../config/perception_releases.json)의 manifest/가중치/계보 해시를 모두 검사하고 다른 품질 번들과의 혼합을 거부한다.
-
-[현재 실행 카탈로그](catalog.json)는 인지와 기존 검증된 GP52/RF74·환경 번들을 연결한다. 번들은 약50MB이며 가장 큰 파일은49MB 미만이다. 원본 frozen bundle과 바이트까지 같고 개인 경로/비공개 식별자가 없는지 JSON·NPZ 문자열을 검사했다. `adoption.json`은 별도 채택 근거이며 원본 번들의 연구 단계 플래그를 변경하지 않는다. 이는 현재 재현 기준이며 RF/GP의 최종 선택은 대규모 선별·재학습 비교 뒤로 미룬다.
-
-`examples/`의 한 장은1280×720 전방 RGB 실행 예제이며 전체 데이터셋이나 GT를 포함하지 않는다. 모든 런타임 파일은 일반 Git으로 내려받는다.
+팀원이 pull 후 현재 검증된 인지/검수 신원을 바로 실행하도록 inference 가중치와 번들만 포함한다. 원본·optimizer·전체 학습 원장은 외부 볼륨에 둔다. 인지 r2 체크포인트는 약2MB이며 기존 r2와 바이트까지 같다. [catalog](catalog.json)와 [온라인 current](online/current.json)가 버전 쌍의 정본이고 이전 reference도 보존한다.
 
 ```bash
 PYTHONPATH=src python3 -m quality_estimation.active_perception
+./scripts/online.sh start --seconds 600
 ```
 
-인지 추론용 의존성은 [40/50 개발 환경](../docs/guides/개발환경.md)을 따른다. X/y 추출과 RGB 검수의 `--perception-release models/perception/m-v6-r2-20261128`은 개인 학습 폴더 없이 이 체크포인트를 사용한다. 원래v6 `--checkpoint`와 외부 검증 학습 원장의 `--adaptation-run`은 별도 대조/연구 경로로 유지한다.
+현재 열 순서는 번들 manifest의 `quality_columns/error_columns`를 따른다. GP_only/RF_only는 고정 family 대조이며 시험 결과를 보고 primary로 교체하는 기능이 아니다. 이번3개 인지 재학습은 모두 Dev gate 실패로 배포하지 않았다.
 
-이 폴더는 전체 추가학습 run이 아니다. 새 인지 재학습은 기존31,121장 구성과 중복/역할 검사를 보존한 외부 원장을 준비하고 `--parent-adaptation-run`을 사용한다. 배포 파일만으로 replay를 생략한 학습을 시작하지 않는다. [검증 성적·범위](../docs/baselines/scene_cycle_20261128/confirmation/README.md)
+40/50프로필은 [개발환경](../docs/guides/개발환경.md), 전체 재학습 조건은 [재학습 가이드](../docs/guides/인지모델_재학습과_갱신판정.md), 이전 배포 근거는 [11/28 확인](../docs/baselines/scene_cycle_20261128/confirmation/README.md)에 있다. 실제40GPU 재현은 팀원 담당이다.
 
-아키텍처 출처는 TwinLiteNet+이며 [MIT 라이선스 고지](LICENSE.upstream)를 함께 보존한다. 모델은 프로젝트에서 재학습한 가중치다.
+`examples/`는 실행용 RGB 예제이며 전체 데이터셋이나 GT를 포함하지 않는다. TwinLiteNet+ [MIT 고지](LICENSE.upstream)를 보존한다. 공개 bundle은 추론용이며31,121장 full replay 원장을 생략한 추가학습을 시작하는 자료가 아니다.
 
-RF/GP 비교 번들 `GP_only`, `RF_only`도 같은 r2 신원과 원래 동결 해시로 포함한다. 주 번들 대체 채택을 뜻하지 않으며 [shadow 실행](../docs/guides/shadow_실행.md)은 세 결과를 구분해 기록한다.
-
-
-| 번들 | 전체 IoU 추정 | 지원 오류 검수 |
-|---|---|---|
-| primary | GP52 | RF74 |
-| GP_only | GP52 | GP74 |
-| RF_only | RF52 | RF52 |
-
-Q52의 RF/GP 대조와 오류74의 RF/GP 대조를 구분한다. RF_only의 오류52는74열 비교와 같은 입력이 아니다. [새534장 확인](../docs/experiments/대비특징_검수와_shadow_20261129.md)에서 GP 대비 순위·GP57 입력은 제외했다. 해당 후보는 배포 폴더를 덮어쓰지 않았다.
+현재 primary/GP_only/RF_only 세 번들은 [실제5070Ti의 RGB1장 소프트웨어 확인](../docs/baselines/final_cycle_20261129/reports/packaged_family_smoke.json)도 통과했다. 정확도·선별 성적을 추가한 시험은 아니다.

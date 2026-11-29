@@ -1,9 +1,9 @@
 {
   "version": "online-review-runtime-1",
-  "runtime_version": "r2-retained-reference-20261129",
+  "runtime_version": "final-cycle-20261129",
   "perception_release": "models/perception/m-v6-r2-20261128",
-  "review_root": "models/review/m-v6-r2-20261128",
-  "event_policy": "models/online/r2-reference-20261129/recording_policy.json",
+  "review_root": "models/review/final-cycle-20261129",
+  "event_policy": "models/review/final-cycle-20261129/recording_policy.json",
   "perception_identity": {
     "schema_version": "ml-perception-identity-1",
     "kind": "adaptation",
@@ -12,15 +12,9 @@
     "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
     "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
   },
-  "bundle_manifest_sha256": "874cd2c15d39b41fe80beb61ece0619bbb95c3f47fa02b846ddcb4141cb60a14",
-  "recording_policy_sha256": "8b010799ec3821ebb504e1a61a8ccb698160814fea721928082ddbceb1dfb184",
-  "source_adoption_decision_sha256": "293b5ca3557bff437d543751cb38eb87d41e1a4a6bb12c2d6680651c60e8e60c",
-  "preexisting_reference_runtime": true,
-  "new_final_cycle_acceptance": false,
-  "training_rgb_input_transform": {
-    "kind": "native"
-  },
-  "runtime_camera": "Native ROS JPEG90; operational evaluation is separate from the prior native-PNG calibration.",
+  "bundle_manifest_sha256": "bfff0480b64aafe8b722f4a9a4ff256e3585d606a0498f0f53d31553e1adcc97",
+  "recording_policy_sha256": "b9100750539b9a10b79fbe8c19ca3564bc1242d84af55bcf7d6e01c3fd84f175",
+  "source_adoption_decision_sha256": "673e58e2825873f95687d99fd3ed4405b1f2592f243d3570716d032757863bb3",
   "automatic_training_admission": false,
   "uses_online_ground_truth": false
 }

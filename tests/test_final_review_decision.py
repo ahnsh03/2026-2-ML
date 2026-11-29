@@ -79,6 +79,11 @@ class OnlineEvidenceTests(unittest.TestCase):
             with self.subTest(field=field,value=value):
                 freeze,decision,live=self.inputs();live[field]=value
                 with self.assertRaises(ValueError):validate_online(freeze,decision,live)
+        for field,value in [('scored_frames',201),('clips',float('nan')),('received_messages',True)]:
+            with self.subTest(additional_field=field,value=value):
+                freeze,decision,live=self.inputs();live['additional_driving_session']=dict(received_messages=200,scored_frames=10,clips=1)
+                live['additional_driving_session'][field]=value
+                with self.assertRaises(ValueError):validate_online(freeze,decision,live)
 
     def test_truthy_strings_cannot_be_reported_as_hardware_validation(self):
         freeze,decision,live=self.inputs();live['actual_gpu_test']='yes'

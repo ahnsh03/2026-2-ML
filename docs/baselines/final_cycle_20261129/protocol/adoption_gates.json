@@ -1,0 +1,41 @@
+{
+  "version": "final-cycle-adoption-gates-1",
+  "created_utc": "2026-11-28T19:01:09.519108+00:00",
+  "confirmation_not_collected": true,
+  "review": {
+    "budget": 0.1,
+    "random_trials": 100,
+    "minimum_near_error_support": 20,
+    "minimum_error_roads": 2,
+    "minimum_utility_recall_ratio_vs_random": 1.25,
+    "minimum_near_error_road_macro_recall_gain_vs_random": 0.02,
+    "report_all_supported_fn_fp": true,
+    "no_confirmation_retuning": true
+  },
+  "quality": {
+    "population": "whole_gt_pixels_at_least50",
+    "minimum_whole_gt_pixels": 50,
+    "maximum_macro_mae_increase_vs_parent_pipeline": 0.01,
+    "minimum_interval90_macro_coverage": 0.8
+  },
+  "neural": {
+    "minimum_new_link_macro_iou_gain": 0.003,
+    "minimum_nonworse_link_fraction": 0.6666666666666666,
+    "maximum_any_new_link_iou_drop": 0.03,
+    "old_retention_lane_iou_max_drop": 0.005,
+    "old_retention_drivable_iou_max_drop": 0.003,
+    "old_retention_marking_class_max_drop": 0.01,
+    "supported_near_event_rate_max_increase": 0.01,
+    "bootstrap": "Paired road resampling confidence intervals are reported; three test links give limited inference. Do not replace fixed primary with a test-winning control."
+  },
+  "source_prior_design_sha256": "f3770d0e6db0a5fd88cb7b0be766d3008adee23f3af3876851570f05615ef02c",
+  "source_prior_quality_gate_sha256": "b2ea4afe29c5166cec90470634b5d9467b05f5af6d30aa49ad53e8169536e276",
+  "windowed_selection": {
+    "window": 100,
+    "fraction": 0.1,
+    "seed_per_window": 281128,
+    "random_trials": 100,
+    "partial_window": "ceil fraction, same as online"
+  },
+  "scope": "Inherited review/quality acceptance, evaluated using actual online windowed selection. Same-map fixed links; family controls never replace the preselected primary."
+}

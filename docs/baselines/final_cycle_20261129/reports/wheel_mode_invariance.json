@@ -1,0 +1,15 @@
+{
+  "status": "limited_operator_followup_required",
+  "physical_wheel_input_test": false,
+  "observer_emits_vehicle_commands": false,
+  "requested_45second_parked_check_passed": false,
+  "native_gamewheel_mode_observed": true,
+  "native_gear_change_P_to_N_reproduced_without_observer": true,
+  "observer_run_summary_sha256": "3a9bc4405c79ffe5cb5e044a0712378b5b54ef82510dc3f4fbb374a076725c89",
+  "no_observer_control_summary_sha256": "d8000d8a587e89d877f86a988d2a0efd758580a41c90173ad4e338d3d78538f1",
+  "scope": "GameWheel mode remains selected but native N input causes slight roll even with no observer/conditions. Standstill guard stopped tests; no threshold relaxed. Human brake/wheel setup is required for sustained physical-wheel validation.10minute endurance uses verified Keyboard/Park.",
+  "final_keyboard_park_restoration_verified": true,
+  "earlier_strict_check_finally_restoration_failed": true,
+  "source_prior_aggregate_sha256": "56f3021d6824f32b9efcc903946fc92a267b4a70058c0320eb95ef5bed9b3d7f",
+  "clarification": "The strict first attempt did not restore Park in its finally block; the separate native Keyboard/Park recovery and final control restore are verified. This field describes eventual restoration, not every individual attempt."
+}

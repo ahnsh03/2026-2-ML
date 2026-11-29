@@ -1,0 +1,39 @@
+{
+  "definition": {
+    "version": "supported-error-target-definition-1",
+    "profile": "roi9-front-v1",
+    "count_grid_hw": [
+      360,
+      640
+    ],
+    "support_pixels": 50,
+    "correct_fraction": 0.8,
+    "bands": {
+      "near": [
+        6,
+        7
+      ],
+      "far": [
+        4,
+        5
+      ],
+      "offroad": [
+        0,
+        1,
+        2,
+        3,
+        8
+      ]
+    },
+    "targets": [
+      "near_supported_error",
+      "far_supported_error",
+      "offroad_supported_fp"
+    ],
+    "whole_frame_target": "white+yellow lane IoU; empty union undefined",
+    "near_far_event": "supported recall below correct_fraction OR supported precision below correct_fraction",
+    "offroad_event": "supported precision below correct_fraction; image bands are not semantic road masks"
+  },
+  "sha256": "d933497a920b7e54357b7b0dca19e900eec7448eefe9998fb6cdc95f70cf7207",
+  "scope": "Existing mathematical labels unchanged; new bundles explicitly bind their definition. Grid360x640, not native720x1280. Zero event is not proof of physical normality."
+}

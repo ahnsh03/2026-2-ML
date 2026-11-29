@@ -1,0 +1,55 @@
+{
+  "records": [
+    {
+      "source_tag": "env52_compact_quality_GP",
+      "compiled_tag": "env52_compact_quality_GP_compiled",
+      "source_columns": 49,
+      "inference_columns": 49,
+      "removed": [],
+      "mean_max_difference": 0.0,
+      "observation_covariance_max_difference": 0.0,
+      "latent_covariance_max_difference": 0.0,
+      "source_training_view_unchanged": true
+    },
+    {
+      "source_tag": "env52_errors_RF",
+      "compiled_tag": "env52_errors_RF_compiled",
+      "source_columns": 52,
+      "inference_columns": 49,
+      "removed": [
+        "upper_top_left.glare_fraction",
+        "upper_top_right.glare_fraction",
+        "hood.glare_fraction"
+      ],
+      "mean_max_difference": 0.0,
+      "observation_covariance_max_difference": 0.0,
+      "latent_covariance_max_difference": 0.0,
+      "source_training_view_unchanged": true
+    },
+    {
+      "source_tag": "review_support_compact_errors_GP",
+      "compiled_tag": "review_support_compact_errors_GP_compiled",
+      "source_columns": 69,
+      "inference_columns": 69,
+      "removed": [],
+      "mean_max_difference": 0.0,
+      "observation_covariance_max_difference": 0.0,
+      "latent_covariance_max_difference": 0.0,
+      "source_training_view_unchanged": true
+    },
+    {
+      "source_tag": "base28_quality_RF",
+      "compiled_tag": "base28_quality_RF_compiled",
+      "source_columns": 28,
+      "inference_columns": 28,
+      "removed": [],
+      "mean_max_difference": 0.0,
+      "observation_covariance_max_difference": 0.0,
+      "latent_covariance_max_difference": 0.0,
+      "source_training_view_unchanged": true
+    }
+  ],
+  "verification_pack_sha256": "4123fdbb5716550ae58d88596bd8e67cda6eec79e7ed520be9cefb737724ecc9",
+  "GT_used": false,
+  "source_sha256": "73e5bf7268f1b99d446ec5d7b1bff2c53888b71933f5428618b92c47dbcf9aa8"
+}

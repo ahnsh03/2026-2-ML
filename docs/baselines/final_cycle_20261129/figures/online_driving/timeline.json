@@ -1,0 +1,29 @@
+{
+  "source_sha256": "368a05f50ed1729781386d623232014cd47392db2bb31a69a32a7648d20bfec4",
+  "input_sha256": {
+    "review/context.json": "db2ea3cbf0c9e1e1813084714bf1673744875b04f014aaadbf4652319a9ed578",
+    "review/run.json": "40e199cb7b66e087e2b1ef57e48de546b55a0a0ed11f40350681bb05fa503cbe",
+    "review/predictions.jsonl": "d6e9bc47d14a641657dc95d032bf5328059f1f567398d6414d3a0b229f27a30b",
+    "review/processed_rgb.jsonl": "d214f8db904ed6fb7ba1b05c81387b8c6739d504113463f6c54d48acb3f96d97",
+    "event_policy.json": "b9100750539b9a10b79fbe8c19ca3564bc1242d84af55bcf7d6e01c3fd84f175"
+  },
+  "figures_sha256": {
+    "online_timeline.png": "fad7549499aab6ce96e2c33df707e088d09215b38577114e6e1c95005f36e3c0",
+    "online_timeline.svg": "bb118c311b8bd2d3abfb16a928a0e16b3fca3050edbed09ce0fc0a666368eb70"
+  },
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+  },
+  "bundle_manifest_sha256": "bfff0480b64aafe8b722f4a9a4ff256e3585d606a0498f0f53d31553e1adcc97",
+  "scored_rows": 161,
+  "triggers": 4,
+  "receiver_to_score_p95_seconds": 0.186694,
+  "controlled_fixture": false,
+  "output_artifacts_sealed": true,
+  "scope": "Predictions paired to exact processed RGB IDs and policy, not GT performance. Vertical markers use the associated source receive time; trigger creation/inference occurs later."
+}

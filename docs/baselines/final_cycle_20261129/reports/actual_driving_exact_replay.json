@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "utc": "2026-11-29T05:43:15.851041+00:00",
+  "rows": 161,
+  "feature_columns": 451,
+  "feature_max_difference": 0.0,
+  "prediction_max_difference": 0,
+  "candidates_exact": true,
+  "candidate_rows": 17,
+  "modern_outputs_sealed": true,
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+  },
+  "bundle_manifest_sha256": {
+    "primary": "bfff0480b64aafe8b722f4a9a4ff256e3585d606a0498f0f53d31553e1adcc97"
+  },
+  "backend": {
+    "device": "cuda",
+    "torch": "2.7.1+cu128",
+    "numpy": "2.2.6",
+    "opencv": "5.1.0"
+  },
+  "input_sha256": {
+    "live": {
+      "context.json": "db2ea3cbf0c9e1e1813084714bf1673744875b04f014aaadbf4652319a9ed578",
+      "run.json": "40e199cb7b66e087e2b1ef57e48de546b55a0a0ed11f40350681bb05fa503cbe",
+      "processed_rgb.jsonl": "d214f8db904ed6fb7ba1b05c81387b8c6739d504113463f6c54d48acb3f96d97",
+      "features.npz": "087886c4f29ceb9835c19973ba10b04e11b34aead0d00f67d86e39e11f7d112a",
+      "predictions.jsonl": "d6e9bc47d14a641657dc95d032bf5328059f1f567398d6414d3a0b229f27a30b",
+      "candidates.jsonl": "a07fc11f3d21c701202e2f4698593fc1caf228b5ce78745d6037ed575733af68"
+    },
+    "replay": {
+      "context.json": "589c249989c64b57c431982e2da36c6e4ba3888c9b930c099cbbc0ce60c9bef7",
+      "run.json": "256fa5d58eb66f7ca1e7f4e53d9bf6b4bd43456835ea5c6c78c067fb36290d97",
+      "processed_rgb.jsonl": "d214f8db904ed6fb7ba1b05c81387b8c6739d504113463f6c54d48acb3f96d97",
+      "features.npz": "087886c4f29ceb9835c19973ba10b04e11b34aead0d00f67d86e39e11f7d112a",
+      "predictions.jsonl": "5d008ae01f08be55b52559fd36c44648feb89bb0faa6e937c36a45c6d226242d",
+      "candidates.jsonl": "a07fc11f3d21c701202e2f4698593fc1caf228b5ce78745d6037ed575733af68"
+    }
+  },
+  "source_sha256": "4d90eadcf04c28ae0aef69d8e71e1569b3d4c8fac51dc1bf317fce07ef14cb09",
+  "uses_ground_truth": false,
+  "emits_vehicle_commands": false,
+  "scope": "Exact processed RGB population and inference batches on the same software/backend; this is reproducibility, not new accuracy evidence.",
+  "original_sha256": "92304476d3167a1cbe2126a46b2551b3ebb5337b252105b7ee95cc61eb0c5b50"
+}

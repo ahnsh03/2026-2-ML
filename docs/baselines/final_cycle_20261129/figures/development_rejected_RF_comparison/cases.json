@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "case": "night_near_FN",
+      "sample_id": "development29e033_final29_s03_w1_h21_f0013",
+      "image": "night_near_FN_16x9.png",
+      "image_sha256": "7edafde4f2834a0fa436cbfd9e27897c58217416f57b8e087893a73cf495f026",
+      "parent_cases_sha256": "8a52c8d461ad7f210082107e21a6d3a0512d0173406add2ddb0d2147eaa85026",
+      "rejected_cases_sha256": "9d55def8eacfe659ef7842ef5df5fed7f9d0988721cb53afe058b5660fa56cd2",
+      "gt_is_real_semantic": true,
+      "scoring_backend": "CPU FP32 batch1",
+      "scope": "Post-development illustrative choice; not final test, no threshold/adoption changes"
+    },
+    {
+      "case": "dawn_near_FN",
+      "sample_id": "development29e024_final29_s03_w4_h07_f0036",
+      "image": "dawn_near_FN_16x9.png",
+      "image_sha256": "9cdb1a15134bd4e0ff493670b5df9c8c65e01ce89d24dbc73f15108247aebb21",
+      "parent_cases_sha256": "8a52c8d461ad7f210082107e21a6d3a0512d0173406add2ddb0d2147eaa85026",
+      "rejected_cases_sha256": "9d55def8eacfe659ef7842ef5df5fed7f9d0988721cb53afe058b5660fa56cd2",
+      "gt_is_real_semantic": true,
+      "scoring_backend": "CPU FP32 batch1",
+      "scope": "Post-development illustrative choice; not final test, no threshold/adoption changes"
+    },
+    {
+      "case": "day_near_FN",
+      "sample_id": "development29e017_final29_s18_w3_h13_f0026",
+      "image": "day_near_FN_16x9.png",
+      "image_sha256": "9892eb471e5ac99e63fbf0bafd99ffa91cfa9926fc42b067577233a93bd6cf0d",
+      "parent_cases_sha256": "8a52c8d461ad7f210082107e21a6d3a0512d0173406add2ddb0d2147eaa85026",
+      "rejected_cases_sha256": "9d55def8eacfe659ef7842ef5df5fed7f9d0988721cb53afe058b5660fa56cd2",
+      "gt_is_real_semantic": true,
+      "scoring_backend": "CPU FP32 batch1",
+      "scope": "Post-development illustrative choice; not final test, no threshold/adoption changes"
+    }
+  ],
+  "source_sha256": "391a94a4ae60c5abadedc9d0c74de7fc9fc1261cd59a43d450dd2e7baeed2fa6"
+}

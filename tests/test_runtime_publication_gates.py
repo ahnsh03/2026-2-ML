@@ -51,15 +51,28 @@ class RuntimePublicationGateTests(unittest.TestCase):
                 review_candidates=[dict(name=n,bundle=n,bundle_manifest_sha256=n,perception_identity=i)
                     for n,i in [('primary','child'),('parent_r2','parent')]],
                 recording_policies={n:dict(path=n,sha256=n)for n in ['primary','parent_r2']})
+            freeze['gates']=dict(
+                neural=dict(minimum_new_link_macro_iou_gain=.003,minimum_nonworse_link_fraction=2/3,
+                    maximum_any_new_link_iou_drop=.03,supported_near_event_rate_max_increase=.01),
+                review=dict(minimum_near_error_support=20,minimum_error_roads=2,
+                    minimum_utility_recall_ratio_vs_random=1.25,minimum_near_error_road_macro_recall_gain_vs_random=.02),
+                quality=dict(maximum_macro_mae_increase_vs_parent_pipeline=.01,minimum_interval90_macro_coverage=.8))
             def write(name,value):
                 path=root/name;path.write_text(json.dumps(value));return path
             freeze_path=write('freeze.json',freeze)
-            neural=dict(source_freeze_sha256=sha256_file(freeze_path),scores={k:{}for k in freeze['perception_models']},
-                selected_is_existing_parent=False,new_child_passes=False,failed_gates=['no_gain'])
+            score=dict(marked_macro=.7,marked_by_segment={'a':.7,'b':.7},
+                image_band_errors=dict(near=dict(supported_error_frame_rate=.2)))
+            neural=dict(source_freeze_sha256=sha256_file(freeze_path),scores={k:score for k in freeze['perception_models']},
+                selected_is_existing_parent=False,new_child_passes=False,failed_gates=['minimum_independent_iou_gain'],
+                marked_macro_gain=0.,marked_link_deltas={'a':0.,'b':0.})
             neural_path=write('neural.json',neural)
             results={n:dict(perception_identity=i,quality=dict(rows=10,defined_rows=10),
-                review=dict(near_review=dict(selected_events=1,event_rows=5,selected_rows=2)),
-                quality_gate=dict(passes=False),review_gate=dict(passes=False),quality_kind='GP',error_kind='RF')
+                review=dict(near_review=dict(selected_events=1,event_rows=5,selected_rows=2),
+                    near_error_positives=5,near_error_positive_roads=2,utility_recall=.1,near_error_road_macro=.1),
+                random100_mean=dict(utility_recall=.1,near_error_road_macro=.1),
+                supported_quality_macro_mae=.05,supported_interval90_macro_coverage=.1,
+                quality_gate=dict(passes=False,failed_gates=['interval90_coverage']),
+                review_gate=dict(passes=False,failed_gates=['insufficient_near_error_support','utility_recall_vs_random','near_error_segment_recall_vs_random']),quality_kind='GP',error_kind='RF')
                 for n,i in [('primary','child'),('parent_r2','parent')]}
             review=dict(confirmation_freeze_sha256=sha256_file(freeze_path),results=results)
             review_path=write('review.json',review)

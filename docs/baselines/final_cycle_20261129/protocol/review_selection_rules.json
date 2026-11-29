@@ -1,0 +1,34 @@
+{
+  "version": "final-review-selection-rules-1",
+  "window": 100,
+  "fraction": 0.1,
+  "seed_per_window": 281128,
+  "grouping": [
+    "global",
+    "cluster",
+    "weather",
+    "lighting",
+    "appearance"
+  ],
+  "balanced_floor": [
+    0.0,
+    0.25
+  ],
+  "gp_beta": [
+    0.0,
+    0.25,
+    0.5
+  ],
+  "information_fractions": [
+    0.0,
+    0.1
+  ],
+  "minimum_complex_policy_utility_gain": 0.01,
+  "minimum_nonworse_road_fraction": 0.6666666666666666,
+  "near_recall_max_loss": 0.01,
+  "quality_mae_tie": 0.001,
+  "review_utility_tie": 0.005,
+  "tie_policy": "Eligibility guards first. Among practical ties prefer global/no uncertainty/no floor, then GP when near recall is noninferior, then fewer columns and stable tag. Never use measured timing as a winner tie-break.",
+  "environment": "Keep the existing validated photo12/e-means/K16 embedding; reassess its tags and conditional policy on new roads, no extra cluster sweep.",
+  "scope": "Fitting CV tunes model parameters; new Dev chooses features/family/policy; separate Cal fits residuals/references/recording gate. Independent confirmation is not accessed. Same window/seed/budget logic as online."
+}

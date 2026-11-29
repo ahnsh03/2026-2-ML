@@ -1,0 +1,89 @@
+{
+  "actual_gpu_test": true,
+  "actual_simulator": true,
+  "observer_emits_vehicle_commands": false,
+  "physical_wheel_input_test": false,
+  "received_messages": 11231,
+  "scored_frames": 551,
+  "clips": 13,
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+  },
+  "bundle_manifest_sha256": "bfff0480b64aafe8b722f4a9a4ff256e3585d606a0498f0f53d31553e1adcc97",
+  "runtime_hardware": {
+    "device": "cuda",
+    "cuda_runtime": "12.8",
+    "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+    "capability": [
+      12,
+      0
+    ]
+  },
+  "receiver": {
+    "status": "stopped",
+    "reason": "duration",
+    "error": null,
+    "saved_frames": 551,
+    "raw_bytes": 49957652,
+    "counters": {
+      "received_messages": 11231,
+      "sequence_gaps": 0,
+      "sampling_skipped_messages": 10631,
+      "latest_slot_overwrites": 49,
+      "sequence_resets": 1
+    },
+    "seconds": 600.0070282379747,
+    "stopped_utc": "2026-11-29T05:56:36.572801+00:00",
+    "archive_sha256": "f9a6aacab0526e11d6d4d17a9f79f9c41cc76678f20428bfe79c6caadfec5bf2",
+    "event_recording": {
+      "episodes": 13,
+      "raw_bytes": 117427882,
+      "stopped_reason": null,
+      "triggers_seen": 13
+    }
+  },
+  "worker": {
+    "status": "complete",
+    "reason": "archive_complete",
+    "processed": 551,
+    "inference_skipped": 0,
+    "archive_rows_seen": 551,
+    "selection_windows": 6,
+    "seconds": 616.8164021070115,
+    "mean_processing_seconds_per_frame": 0.06468178888458755,
+    "error": null,
+    "finished_utc": "2026-11-29T05:56:36.694415+00:00",
+    "context_sha256": "058c192e3a2cd4aaa0a0bb257de5f8794ce55333ac2319126c3d3d9ad590ec71",
+    "input_manifest_sha256": "f1b37231688e2c2f3f3c9d4d32da2edea5a95449d1395f1e11d1dec2d4204841",
+    "artifact_sha256": {
+      "context.json": "058c192e3a2cd4aaa0a0bb257de5f8794ce55333ac2319126c3d3d9ad590ec71",
+      "predictions.jsonl": "a3c50a2e0fa3b10ef98f2469639a93929b0c20f3ed28b979f11e51d89421588b",
+      "processed_rgb.jsonl": "f1b37231688e2c2f3f3c9d4d32da2edea5a95449d1395f1e11d1dec2d4204841",
+      "candidates.jsonl": "27247bab044aa34a6c176f8cd83d870ea90ef3e19728fa4050cedaa8b03d4587",
+      "inference_skipped.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "features.npz": "8547ff425e1590bfdb2604281c83031d58aa014fbff5883d1f364852a948423f",
+      "triggers.jsonl": "82654585d74bc60cc702ef917de0cd4a236ecf85114c1a77bc86ab8027a9b20d"
+    }
+  },
+  "session": "<online-archive>/sessions/20261129T054618-2125495",
+  "context_sha256": "058c192e3a2cd4aaa0a0bb257de5f8794ce55333ac2319126c3d3d9ad590ec71",
+  "additional_driving_session": {
+    "session": "<online-archive>/sessions/20261129T053718-2119313",
+    "received_messages": 3276,
+    "scored_frames": 161,
+    "clips": 4,
+    "execution_sha256": "236718aa3387f9673d3b9c13d59c26749c7e9344ee58329d4231341ce3d398c0",
+    "trigger_phase_sha256": "2032500282a01da82fff3c85be1ed912e0f87fc7937b52e0e9ccbd230a0431e1"
+  },
+  "operational_setup_correction": {
+    "initial_wheel_check_failed_before_mode_change": true,
+    "cause": "UDP final Park packets leave AUTO; rearmed Keyboard/Park. Subsequent native GameWheel N input/roll reproduced without observer, so sustained wheel standstill test is limited.",
+    "receipt_sha256": "c2232437c0a1ef6551ccdb5aee4992fc82f9d7fbeecc7bc27187497c7cedebb7"
+  },
+  "scope": "Primary counts describe the10minute Keyboard/Park ROS/weather-sweep endurance session; physical-wheel validation remains limited. Four separate bounded low-speed drives and their161scored frames/4clips have their own exact replay. No online GT accuracy or physical wheel input claim."
+}

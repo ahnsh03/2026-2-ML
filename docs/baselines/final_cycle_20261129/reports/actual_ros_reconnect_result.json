@@ -1,0 +1,14 @@
+{
+  "utc": "2026-11-29T05:55:00.217824+00:00",
+  "initial_gap_receipt_sha256": "3e5e4b8904a990be6410040f828771ad2bc1095c89e7a1415b129511f71bb1bb",
+  "camera_capture_mode": "OFF",
+  "camera_ROS_Connect_required_after_toggle": true,
+  "same_worker_and_receiver_session": true,
+  "source_sequence_reset": 1,
+  "receiver_messages_after_reconnect": 9290,
+  "processed_after_reconnect": 456,
+  "inference_skipped": 0,
+  "worker_status": "running",
+  "resumed": true,
+  "scope": "Camera Capture Mode temporarily disconnects native ROS publishing. After explicit camera ROS Connect, the same running archive/observer resumes. This is not automatic simulator reconnection or a rosbridge-process crash test."
+}

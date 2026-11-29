@@ -1,0 +1,32 @@
+{
+  "status": "adopted",
+  "quality_columns": 49,
+  "supported_error_columns": 49,
+  "RGB_environment_columns": 408,
+  "runtime_primary_union_columns": 451,
+  "model_union_columns": 49,
+  "model_fitting_constants": [],
+  "environment_embedding_representation": "photo12",
+  "environment_embedding_active_dimensions": 11,
+  "histogram_bins_not_individually_ablated": true,
+  "all_named_columns_have_intent": true,
+  "environment_histogram_columns_used_by_any_tree": 400,
+  "environment_histogram_columns_unused_by_trees": [],
+  "environment_constants_on_quality_fit_subset": [
+    "hood.glare_fraction"
+  ],
+  "input_sha256": {
+    "fit": "a45fe195d20f957ce6da46f4065720e952839801fa4ec3d9f7c72cc715246a37",
+    "schema": "d4b108571a88f8c81b5e543c6d5e36b250d50d68315783b6ebe2c9eb89aae1c8",
+    "quality": "1fee1516a37281749d86f574671dbc091c0b44f932ae5475955be0c61d3379be",
+    "error": "68241633b944849600f65addc8791ec8a631986da14912b67d2b6f5ee4e43deb",
+    "environment": "cccd2e08004980f4f024b114900547297467c1ae067fcaabb1944d55edcbb528"
+  },
+  "ledger_sha256": "371739e8daa4094e48881cf24f33cfb7b4014d6c04947f6ee9e73b482eb39c79",
+  "source_sha256": "272d11621289e177a06f1aa5a52fd1d7172ffb4a346fb5eae5fd2bbceb169479",
+  "diagnostic_input_sha256": {
+    "quality_permutation": "ab7f88f8d34dcfe8782e1c8a630c03d638209cbb7f02de6e8111392ee4f8be70",
+    "error_permutation": "4c6e1389b6027df70c3bfbfaa7c361de72d7bac946e95913d1829a8e2aea4ccf",
+    "histograms": "ae62f0120ae75d748d763b6349d3ad505a9ca1a9b55fd7a238ddced52b38b3d8"
+  }
+}

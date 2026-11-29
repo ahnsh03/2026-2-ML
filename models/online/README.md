@@ -2,7 +2,7 @@
 
 `current.json`은 `scripts/online.sh`가 읽는 인지 모델·검수기·녹화 정책의 연결표다. 시작 전에 세 파일의 버전과 해시를 확인한다. 실제 모델은 [카탈로그](../catalog.json)와 각 배포 폴더에 있다. 과거 배포와 기록된 영상의 재생 연결을 보존한다.
 
-`r2-retained-reference-20261129`는 기존에 확인한 r2에 별도 Cal835 자료로 녹화 정책을 연결한 기준 실행이다. 이것을 11/29 새 환경 스윕의 채택 결과로 해석하지 않는다. 기존 정책은 PNG 도메인에서 보정됐고 실제 ROS JPEG 입력에서의 동작·정확도 검증은 별도다. 새 후보는 독립 확인을 통과한 뒤 연결표를 갱신한다. [해당 실험 기록](../../docs/experiments/최종_환경스윕과_온라인녹화_20261129.md)을 함께 확인한다.
+현재 실행은 **final-cycle-20261129**, 새 검수 번들 채택다. r2-retained-reference는 이전 실행을 보존한 별도 reference다. [최종 채택·실제 ROS/GPU 근거](../../docs/baselines/final_cycle_20261129/README.md)를 따른다. 게시 시점의 offline/live 플래그와 이후 실제 연결 receipt는 구분해 보존하며 원래 frozen bundle을 편집하지 않는다.
 
 ```bash
 ./scripts/online.sh bridge

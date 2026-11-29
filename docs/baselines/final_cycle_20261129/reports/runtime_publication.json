@@ -1,0 +1,23 @@
+{
+  "version": "runtime-publication-receipt-1",
+  "published_utc": "2026-11-29T05:36:52.275527+00:00",
+  "perception_version": "m-v6-r2-20261128",
+  "active_development_version": "m-v6-r2-20261128",
+  "development_release": null,
+  "runtime_version": "final-cycle-20261129",
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+  },
+  "catalog_sha256": "2b80847eef9ce42efbc681152d350ea50e9485335b16e35cbc211e26a138b584",
+  "registry_sha256": "19ac3433152a970a7ac508e179f2be9f2d7cd51d7393bb05f0edd7ba14a4bf34",
+  "online_manifest_sha256": "56cf614982a04447ae28431b99a6595bf0b60ef19ff6bf76f04b09f9641bf964",
+  "source_decision_sha256": "673e58e2825873f95687d99fd3ed4405b1f2592f243d3570716d032757863bb3",
+  "source_sha256": "2525f2df9e3bcc0509254021c1d381f931e5fd2287861b0fa2d4ebea526fa2d1",
+  "exact_frozen_bytes": true,
+  "live_test_completed": false
+}

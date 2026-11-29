@@ -1,0 +1,41 @@
+{
+  "controls": {
+    "GP": {
+      "quality_tag": "env52_compact_quality_GP",
+      "error_tag": "review_support_compact_errors_GP",
+      "policy": {
+        "mode": "supported_utility",
+        "grouping": "global",
+        "beta": 0.0,
+        "balanced_floor": 0.0,
+        "audit_fraction": 0.1,
+        "information_fraction": 0.0,
+        "information_mode": "pointwise",
+        "utility_weights": [
+          1.0,
+          0.25,
+          0.5
+        ]
+      }
+    },
+    "RF": {
+      "quality_tag": "base28_quality_RF",
+      "error_tag": "env52_errors_RF",
+      "policy": {
+        "mode": "supported_utility",
+        "grouping": "global",
+        "beta": 0.0,
+        "balanced_floor": 0.0,
+        "audit_fraction": 0.1,
+        "information_fraction": 0.0,
+        "information_mode": "pointwise",
+        "utility_weights": [
+          1.0,
+          0.25,
+          0.5
+        ]
+      }
+    }
+  },
+  "scope": "Dev-fixed best within-family quality views and global utility controls. Controls never replace the primary after confirmation."
+}

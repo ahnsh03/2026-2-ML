@@ -1,0 +1,130 @@
+{
+  "version": "frozen-recording-calibration-audit-1",
+  "groups": {
+    "no_supported_error": {
+      "rows": 197,
+      "frame_trigger_rate": 0.09137055837563451,
+      "roads": {
+        "drive26_r01": 105,
+        "drive26_r04": 0,
+        "drive26_r07": 0,
+        "final29_s08": 0,
+        "final29_s19": 0,
+        "scene28_s03": 0,
+        "scene28_s08": 92,
+        "support26_c01": 0,
+        "support26_c02": 0
+      },
+      "hours": {
+        "5": 0,
+        "7": 28,
+        "8": 39,
+        "13": 78,
+        "20": 52,
+        "21": 0
+      },
+      "GT_scene_classes": {
+        "0": 197,
+        "2": 0
+      }
+    },
+    "near_or_offroad_error": {
+      "rows": 321,
+      "frame_trigger_rate": 0.8006230529595015,
+      "roads": {
+        "drive26_r01": 10,
+        "drive26_r04": 24,
+        "drive26_r07": 29,
+        "final29_s08": 42,
+        "final29_s19": 33,
+        "scene28_s03": 84,
+        "scene28_s08": 19,
+        "support26_c01": 41,
+        "support26_c02": 39
+      },
+      "hours": {
+        "5": 21,
+        "7": 23,
+        "8": 16,
+        "13": 44,
+        "20": 173,
+        "21": 44
+      },
+      "GT_scene_classes": {
+        "0": 29,
+        "2": 292
+      }
+    },
+    "far_only_error": {
+      "rows": 701,
+      "frame_trigger_rate": 0.16405135520684735,
+      "roads": {
+        "drive26_r01": 7,
+        "drive26_r04": 98,
+        "drive26_r07": 93,
+        "final29_s08": 150,
+        "final29_s19": 159,
+        "scene28_s03": 27,
+        "scene28_s08": 1,
+        "support26_c01": 82,
+        "support26_c02": 84
+      },
+      "hours": {
+        "5": 75,
+        "7": 120,
+        "8": 150,
+        "13": 253,
+        "20": 51,
+        "21": 52
+      },
+      "GT_scene_classes": {
+        "0": 8,
+        "2": 693
+      }
+    },
+    "retained_near": {
+      "rows": 709,
+      "frame_trigger_rate": 0.152327221438646,
+      "roads": {
+        "drive26_r01": 0,
+        "drive26_r04": 98,
+        "drive26_r07": 108,
+        "final29_s08": 150,
+        "final29_s19": 159,
+        "scene28_s03": 28,
+        "scene28_s08": 0,
+        "support26_c01": 82,
+        "support26_c02": 84
+      },
+      "hours": {
+        "5": 75,
+        "7": 121,
+        "8": 164,
+        "13": 253,
+        "20": 44,
+        "21": 52
+      },
+      "GT_scene_classes": {
+        "0": 0,
+        "2": 709
+      }
+    }
+  },
+  "normal_roads_with_any_support": 2,
+  "entry_score": 0.4109375001000001,
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+  },
+  "calibration_policy_sha256": "b9100750539b9a10b79fbe8c19ca3564bc1242d84af55bcf7d6e01c3fd84f175",
+  "calibration_pack_sha256": "9db3206d04abadd237a4f2ef9cf26b28893288135509e8be32ef0b7d5b290ecc",
+  "bundle_manifest_sha256": "bfff0480b64aafe8b722f4a9a4ff256e3585d606a0498f0f53d31553e1adcc97",
+  "source_sha256": "9abaf0b39c77c96957e9086885b332d9543137c531cd2b93fc3f597fc41ee8aa",
+  "modifies_cutoff": false,
+  "uses_confirmation": false,
+  "scope": "Cal-only composition and pointwise trigger diagnostic. No supported error is a label definition, not physical normality. Retained near and other groups may overlap. Two-hit/cooldown/clip rates require a temporal live test."
+}

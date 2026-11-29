@@ -1,0 +1,24 @@
+{
+  "version": "selected-column-dev-audit-1",
+  "ready_sha256": "0476ce9512ed8064ee027f8a289f43ac77954e89677197f76123d83b18e6f047",
+  "development_pack_sha256": "4123fdbb5716550ae58d88596bd8e67cda6eec79e7ed520be9cefb737724ecc9",
+  "bundle_manifest_sha256": "bfff0480b64aafe8b722f4a9a4ff256e3585d606a0498f0f53d31553e1adcc97",
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+  },
+  "columns": {
+    "quality": 49,
+    "supported_error": 49
+  },
+  "mean_only_max_differences": {
+    "quality": 0.0
+  },
+  "confirmation_accessed": false,
+  "automatic_feature_deletion": false,
+  "source_sha256": "696a75d02601ab3bf853abe8da853b0ce392d790c4e394c857ff386d6d7549ef"
+}

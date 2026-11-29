@@ -1,0 +1,15 @@
+{
+  "source_sha256": "1894a992daef0e66c482d072393c521b626d79ff98acff48758905300b9d192b",
+  "input_sha256": {
+    "reports/selected_review_ready.json": "0476ce9512ed8064ee027f8a289f43ac77954e89677197f76123d83b18e6f047",
+    "review_refit_parent_r2_jpeg90/selection/selection.json": "8ed0bbc0e78a239d7046637ac1bdd8bc776d592aaff4653836690b74672a4d27",
+    "selected_feature_audit/quality.json": "ab7f88f8d34dcfe8782e1c8a630c03d638209cbb7f02de6e8111392ee4f8be70"
+  },
+  "figures_sha256": {
+    "feature_dev_audit.png": "7b3b1e3122de3d523194e131cf941275ab30dc1309f9f230a20c5c4e830fbcf5",
+    "feature_dev_audit.svg": "cf7488e6e1fd527c4edacc943e1bf696240b495180a95087cdf9729c119ace82"
+  },
+  "uses_confirmation": false,
+  "automatic_feature_deletion": false,
+  "scope": "Existing fit/Dev diagnostics only, no model/policy/threshold change; per-column variation is not a causal ablation."
+}

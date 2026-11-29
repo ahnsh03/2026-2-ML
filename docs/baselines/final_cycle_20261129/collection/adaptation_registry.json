@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-11-28T20:45:17.891091+00:00",
+  "cohort": "adaptation",
+  "conditions": 192,
+  "raw_frames": 7413,
+  "thinned_frames": 1536,
+  "four_channel_files_verified": 29652,
+  "minimum_quality_fit_distance_m": 42.30892184020984,
+  "minimum_original_perception_ego_distance_m": 0.1546070090224342,
+  "maximum_cte_m": 0.16296600541009845,
+  "maximum_speed_mps": 1.5759240254179718,
+  "all_successful_epochs_restored": true,
+  "index_sha256": "d6817558eb0e312be183eeae7ffc602387b9b0f821ef942c247b975958187dc7",
+  "plan_sha256": "ded0abb1b2f3bef01f78a314e61799ddc9f87c4cc6b85d34fcfc4a0a01f6f8f5",
+  "source_sha256": "2372c9d61df88af3ef2457816b521505bc1998012a386f9a428deb42e67ea69f",
+  "semantic_labels_inspected_for_membership": false,
+  "model_predictions_inspected_for_membership": false,
+  "frames_per_condition": 8,
+  "scope": "3m XY thinning; optional equal per-drive deterministic spread, without labels/predictions. Same-map qualified segments; original perception-training proximity is reported without claiming complete geographic/FOV independence. Scout frames are excluded."
+}

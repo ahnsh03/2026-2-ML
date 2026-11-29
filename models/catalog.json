@@ -2,19 +2,42 @@
   "schema_version": "team-runtime-model-catalog-1",
   "perception_version": "m-v6-r2-20261128",
   "perception_release": "models/perception/m-v6-r2-20261128",
-  "reference_review_bundle": "models/review/m-v6-r2-20261128/primary",
-  "reference_adoption": "models/review/m-v6-r2-20261128/adoption.json",
-  "review_bundle_manifest_sha256": "874cd2c15d39b41fe80beb61ece0619bbb95c3f47fa02b846ddcb4141cb60a14",
-  "reference_status": "Previously confirmed r2 reference; RF/GP final choice deferred until larger selection/retraining comparisons",
+  "reference_review_bundle": "models/review/final-cycle-20261129/primary",
+  "reference_adoption": "models/review/final-cycle-20261129/adoption.json",
+  "review_bundle_manifest_sha256": "bfff0480b64aafe8b722f4a9a4ff256e3585d606a0498f0f53d31553e1adcc97",
+  "reference_status": "Offline accepted, identity-matched final-cycle release. Live integration is recorded separately.",
   "default_demo_manifest": "models/examples/rgb.jsonl",
   "comparison_review_bundles": {
     "GP_only": {
-      "path": "models/review/m-v6-r2-20261128/GP_only",
-      "bundle_manifest_sha256": "84a27354b1bcba4dd1908e1a0b5f211633dda1dd653a7820371834a75a6cbdfa"
+      "path": "models/review/final-cycle-20261129/GP_only",
+      "bundle_manifest_sha256": "b1dfee297415dfe63eb314e14d723561a3c70410eebcfb83b72836d8ffe990ff",
+      "independent_confirmation_evaluated": true,
+      "control_scope": "Diagnostic comparison only; never substitutes for the accepted primary."
     },
     "RF_only": {
-      "path": "models/review/m-v6-r2-20261128/RF_only",
-      "bundle_manifest_sha256": "1355653335a1e0d2ddc77efe23cf81b2424555174b74dc4a5bbe5b914d311efd"
+      "path": "models/review/final-cycle-20261129/RF_only",
+      "bundle_manifest_sha256": "d8e98cb2fedcd7b27df887404d4a647f18fb2a6636dd3657d822250bde2c3866",
+      "independent_confirmation_evaluated": true,
+      "control_scope": "Diagnostic comparison only; never substitutes for the accepted primary."
     }
-  }
+  },
+  "historical_runtimes": [
+    {
+      "perception_release": "models/perception/m-v6-r2-20261128",
+      "review_bundles": {
+        "primary": {
+          "path": "models/review/m-v6-r2-20261128/primary",
+          "bundle_manifest_sha256": "874cd2c15d39b41fe80beb61ece0619bbb95c3f47fa02b846ddcb4141cb60a14"
+        },
+        "GP": {
+          "path": "models/review/m-v6-r2-20261128/GP_only",
+          "bundle_manifest_sha256": "84a27354b1bcba4dd1908e1a0b5f211633dda1dd653a7820371834a75a6cbdfa"
+        },
+        "RF": {
+          "path": "models/review/m-v6-r2-20261128/RF_only",
+          "bundle_manifest_sha256": "1355653335a1e0d2ddc77efe23cf81b2424555174b74dc4a5bbe5b914d311efd"
+        }
+      }
+    }
+  ]
 }

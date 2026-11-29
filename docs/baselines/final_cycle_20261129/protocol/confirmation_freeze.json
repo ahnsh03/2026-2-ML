@@ -1,0 +1,250 @@
+{
+  "version": "final-cycle-confirmation-freeze-1",
+  "frozen_utc": "2026-11-29T02:07:25.255181+00:00",
+  "confirmation_not_collected_at_freeze": true,
+  "source_git": "c85040bd7324b9a483f8b359e2209aaa220507c1",
+  "source_sha256": "6b9981c679d662016ea9a772c6fcf77dac8f4cdf029c6f5894832a3c7e8d9142",
+  "models_ready_sha256": "0476ce9512ed8064ee027f8a289f43ac77954e89677197f76123d83b18e6f047",
+  "parent_models_ready_sha256": "2d08ef316faaa2f2f3bb638e4b210d2a2d4679f2998bf51b9bc94485a3d06d78",
+  "cpu_choice_sha256": "79e2d11f31830ce61ee7d7ba0035e0db9bcc62b0a5a55d2445a6352ffafa1f60",
+  "cuda_choice_sha256": "dd8c7b8881067cdd6a3652e2355b9bcad45d9935719eab862da335ea331b7daf",
+  "study_design_sha256": "4334ecbdbd32247a49e01f36c0f1de9f9bcf70b9db6fec864a81444126c6eb98",
+  "gates": {
+    "version": "final-cycle-adoption-gates-1",
+    "created_utc": "2026-11-28T19:01:09.519108+00:00",
+    "confirmation_not_collected": true,
+    "review": {
+      "budget": 0.1,
+      "random_trials": 100,
+      "minimum_near_error_support": 20,
+      "minimum_error_roads": 2,
+      "minimum_utility_recall_ratio_vs_random": 1.25,
+      "minimum_near_error_road_macro_recall_gain_vs_random": 0.02,
+      "report_all_supported_fn_fp": true,
+      "no_confirmation_retuning": true
+    },
+    "quality": {
+      "population": "whole_gt_pixels_at_least50",
+      "minimum_whole_gt_pixels": 50,
+      "maximum_macro_mae_increase_vs_parent_pipeline": 0.01,
+      "minimum_interval90_macro_coverage": 0.8
+    },
+    "neural": {
+      "minimum_new_link_macro_iou_gain": 0.003,
+      "minimum_nonworse_link_fraction": 0.6666666666666666,
+      "maximum_any_new_link_iou_drop": 0.03,
+      "old_retention_lane_iou_max_drop": 0.005,
+      "old_retention_drivable_iou_max_drop": 0.003,
+      "old_retention_marking_class_max_drop": 0.01,
+      "supported_near_event_rate_max_increase": 0.01,
+      "bootstrap": "Paired road resampling confidence intervals are reported; three test links give limited inference. Do not replace fixed primary with a test-winning control."
+    },
+    "source_prior_design_sha256": "f3770d0e6db0a5fd88cb7b0be766d3008adee23f3af3876851570f05615ef02c",
+    "source_prior_quality_gate_sha256": "b2ea4afe29c5166cec90470634b5d9467b05f5af6d30aa49ad53e8169536e276",
+    "windowed_selection": {
+      "window": 100,
+      "fraction": 0.1,
+      "seed_per_window": 281128,
+      "random_trials": 100,
+      "partial_window": "ceil fraction, same as online"
+    },
+    "scope": "Inherited review/quality acceptance, evaluated using actual online windowed selection. Same-map fixed links; family controls never replace the preselected primary."
+  },
+  "gates_sha256": "149c30207225fe45c09c87184149cfcec3e85386f9edd3efa23f920ca37ad6b7",
+  "confirmation_plan_sha256": "13fdd686058dc26a8a35155140c981274eb7d2e1fc53772654150ea89b68ab3a",
+  "quality_reservation_sha256": "2711e1f2732d5f390217487698903ac4195e08b3367a219c8972a0736dbce9a9",
+  "camera_encoding_amendment_sha256": "55561658bf92e4728400ea520cbba5f473929d57dd57b430cc8f02354f648738",
+  "original_v6_comparison_amendment_sha256": "bfa84b0b911862ada31d7f2654acdfc2d6e8dfc19c82ae930522e995601ce029",
+  "environment_choice_sha256": "b07c828fd6b1f1e617b50ecc62cf0e71db437216ce34fcac68edaddcdc7a73c2",
+  "prior_runtime_retention": {
+    "version": "prior-deployment-review-retention-amendment-1",
+    "frozen_utc": "2026-11-28T23:14:27.802519+00:00",
+    "before_any_new_neural_endpoint_outcome": true,
+    "before_confirmation_capture": true,
+    "reference_name": "previous_runtime",
+    "reference_bundle": "<team-repository>/models/review/m-v6-r2-20261128/primary",
+    "reference_bundle_manifest_sha256": "874cd2c15d39b41fe80beb61ece0619bbb95c3f47fa02b846ddcb4141cb60a14",
+    "reference_is_diagnostic_only": true,
+    "reference_neural_identity": "existing parentr2",
+    "reference_evaluation_transform": {
+      "kind": "opencv_jpeg_roundtrip",
+      "quality": 90
+    },
+    "reference_encoding_scope": "The native-trained pre-existing runtime consumes decoded JPEG online. Evaluate that exact historical model on JPEG90 proxy features without recompressing or changing its fitted artifacts.",
+    "maximum_supported_quality_macro_mae_increase": 0.01,
+    "maximum_utility_road_macro_recall_loss": 0.01,
+    "maximum_near_road_macro_recall_loss": 0.01,
+    "scope": "Stronger replacement guard, not an additional selectable model. Primary and parent-refit heads must also avoid degrading the previously deployed pipeline under this matched operational-input evaluation. Each neural identity has its own supported-error targets; this conservative whole-pipeline comparison does not isolate detector-only effects. No test-winning family substitute is permitted."
+  },
+  "prior_runtime_retention_sha256": "876f992df82e51e568eec3f5be2c0c8eecf415fa15501ebcf45774abd6bfb54e",
+  "recording_policies": {
+    "primary": {
+      "path": "<final-study>/review_refit_parent_r2_jpeg90/recording_policy.json",
+      "sha256": "b9100750539b9a10b79fbe8c19ca3564bc1242d84af55bcf7d6e01c3fd84f175"
+    },
+    "parent_r2": {
+      "path": "<final-study>/review_refit_parent_r2_jpeg90/recording_policy.json",
+      "sha256": "b9100750539b9a10b79fbe8c19ca3564bc1242d84af55bcf7d6e01c3fd84f175"
+    }
+  },
+  "marked_confirmation_sites": [
+    "final29_s16",
+    "final29_s09"
+  ],
+  "review_candidates": [
+    {
+      "name": "primary",
+      "bundle": "<final-study>/review_refit_parent_r2_jpeg90/bundles/primary",
+      "pack": "<final-study>/confirmation/packs_selected/confirmation.npz",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+      },
+      "bundle_manifest_sha256": "bfff0480b64aafe8b722f4a9a4ff256e3585d606a0498f0f53d31553e1adcc97"
+    },
+    {
+      "name": "GP_only",
+      "bundle": "<final-study>/review_refit_parent_r2_jpeg90/bundles/GP_only",
+      "pack": "<final-study>/confirmation/packs_selected/confirmation.npz",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+      },
+      "bundle_manifest_sha256": "b1dfee297415dfe63eb314e14d723561a3c70410eebcfb83b72836d8ffe990ff"
+    },
+    {
+      "name": "RF_only",
+      "bundle": "<final-study>/review_refit_parent_r2_jpeg90/bundles/RF_only",
+      "pack": "<final-study>/confirmation/packs_selected/confirmation.npz",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+      },
+      "bundle_manifest_sha256": "d8e98cb2fedcd7b27df887404d4a647f18fb2a6636dd3657d822250bde2c3866"
+    },
+    {
+      "name": "parent_r2",
+      "bundle": "<final-study>/review_refit_parent_r2_jpeg90/bundles/primary",
+      "pack": "<final-study>/confirmation/packs_parent/confirmation.npz",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+      },
+      "bundle_manifest_sha256": "bfff0480b64aafe8b722f4a9a4ff256e3585d606a0498f0f53d31553e1adcc97"
+    },
+    {
+      "name": "previous_runtime",
+      "bundle": "<team-repository>/models/review/m-v6-r2-20261128/primary",
+      "pack": "<final-study>/confirmation/packs_parent/confirmation.npz",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+      },
+      "bundle_manifest_sha256": "874cd2c15d39b41fe80beb61ece0619bbb95c3f47fa02b846ddcb4141cb60a14",
+      "diagnostic_only": true,
+      "operational_encoding_shift": true
+    }
+  ],
+  "perception_models": {
+    "baseline_v6": {
+      "checkpoint": "<final-study>/protocol/original_v6_checkpoint.pt",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "baseline",
+        "checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": null
+      },
+      "diagnostic_only": true
+    },
+    "parent_r2": {
+      "run": "<r2-study>/runs/Coverage2048_s281128",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+      }
+    },
+    "RF3072": {
+      "run": "<final-study>/runs/RF3072_s291129",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "a13cf92320368c106a712afce7dddafd0c0d06b29ce0300332d3e9aad2113a60",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "00cd17cfdb21c72f1d2fe961262fb1ab842d1be79011261e8286c82048ca81dd"
+      }
+    },
+    "GP3072": {
+      "run": "<final-study>/runs/GP3072_s291129",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "eaf27328d0b6d71ce78c1f904bd60885e13938efe4f28f06940280bf6f60f609",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "af90b34b773ac4fc9753b5dfe2e538bb4e0fa8ddfeee4d5be3b5450afd3e2517"
+      }
+    },
+    "Random3072": {
+      "run": "<final-study>/runs/Random3072_s291129",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "e5cfe98f44f85eac319ed39f7a0110d47bb72defd227401631b3a85b0e4277b3",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "f425843a05905b09e3213bae4cf42556b549d2c1352a5016bd36a082dc1a7aaf"
+      }
+    },
+    "selected": {
+      "run": "<r2-study>/runs/Coverage2048_s281128",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+      }
+    }
+  },
+  "primary_review_name": "primary",
+  "parent_review_name": "parent_r2",
+  "window": 100,
+  "fraction": 0.1,
+  "seed_per_window": 281128,
+  "adoption_hierarchy": [
+    "Only the Dev/CUDA-selected neural child can be promoted; RF/GP/random raw endpoints remain fixed diagnostic controls.",
+    "Promote that child only if the independent neural gates pass; otherwise retain r2.",
+    "On the accepted neural identity, adopt only its already frozen primary review policy if its own review/quality gates pass.",
+    "If a neural-only improvement lacks an accepted review head, keep the identity-matched r2 online runtime until its replacement is validated.",
+    "Family controls cannot replace the primary after opening confirmation. No automatic training admission."
+  ],
+  "scope": "Prospective same-map confirmation, whole-frame IoU target and offline image-band error labels. No new-city or physical-safety assertion."
+}

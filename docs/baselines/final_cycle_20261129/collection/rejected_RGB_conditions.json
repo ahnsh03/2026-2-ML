@@ -1,0 +1,131 @@
+{
+  "utc": "2026-11-29T04:52:26.984012+00:00",
+  "rejected_conditions": 17,
+  "remaining_valid_conditions": 127,
+  "previous_successful_condition_marker_preserved": true,
+  "source_pixels_used_for_decision": "exact duplicate and black RGB; no GT/model predictions",
+  "remeasure_same_frozen_conditions": true,
+  "changes_model_thresholds_or_metric_gates": false,
+  "original_collection_complete_sha256": "d5ea6ae6970445009fedf652718361de0e856addc67cad2461f4a233f600b2ac",
+  "runs": [
+    {
+      "run_id": "confirmation29e128_final29_s15_w3_h21",
+      "reason": "RGB capture failure: repeated zero/invalid front-camera texture across moving conditions, before model outcome evaluation",
+      "scope": "RGB-only sensor-quality rejection, no GT or perception scores used",
+      "source_success_sha256": "9171676bc77821ffe5af00a0ec2babb83a606866f59418d73e310e097e358139",
+      "raw_originals_retained": true
+    },
+    {
+      "run_id": "confirmation29e129_final29_s15_w4_h05",
+      "reason": "RGB capture failure: repeated zero/invalid front-camera texture across moving conditions, before model outcome evaluation",
+      "scope": "RGB-only sensor-quality rejection, no GT or perception scores used",
+      "source_success_sha256": "3044e4602e476148524e771bb553ebc1458ecf176d814daddf0d1e493cd0611c",
+      "raw_originals_retained": true
+    },
+    {
+      "run_id": "confirmation29e130_final29_s15_w4_h06",
+      "reason": "RGB capture failure: repeated zero/invalid front-camera texture across moving conditions, before model outcome evaluation",
+      "scope": "RGB-only sensor-quality rejection, no GT or perception scores used",
+      "source_success_sha256": "9baba8111e553ef4bfaf2f587b804911899b2eccd1a9f4618f9086c1fd4a1653",
+      "raw_originals_retained": true
+    },
+    {
+      "run_id": "confirmation29e131_final29_s15_w4_h07",
+      "reason": "RGB capture failure: repeated zero/invalid front-camera texture across moving conditions, before model outcome evaluation",
+      "scope": "RGB-only sensor-quality rejection, no GT or perception scores used",
+      "source_success_sha256": "dc2c743f5521bc20b28f82745f1880d851beeb78e483848f588a00f14a298484",
+      "raw_originals_retained": true
+    },
+    {
+      "run_id": "confirmation29e132_final29_s15_w4_h10",
+      "reason": "RGB capture failure: repeated zero/invalid front-camera texture across moving conditions, before model outcome evaluation",
+      "scope": "RGB-only sensor-quality rejection, no GT or perception scores used",
+      "source_success_sha256": "654af9234aac06b5a59c5fad86541c6a1214e5023f7bb7d6dd2293111557040a",
+      "raw_originals_retained": true
+    },
+    {
+      "run_id": "confirmation29e133_final29_s15_w4_h13",
+      "reason": "RGB capture failure: repeated zero/invalid front-camera texture across moving conditions, before model outcome evaluation",
+      "scope": "RGB-only sensor-quality rejection, no GT or perception scores used",
+      "source_success_sha256": "9b044a4a94cf0399251ca64bee5f8850c1711cb6fb85d2e426b078d6aee0e19b",
+      "raw_originals_retained": true
+    },
+    {
+      "run_id": "confirmation29e134_final29_s15_w4_h16",
+      "reason": "RGB capture failure: repeated zero/invalid front-camera texture across moving conditions, before model outcome evaluation",
+      "scope": "RGB-only sensor-quality rejection, no GT or perception scores used",
+      "source_success_sha256": "126edc0995ba12b2f39aeb88d5e414107594a9770e89f81fc42512e49c83b6a7",
+      "raw_originals_retained": true
+    },
+    {
+      "run_id": "confirmation29e135_final29_s15_w4_h18",
+      "reason": "RGB capture failure: repeated zero/invalid front-camera texture across moving conditions, before model outcome evaluation",
+      "scope": "RGB-only sensor-quality rejection, no GT or perception scores used",
+      "source_success_sha256": "88f4766c6cf1c11627ccce2348929673666741fcb6522fb3bf17def22f71bf4f",
+      "raw_originals_retained": true
+    },
+    {
+      "run_id": "confirmation29e136_final29_s15_w4_h21",
+      "reason": "RGB capture failure: repeated zero/invalid front-camera texture across moving conditions, before model outcome evaluation",
+      "scope": "RGB-only sensor-quality rejection, no GT or perception scores used",
+      "source_success_sha256": "9c03614b7d5dfd50e62134c10cbdbe39b722dec150ce43a74b12db646b76e114",
+      "raw_originals_retained": true
+    },
+    {
+      "run_id": "confirmation29e137_final29_s15_w5_h05",
+      "reason": "RGB capture failure: repeated zero/invalid front-camera texture across moving conditions, before model outcome evaluation",
+      "scope": "RGB-only sensor-quality rejection, no GT or perception scores used",
+      "source_success_sha256": "506a1aa05134a711793891c20a2e2d5fb2fef374c7f433c63cad924aec450c8b",
+      "raw_originals_retained": true
+    },
+    {
+      "run_id": "confirmation29e138_final29_s15_w5_h06",
+      "reason": "RGB capture failure: repeated zero/invalid front-camera texture across moving conditions, before model outcome evaluation",
+      "scope": "RGB-only sensor-quality rejection, no GT or perception scores used",
+      "source_success_sha256": "681053cd391174ab6da479ffaa7bc5507f3001b1c37caf6bcf5074ba259ba153",
+      "raw_originals_retained": true
+    },
+    {
+      "run_id": "confirmation29e139_final29_s15_w5_h07",
+      "reason": "RGB capture failure: repeated zero/invalid front-camera texture across moving conditions, before model outcome evaluation",
+      "scope": "RGB-only sensor-quality rejection, no GT or perception scores used",
+      "source_success_sha256": "ae318148ea724cd230684567e65304825c531daa3b7235c6f40f10c73c7365c6",
+      "raw_originals_retained": true
+    },
+    {
+      "run_id": "confirmation29e140_final29_s15_w5_h10",
+      "reason": "RGB capture failure: repeated zero/invalid front-camera texture across moving conditions, before model outcome evaluation",
+      "scope": "RGB-only sensor-quality rejection, no GT or perception scores used",
+      "source_success_sha256": "5eb15c8aae61f389cd79dad60f023eb3865e07337e3e205d40dbac8bc7b5cf9a",
+      "raw_originals_retained": true
+    },
+    {
+      "run_id": "confirmation29e141_final29_s15_w5_h13",
+      "reason": "RGB capture failure: repeated zero/invalid front-camera texture across moving conditions, before model outcome evaluation",
+      "scope": "RGB-only sensor-quality rejection, no GT or perception scores used",
+      "source_success_sha256": "7796b005b72ff81e641171007335a734017916999279cdcfcc06a3ca0ad80897",
+      "raw_originals_retained": true
+    },
+    {
+      "run_id": "confirmation29e142_final29_s15_w5_h16",
+      "reason": "RGB capture failure: repeated zero/invalid front-camera texture across moving conditions, before model outcome evaluation",
+      "scope": "RGB-only sensor-quality rejection, no GT or perception scores used",
+      "source_success_sha256": "0fb58db511b54c9711cf90d54253047df170ef09d814afe6740d2bed09b1c840",
+      "raw_originals_retained": true
+    },
+    {
+      "run_id": "confirmation29e143_final29_s15_w5_h18",
+      "reason": "RGB capture failure: repeated zero/invalid front-camera texture across moving conditions, before model outcome evaluation",
+      "scope": "RGB-only sensor-quality rejection, no GT or perception scores used",
+      "source_success_sha256": "8cd62fdef2298ae2c00b549f7a7b206186b9d3f1a7c88ceeac44d5e6d0d3b361",
+      "raw_originals_retained": true
+    },
+    {
+      "run_id": "confirmation29e144_final29_s15_w5_h21",
+      "reason": "RGB capture failure: repeated zero/invalid front-camera texture across moving conditions, before model outcome evaluation",
+      "scope": "RGB-only sensor-quality rejection, no GT or perception scores used",
+      "source_success_sha256": "22d973eeb5570b40b8a622de8875c1afa1fbd87abef06f7e9c840d55773c6942",
+      "raw_originals_retained": true
+    }
+  ]
+}

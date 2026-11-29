@@ -1,0 +1,31 @@
+{
+  "mode": "supported_utility",
+  "grouping": "global",
+  "beta": 0.0,
+  "balanced_floor": 0.0,
+  "audit_fraction": 0.1,
+  "information_fraction": 0.0,
+  "information_mode": "pointwise",
+  "utility_weights": [
+    1.0,
+    0.25,
+    0.5
+  ],
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+  },
+  "model_sha256": {
+    "error_model_0.npz": "03acff5cb29afa66e4385860978463d4091fb5e43680d078c8ccfec0d44bc85f",
+    "error_model_1.npz": "02ef1196398ec33390d78651cd29ed8deb152a059b537bbebc42fa94b1ceaf39",
+    "error_model_2.npz": "653cd9266d891b7f713a50e84c00f52764c0140cd19976c3232fe30313b03363",
+    "quality_model.npz": "b9c568ad9a0e3802b9542e8c51099d4f8e75d4a117634395ee91ba725d45cb36"
+  },
+  "source_settings_sha256": "7905f689b876e1f000902858a665038b653b7b640e6f2d393406e96025dd13cc",
+  "adopted": false,
+  "purpose": "frozen_confirmation_candidate"
+}

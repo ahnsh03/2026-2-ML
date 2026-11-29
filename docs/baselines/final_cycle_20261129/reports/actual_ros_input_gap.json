@@ -1,0 +1,26 @@
+{
+  "version": "actual-ROS-input-gap-1",
+  "began_utc": "2026-11-29 05:53:42 UTC",
+  "finished_utc": "2026-11-29 05:53:57 UTC",
+  "before": {
+    "received": 8510,
+    "saved": 417,
+    "updated_utc": "2026-11-29T05:53:42.330661+00:00"
+  },
+  "during": {
+    "received": 8551,
+    "saved": 419,
+    "updated_utc": "2026-11-29T05:53:44.399405+00:00"
+  },
+  "after": {
+    "received": 8551,
+    "saved": 419,
+    "updated_utc": "2026-11-29T05:53:44.399405+00:00"
+  },
+  "camera_capture_mode_restored": "OFF",
+  "requests_sensor_capture": false,
+  "changes_model_policy_threshold": false,
+  "same_observer_process": true,
+  "resumed": false,
+  "scope": "Native camera publication pause via Capture Mode, not rosbridge crash recovery; source intervals to be checked from final archive."
+}

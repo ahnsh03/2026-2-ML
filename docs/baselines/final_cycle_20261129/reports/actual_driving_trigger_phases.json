@@ -1,0 +1,38 @@
+{
+  "rows": [
+    {
+      "sample_id": "rgb_e5edeff64a2b4f3294a6642fbb46f8b2_00000042",
+      "source_received_utc": "2026-11-29T05:38:21.031849+00:00",
+      "steady_drive_routes": [],
+      "score": 0.590625
+    },
+    {
+      "sample_id": "rgb_e5edeff64a2b4f3294a6642fbb46f8b2_00000072",
+      "source_received_utc": "2026-11-29T05:38:51.774496+00:00",
+      "steady_drive_routes": [
+        "live29_s01"
+      ],
+      "score": 0.99375
+    },
+    {
+      "sample_id": "rgb_e5edeff64a2b4f3294a6642fbb46f8b2_00000102",
+      "source_received_utc": "2026-11-29T05:39:22.299188+00:00",
+      "steady_drive_routes": [
+        "live29_s04"
+      ],
+      "score": 0.9375
+    },
+    {
+      "sample_id": "rgb_e5edeff64a2b4f3294a6642fbb46f8b2_00000132",
+      "source_received_utc": "2026-11-29T05:39:52.850998+00:00",
+      "steady_drive_routes": [
+        "live29_s06"
+      ],
+      "score": 1.1375
+    }
+  ],
+  "steady_drive_triggers": 3,
+  "transition_or_parked_triggers": 1,
+  "uses_GT": false,
+  "scope": "Source-receive timestamps against logged driving intervals; weather/pose transitions and parked triggers are kept separate."
+}

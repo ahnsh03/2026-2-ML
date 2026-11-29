@@ -1,0 +1,60 @@
+{
+  "status": "reference",
+  "quality_columns": 52,
+  "supported_error_columns": 74,
+  "RGB_environment_columns": 408,
+  "runtime_primary_union_columns": 475,
+  "model_union_columns": 74,
+  "model_fitting_constants": [
+    "upper_top_left.glare_fraction",
+    "upper_top_right.glare_fraction",
+    "hood.glare_fraction",
+    "upper_top_right.lane_fraction",
+    "upper_top_right.lane_weighted_probability",
+    "upper_bottom_right.lane_fraction",
+    "upper_bottom_right.lane_weighted_probability"
+  ],
+  "environment_embedding_representation": "photo12",
+  "environment_embedding_active_dimensions": 11,
+  "histogram_bins_not_individually_ablated": true,
+  "all_named_columns_have_intent": true,
+  "input_sha256": {
+    "fit": "86d8018836390c11f6ba5cbb50e9b64d86810ad6af3ff0ff81c21b64fd4a459a",
+    "schema": "d4b108571a88f8c81b5e543c6d5e36b250d50d68315783b6ebe2c9eb89aae1c8",
+    "quality": "c533cc8337299c6b339578f3469c7c727b1555bcdce27126cbb7d25b240bfcfc",
+    "error": "871a7beaab4c1e0acd01ae9a7370cd0572642ac40ea590e17e9a9c1ea2960433",
+    "environment": "a583e5d074499ca8dec8e18a94b2b5b68259711a2b3f741341e0eef4dfcb2f32"
+  },
+  "ledger_sha256": "15c50ac4f01248b8da1ddacf4990fc984af670e14b7340f4f13f2ed34d2d2f6c",
+  "source_sha256": "8b4ac3f30acc04e0b16fbaf918b17abbe42032d83fe859e4177f9b0126685802",
+  "diagnostic_input_sha256": {
+    "quality_permutation": "58d8a9c7d4cf4093e8917b8d6cc7da08fa3c9a7fab408f9a9c3d921757f76e64",
+    "error_permutation": "de7d74296338a627385da7f6376c5291a55b30837ad8f5997fb0a98bdc732890",
+    "histograms": "77903b5194c0a6d4a3a34a83d3672081f2ca6776bbdc6773f691b2def88bc528"
+  },
+  "prose_correction": {
+    "original_summary_sha256": "13a37a0d0676bc95608718affb9ad5b809b096585983c7c45d7de6adf3e6d8b6",
+    "original_ledger_sha256": "246a26a7f4d69b61f6c65fdc2a3a8f9d2f858fb6f9d5b1f46fafecfb83d0c845",
+    "changes": [
+      {
+        "feature": "near.internal_gap",
+        "before": "Largest empty-row run inside occupied lane row span, normalized by span.",
+        "after": "Largest empty-row run between occupied rows (at least2 predicted lane pixels), divided by all active ROI rows; not divided by occupied span."
+      },
+      {
+        "feature": "far.internal_gap",
+        "before": "Largest empty-row run inside occupied lane row span, normalized by span.",
+        "after": "Largest empty-row run between occupied rows (at least2 predicted lane pixels), divided by all active ROI rows; not divided by occupied span."
+      },
+      {
+        "feature": "near.soft_outside",
+        "before": "Fraction of ROI pixels where lane softmax>.2 but lane argmax is absent.",
+        "after": "Fraction of ROI pixels where white+yellow softmax is at least0.20 but lane argmax is absent."
+      }
+    ],
+    "changed_numeric_evidence": false,
+    "changed_model_or_policy": false,
+    "definitions_source_sha256": "272d11621289e177a06f1aa5a52fd1d7172ffb4a346fb5eae5fd2bbceb169479",
+    "source_sha256": "bac9f56cafb966de0f1af291d21596f3114aa1884495e72854cfb8de0efb0699"
+  }
+}

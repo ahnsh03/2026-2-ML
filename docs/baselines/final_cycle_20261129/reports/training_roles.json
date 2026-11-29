@@ -1,0 +1,173 @@
+{
+  "version": "final-cycle-training-roles-audit-1",
+  "passes": true,
+  "arms": {
+    "RF3072": {
+      "new_rows": 3072,
+      "replay_rows": 31121,
+      "new_draws": 72000,
+      "replay_draws": 216000,
+      "new_visits_histogram": {
+        "24": 1344,
+        "23": 1728
+      },
+      "replay_visits_histogram": {
+        "6": 1847,
+        "7": 29274
+      },
+      "identical_replay_sequence_sha256": "96423d737b06a9c6c9baa1c295e4ca27800ff8e04a92fc745731eef0cb7f4198",
+      "conditions": 192,
+      "quota_per_condition": 16,
+      "replay_distributions": {
+        "view": {
+          "front": {
+            "pool_rows": 13787,
+            "draws": 95689
+          },
+          "left": {
+            "pool_rows": 8667,
+            "draws": 60194
+          },
+          "right": {
+            "pool_rows": 8667,
+            "draws": 60117
+          }
+        },
+        "source_role": {
+          "f0_train": {
+            "pool_rows": 26001,
+            "draws": 180470
+          },
+          "previously_admitted": {
+            "pool_rows": 5120,
+            "draws": 35530
+          }
+        }
+      },
+      "bank_sha256": "7e3e91a3534c69d705870dca829f8336bb26494bb060821543e7d6cf825df43e",
+      "GT_used_in_draw_audit": false
+    },
+    "GP3072": {
+      "new_rows": 3072,
+      "replay_rows": 31121,
+      "new_draws": 72000,
+      "replay_draws": 216000,
+      "new_visits_histogram": {
+        "24": 1344,
+        "23": 1728
+      },
+      "replay_visits_histogram": {
+        "6": 1847,
+        "7": 29274
+      },
+      "identical_replay_sequence_sha256": "96423d737b06a9c6c9baa1c295e4ca27800ff8e04a92fc745731eef0cb7f4198",
+      "conditions": 192,
+      "quota_per_condition": 16,
+      "replay_distributions": {
+        "view": {
+          "front": {
+            "pool_rows": 13787,
+            "draws": 95689
+          },
+          "left": {
+            "pool_rows": 8667,
+            "draws": 60194
+          },
+          "right": {
+            "pool_rows": 8667,
+            "draws": 60117
+          }
+        },
+        "source_role": {
+          "f0_train": {
+            "pool_rows": 26001,
+            "draws": 180470
+          },
+          "previously_admitted": {
+            "pool_rows": 5120,
+            "draws": 35530
+          }
+        }
+      },
+      "bank_sha256": "d7f56b25da4b862daf2861f614d58e5fb81ef3f0fecf881245b58b632f7d6c73",
+      "GT_used_in_draw_audit": false
+    },
+    "Random3072": {
+      "new_rows": 3072,
+      "replay_rows": 31121,
+      "new_draws": 72000,
+      "replay_draws": 216000,
+      "new_visits_histogram": {
+        "24": 1344,
+        "23": 1728
+      },
+      "replay_visits_histogram": {
+        "6": 1847,
+        "7": 29274
+      },
+      "identical_replay_sequence_sha256": "96423d737b06a9c6c9baa1c295e4ca27800ff8e04a92fc745731eef0cb7f4198",
+      "conditions": 192,
+      "quota_per_condition": 16,
+      "replay_distributions": {
+        "view": {
+          "front": {
+            "pool_rows": 13787,
+            "draws": 95689
+          },
+          "left": {
+            "pool_rows": 8667,
+            "draws": 60194
+          },
+          "right": {
+            "pool_rows": 8667,
+            "draws": 60117
+          }
+        },
+        "source_role": {
+          "f0_train": {
+            "pool_rows": 26001,
+            "draws": 180470
+          },
+          "previously_admitted": {
+            "pool_rows": 5120,
+            "draws": 35530
+          }
+        }
+      },
+      "bank_sha256": "51b339a12e65a4123fb50113e3e811f3a9f2a07e1525b4c1c6f832d6ce990747",
+      "GT_used_in_draw_audit": false
+    }
+  },
+  "quality_fit_rows": 2500,
+  "new_quality_reservations": 1152,
+  "evaluation_roles": {
+    "development": {
+      "all_collected_rows": 1928,
+      "index_sha256": "60e9f37d1dd0c5b9a34ea055b6557f443fba8485e86b0081e0db650b3dc7330b"
+    },
+    "calibration": {
+      "all_collected_rows": 1894,
+      "index_sha256": "fd5ea2c0a2266d3e92bf5de6471ee4b713f7c5d0afadab425634dd3575f907c6"
+    },
+    "confirmation": {
+      "all_collected_rows": 5563,
+      "index_sha256": "1a5fc3c6a1d282e67ef5c62babdae37ff2dca3f5ba04a39f0d5142bacb93bd8f"
+    }
+  },
+  "selector_source_sha256": "20f01860129e8e27cf66842d547086ec4786111490c1f9a4dabf89ca178b8fd6",
+  "protocol_sha256": "f89f840b8a6db4439a6b0cafe309d745b60bdd7d8ec0d8e84afa443feefda8a4",
+  "replay_manifest_sha256": "38d373e5b33cb04045609ff7b183a1022534343a4587a95a01fb28e9dcdfb59b",
+  "sampler_source_sha256": "c39c11a5eb632169363cb2ae8379d936142ef2f4ca1d0859ee6fe36d9e366f36",
+  "source_sha256": "3f1c855eb544c53425d05557e4012900eac1ddcb3bb94d65ba6e5df3cef2363c",
+  "source_frame_overlap_checked": true,
+  "all_collected_evaluation_rows_checked": true,
+  "quality_fit_excluded_from_all_perception_training": true,
+  "original_replay_by_view": {
+    "front": 8667,
+    "left": 8667,
+    "right": 8667
+  },
+  "original_rows_with_direct_weather_hour_tags": 0,
+  "original_environment_balance_scope": "All original source members remain present and receive cycling visits. Original replay rows without direct weather/hour tags are not assigned inferred metadata or claimed to be exactly environment-balanced.",
+  "scope": "Exact source-ID/pixel exclusions and actual sampler coverage. Does not establish geographic/FOV independence from original perception training or independent training seeds."
+}

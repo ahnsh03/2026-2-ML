@@ -1,0 +1,120 @@
+{
+  "version": "paired-cuda-preconfirmation-check-1",
+  "status": "verified",
+  "selected": {
+    "arm": "Retain_r2",
+    "run": "<r2-study>/runs/Coverage2048_s281128",
+    "perception_identity": {
+      "schema_version": "ml-perception-identity-1",
+      "kind": "adaptation",
+      "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+    },
+    "metrics": {
+      "new_by_road": {
+        "final29_s18": 0.6914902960621255,
+        "final29_s03": 0.7356817387179116
+      },
+      "new_road_macro": 0.7135860173900186,
+      "original_pooled": {
+        "lane": 0.8930407716977004,
+        "drivable": 0.9825445017606497,
+        "white": 0.8760221491910924,
+        "yellow": 0.9306734624312172,
+        "stopline": 0.8678567651413664
+      },
+      "new_near_event_rate": 0.3307291666666667,
+      "original_near_event_rate": 0.05128205128205128,
+      "original_by_view": {
+        "front": {
+          "lane": 0.8034289387064504,
+          "drivable": 0.9761026983595064
+        },
+        "left": {
+          "lane": 0.9147038757084649,
+          "drivable": 0.9854366502606575
+        },
+        "right": {
+          "lane": 0.9278472835560413,
+          "drivable": 0.9862090258439505
+        }
+      }
+    }
+  },
+  "gates": {
+    "passes": true,
+    "failed_gates": [],
+    "reason": "Existing parent, no neural update"
+  },
+  "proposed_choice_sha256": "79e2d11f31830ce61ee7d7ba0035e0db9bcc62b0a5a55d2445a6352ffafa1f60",
+  "proposed_endpoint_rejected": false,
+  "parent_metrics": {
+    "new_by_road": {
+      "final29_s18": 0.691492651708138,
+      "final29_s03": 0.7356817387179116
+    },
+    "new_road_macro": 0.7135871952130248,
+    "original_pooled": {
+      "lane": 0.893040614259782,
+      "drivable": 0.9825445017606497,
+      "white": 0.8760219209053993,
+      "yellow": 0.9306734624312172,
+      "stopline": 0.8678567651413664
+    },
+    "new_near_event_rate": 0.3307291666666667,
+    "original_near_event_rate": 0.05128205128205128,
+    "original_by_view": {
+      "front": {
+        "lane": 0.8034289387064504,
+        "drivable": 0.9761026663972426
+      },
+      "left": {
+        "lane": 0.9147038757084649,
+        "drivable": 0.9854366502606575
+      },
+      "right": {
+        "lane": 0.9278468599555643,
+        "drivable": 0.9862090605633869
+      }
+    }
+  },
+  "proposed_metrics": {
+    "new_by_road": {
+      "final29_s18": 0.691492651708138,
+      "final29_s03": 0.7356817387179116
+    },
+    "new_road_macro": 0.7135871952130248,
+    "original_pooled": {
+      "lane": 0.893040614259782,
+      "drivable": 0.9825445017606497,
+      "white": 0.8760219209053993,
+      "yellow": 0.9306734624312172,
+      "stopline": 0.8678567651413664
+    },
+    "new_near_event_rate": 0.3307291666666667,
+    "original_near_event_rate": 0.05128205128205128,
+    "original_by_view": {
+      "front": {
+        "lane": 0.8034289387064504,
+        "drivable": 0.9761026663972426
+      },
+      "left": {
+        "lane": 0.9147038757084649,
+        "drivable": 0.9854366502606575
+      },
+      "right": {
+        "lane": 0.9278468599555643,
+        "drivable": 0.9862090605633869
+      }
+    }
+  },
+  "parent_evaluation_sha256": "a2091c4a2dd3e87216235bfe57a09fecda4e80aab743bb125423adb7cd0e82fb",
+  "selected_evaluation_sha256": "a2091c4a2dd3e87216235bfe57a09fecda4e80aab743bb125423adb7cd0e82fb",
+  "parent_gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "selected_gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "source_sha256": "2d4680dbf7756ffe8789e2eecf68b9bc4939dbfd03a0f8b325fab2d73368e58e",
+  "confirmation_accessed": false,
+  "scope": "Same frozen Dev/original-retention rows on actual CUDA. Only the CPU-selected endpoint is checked; rejection retains the parent, never another arm."
+}

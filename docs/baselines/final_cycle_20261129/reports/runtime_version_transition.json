@@ -1,0 +1,18 @@
+{
+  "utc": "2026-11-29T05:58:56.184839+00:00",
+  "perception_checkpoint_unchanged": true,
+  "prior_bundle": "874cd2c15d39b41fe80beb61ece0619bbb95c3f47fa02b846ddcb4141cb60a14",
+  "new_bundle": "bfff0480b64aafe8b722f4a9a4ff256e3585d606a0498f0f53d31553e1adcc97",
+  "prior_replay_runtime_resolution": {
+    "perception_release": "models/perception/m-v6-r2-20261128",
+    "review_root": "models/review/m-v6-r2-20261128",
+    "primary_only": false
+  },
+  "prior_quality_columns": 52,
+  "prior_error_columns": 74,
+  "new_quality_columns": 49,
+  "new_error_columns": 49,
+  "quality49_is_separate_compact_refit": true,
+  "error52to49_is_lossless_fitted_forest_projection": true,
+  "scope": "Real current/historical catalog resolution verified against a sealed older CPU software session; not an additional old-runtime hardware replay."
+}

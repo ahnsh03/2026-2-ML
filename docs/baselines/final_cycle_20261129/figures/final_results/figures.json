@@ -1,0 +1,74 @@
+{
+  "version": "final-cycle-figures-1",
+  "artifacts": {
+    "01_matched_perception_endpoints.png": {
+      "sha256": "5f0fe4f94b9426884560a6f9b4e047803a4e52577156309ea5f3b256add9b250",
+      "width": 1600,
+      "height": 900
+    },
+    "01_matched_perception_endpoints.svg": {
+      "sha256": "c745dce0514bf015ecc4f279ad4b82bc922890241117228f3876ccde486002af",
+      "width": 1600,
+      "height": 900
+    },
+    "02_quality_and_interval_transfer.png": {
+      "sha256": "b481824b12b152c2b4f0a1936f50a8c1790a63fefcc1513c7e970b556e440137",
+      "width": 1600,
+      "height": 900
+    },
+    "02_quality_and_interval_transfer.svg": {
+      "sha256": "7c64ff531a17bb4a405c0a9073ebda59c695def6d23320023a402e6853bd380f",
+      "width": 1600,
+      "height": 900
+    },
+    "03_windowed_data_review.png": {
+      "sha256": "eff59d1d47a86102962d39982aaf82290f454536cb0c2dc0c142958f74c941f2",
+      "width": 1600,
+      "height": 900
+    },
+    "03_windowed_data_review.svg": {
+      "sha256": "60cacc80e2240c4cdacc06b85f6afa1c03bf51fd65e631de25bf16dffc589ede",
+      "width": 1600,
+      "height": 900
+    },
+    "04_environment_context.png": {
+      "sha256": "0f0bc902ebba60911964b0f8e133399ffcc763445fca32479b3032fdd9a4d319",
+      "width": 1600,
+      "height": 900
+    },
+    "04_environment_context.svg": {
+      "sha256": "043f725a36b6ed8f23264e0dcd0cdd9617631cf89faaef0e90b4a0aa397070ff",
+      "width": 1600,
+      "height": 900
+    },
+    "05_quality_scatter.png": {
+      "sha256": "81f1687377dc2b073329d9f0702b77e67ab01d43b6f08feacbe6de76abb45965",
+      "width": 1600,
+      "height": 900
+    },
+    "05_quality_scatter.svg": {
+      "sha256": "15008c8531c6757a1f1efcbac7d2781a35d7920189c0a365655fb023501c58c8",
+      "width": 1600,
+      "height": 900
+    },
+    "06_gp_uncertainty_diagnostic.png": {
+      "sha256": "a94dafa3daaba4dcd197d127d27c5fd5312d508c874b0f0c091c5d9bb65a2211",
+      "width": 1600,
+      "height": 900
+    },
+    "06_gp_uncertainty_diagnostic.svg": {
+      "sha256": "34d8c3e1ebe7c0cc46e89f35a1250b77710d44ceb631b996ff5e7a2655eba66d",
+      "width": 1600,
+      "height": 900
+    }
+  },
+  "source_sha256": "d6a72a02b02a5c3d52141d8c07d7fa8c5e3d17514a7de9f03d98f7e53aa95014",
+  "inputs_sha256": {
+    "freeze": "f47653e5dcbad5443ad9a6853e980d275bc58e7232c84e75c8608cf160881d51",
+    "neural": "3c5bdd91ee65bc0dadbaac748e984933cc9f310043d0481c441e955beb5e6af2",
+    "review": "0828013d2ab5c04c0e7b915628022f13c0de514fc175be1ad57bc4369beb46e7",
+    "decision": "673e58e2825873f95687d99fd3ed4405b1f2592f243d3570716d032757863bb3"
+  },
+  "native_camera_raster_aspect": "16:9; charts1600x900, case composites1280x720 are exported separately",
+  "controls_never_replace_primary": true
+}

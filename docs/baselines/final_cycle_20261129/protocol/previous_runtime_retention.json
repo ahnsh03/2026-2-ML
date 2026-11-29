@@ -1,0 +1,20 @@
+{
+  "version": "prior-deployment-review-retention-amendment-1",
+  "frozen_utc": "2026-11-28T23:14:27.802519+00:00",
+  "before_any_new_neural_endpoint_outcome": true,
+  "before_confirmation_capture": true,
+  "reference_name": "previous_runtime",
+  "reference_bundle": "<team-repository>/models/review/m-v6-r2-20261128/primary",
+  "reference_bundle_manifest_sha256": "874cd2c15d39b41fe80beb61ece0619bbb95c3f47fa02b846ddcb4141cb60a14",
+  "reference_is_diagnostic_only": true,
+  "reference_neural_identity": "existing parentr2",
+  "reference_evaluation_transform": {
+    "kind": "opencv_jpeg_roundtrip",
+    "quality": 90
+  },
+  "reference_encoding_scope": "The native-trained pre-existing runtime consumes decoded JPEG online. Evaluate that exact historical model on JPEG90 proxy features without recompressing or changing its fitted artifacts.",
+  "maximum_supported_quality_macro_mae_increase": 0.01,
+  "maximum_utility_road_macro_recall_loss": 0.01,
+  "maximum_near_road_macro_recall_loss": 0.01,
+  "scope": "Stronger replacement guard, not an additional selectable model. Primary and parent-refit heads must also avoid degrading the previously deployed pipeline under this matched operational-input evaluation. Each neural identity has its own supported-error targets; this conservative whole-pipeline comparison does not isolate detector-only effects. No test-winning family substitute is permitted."
+}

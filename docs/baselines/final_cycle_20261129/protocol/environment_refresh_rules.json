@@ -1,0 +1,14 @@
+{
+  "created_utc": "2026-11-28T19:13:44.710976+00:00",
+  "confirmation_not_collected": true,
+  "fit_old_rows": 3118,
+  "fit_new_quality_reserved_rows": 1152,
+  "descriptor": "Same400 native histogram bins plus8 photo summaries; classifiers consume400 and photo12 clustering consumes supervised RGB probabilities plus4 photometric summaries.",
+  "fixed_recipe": "Existing160-tree balanced RF, buffered3-fold geographic cross-fit, photo12/official_e_means_ep20/K16. Three seeds diagnose stability; fixed primary seed281128. Lloyd is diagnostic.",
+  "minimum_weather_balanced_accuracy_gain": 0.02,
+  "maximum_other_context_accuracy_drop": 0.02,
+  "minimum_seed_ari": 0.7,
+  "maximum_ood_increase": 0.05,
+  "minimum_nonworse_road_fraction": 0.6666666666666666,
+  "fallback": "Keep exact existing RGB environment if any Dev guard fails. Do not search extra K/features or choose a seed on Dev."
+}

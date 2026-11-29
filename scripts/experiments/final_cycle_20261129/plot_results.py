@@ -75,6 +75,7 @@ def main():
         near=candidates[n]['review']['near_review'];axes[1].text(i,max(bounds[i],selected[i])+1,
             str(selected[i])+'/'+str(near['event_rows'])+' errors',ha='center',fontsize=11)
     axes[1].set_xticks(positions,tick);axes[1].set(title='Near errors and finite review budget',ylabel='Frames');axes[1].legend()
+    axes[1].set_ylim(0,max(1,max(bounds),max(selected))*1.35)
     for ax in axes:ax.tick_params(axis='x',labelrotation=20)
     fig.suptitle(str(review['window'])+'-frame windows / '+str(round(review['budget_fraction']*100))+'% review budget',fontsize=22)
     save(fig,'03_windowed_data_review')
@@ -83,11 +84,11 @@ def main():
     image=axes[0].imshow(matrix,cmap='Blues');weather=['Sunny','Cloudy','Foggy','Storm','Rainy','Snowy']
     axes[0].set_xticks(range(6),weather,rotation=35);axes[0].set_yticks(range(6),weather)
     for y,x in np.ndindex(matrix.shape):axes[0].text(x,y,str(matrix[y,x]),ha='center',va='center',color='white'if matrix[y,x]>matrix.max()*.6 else'#14243b')
-    axes[0].set(title='RGB weather classifier',xlabel='Predicted weather',ylabel='SDK capture preset')
+    axes[0].set(title='RGB weather classifier (BA '+format(context['classifier']['weather']['balanced_accuracy'],'.3f')+')',xlabel='Predicted weather',ylabel='SDK capture preset')
     counts=context['cluster_counts'];axes[1].bar(range(len(counts)),counts,color='#178282')
-    axes[1].set(title='Frozen RGB environment clusters',xlabel='Fit-derived cluster ID',ylabel='Confirmation frames')
-    axes[1].text(.02,.98,'Method: '+context['method']+'\nWeather BA: '+format(context['classifier']['weather']['balanced_accuracy'],'.3f')+
-        '\nCluster/weather AMI: '+format(context['cluster_ami']['weather'],'.3f')+'\nOOD fraction: '+format(context['ood_fraction'],'.3f'),transform=axes[1].transAxes,va='top')
+    axes[1].set(title='Frozen RGB environment clusters',ylabel='Confirmation frames',
+        xlabel='Fit-derived cluster ID / '+context['method']+'\nCluster weather BA '+format(context['cluster_semantic']['weather']['balanced_accuracy'],'.3f')+
+        ' / cluster-weather AMI '+format(context['cluster_ami']['weather'],'.3f')+' / OOD '+format(context['ood_fraction'],'.3f'))
     fig.suptitle('Environment context is inferred from RGB; SDK metadata is evaluation-only',fontsize=21)
     save(fig,'04_environment_context')
     candidate=next(v for v in freeze['review_candidates']if v['name']=='primary')

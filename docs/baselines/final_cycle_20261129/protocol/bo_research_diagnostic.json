@@ -1,0 +1,22 @@
+{
+  "version": "final-cycle-bo-research-diagnostic-1",
+  "frozen_before_new_development_outcomes": true,
+  "fit_rows": 2500,
+  "view": "review_support",
+  "source_view": "fixed original74 control",
+  "task": "supported errors only",
+  "methods": [
+    "random",
+    "fixed_ei"
+  ],
+  "seeds": [
+    291129,
+    291130,
+    291131
+  ],
+  "budget_each": 12,
+  "shared_initial_queries": 4,
+  "GP_grid_size": 24,
+  "RF_grid_size": 12,
+  "scope": "Offline fit/CV query-efficiency diagnostic on the Dev/CUDA-selected perception identity. No extra Dev/Cal/confirmation input, no final-candidate/policy/NN changes, no claim of wall-clock benefit from shared cached objective calls. The primary HPO remains its predeclared single12-query search."
+}

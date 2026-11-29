@@ -1,0 +1,35 @@
+{
+  "version": "camera-signal-recovery-1",
+  "rgb_only_rejected_conditions": 17,
+  "remaining_original_valid_conditions": 127,
+  "outcome_labels_or_predictions_used_for_rejection": false,
+  "original_failed_raw_retained": true,
+  "original_completion_marker_preserved": true,
+  "recollected_same_frozen_conditions": true,
+  "models_thresholds_gates_changed": false,
+  "simulator_release": "26.R1.260701.H3",
+  "world": "K-city2025",
+  "camera": {
+    "width": 1280,
+    "height": 720,
+    "FOV": 90,
+    "position_m": [
+      1.9,
+      0,
+      1.2
+    ],
+    "pitch_degrees": 2,
+    "jpeg_quality": 90,
+    "rate_hz": 20
+  },
+  "observed_failure": "Repeated zero front-camera Intensity texture; other cameras retained RGB; Unity D3D11 CopyTexture errors and large private-memory growth observed.",
+  "recovery": "Stopped/parked and restarted simulator through existing launcher, loaded backed-up sensor configuration, started same map/vehicle, matched link and camera settings, checked nonzero RGB and all four front channels before resampling.",
+  "causal_limit": "Observed render/capture failure is not proven to be caused by GPU generation, PyTorch, or a specific memory component. Reloading the sensor configuration alone did not restore signal.",
+  "source_receipts_sha256": {
+    "reports/confirmation_camera_quality_rejection.json": "4b2574cdcca91c7bb84bde7ed7affac365f80904b70142662d2ea837db042771",
+    "reports/sensor_configuration_before_recovery.json": "bea9f7d0d91ba265f15c74b034ba1b6f329c413621ca36b17e2b64ffb01d2c74",
+    "reports/world_restart_start_response.json": "1d5050b21107e3fb04680f1597f6c0a145cb85daf0adf7c7a975bf74410a0ad0",
+    "reports/world_restart_actor_state.json": "59e82f3ae28725670b94f31020334916a195f481ac6c18a865828f51ab29ad60"
+  },
+  "scope": "RGB signal/data integrity recovery before final outcome evaluation; no post-test model or threshold retuning. Sensor/domain restart is disclosed rather than assumed pixel-identical world state."
+}

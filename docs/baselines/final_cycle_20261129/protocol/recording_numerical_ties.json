@@ -1,0 +1,7 @@
+{
+  "created_utc": "2026-11-28T21:06:51.408647+00:00",
+  "new_Cal_not_collected": true,
+  "new_recording_policy_not_created": true,
+  "score_tie_margin": 1e-10,
+  "scope": "Numerical tie guard above the unchanged conservative normal-Cal quantile. Prevent single-ULP batch/live rounding from crossing an equal score. No model, feature, review policy, normal-rate target, or adoption gate change; previously frozen r2 reference policy remains untouched."
+}

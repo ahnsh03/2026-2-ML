@@ -1,0 +1,40 @@
+{
+  "version": "matched-training-figures-1",
+  "artifacts": {
+    "01_frozen_training_bank_diagnostic.png": {
+      "sha256": "32812dccb3e27b3df39392907708a523c9b0e73872c6db79cc07cee5fe0e17f7",
+      "width": 1600,
+      "height": 900
+    },
+    "01_frozen_training_bank_diagnostic.svg": {
+      "sha256": "60ea8ec4d448b54b64e2321cffce41ccf535eaf917e17319fde99e8dc4dc5e50",
+      "width": 1600,
+      "height": 900
+    },
+    "02_matched_training_traces.png": {
+      "sha256": "050e0629c48275adc80d70cb37ca1450c22e25a3a1edf312b33d7bbe1be10250",
+      "width": 1600,
+      "height": 900
+    },
+    "02_matched_training_traces.svg": {
+      "sha256": "16bbd23392645fd9dd50e28e818df3c19afedd6e43fd68d2253d31191d98c73b",
+      "width": 1600,
+      "height": 900
+    }
+  },
+  "input_sha256": {
+    "bank_diagnostic": "c97a2710788fd777a18c36cf99a4166fab7d6aea492341bde80460c6077d25e0",
+    "protocol": "f89f840b8a6db4439a6b0cafe309d745b60bdd7d8ec0d8e84afa443feefda8a4",
+    "training_complete": "6e9dbdf1b039ca062cc39b6f3db258ca75ab7259c35aca027be2b9f7fe21b39a",
+    "RF3072_steps": "ef53818d2d60d7870e4add2bc227952d2ca7672914446677c9c95e06b94f6382",
+    "RF3072_summary": "450be0ec6856018d1d3a874338c6b4a9314ebe216bbe3bb9c52f539865e4b324",
+    "GP3072_steps": "e55942a47a8fe300a9e5951cc3de9ff2b0532a5f53b86197d8d8d020639bfa8e",
+    "GP3072_summary": "95eef64bd5c5f976da42909408b9d306a596be713f7663566178d2a8c53a80b1",
+    "Random3072_steps": "a58779cb70db02942fe8c5df7296af1fff916c47f959b5f066b257a5f8b2f43e",
+    "Random3072_summary": "1d737182ec961d04e24effeaf93ab4b37af16ffa06df2dc4ec8f571c03ba7908"
+  },
+  "source_sha256": "7db9500cfd541535e2b5a0e2b36c2238f1f35b2a9bf0e6688330270567ab8ccb",
+  "changes_admission_or_model": false,
+  "reads_confirmation": false,
+  "scope": "Frozen training-bank diagnosis and optimization traces. Neither establishes independent retraining benefit."
+}

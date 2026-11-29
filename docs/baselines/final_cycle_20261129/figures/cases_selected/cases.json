@@ -1,0 +1,272 @@
+{
+  "cases": [
+    {
+      "case": "near_FN",
+      "sample_id": "confirmation29e078_final29_s09_w3_h18_f0015",
+      "site": "final29_s09",
+      "weather": 3,
+      "hour": 18,
+      "source_camera_hw": [
+        720,
+        1280
+      ],
+      "evaluation_raster_hw": [
+        360,
+        640
+      ],
+      "composite_hw": [
+        720,
+        1280
+      ],
+      "recommended_aspect_ratio": "16:9; preserve proportions",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+      },
+      "backend": "cuda",
+      "rgb_input_transform": {
+        "kind": "opencv_jpeg_roundtrip",
+        "quality": 90
+      },
+      "source_pixel_sha256": "fb87c64f85e9e4483d55939919dee2dbbc103494c6b00c62f681cfe9ba8ee544",
+      "input_pixel_sha256": "8192744941afaf60967eed4b5d86dff2eafab5750ec62514b76dedd9df6b1b37",
+      "true_gt_pixels": 2175,
+      "tp": 0,
+      "fp": 0,
+      "fn": 2175,
+      "recomputed_iou": 0.0,
+      "source_pack_sha256": "88ba064718948fe00e6bfab0590bf91fbe0f8e57f983746af69385a97ac9099d",
+      "source_index_sha256": "537336901d32e865a6c49aae237e97ff9b680992ed6ddc9fd532e364d5ce1297",
+      "source_rgb_sha256": "d75c3444ca9d7e46d3dc797caafd28effe1e4cbd0b33931eefc6f3b68239bf6b",
+      "source_semantic_sha256": "627b05ded8f543a6918aed3cfdc1520f1fb2cfe7409d94ee1cc9ba1d50fca16f",
+      "image_sha256": {
+        "errors.png": "ca4b9ec65c0459119dbd85630af64f495daf1b2a5fdb4ea76aef457c1969d784",
+        "four_panel_16x9.png": "1d38316cd1b8d8c03580cac8dc0737eee67ed01005b0b6716981073df7b3fa38",
+        "gt.png": "3e5249de4c65f87c7c097b9dc8f16f4decc5549ca91db8e0732689d7060a5f54",
+        "prediction.png": "2850a4f35769b099c0691950b4e216ced94d11b764e95af82eaee5065bb44b78",
+        "rgb_model.png": "868ecc086c3247f54a59990aa2314d3b050860a1831167d86ebd19cfdf80593a",
+        "rgb_native.png": "f28552341106fcb9acea826c9151672350d7bc99a9fd348cd57d39ee712d8648"
+      },
+      "scope": "Opened final confirmation; preselected neural candidate, see frozen adoption decision; no selector/adoption changes or safety/visibility claim."
+    },
+    {
+      "case": "near_FP",
+      "sample_id": "confirmation29e162_final29_s15_w5_h18_f0004",
+      "site": "final29_s15",
+      "weather": 5,
+      "hour": 18,
+      "source_camera_hw": [
+        720,
+        1280
+      ],
+      "evaluation_raster_hw": [
+        360,
+        640
+      ],
+      "composite_hw": [
+        720,
+        1280
+      ],
+      "recommended_aspect_ratio": "16:9; preserve proportions",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+      },
+      "backend": "cuda",
+      "rgb_input_transform": {
+        "kind": "opencv_jpeg_roundtrip",
+        "quality": 90
+      },
+      "source_pixel_sha256": "9898e05a60ac3c7b6770fc28dea3068f7ad6ce38b6954a7bc44796aef5af939d",
+      "input_pixel_sha256": "d2f348d07cc698da491a79aeeb768b819dd190a8b6086efc23ee70263a57ee86",
+      "true_gt_pixels": 45,
+      "tp": 0,
+      "fp": 388,
+      "fn": 45,
+      "recomputed_iou": 0.0,
+      "source_pack_sha256": "88ba064718948fe00e6bfab0590bf91fbe0f8e57f983746af69385a97ac9099d",
+      "source_index_sha256": "537336901d32e865a6c49aae237e97ff9b680992ed6ddc9fd532e364d5ce1297",
+      "source_rgb_sha256": "5e1740f5f21fcd51aa7eff94a3fb8a853ccfce6ac622eced0b62f01a6519c5ae",
+      "source_semantic_sha256": "ba6d541e0052a6a62813620cb5f10cde0460261e4a36d45625f4e1115ed11a1e",
+      "image_sha256": {
+        "errors.png": "5fa2d14428c1714faafef5dfcb12eb10ca88db9f60aa0c4e294abdce85eb951d",
+        "four_panel_16x9.png": "550e5e731ca02f016c7dbc8b7c1282710115d40b03952b485ff46d6e164cb634",
+        "gt.png": "7dfc356585787a48214c27a43d4500cbbf6d4049120edb8744ecd5aa84c0e69b",
+        "prediction.png": "6686792d7b94031b8d6486d7b0faadf56426bb81667b0af2e153c073443fe443",
+        "rgb_model.png": "02f818c677fec84c5a24e5febafdce386b549da4ccf732ffd15dac5424a29e7c",
+        "rgb_native.png": "8e6abae819af5a769b9c6d17e2dc1d2d4e518a4bd0e28e1632f714972d8fdbcd"
+      },
+      "scope": "Opened final confirmation; preselected neural candidate, see frozen adoption decision; no selector/adoption changes or safety/visibility claim."
+    },
+    {
+      "case": "retained_near_far_error",
+      "sample_id": "confirmation29e017_final29_s16_w2_h06_f0000",
+      "site": "final29_s16",
+      "weather": 2,
+      "hour": 6,
+      "source_camera_hw": [
+        720,
+        1280
+      ],
+      "evaluation_raster_hw": [
+        360,
+        640
+      ],
+      "composite_hw": [
+        720,
+        1280
+      ],
+      "recommended_aspect_ratio": "16:9; preserve proportions",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+      },
+      "backend": "cuda",
+      "rgb_input_transform": {
+        "kind": "opencv_jpeg_roundtrip",
+        "quality": 90
+      },
+      "source_pixel_sha256": "6699c82776970e38508ea3d768704ab61b4951ba68bdef9b6d9dbdbe12249da3",
+      "input_pixel_sha256": "366b43f03ed58bf4c679395502b52e5168c0e162cee00beaadfc39193dfe0d6c",
+      "true_gt_pixels": 2165,
+      "tp": 1094,
+      "fp": 8,
+      "fn": 1071,
+      "recomputed_iou": 0.5034514496088357,
+      "source_pack_sha256": "88ba064718948fe00e6bfab0590bf91fbe0f8e57f983746af69385a97ac9099d",
+      "source_index_sha256": "537336901d32e865a6c49aae237e97ff9b680992ed6ddc9fd532e364d5ce1297",
+      "source_rgb_sha256": "78f9be7011b3896839914de6f1bc0455f7a84be9472590c9e11a3ad628bfb037",
+      "source_semantic_sha256": "45bedeb09d0ac1aa1b7f876624399568c7efa81a05529c44cd8f5761684ea43f",
+      "image_sha256": {
+        "errors.png": "a96a7559099223fbaffb2149a5d0fc6dcbd0a2288955d6d73b69ce37b2ae0d35",
+        "four_panel_16x9.png": "c2ce77a409f1447f4c5ad5c74d7963f159fac5377c2c0f8a8c8210e326b888ae",
+        "gt.png": "68ee428f21c3305eb6d339d7985085ad7686bca3d1d5e5c8952223356b1d950e",
+        "prediction.png": "78d207c816cf732b0c7fad4f4f2e6441823ca5d8ca7ad65a60e64f173aaff807",
+        "rgb_model.png": "efa6b34bb54ff583abfce7e8560a3d9d3e20d4ac35710e0392a36e1a82a2743b",
+        "rgb_native.png": "bfabef895576d229477e3a412d0df6f272a7fa0a208839214a19fdd84c8dbfe4"
+      },
+      "scope": "Opened final confirmation; preselected neural candidate, see frozen adoption decision; no selector/adoption changes or safety/visibility claim."
+    },
+    {
+      "case": "07h_retained_near",
+      "sample_id": "confirmation29e058_final29_s09_w1_h07_f0000",
+      "site": "final29_s09",
+      "weather": 1,
+      "hour": 7,
+      "source_camera_hw": [
+        720,
+        1280
+      ],
+      "evaluation_raster_hw": [
+        360,
+        640
+      ],
+      "composite_hw": [
+        720,
+        1280
+      ],
+      "recommended_aspect_ratio": "16:9; preserve proportions",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+      },
+      "backend": "cuda",
+      "rgb_input_transform": {
+        "kind": "opencv_jpeg_roundtrip",
+        "quality": 90
+      },
+      "source_pixel_sha256": "96f841158585e6fbcd5d213af1aa25db8c49e09a5bb3ddc9119d5bc0144d5a5a",
+      "input_pixel_sha256": "e76576f7719aba194f020582a5969791046a51cb6688c1ec9c996aed02888c5a",
+      "true_gt_pixels": 2094,
+      "tp": 1915,
+      "fp": 58,
+      "fn": 179,
+      "recomputed_iou": 0.8898698884758365,
+      "source_pack_sha256": "88ba064718948fe00e6bfab0590bf91fbe0f8e57f983746af69385a97ac9099d",
+      "source_index_sha256": "537336901d32e865a6c49aae237e97ff9b680992ed6ddc9fd532e364d5ce1297",
+      "source_rgb_sha256": "4292315a471f6bdeb2db2fca5ad7406775d774fe4d5fab8b4cfcff67d67b952a",
+      "source_semantic_sha256": "af55caae5aafaa8e44388fc94d29ab0baa96905ba973dd578c13d3f4dccaf2f9",
+      "image_sha256": {
+        "errors.png": "ce1cc7f03784534423ad6c4f4114e9853c23800dcf7bd7e6806f24bd600ebd80",
+        "four_panel_16x9.png": "ab1c13ae00aa1ccd211d1ad8aae2e15a553a3446fe729a9e15e8ec8e8ff9efaa",
+        "gt.png": "2f0dc9a8013da9ec441594d24e7cb9c9a2b8188a13d07cbe8f6abd8383756172",
+        "prediction.png": "f204dc48ab01964336b386ca54a1785c1e008681ef661bdbb9611e1e9b414156",
+        "rgb_model.png": "0f8787cef62d1cc98f0fd09ad17688d8b3ea53b81a35be3c926a7ceeccef9380",
+        "rgb_native.png": "61b50097ef6ef73f1b99b661454f5125047771931e33b7758db28eb1b212c364"
+      },
+      "scope": "Opened final confirmation; preselected neural candidate, see frozen adoption decision; no selector/adoption changes or safety/visibility claim."
+    },
+    {
+      "case": "sparse_no_supported_error",
+      "sample_id": "confirmation29e163_final29_s15_w5_h21_f0025",
+      "site": "final29_s15",
+      "weather": 5,
+      "hour": 21,
+      "source_camera_hw": [
+        720,
+        1280
+      ],
+      "evaluation_raster_hw": [
+        360,
+        640
+      ],
+      "composite_hw": [
+        720,
+        1280
+      ],
+      "recommended_aspect_ratio": "16:9; preserve proportions",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+      },
+      "backend": "cuda",
+      "rgb_input_transform": {
+        "kind": "opencv_jpeg_roundtrip",
+        "quality": 90
+      },
+      "source_pixel_sha256": "42edd3192974f0371c8751d071aeffba4d74356713718acd146097db2d7eeb54",
+      "input_pixel_sha256": "1291b005f55b97cb344cee63a96934e6b91aa076ba653e0eb44bf3df82c020cd",
+      "true_gt_pixels": 33,
+      "tp": 0,
+      "fp": 41,
+      "fn": 33,
+      "recomputed_iou": 0.0,
+      "source_pack_sha256": "88ba064718948fe00e6bfab0590bf91fbe0f8e57f983746af69385a97ac9099d",
+      "source_index_sha256": "537336901d32e865a6c49aae237e97ff9b680992ed6ddc9fd532e364d5ce1297",
+      "source_rgb_sha256": "b552820e067e6626eb038d9b1453c74fd022a967feb8a31e171e010594128a2a",
+      "source_semantic_sha256": "74fb3b4f4ad7cf45588847934172d2f1afd3f0e91e5387ca41bafd668c1bcbe6",
+      "image_sha256": {
+        "errors.png": "9120d687b94146847d2bc40a43285777eb719b2662234f0157d253dd2c4bba73",
+        "four_panel_16x9.png": "7674b341446087d3a5d47edc74e415bc675cdf1c7078095bcdc58c417faa8421",
+        "gt.png": "cd7c4353dbcadecfe5185cde9107b5fc9c86fc377c309d1800154c938007febe",
+        "prediction.png": "6642438e7595725846bb1f69ce9b45a92adf071b44d563c1cf7d24abd64444ee",
+        "rgb_model.png": "53ef25548fc595e4b7eb321d22eb8d014f2536c6ec044366a7c32156a3bbc7ab",
+        "rgb_native.png": "d3f36a170b50969d917005f96168fa27a2b11e0b84507e2c831c48a62ff0b0f0"
+      },
+      "scope": "Opened final confirmation; preselected neural candidate, see frozen adoption decision; no selector/adoption changes or safety/visibility claim."
+    }
+  ],
+  "source_sha256": "2b8604720d0db39d546cf78c8b10894b996404905fe0e4f0142d687faec58e26",
+  "case_index_sha256": null,
+  "scope": "Opened final confirmation; preselected neural candidate, see frozen adoption decision; GT comes from native source Semantic, never perception output. Empty unions remain undefined."
+}

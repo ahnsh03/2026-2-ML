@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+  },
+  "bundle_manifest_sha256": {
+    "primary": "bfff0480b64aafe8b722f4a9a4ff256e3585d606a0498f0f53d31553e1adcc97",
+    "GP": "b1dfee297415dfe63eb314e14d723561a3c70410eebcfb83b72836d8ffe990ff",
+    "RF": "d8e98cb2fedcd7b27df887404d4a647f18fb2a6636dd3657d822250bde2c3866"
+  },
+  "runtime_hardware": {
+    "device": "cuda",
+    "cuda_runtime": "12.8",
+    "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+    "capability": [
+      12,
+      0
+    ]
+  },
+  "feature_union_columns": 471,
+  "frames": 1,
+  "uses_ground_truth": false,
+  "emits_vehicle_commands": false,
+  "context_sha256": "76806737031adb98856878d71ba453afe1d407ce9181bcc0431a43017aa910a5",
+  "run_sha256": "884da2022f47a917a09f80acab69c3779a2b7c98f82ae1fedbfe80265ad5645b",
+  "scope": "Packaged primary/GP/RF families loaded and inferred one RGB example on actual5070Ti. Software smoke only; no new accuracy/selection/adoption result."
+}

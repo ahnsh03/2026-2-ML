@@ -1,0 +1,67 @@
+{
+  "version": "final-cycle-design-1",
+  "created_utc": "2026-11-28T17:26:17.950496+00:00",
+  "parent": "m-v6-r2-20261128",
+  "nn_arms": [
+    "RF3072",
+    "GP3072",
+    "Random3072"
+  ],
+  "new_rows_per_arm": 3072,
+  "parent_replay": "Exact complete parent training membership (expected31121), checked by IDs and decoded pixel hashes.",
+  "selection": {
+    "uses_gt": false,
+    "quota": "Same per road x SDK-weather x hour quotas in all three arms. Largest-remainder allocation from equal target condition weights, capped by available frames. RF/GP rank frozen supported-error utility within each stratum; Random uses seeded random rank within identical strata.",
+    "independent_review_budget": 0.1,
+    "training_bank_fraction": "3072 / actual eligible unique candidate population, reported separately from10% review budget.",
+    "uncertainty_use": "Published GP posterior error means; beta0 information_fraction0 until independent gain. Previously rejected z/GP-derived57 not reintroduced."
+  },
+  "training": {
+    "same_parent": true,
+    "steps": 18000,
+    "new_per_batch": 4,
+    "replay_per_batch": 12,
+    "seed": 291129,
+    "mixed_precision": "bf16",
+    "teacher_distillation": 0.5,
+    "bn_running_statistics": "frozen",
+    "gpu": "RTX5070Ti"
+  },
+  "neural_dev_selection": {
+    "primary": "Highest new-Dev link-macro whole-frame lane IoU among retention-passing children. Tie within0.001 chooses lower supported-near-error rate, then fixed arm order RF/GP/Random. No test winner substitution.",
+    "minimum_new_dev_iou_gain": 0.005,
+    "old_retention_lane_iou_max_drop": 0.005,
+    "old_retention_drivable_iou_max_drop": 0.003,
+    "old_retention_marking_class_max_drop": 0.01,
+    "new_road_max_iou_drop": 0.03
+  },
+  "confirmation_gates": {
+    "minimum_new_link_macro_iou_gain": 0.003,
+    "minimum_nonworse_link_fraction": 0.6666666666666666,
+    "maximum_any_new_link_iou_drop": 0.03,
+    "old_retention_lane_iou_max_drop": 0.005,
+    "old_retention_drivable_iou_max_drop": 0.003,
+    "old_retention_marking_class_max_drop": 0.01,
+    "supported_near_event_rate_max_increase": 0.01,
+    "bootstrap": "Paired road resampling confidence intervals are reported; three test links give limited inference. Do not replace fixed primary with a test-winning control."
+  },
+  "quality_selection": {
+    "views": [
+      "28",
+      "52",
+      "74",
+      "one compact purpose/permutation-guided candidate"
+    ],
+    "models": [
+      "RF",
+      "GP"
+    ],
+    "fit_rows": 2500,
+    "hpo": "Identical buffered3-fold geographic CV and12 configurations per family/view. Fit/CV chooses parameters; new Dev chooses columns/family; Cal sets intervals and recording gate. Confirm never tunes.",
+    "compact": "Remove one predeclared low-effect physically related group using prior Dev permutation; evaluate joint refit. No per-column exhaustive subset search.",
+    "policy": "Compare global supported-error ranking against environment-tag and e-means grouping on Dev. Adopt conditional policy only if utility gain>=.01, >=2/3 roads nonworse, retained-near harm/FPR guarded. Otherwise keep global."
+  },
+  "feature_audit": "Every quality/error column gets purpose, definition, missingness/variance/correlation diagnostics and Dev permutation evidence. Environment408 RGB columns are separate context-tag descriptors (400hist+8photo), not408 quality inputs.",
+  "independent_confirmation": "New frozen3 road segments, six weather presets, four sentinel hours, captured after primary NN/features/review policy freeze.",
+  "fallback": "If no NN child passes, retain r2. Quality/policy adoption separately identity-bound. End-to-end recording gates are review requests, not physical failure assertions."
+}

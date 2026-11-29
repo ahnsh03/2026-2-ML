@@ -1,0 +1,43 @@
+{
+  "schema_version": "long-adaptation-1",
+  "selection_arms": [
+    "RF3072",
+    "GP3072",
+    "Random3072"
+  ],
+  "seed": 291129,
+  "steps": 18000,
+  "new_per_batch": 4,
+  "replay_per_batch": 12,
+  "batch_size": 16,
+  "learning_rate": 3e-06,
+  "minimum_lr_factor": 0.2,
+  "warmup_steps": 200,
+  "weight_decay": 0.0001,
+  "gradient_clip_norm": 10.0,
+  "precision": "BF16",
+  "loss_precision": "FP32 reductions",
+  "workers": 4,
+  "checkpoint_every": 500,
+  "replay_distillation_weight": 0.5,
+  "distillation_temperature": 2.0,
+  "augmentation": "none",
+  "normalization": "BN running moments frozen, affine trainable",
+  "parent_perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+  },
+  "cumulative_replay_rows": 31121,
+  "new_rows": 3072,
+  "original_replay_rows": 26001,
+  "previous_admitted_replay_rows": 5120,
+  "source_git": "e931e76814922bafa54de1e97637be49d6cddbc0",
+  "scope": "Same-parent r2 update; all31121 parent training frames preserved. New3072 bank each has identical SDK weather/hour/road quota; family-controlled ranking, no GT selection. One seed per arm. Fixed18000 updates, no confirmation/checkpoint selection.",
+  "selection_protocol_sha256": "4334ecbdbd32247a49e01f36c0f1de9f9bcf70b9db6fec864a81444126c6eb98",
+  "quality_reservation_protocol_sha256": "cd4e5b011591a056daf98d8871ca8e9e58394afa029fcc11d6e8f0c2fab16fbd",
+  "public_selector_implementation_sha256": "20f01860129e8e27cf66842d547086ec4786111490c1f9a4dabf89ca178b8fd6"
+}

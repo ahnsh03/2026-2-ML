@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "utc": "2026-11-29T05:37:02.168213+00:00",
+  "online_review_name": "primary",
+  "ready": "<final-study>/reports/selected_review_ready.json",
+  "audit": "<final-study>/selected_feature_audit",
+  "ledger": "<final-study>/deployed_feature_ledger",
+  "decision_sha256": "673e58e2825873f95687d99fd3ed4405b1f2592f243d3570716d032757863bb3",
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+  },
+  "bundle_manifest_sha256": "bfff0480b64aafe8b722f4a9a4ff256e3585d606a0498f0f53d31553e1adcc97",
+  "diagnostic_input_role": "Development only; confirmation did not change columns or fitting",
+  "changes_model_or_policy": false,
+  "source_sha256": "605db2e208ef5b05084039df99f56fe1a56daec24825863c59e7d58f22d3faf3"
+}

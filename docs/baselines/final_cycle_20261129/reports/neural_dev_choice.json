@@ -1,0 +1,248 @@
+{
+  "version": "final-cycle-neural-dev-choice-1",
+  "selected": {
+    "arm": "Retain_r2",
+    "run": "<r2-study>/runs/Coverage2048_s281128",
+    "perception_identity": {
+      "schema_version": "ml-perception-identity-1",
+      "kind": "adaptation",
+      "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+    },
+    "metrics": {
+      "new_by_road": {
+        "final29_s18": 0.6914902960621255,
+        "final29_s03": 0.7356817387179116
+      },
+      "new_road_macro": 0.7135860173900186,
+      "original_pooled": {
+        "lane": 0.8930407716977004,
+        "drivable": 0.9825445017606497,
+        "white": 0.8760221491910924,
+        "yellow": 0.9306734624312172,
+        "stopline": 0.8678567651413664
+      },
+      "new_near_event_rate": 0.3307291666666667,
+      "original_near_event_rate": 0.05128205128205128,
+      "original_by_view": {
+        "front": {
+          "lane": 0.8034289387064504,
+          "drivable": 0.9761026983595064
+        },
+        "left": {
+          "lane": 0.9147038757084649,
+          "drivable": 0.9854366502606575
+        },
+        "right": {
+          "lane": 0.9278472835560413,
+          "drivable": 0.9862090258439505
+        }
+      }
+    }
+  },
+  "candidates": [
+    {
+      "arm": "RF3072",
+      "run": "<final-study>/runs/RF3072_s291129",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "a13cf92320368c106a712afce7dddafd0c0d06b29ce0300332d3e9aad2113a60",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "00cd17cfdb21c72f1d2fe961262fb1ab842d1be79011261e8286c82048ca81dd"
+      },
+      "metrics": {
+        "new_by_road": {
+          "final29_s18": 0.6805025389145666,
+          "final29_s03": 0.7259031749706741
+        },
+        "new_road_macro": 0.7032028569426203,
+        "original_pooled": {
+          "lane": 0.8915249084632778,
+          "drivable": 0.9826318361267633,
+          "white": 0.8741962682770655,
+          "yellow": 0.9298137477818058,
+          "stopline": 0.8656210314660646
+        },
+        "new_near_event_rate": 0.3984375,
+        "original_near_event_rate": 0.05982905982905983,
+        "original_by_view": {
+          "front": {
+            "lane": 0.8006944981240226,
+            "drivable": 0.9763058992761863
+          },
+          "left": {
+            "lane": 0.9132195492677085,
+            "drivable": 0.9855531620989482
+          },
+          "right": {
+            "lane": 0.9270293805444734,
+            "drivable": 0.9861410026520455
+          }
+        }
+      },
+      "passes": false,
+      "failed_gates": [
+        "new_dev_minimum_iou_gain",
+        "new_near_event_rate"
+      ],
+      "new_road_macro_gain": -0.010383160447398287,
+      "road_deltas": {
+        "final29_s18": -0.010987757147558952,
+        "final29_s03": -0.009778563747237512
+      },
+      "evaluation_summary_sha256": "4e9fd58a64d09b354f98a6534fcf4737240b23cdb88aea032d6c16b43dc0eec6",
+      "per_frame_sha256": "497fa94cdd3939838bd8e0d78c4ad75b78491b00791f4d776a5043b3990d7868"
+    },
+    {
+      "arm": "GP3072",
+      "run": "<final-study>/runs/GP3072_s291129",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "eaf27328d0b6d71ce78c1f904bd60885e13938efe4f28f06940280bf6f60f609",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "af90b34b773ac4fc9753b5dfe2e538bb4e0fa8ddfeee4d5be3b5450afd3e2517"
+      },
+      "metrics": {
+        "new_by_road": {
+          "final29_s18": 0.6795836373967342,
+          "final29_s03": 0.7258814497204723
+        },
+        "new_road_macro": 0.7027325435586033,
+        "original_pooled": {
+          "lane": 0.8914209584032052,
+          "drivable": 0.9826717224642901,
+          "white": 0.8740769389450724,
+          "yellow": 0.9297378790891714,
+          "stopline": 0.8655286581521763
+        },
+        "new_near_event_rate": 0.40625,
+        "original_near_event_rate": 0.057692307692307696,
+        "original_by_view": {
+          "front": {
+            "lane": 0.8006512824476804,
+            "drivable": 0.9763606998275257
+          },
+          "left": {
+            "lane": 0.9131817948586382,
+            "drivable": 0.9855847329337593
+          },
+          "right": {
+            "lane": 0.9268187878053349,
+            "drivable": 0.9861742627712006
+          }
+        }
+      },
+      "passes": false,
+      "failed_gates": [
+        "new_dev_minimum_iou_gain",
+        "new_near_event_rate"
+      ],
+      "new_road_macro_gain": -0.010853473831415328,
+      "road_deltas": {
+        "final29_s18": -0.011906658665391312,
+        "final29_s03": -0.009800288997439344
+      },
+      "evaluation_summary_sha256": "f0eedb95dadfda6959e7ad616d25fc233704dd1ca15ecd9609da32b2970119f9",
+      "per_frame_sha256": "cae24c71118f3438d3f7b949ad4cc700c0c9a3f1f675f4fa5c89a8eeaac88e78"
+    },
+    {
+      "arm": "Random3072",
+      "run": "<final-study>/runs/Random3072_s291129",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "e5cfe98f44f85eac319ed39f7a0110d47bb72defd227401631b3a85b0e4277b3",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "f425843a05905b09e3213bae4cf42556b549d2c1352a5016bd36a082dc1a7aaf"
+      },
+      "metrics": {
+        "new_by_road": {
+          "final29_s18": 0.6820006175659872,
+          "final29_s03": 0.7268425471072874
+        },
+        "new_road_macro": 0.7044215823366373,
+        "original_pooled": {
+          "lane": 0.8914271988028903,
+          "drivable": 0.9826694868599448,
+          "white": 0.8741949543390574,
+          "yellow": 0.9295008089272696,
+          "stopline": 0.8653427182838948
+        },
+        "new_near_event_rate": 0.3880208333333333,
+        "original_near_event_rate": 0.05555555555555555,
+        "original_by_view": {
+          "front": {
+            "lane": 0.8007741531419994,
+            "drivable": 0.9763691409016072
+          },
+          "left": {
+            "lane": 0.9130680707129963,
+            "drivable": 0.9855788756732606
+          },
+          "right": {
+            "lane": 0.9268759436554782,
+            "drivable": 0.9861648206783545
+          }
+        }
+      },
+      "passes": false,
+      "failed_gates": [
+        "new_dev_minimum_iou_gain",
+        "new_near_event_rate"
+      ],
+      "new_road_macro_gain": -0.00916443505338127,
+      "road_deltas": {
+        "final29_s18": -0.009489678496138354,
+        "final29_s03": -0.008839191610624297
+      },
+      "evaluation_summary_sha256": "bd762c987b6f4b248bc7fb27ed55dc4ee10ce337c6762e6d5311093fccd88049",
+      "per_frame_sha256": "72235c0c988e2e24c9e5574d39160255ecf9d19a760917101378f67f3d1c2b77"
+    }
+  ],
+  "parent": {
+    "new_by_road": {
+      "final29_s18": 0.6914902960621255,
+      "final29_s03": 0.7356817387179116
+    },
+    "new_road_macro": 0.7135860173900186,
+    "original_pooled": {
+      "lane": 0.8930407716977004,
+      "drivable": 0.9825445017606497,
+      "white": 0.8760221491910924,
+      "yellow": 0.9306734624312172,
+      "stopline": 0.8678567651413664
+    },
+    "new_near_event_rate": 0.3307291666666667,
+    "original_near_event_rate": 0.05128205128205128,
+    "original_by_view": {
+      "front": {
+        "lane": 0.8034289387064504,
+        "drivable": 0.9761026983595064
+      },
+      "left": {
+        "lane": 0.9147038757084649,
+        "drivable": 0.9854366502606575
+      },
+      "right": {
+        "lane": 0.9278472835560413,
+        "drivable": 0.9862090258439505
+      }
+    }
+  },
+  "new_child_selected": false,
+  "same_parent_and_optimizer_budget": true,
+  "one_seed_per_arm": true,
+  "source_sha256": "ddba42179bd2a2645cf23faa013d8724f1338be6b34bf786921cff0640e7ea36",
+  "design_sha256": "4334ecbdbd32247a49e01f36c0f1de9f9bcf70b9db6fec864a81444126c6eb98",
+  "source_evaluation_manifest_sha256": "b3ccae894f202cfafb4c6830ccd3c072d7e2d1a2b779103021c0f4cc13ddc1f6",
+  "review_target_definition_sha256": "d933497a920b7e54357b7b0dca19e900eec7448eefe9998fb6cdc95f70cf7207",
+  "confirmation_accessed": false,
+  "scope": "Development choice, not independent adoption. Only fixed-step raw endpoints are compared; no test winner substitution."
+}

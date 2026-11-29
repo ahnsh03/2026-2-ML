@@ -1,0 +1,93 @@
+{
+  "scope": "Development-only diagnosis after the fixed RF endpoint. No protocol, threshold, candidate selection or training change.",
+  "results": {
+    "parent_r2": {
+      "overall": {
+        "rows": 384,
+        "near_FN": 126,
+        "near_FP": 2,
+        "near_error": 127,
+        "far_error": 384,
+        "offroad_FP": 7
+      },
+      "by_hour": {
+        "5": {
+          "rows": 96,
+          "near_FN": 40,
+          "near_FP": 0,
+          "near_error": 40,
+          "far_error": 96,
+          "offroad_FP": 0
+        },
+        "7": {
+          "rows": 96,
+          "near_FN": 8,
+          "near_FP": 1,
+          "near_error": 9,
+          "far_error": 96,
+          "offroad_FP": 7
+        },
+        "13": {
+          "rows": 96,
+          "near_FN": 2,
+          "near_FP": 0,
+          "near_error": 2,
+          "far_error": 96,
+          "offroad_FP": 0
+        },
+        "21": {
+          "rows": 96,
+          "near_FN": 76,
+          "near_FP": 1,
+          "near_error": 76,
+          "far_error": 96,
+          "offroad_FP": 0
+        }
+      }
+    },
+    "RF3072": {
+      "overall": {
+        "rows": 384,
+        "near_FN": 153,
+        "near_FP": 0,
+        "near_error": 153,
+        "far_error": 384,
+        "offroad_FP": 1
+      },
+      "by_hour": {
+        "5": {
+          "rows": 96,
+          "near_FN": 42,
+          "near_FP": 0,
+          "near_error": 42,
+          "far_error": 96,
+          "offroad_FP": 0
+        },
+        "7": {
+          "rows": 96,
+          "near_FN": 15,
+          "near_FP": 0,
+          "near_error": 15,
+          "far_error": 96,
+          "offroad_FP": 1
+        },
+        "13": {
+          "rows": 96,
+          "near_FN": 6,
+          "near_FP": 0,
+          "near_error": 6,
+          "far_error": 96,
+          "offroad_FP": 0
+        },
+        "21": {
+          "rows": 96,
+          "near_FN": 90,
+          "near_FP": 0,
+          "near_error": 90,
+          "far_error": 96,
+          "offroad_FP": 0
+        }
+      }
+    }
+  }
+}

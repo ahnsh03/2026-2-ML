@@ -1,0 +1,45 @@
+{
+  "status": "ready_before_confirmation",
+  "tag": "parent_r2_jpeg90",
+  "perception_run": "<r2-study>/runs/Coverage2048_s281128",
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+  },
+  "stage": "<final-study>/review_refit_parent_r2_jpeg90",
+  "fit_pack": "<final-study>/review_refit_parent_r2_jpeg90/packs/quality_fit.npz",
+  "development_pack": "<final-study>/review_refit_parent_r2_jpeg90/packs/development.npz",
+  "calibration_pack": "<final-study>/review_refit_parent_r2_jpeg90/calibration_combined.npz",
+  "calibration_environment": "<final-study>/review_refit_parent_r2_jpeg90/calibration_environment.npz",
+  "schema": "<final-study>/review_refit_parent_r2_jpeg90/packs/schema.json",
+  "environment_fit": "<final-study>/environment_refresh_jpeg90/fit",
+  "environment_choice_sha256": "b07c828fd6b1f1e617b50ecc62cf0e71db437216ce34fcac68edaddcdc7a73c2",
+  "models": "<final-study>/review_refit_parent_r2_jpeg90/models",
+  "compiled_models": "<final-study>/review_refit_parent_r2_jpeg90/compiled_models",
+  "selection": "<final-study>/review_refit_parent_r2_jpeg90/selection",
+  "bundles": {
+    "primary": "<final-study>/review_refit_parent_r2_jpeg90/bundles/primary",
+    "GP_only": "<final-study>/review_refit_parent_r2_jpeg90/bundles/GP_only",
+    "RF_only": "<final-study>/review_refit_parent_r2_jpeg90/bundles/RF_only"
+  },
+  "recording_policy": "<final-study>/review_refit_parent_r2_jpeg90/recording_policy.json",
+  "source_sha256": "4a0154cfe18a4540a933fbf5ae6aecb281c79c2c31291c229be4adf85a1609ea",
+  "confirmation_accessed": false,
+  "created_utc": "2026-11-28T22:28:45.736030+00:00",
+  "artifact_sha256": {
+    "<final-study>/review_refit_parent_r2_jpeg90/packs/quality_fit.npz": "a45fe195d20f957ce6da46f4065720e952839801fa4ec3d9f7c72cc715246a37",
+    "<final-study>/review_refit_parent_r2_jpeg90/packs/development.npz": "4123fdbb5716550ae58d88596bd8e67cda6eec79e7ed520be9cefb737724ecc9",
+    "<final-study>/review_refit_parent_r2_jpeg90/calibration_combined.npz": "9db3206d04abadd237a4f2ef9cf26b28893288135509e8be32ef0b7d5b290ecc",
+    "<final-study>/review_refit_parent_r2_jpeg90/packs/schema.json": "d4b108571a88f8c81b5e543c6d5e36b250d50d68315783b6ebe2c9eb89aae1c8",
+    "<final-study>/review_refit_parent_r2_jpeg90/selection/selection.json": "8ed0bbc0e78a239d7046637ac1bdd8bc776d592aaff4653836690b74672a4d27",
+    "<final-study>/review_refit_parent_r2_jpeg90/views.json": "856422a344dd0faff6341b16233876115e236c7972143b0dd1746f84d5c2e499",
+    "<final-study>/review_refit_parent_r2_jpeg90/recording_policy.json": "b9100750539b9a10b79fbe8c19ca3564bc1242d84af55bcf7d6e01c3fd84f175",
+    "<final-study>/review_refit_parent_r2_jpeg90/bundles/primary/bundle_manifest.json": "bfff0480b64aafe8b722f4a9a4ff256e3585d606a0498f0f53d31553e1adcc97",
+    "<final-study>/review_refit_parent_r2_jpeg90/bundles/GP_only/bundle_manifest.json": "b1dfee297415dfe63eb314e14d723561a3c70410eebcfb83b72836d8ffe990ff",
+    "<final-study>/review_refit_parent_r2_jpeg90/bundles/RF_only/bundle_manifest.json": "d8e98cb2fedcd7b27df887404d4a647f18fb2a6636dd3657d822250bde2c3866"
+  }
+}

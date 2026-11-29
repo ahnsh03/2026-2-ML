@@ -1,0 +1,33 @@
+{
+  "records": [
+    {
+      "arm": "RF3072",
+      "started_utc": "2026-11-28T22:15:29.927074+00:00",
+      "finished_utc": "2026-11-28T23:29:24.774321+00:00",
+      "status": "complete",
+      "returncode": 0,
+      "run": "<final-study>/runs/RF3072_s291129",
+      "protocol_sha256": "f89f840b8a6db4439a6b0cafe309d745b60bdd7d8ec0d8e84afa443feefda8a4"
+    },
+    {
+      "arm": "GP3072",
+      "started_utc": "2026-11-28T23:29:24.785430+00:00",
+      "finished_utc": "2026-11-29T00:43:03.628632+00:00",
+      "status": "complete",
+      "returncode": 0,
+      "run": "<final-study>/runs/GP3072_s291129",
+      "protocol_sha256": "f89f840b8a6db4439a6b0cafe309d745b60bdd7d8ec0d8e84afa443feefda8a4"
+    },
+    {
+      "arm": "Random3072",
+      "started_utc": "2026-11-29T00:43:03.647972+00:00",
+      "finished_utc": "2026-11-29T01:57:54.792345+00:00",
+      "status": "complete",
+      "returncode": 0,
+      "run": "<final-study>/runs/Random3072_s291129",
+      "protocol_sha256": "f89f840b8a6db4439a6b0cafe309d745b60bdd7d8ec0d8e84afa443feefda8a4"
+    }
+  ],
+  "one_seed_per_arm": true,
+  "confirmation_accessed": false
+}

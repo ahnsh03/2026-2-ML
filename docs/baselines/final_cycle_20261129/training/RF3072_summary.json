@@ -1,0 +1,63 @@
+{
+  "schema_version": "ml-perception-adaptation-1",
+  "status": "complete",
+  "created_utc": "2026-11-28T22:15:33.909351+00:00",
+  "arm": "RF3072",
+  "seed": 291129,
+  "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+  "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+  "new_rows": 3072,
+  "replacement_replay_rows": 0,
+  "replay_rows": 31121,
+  "steps": 18000,
+  "protocol_sha256": "f89f840b8a6db4439a6b0cafe309d745b60bdd7d8ec0d8e84afa443feefda8a4",
+  "source_sha256": {
+    "retrain_streaming.py": "c39c11a5eb632169363cb2ae8379d936142ef2f4ca1d0859ee6fe36d9e366f36",
+    "adaptation_cache.py": "c6a8ca41c3021b2dadb0a1405cad92eca0ca2528b390b9cfc010d310bc17a001",
+    "adaptation_lineage.py": "d2b6ae2f2b9131fcac393119472e9da8f10d04dccce1731f3e3c881e329c4b5a"
+  },
+  "final_test_accessed": false,
+  "quality_regressor_recalibrated_for_f1": false,
+  "selection": "fixed optimizer step; no test/checkpoint selection",
+  "strict_bitwise_determinism": false,
+  "precision": "BF16",
+  "allowed_nondeterministic_operations": [
+    "adaptive_avg_pool2d_backward_cuda"
+  ],
+  "runtime_hardware": {
+    "torch": "2.7.1+cu128",
+    "numpy": "2.2.6",
+    "opencv": "5.1.0",
+    "cuda_runtime": "12.8",
+    "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "gpu_memory_bytes": 17066360832
+  },
+  "parent_perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+  },
+  "training_start_checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+  "cumulative_membership": {
+    "parent_training_rows": 31121,
+    "new_unique_rows": 3072,
+    "cumulative_training_rows": 34193,
+    "parent_membership_preserved": true
+  },
+  "update_mode": "cumulative_parent_update",
+  "generation": 3,
+  "elapsed_seconds": 4083.333059141005,
+  "new_draws": 72000,
+  "replay_draws": 216000,
+  "first_loss": 0.03966260701417923,
+  "last_loss": 0.050783392041921616,
+  "checkpoint_sha256": "a13cf92320368c106a712afce7dddafd0c0d06b29ce0300332d3e9aad2113a60",
+  "batch_norm_buffers_unchanged": true
+}

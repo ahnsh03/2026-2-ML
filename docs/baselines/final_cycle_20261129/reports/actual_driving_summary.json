@@ -1,0 +1,58 @@
+{
+  "drives": [
+    {
+      "route": "live29_s00",
+      "weather": 0,
+      "hour": 13,
+      "completed": true,
+      "exit_code": 0,
+      "maximum_cte_m": 0.10689061419319489,
+      "maximum_speed_mps": 1.5345180863973285,
+      "measured_distance_m": 30.65630641839898,
+      "restoration_verified": true
+    },
+    {
+      "route": "live29_s01",
+      "weather": 4,
+      "hour": 7,
+      "completed": true,
+      "exit_code": 0,
+      "maximum_cte_m": 0.1115479523123473,
+      "maximum_speed_mps": 1.5358387685669617,
+      "measured_distance_m": 30.675677455469994,
+      "restoration_verified": true
+    },
+    {
+      "route": "live29_s04",
+      "weather": 5,
+      "hour": 21,
+      "completed": true,
+      "exit_code": 0,
+      "maximum_cte_m": 0.1145023291534722,
+      "maximum_speed_mps": 1.5459057850586422,
+      "measured_distance_m": 30.665492093778578,
+      "restoration_verified": true
+    },
+    {
+      "route": "live29_s06",
+      "weather": 1,
+      "hour": 5,
+      "completed": true,
+      "exit_code": 0,
+      "maximum_cte_m": 0.11755962217711399,
+      "maximum_speed_mps": 1.5477710679253254,
+      "measured_distance_m": 30.67428167445323,
+      "restoration_verified": true
+    }
+  ],
+  "measured_distance_m": 122.67175764210079,
+  "scored_frames": 161,
+  "event_clips": 4,
+  "steady_drive_triggers": 3,
+  "transition_triggers": 1,
+  "requests_GT_or_sensor_capture": false,
+  "driver_emits_vehicle_commands": true,
+  "observer_emits_vehicle_commands": false,
+  "raw_execution_sha256": "236718aa3387f9673d3b9c13d59c26749c7e9344ee58329d4231341ce3d398c0",
+  "scope": "Operational same-map demonstration with4unused segments. Separate driving vs parked-endurance populations; no accuracy conclusion from trigger rates."
+}
