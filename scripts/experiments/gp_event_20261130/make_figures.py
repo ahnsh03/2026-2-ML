@@ -123,6 +123,21 @@ def main():
         fig,axes=plt.subplots(2,1,figsize=(11,5.3),sharex=True);t=[v['elapsed']for v in trace]
         axes[0].plot(t,[v['speed_mps']*3.6 for v in trace],color='#226eb5',lw=1);axes[0].set_ylabel('Speed (km/h)');axes[1].plot(t,[v['cte_m']for v in trace],color='#df8e2f',lw=1);axes[1].set_ylabel('Cross-track error (m)');axes[1].set_xlabel('Time from continuous-drive start (s)')
         fig.suptitle('Measured continuous simulator drive',weight='bold');fig.tight_layout();export(fig,'06_smooth_drive');records['actual_drive']=d
+    development=evidence('review_selected/development_assessment/summary.json')['results']
+    order=['GP_core','GP_support','RF_core','RF_support']
+    chosen=freeze['perception_models']['selected']['perception_identity']
+    if any(development[name]['perception_identity']!=chosen for name in order):
+        raise ValueError('feature-view plot belongs to a different neural version')
+    labels=[('GP'if name.startswith('GP')else'RF')+str(development[name]['error_columns'])for name in order]
+    colors=['#91b5d7','#226eb5','#edc28d','#df8e2f']
+    fig,axes=plt.subplots(1,2,figsize=(11,4.2))
+    for ax,values,title in [(axes[0],[development[name]['review']['utility_recall']*100 for name in order],'Weighted supported-error recall'),(axes[1],[development[name]['review']['near_review']['recall']*100 for name in order],'Near-field supported-error recall')]:
+        bars=ax.bar(labels,values,color=colors,width=.65);ax.set_title(title,fontsize=12);ax.set_ylabel('Recall at 10% budget (%) ↑');ax.set_ylim(0,max(values)*1.22)
+        for bar,value in zip(bars,values):ax.text(bar.get_x()+bar.get_width()/2,value+max(values)*.025,f'{value:.1f}%',ha='center',fontsize=10)
+    fig.suptitle('Latest Dev: core vs support-aware review inputs',weight='bold')
+    fig.text(.5,-.025,'Same Dev-chosen perception and targets. Labels show exported review columns; RF support64 preserves the fitted69-column function. Group evidence, not individual-feature causality.',ha='center',fontsize=8)
+    fig.tight_layout();export(fig,'09_development_feature_views')
+    records['development_feature_views']={name:{k:development[name][k]for k in ['quality_columns','error_columns','review']}for name in order}
     (o/'figure_data.json').write_text(json.dumps(dict(source_sha256=sha256_file(Path(__file__)),evidence_sha256=sources,data=records,scope='English static figures from sealed evidence; original data and private map IDs remain outside the repository.'),indent=2,allow_nan=False)+'\n')
     print('FIGURES',o,flush=True)
 
