@@ -5,7 +5,7 @@
   "reference_review_bundle": "models/review/gp-event-20261130/primary",
   "reference_adoption": "models/review/gp-event-20261130/adoption.json",
   "review_bundle_manifest_sha256": "d2a5d6a4f52edb1b72557527b7e8cbf1f04f07fda1182e2a21e6b375b76cbfa1",
-  "reference_status": "GP-default pair accepted on fresh same-map data; native event-only monitoring and actual hardware evidence are separate.",
+  "reference_status": "GP-default r3 pair passed prospective same-map confirmation and native5070Ti event-only/recovery/anchor QA. Human wheel and40-series tests remain separate.",
   "default_demo_manifest": "models/examples/rgb.jsonl",
   "comparison_review_bundles": {
     "GP_only": {
@@ -60,5 +60,12 @@
         }
       }
     }
-  ]
+  ],
+  "online_operational_evidence": {
+    "path": "docs/baselines/gp_event_20261130/operational_evidence.json",
+    "sha256": "71c755b442522ebc506bdf2ddeb041141333929138473991973e7bfd71281c6a",
+    "runtime_version": "gp-event-20261130-op2",
+    "actual_human_wheel_test": false,
+    "actual_40_series_GPU_test": false
+  }
 }

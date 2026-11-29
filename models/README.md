@@ -1,18 +1,16 @@
 # 검증한 배포 모델
 
-현재 실행은 **final-cycle-20261129**, 인지 **m-v6-r2-20261128**, Q **GP49**, 오류 **RF49**다. 새 검수 번들 채택. 입력 순서·버전의 정본은 [실행 manifest](online/current.json)와 그 번들이다. [11월29일 최종 결과](../docs/baselines/final_cycle_20261129/README.md)
+현재 실행은 **gp-event-20261130-op2**, 인지 **m-v6-r3-20261130**, 품질 **GP49**, 검수 **GP69**다.9영역 정의를 사용한다. [실행 manifest](online/current.json)와 [catalog](catalog.json)가 신원·번들·정책의 정본이다. [새 확인 결과](../docs/baselines/gp_event_20261130/README.md)
 
-팀원이 pull 후 현재 검증된 인지/검수 신원을 바로 실행하도록 inference 가중치와 번들만 포함한다. 원본·optimizer·전체 학습 원장은 외부 볼륨에 둔다. 인지 r2 체크포인트는 약2MB이며 기존 r2와 바이트까지 같다. [catalog](catalog.json)와 [온라인 current](online/current.json)가 버전 쌍의 정본이고 이전 reference도 보존한다.
+인지 가중치·추론 전용 GP/RF 비교 번들을 Git에 포함해 팀원이 pull 후 사용할 수 있다. 원본·optimizer·전체 학습 원장은 외부 볼륨에 둔다. 새 인지는 약2MB이며 기존 r2는 과거 버전으로 보존했다. 선택한3,072장과 누적31,121장을 모두 실제로 방문한18,000step 자식이며, 같은 부모에서 시작한 무작위/GP/GT환경 군 중 Dev 순서로 정했다. GP 선별이 재학습에서 더 좋았다는 뜻은 아니다.
 
 ```bash
+git submodule update --init
 PYTHONPATH=src python3 -m quality_estimation.active_perception
-./scripts/online.sh start --seconds 600
 ```
 
-현재 열 순서는 번들 manifest의 `quality_columns/error_columns`를 따른다. GP_only/RF_only는 고정 family 대조이며 시험 결과를 보고 primary로 교체하는 기능이 아니다. 이번3개 인지 재학습은 모두 Dev gate 실패로 배포하지 않았다.
+수동 주행 관찰기는 [컨테이너 준비와 ROS 런치](../docs/guides/온라인_녹화_실행.md)를 따른다. 이전 `scripts/online.sh start`는 새 GP 런타임에서 거절한다. 기본 ROS 런치는 차량 명령·GT 입력 없이 검수 구간만 기록한다.
 
-40/50프로필은 [개발환경](../docs/guides/개발환경.md), 전체 재학습 조건은 [재학습 가이드](../docs/guides/인지모델_재학습과_갱신판정.md), 이전 배포 근거는 [11/28 확인](../docs/baselines/scene_cycle_20261128/confirmation/README.md)에 있다. 실제40GPU 재현은 팀원 담당이다.
+Q49/검수69의 입력 순서는 번들 manifest를 따른다. GP_only는 채택 GP의 별칭이고 RF_only는 고정 비교용이다. 새 확인 결과로 사후 primary를 바꾸지 않았다. 환경 모듈은408원천 특징을 사용하며 전체 원천 합집합471열과 회귀 입력69열을 구분한다.
 
-`examples/`는 실행용 RGB 예제이며 전체 데이터셋이나 GT를 포함하지 않는다. TwinLiteNet+ [MIT 고지](LICENSE.upstream)를 보존한다. 공개 bundle은 추론용이며31,121장 full replay 원장을 생략한 추가학습을 시작하는 자료가 아니다.
-
-현재 primary/GP_only/RF_only 세 번들은 [실제5070Ti의 RGB1장 소프트웨어 확인](../docs/baselines/final_cycle_20261129/reports/packaged_family_smoke.json)도 통과했다. 정확도·선별 성적을 추가한 시험은 아니다.
+40/50프로필은 [개발환경](../docs/guides/개발환경.md), 갱신 기준은 [재학습 가이드](../docs/guides/인지모델_재학습과_갱신판정.md)를 따른다. 실제40계열 재현과 사람의 휠 조작 시험은 별도다.

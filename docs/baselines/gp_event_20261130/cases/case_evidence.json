@@ -1,0 +1,115 @@
+{
+  "version": "paired-real-GT-case-1",
+  "cases": [
+    {
+      "case": "01_sunny_h13",
+      "weather": 0,
+      "hour": 13,
+      "selection_criterion": "Fixed first-road midpoint in this weather/hour condition; no quality ranking.",
+      "source_RGB_sha256": "1101148f0f38eec34b03a26ff4d806f144a662ed3393718063f3a4433296b883",
+      "source_semantic_sha256": "4b00f881fdc5c0390fa6cbaae0c89e0932d78ac92bf26c2ee113a6e0afb8f39e",
+      "decoded_original_pixel_sha256": "ed8e851bbd3511b205f50bb3c46fcaaeebe4430b3165e92ca9fc9e94bab6773f",
+      "input_pixel_sha256": "e48dae936997d52d7a008b34c0c9a77db6329d691b441b13b93b91ec8427b346",
+      "parent_iou": 0.7917888563049853,
+      "child_iou": 0.8311239193083574,
+      "lane_GT_pixels": 1689,
+      "all_nine_region_counts_match_scored_pack": true
+    },
+    {
+      "case": "02_rainy_h06",
+      "weather": 4,
+      "hour": 6,
+      "selection_criterion": "Fixed first-road midpoint in this weather/hour condition; no quality ranking.",
+      "source_RGB_sha256": "5de541fbe559111372084fdc25f38e21c9a553bb3b1cc7da806e15d20315857d",
+      "source_semantic_sha256": "7ea94462b22ca54491da31f03e9dddf07f012c43bd93754e1fbb404063552d9a",
+      "decoded_original_pixel_sha256": "b465445a5a0267e1a183c0e5488cbc1f463faf008bc94ed2b02ea5b7cf2a4803",
+      "input_pixel_sha256": "c5f960f81479368fb4ad4610f1b3c92e754710303597e3b773ac89b7846a55b0",
+      "parent_iou": 0.6428571428571429,
+      "child_iou": 0.719280205655527,
+      "lane_GT_pixels": 1841,
+      "all_nine_region_counts_match_scored_pack": true
+    },
+    {
+      "case": "03_snowy_h21",
+      "weather": 5,
+      "hour": 21,
+      "selection_criterion": "Fixed first-road midpoint in this weather/hour condition; no quality ranking.",
+      "source_RGB_sha256": "35497c70edca56bb1e818580172af477f2443770748bbdc223ee1e319b9cc971",
+      "source_semantic_sha256": "d500b0ad6517d5d8797cc3f5b09c3f9b29a7434d7f6c7e15c0213c1d1fb63c56",
+      "decoded_original_pixel_sha256": "8975bc948d9b0fd710515695882ee312429adeb3635fb13560a30be9c5461807",
+      "input_pixel_sha256": "a6f27e7b598577f872f7609071b907505ab6cca448a9831bc31890983ce65b3c",
+      "parent_iou": 0.4357509994288978,
+      "child_iou": 0.4671945701357466,
+      "lane_GT_pixels": 1694,
+      "all_nine_region_counts_match_scored_pack": true
+    },
+    {
+      "case": "04_foggy_h05",
+      "weather": 2,
+      "hour": 5,
+      "selection_criterion": "Fixed first-road midpoint in this weather/hour condition; no quality ranking.",
+      "source_RGB_sha256": "bc7dd87a9293e1f12c5fe1bae2f7c1948ea25f2f40bdab41766159827bca0a4f",
+      "source_semantic_sha256": "242a80ade156088e509ed688c0afdab5d45faaea6c71f7fdf0b4c8209c1a8176",
+      "decoded_original_pixel_sha256": "0cab9f1aca6a7973664120d94b1474576034174e955c1c3571b4e04adf8d3e5a",
+      "input_pixel_sha256": "c6dcd725e743f7b15fdef622c5eced29c0876488de5e521d8b86a64c32bef93f",
+      "parent_iou": 0.6932016269610691,
+      "child_iou": 0.776431718061674,
+      "lane_GT_pixels": 1692,
+      "all_nine_region_counts_match_scored_pack": true
+    },
+    {
+      "case": "05_largest_gain",
+      "weather": 1,
+      "hour": 5,
+      "selection_criterion": "Post-hoc illustrative extreme among supported frames; not a population score or a model-selection decision.",
+      "source_RGB_sha256": "c7ce8cb2d10ec9263f73b0506a3d9252dd6bef41647e99c777928e6136989ef5",
+      "source_semantic_sha256": "5d4f9341bdc82f89cda4cfa3bb95a8e421613ca8d499317d44422e8e22fa5418",
+      "decoded_original_pixel_sha256": "6eed471b024eaec378c555193c9c68e9649fbc0e3a3e0594aab539f0f8eda0ff",
+      "input_pixel_sha256": "9a6a7bf09ca2fa7e3c2c5f96fd1f76a9197730a0aad45cc1790596b441a6ee04",
+      "parent_iou": 0.5411714770797963,
+      "child_iou": 0.8131292790978655,
+      "lane_GT_pixels": 2331,
+      "all_nine_region_counts_match_scored_pack": true
+    },
+    {
+      "case": "06_largest_regression",
+      "weather": 1,
+      "hour": 6,
+      "selection_criterion": "Post-hoc illustrative extreme among supported frames; not a population score or a model-selection decision.",
+      "source_RGB_sha256": "c12e4c15ece27ea986cd77e5df196ea647fdc0d950c5138396fa8f980118d302",
+      "source_semantic_sha256": "2fc18abbaf9682cbf6537cb08534a00f4d25d19c60ccbb5483392e82e2e5bddc",
+      "decoded_original_pixel_sha256": "9a4a2cf842ae4a7b476edec22d65e523308cc4416473014f55d4d68a58e36dde",
+      "input_pixel_sha256": "6fd09190720331552567d185068d7104c6fd171579bbeb77afc0499a865070e4",
+      "parent_iou": 0.4657039711191336,
+      "child_iou": 0.4115586690017513,
+      "lane_GT_pixels": 1309,
+      "all_nine_region_counts_match_scored_pack": true
+    }
+  ],
+  "source_freeze_sha256": "a41e40a009232d15185736b69c5543ad6b00c70e1b32ba7a7a782ee7fefbac8b",
+  "source_index_sha256": "ecf299f772290629cdad2792cd203740fa08a74adb3f115985f103a6ad722556",
+  "source_pack_sha256": {
+    "selected_GP": "9a3b6384459efb2fd0cb6629f03a5c8a1438f8d98ef50ceb9c5f0cab52db233d",
+    "parent_GP": "0ca90c7297cd12cd5f6f0d621fb329de22cd3f6a4199225a6545421ffd0beb56"
+  },
+  "perception_identity": {
+    "selected_GP": {
+      "schema_version": "ml-perception-identity-1",
+      "kind": "adaptation",
+      "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+    },
+    "parent_GP": {
+      "schema_version": "ml-perception-identity-1",
+      "kind": "adaptation",
+      "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+    }
+  },
+  "source_sha256": "9bcafb0734790170677212b9ea6d3950a00437687849cd820a9bd8aa35ec42ee",
+  "scope": "Actual simulator RGB/GT and separately inferred masks, checked against complete scored ROI counts. Representative and post-hoc extremes are labeled; no synthetic GT or outcome-based retraining."
+}

@@ -1,0 +1,21 @@
+{
+  "images": [
+    {
+      "file": "01_monitoring.jpg",
+      "sha256": "faca2f823550ebbf41eda8f3a1081b80580095124ba5a9da7ff8560ede9850a4",
+      "source_bytes_preserved": true
+    },
+    {
+      "file": "02_recording.jpg",
+      "sha256": "29deedd832112674ddc857057d247d8908a7f592017318dd0f38ad4c53dd3db0",
+      "source_bytes_preserved": true
+    },
+    {
+      "file": "03_recovered.jpg",
+      "sha256": "e6ecbda279a84c4a59c5c3bca8c0612e384b646556bc5b73867f4a8a58709d00",
+      "source_bytes_preserved": true
+    }
+  ],
+  "uses_online_GT": false,
+  "scope": "Actual native op2 HUD: initial monitoring, persistent review recording, recovered monitoring. Estimates are not GT."
+}

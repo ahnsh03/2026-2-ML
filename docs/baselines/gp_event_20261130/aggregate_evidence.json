@@ -1,0 +1,3413 @@
+{
+  "version": "public-GP-event-evidence-1",
+  "original_source_sha256": {
+    "freeze": "a41e40a009232d15185736b69c5543ad6b00c70e1b32ba7a7a782ee7fefbac8b",
+    "neural": "d16967dd8ca966b5f8750d70a1af0711e7adb90f4b771cb94b632a65a94dac98",
+    "review": "e7e09dca7f435330fcc61ad61bc670572c2704a4b688848d0fb8a586fee77e92",
+    "decision": "f8a57484b1a633209ac8598f30d112cc01106677858e6cbb3060b7f1b91f8001",
+    "development_choice": "bcd7275432d4c3400a171ba7faa1e329bd71849f027ac6f01f7b107e42f77689",
+    "development_label_acquisition": "e2c1c5302870d1c18146299a11eb3cb894b8c275efa284f354d0bb88cf0c6410",
+    "development_thresholds": "4ef07fb4126fc3906952f6df959217bd0607a578d57aa6be068307c01b3588c9",
+    "development_encoding_comparison": "465ab9a6407336134531dc356f7e5957822057b990f404bc5ff7ed2ebe093da7",
+    "development_error_feature_choice": "59255836bde12b411c2b98a74516aebf689094039e89616c8d2917bfc1663fbf",
+    "development_feature_ledger": "87e53505b96f4ba26b7f4538fefa416fcfdeb34a0944dc2e6423b722bf18fb33"
+  },
+  "public_freeze": {
+    "frozen_utc": "2026-11-29T13:32:36.468392+00:00",
+    "confirmation_not_collected_at_freeze": true,
+    "latest_development_is_opened_old_confirmation": true,
+    "plan_sha256": "6d08c268dd40dc2def200eb759429705baabb9d69ec4316c3b48b3ed13a47bfa",
+    "gates_sha256": "3be37ae97c836acff0e8645d06f8f8a286d03121f837187ad55320ffb9ed65cc",
+    "gates": {
+      "version": "gp-event-fresh-confirmation-gates-4",
+      "created_utc": "2026-11-29T10:21:59.463024+00:00",
+      "neural": {
+        "minimum_supported_road_macro_iou_gain": 0.003,
+        "minimum_nonworse_supported_road_fraction": 0.6666666666666666,
+        "maximum_any_supported_road_iou_drop": 0.03,
+        "maximum_near_supported_event_rate_increase": 0.01,
+        "minimum_whole_quality_supported_rows_per_road": 20,
+        "minimum_whole_quality_GT_pixels": 50,
+        "scope": "Same-map fresh segments, paired model predictions, no postconfirmation checkpoint substitution. Original retention checked separately on frozen legacy data.",
+        "primary_RGB_encoding": {
+          "kind": "opencv_jpeg_roundtrip",
+          "quality": 90
+        }
+      },
+      "review": {
+        "fixed_window": 100,
+        "selection_fraction": 0.1,
+        "audit_fraction": 0.1,
+        "minimum_weighted_error_recall_to_random_mean_ratio": 1.5,
+        "random_controls": 100,
+        "random_seed": 301130,
+        "maximum_defined_quality_road_macro_MAE": 0.1,
+        "minimum_empirical_interval90_coverage": 0.8,
+        "scope": "Global whole-image IoU; supported near/far/off-road event indicators are offline auxiliary targets. GP review utility is not a probability or operational failure verdict."
+      },
+      "online": {
+        "inference_hz": 2,
+        "maximum_P95_accepted_receiver_to_prediction_seconds": 1.0,
+        "maximum_result_age_seconds": 2.0,
+        "idle_RGB_on_disk": 0,
+        "continuous_recording_expected": true,
+        "event_anchor_replay_absolute_tolerance": 1e-10,
+        "manual_driver_controls_untouched": true,
+        "GP_audit_does_not_declare_failure": true
+      },
+      "role_change": "The 1152 frames previously called confirmation are now latest development at the user request. These72 newly planned conditions are the next unopened confirmation.",
+      "plan_sha256": "6d08c268dd40dc2def200eb759429705baabb9d69ec4316c3b48b3ed13a47bfa",
+      "data_freeze_required_before_capture": true,
+      "perception_version_choice_from_development_only": true,
+      "adoption_requires_neural_and_review_gates": true,
+      "failed_result_policy": "Retain last verified neural release; never silently choose another checkpoint using this confirmation. Report failure and deployment fallback separately.",
+      "amended_utc": "2026-11-29T10:25:26.226809+00:00",
+      "previous_gates_sha256": "8e439cb802656ef56b61c861f807a7ea526d450b5551d3d6a58967760c301e47",
+      "amendment": "No numerical gate change. Plan now enforces quality-fit35m buffer and includes seen demonstration positions; collector metadata fixed before all capture/GT.",
+      "latest_development_retention_gates_sha256": "af0dc8d3233f1134c2e500269e0784f823a5ad7294910d91df1948638e2c4fdb",
+      "retention_amendment": "Original class/view/near guards restored in latest-Dev choice before any long candidate evaluation or fresh capture.",
+      "retention_amended_utc": "2026-11-29T10:42:34.350201+00:00",
+      "previous_gates_v2_sha256": "234d5d36f4c82a83ab27cb5013ce5581fa89e885b6e9dda5b4de918b396e140b",
+      "encoding_amended_utc": "2026-11-29T10:46:27.007441+00:00",
+      "previous_gates_v3_sha256": "7b46be33939583b7ee222d0891e9bb4be9c5f804a02063b7d9007dc2c5be203b",
+      "encoding_scope": "Before fresh capture: primary neural confirmation uses pairedJPEG90 packs matching the GP fit; rawPNG cached results are secondary. Actual nativeROS JPEG bytes are decoded only once; the offline encoding remains an approximation."
+    },
+    "implementation_sha256": {
+      "scripts/experiments/gp_event_20261130/choose_latest_perception.py": "3fae782c53fa062e065797a2705da8a5b131e21c9ee0c465e2be8c25dbd9f30e",
+      "scripts/experiments/gp_event_20261130/assess_review.py": "0bb24d2568405f10b35f1dc05ee3640a3bb39092c1d7b955f54eda56f32b0e0c",
+      "scripts/experiments/gp_event_20261130/assess_neural.py": "88eb397a08ec2ff878d4b44a6ef1eb80cf29c2a898838a750f1b24bcff00c7d3",
+      "scripts/experiments/gp_event_20261130/freeze_confirmation.py": "5c49bdbb892bc7ee7d4da0fc116f6e62b59e5840c3ddbf441999d9ac916c759a",
+      "scripts/experiments/gp_event_20261130/calibrate_event_policies.py": "2b7a88445e3034075600a41fb6c8f9947c5420e09b026a7d39aca5e96407dd45",
+      "scripts/experiments/gp_event_20261130/decide_adoption.py": "34e9d0cf4d4dc6b29d3030abc30ca99cc4fb9136a7020892d831e98932b98444",
+      "scripts/experiments/final_cycle_20261129/select_review.py": "d1ef20d5db4a6a93c7b770fb5f9491133fd84d2cff2ad12badb3db9a97b279d3",
+      "scripts/experiments/final_cycle_20261129/assess_review.py": "1a8ae2508e806953e1e66a83d276eb502f0977809bd9c3cef0532da219bc5e25",
+      "scripts/experiments/scene_cycle_20261128/assess_confirmation.py": "587b740c52f5b240f4a0eb39521aea928371486e1400f9368f2d3b9c45290c65",
+      "scripts/experiments/roi9_drive_20261126/collect.py": "7e438bcc7d23129cbe0e8de1a10b7afbf42b1e02a95872a9f182eb385be25901",
+      "scripts/experiments/scene_cycle_20261128/register_cohort.py": "8880b3f85f262cac5ba1be543a18b8a2d2a9c66a62ae37e06d333ab031936b65",
+      "scripts/experiments/environment_cycle_20261127/environment_features.py": "cff063f077408a30fa4b30c43e4707dd0d34c6a801e81b99ac5ad6f75477fbf8",
+      "scripts/experiments/roi9_gp_20261125/extract.py": "d758d61a8814aaa2dd23e8d99dafda8d50262d975ceb7867070f01b7cb2da889",
+      "src/quality_estimation/review_targets.py": "5605b1fa034a091de54d20c3c8721c6305929df72da8d23ba0a1e138b12db862",
+      "src/quality_estimation/perception_data.py": "5c823f411be4b68321b9598d47e9b93479be1677cb2de72779202b4ccca64da8",
+      "src/quality_estimation/region_candidates.py": "5ec422d3c624e951ad96c8e3f59974e7674bcc1f734f0e79b39f1c51318977cf",
+      "src/quality_estimation/spatial_gp.py": "01fbde904c91fa529774da1769fa88c66c49cfeff1bd2999e94cd07ddee1da0b",
+      "src/quality_estimation/support_aware_review.py": "4300f54929430c8d214a11d849d37d82a310b1a8958288625f64026c25224cc8",
+      "src/quality_estimation/evaluate_cached_perception.py": "77ddde8119ef130c29f4654a09f4b839d85276f80977230ab59d8f4d59679143",
+      "src/quality_estimation/support_review_selection.py": "8e34061249ffd4266c8ccac4cfd17f305120f59333c676d1880f1624419c8db8",
+      "src/quality_estimation/evidence_metrics.py": "991d163934ccd333451d9d9f76a0171c2f62fcc5960ba522c87af89c6bd92a4e",
+      "src/quality_estimation/region_feature_views.py": "174f9dd05dac2836b458d87d7b4345b5f785a4d8387335d47bb7a9179f718187",
+      "src/quality_estimation/selected_region_features.py": "a19636b3248a5dd3371811154a7f8387f54d14024c94c4ae7b6c49b292326017",
+      "src/quality_estimation/roi10.py": "9433b46e7ab0e3500bc7a8bfe0d4b49ca863545d052ec6909109dc782e42cf97",
+      "src/quality_estimation/spatial_features.py": "06d1ff08360513ea3733f67707f7e95e672d9aa51af4fbddf9eee63e4da941d6",
+      "src/quality_estimation/labels.py": "3b295f12150ec810b8a2077f185b228ea36a152cf1f0852c18decabe3a81814f",
+      "src/quality_estimation/scene_environment.py": "2ad70ff16caca66f2542dca06beadeb1ee8f1bbb6d2969137ed5e0facc737d6f",
+      "src/quality_estimation/rgb_encoding.py": "d0f5685246f1a023234927901c9169ba879014b50ccbcc71b52a278e9fe386fc",
+      "src/common/bridge.py": "71f23fcf2b14744344cf56de2a6fc34a0596a7972c29a7b9afebb97cf02bd77c",
+      "src/quality_estimation/native.py": "ca79572b667c5e9707e32a8604c6b67af305ebf130daa9091e9cbe49d8a619db",
+      "src/quality_estimation/build_dataset.py": "f9e93fc70a0770d3419ab616a55c82a37a099a99264e07b3318a85d0f2f3fb9f",
+      "src/quality_estimation/road_structure_features.py": "0f8b34c45952884db57274b82b232bfb37694a97678cd2bfc841e7ef7bdbd060",
+      "src/camera_semantic_perception/geometry.py": "e740377a385144c692094f456d189d96dcead1ca155aab0f47a89f4a857c246d"
+    },
+    "perception_identity": {
+      "selected": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+      },
+      "parent_r2": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+      }
+    },
+    "review_bundles": [
+      {
+        "name": "selected_GP",
+        "bundle_manifest_sha256": "d2a5d6a4f52edb1b72557527b7e8cbf1f04f07fda1182e2a21e6b375b76cbfa1",
+        "perception_identity": {
+          "schema_version": "ml-perception-identity-1",
+          "kind": "adaptation",
+          "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+          "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+          "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+          "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+        }
+      },
+      {
+        "name": "selected_RF",
+        "bundle_manifest_sha256": "db087bdc336b23ef1e2d3f5e4b33702f74a96a9665dbcb3070fb71d68dada8c1",
+        "perception_identity": {
+          "schema_version": "ml-perception-identity-1",
+          "kind": "adaptation",
+          "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+          "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+          "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+          "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+        }
+      },
+      {
+        "name": "parent_GP",
+        "bundle_manifest_sha256": "b1dfee297415dfe63eb314e14d723561a3c70410eebcfb83b72836d8ffe990ff",
+        "perception_identity": {
+          "schema_version": "ml-perception-identity-1",
+          "kind": "adaptation",
+          "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+          "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+          "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+          "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+        }
+      }
+    ],
+    "fallback_rule": "Use the declared parent GP if the selected neural+GP pair fails; never substitute RF or another checkpoint using fresh outcomes."
+  },
+  "neural": {
+    "version": "gp-event-neural-confirmation-1",
+    "passes": true,
+    "failed_gates": [],
+    "parent": {
+      "supported_road_macro_iou": 0.6872494194752465,
+      "supported_by_road": {
+        "gp30_s00": 0.5751064088526094,
+        "gp30_s01": 0.7230196240035002,
+        "gp30_s02": 0.76362222556963
+      },
+      "near_supported_error_rate": 0.5520833333333334,
+      "rows": 576
+    },
+    "selected": {
+      "supported_road_macro_iou": 0.7417534957485289,
+      "supported_by_road": {
+        "gp30_s00": 0.6565626546056365,
+        "gp30_s01": 0.7567886448640714,
+        "gp30_s02": 0.8119091877758788
+      },
+      "near_supported_error_rate": 0.2847222222222222,
+      "rows": 576
+    },
+    "road_macro_iou_gain": 0.054504076273282354,
+    "by_road_iou_gain": {
+      "gp30_s00": 0.08145624575302701,
+      "gp30_s01": 0.03376902086057121,
+      "gp30_s02": 0.04828696220624884
+    },
+    "nonworse_road_fraction": 1.0,
+    "supported_rows_by_road": {
+      "gp30_s00": 192,
+      "gp30_s01": 192,
+      "gp30_s02": 192
+    },
+    "near_supported_error_rate_delta": -0.26736111111111116,
+    "paired_condition_bootstrap": {
+      "draws": 2000,
+      "seed": 301130,
+      "interval95": [
+        0.04763853969707279,
+        0.06126674049197622
+      ],
+      "included_roads": [
+        "gp30_s00",
+        "gp30_s01",
+        "gp30_s02"
+      ],
+      "scope": "Paired weather/hour-block bootstrap within fixed supported roads; unsupported planned roads fail a separate support gate. Not a confidence interval over new cities or training seeds."
+    },
+    "primary_RGB_encoding": {
+      "kind": "opencv_jpeg_roundtrip",
+      "quality": 90
+    },
+    "uncompressed_cached_secondary": {
+      "parent": {
+        "supported_road_macro_iou": 0.6833527451223133,
+        "supported_by_road": {
+          "gp30_s00": 0.5713867465549379,
+          "gp30_s01": 0.7180591508806412,
+          "gp30_s02": 0.7606123379313604
+        },
+        "near_supported_error_rate": 0.5555555555555556,
+        "rows": 576
+      },
+      "selected": {
+        "supported_road_macro_iou": 0.7442065733325411,
+        "supported_by_road": {
+          "gp30_s00": 0.6546058050568243,
+          "gp30_s01": 0.7628018854859603,
+          "gp30_s02": 0.815212029454839
+        },
+        "near_supported_error_rate": 0.2777777777777778,
+        "rows": 576
+      },
+      "scope": "Secondary raw PNG evaluation; primary fresh gates use the fixed JPEG90 online approximation."
+    },
+    "neural_diagnostic_controls": {
+      "GP3072_step18000": {
+        "metrics": {
+          "supported_road_macro_iou": 0.7394549068212752,
+          "supported_by_road": {
+            "gp30_s00": 0.6561445587097414,
+            "gp30_s01": 0.7516955942822623,
+            "gp30_s02": 0.8105245674718219
+          },
+          "near_supported_error_rate": 0.2951388888888889,
+          "rows": 576
+        },
+        "raw_secondary": {
+          "supported_road_macro_iou": 0.741946556383657,
+          "supported_by_road": {
+            "gp30_s00": 0.6542214228909721,
+            "gp30_s01": 0.7576939259559904,
+            "gp30_s02": 0.8139243203040086
+          },
+          "near_supported_error_rate": 0.296875,
+          "rows": 576
+        },
+        "selection_arm": "GP3072",
+        "step": 18000,
+        "perception_identity": {
+          "schema_version": "ml-perception-identity-1",
+          "kind": "adaptation",
+          "checkpoint_sha256": "0b92da54fd6344bca0a5e7881a24966b8d18ab7e9241b98e126934d3dc533ecf",
+          "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+          "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+          "adaptation_run_sha256": "5841286a18e53880b839cac06c44c14b4e2de9ee165815f1c057c8f7fe1f1f1e"
+        },
+        "diagnostic_only": true
+      },
+      "Random3072_step18000": {
+        "metrics": {
+          "supported_road_macro_iou": 0.7417534957485289,
+          "supported_by_road": {
+            "gp30_s00": 0.6565626546056365,
+            "gp30_s01": 0.7567886448640714,
+            "gp30_s02": 0.8119091877758788
+          },
+          "near_supported_error_rate": 0.2847222222222222,
+          "rows": 576
+        },
+        "raw_secondary": {
+          "supported_road_macro_iou": 0.7442065733325411,
+          "supported_by_road": {
+            "gp30_s00": 0.6546058050568243,
+            "gp30_s01": 0.7628018854859603,
+            "gp30_s02": 0.815212029454839
+          },
+          "near_supported_error_rate": 0.2777777777777778,
+          "rows": 576
+        },
+        "selection_arm": "Random3072",
+        "step": 18000,
+        "perception_identity": {
+          "schema_version": "ml-perception-identity-1",
+          "kind": "adaptation",
+          "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+          "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+          "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+          "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+        },
+        "diagnostic_only": true
+      }
+    },
+    "GP_vs_random_matched_neural_comparisons": {
+      "18000": {
+        "GP_minus_random_road_macro_iou": -0.002298588927253653,
+        "GP_minus_random_near_error_rate": 0.010416666666666685,
+        "paired_condition_bootstrap": {
+          "draws": 2000,
+          "seed": 301130,
+          "interval95": [
+            -0.0031828433200870834,
+            -0.0014817439736539025
+          ],
+          "included_roads": [
+            "gp30_s00",
+            "gp30_s01",
+            "gp30_s02"
+          ],
+          "scope": "Paired weather/hour-block bootstrap within fixed supported roads; unsupported planned roads fail a separate support gate. Not a confidence interval over new cities or training seeds."
+        },
+        "interpretation": "Same parent, objective, seed, optimizer budget, replay and condition counts. One selection draw and one training seed; this does not choose a new primary."
+      }
+    },
+    "operational_parent_pack_sha256": "0ca90c7297cd12cd5f6f0d621fb329de22cd3f6a4199225a6545421ffd0beb56",
+    "operational_selected_pack_sha256": "9a3b6384459efb2fd0cb6629f03a5c8a1438f8d98ef50ceb9c5f0cab52db233d",
+    "source_freeze_sha256": "a41e40a009232d15185736b69c5543ad6b00c70e1b32ba7a7a782ee7fefbac8b",
+    "source_index_sha256": "ecf299f772290629cdad2792cd203740fa08a74adb3f115985f103a6ad722556",
+    "parent_evaluation_sha256": "94f85da5798b3441300cd91afd7c53238928afda5de42a0bbc15fcf4175a1f89",
+    "selected_evaluation_sha256": "697ab5cd99a9ec9a4704d33c7de76ce21f680de940cea876e074f2176dca799a",
+    "source_sha256": "88eb397a08ec2ff878d4b44a6ef1eb80cf29c2a898838a750f1b24bcff00c7d3",
+    "no_post_confirmation_winner_substitution": true,
+    "scope": "Fresh same-map neural confirmation. Full original retention was checked during Dev selection. Perception improvement and GP review acceptance are separate results."
+  },
+  "review": {
+    "version": "gp-event-version-matched-review-assessment-1",
+    "role": "confirmation",
+    "results": {
+      "selected_GP": {
+        "perception_identity": {
+          "schema_version": "ml-perception-identity-1",
+          "kind": "adaptation",
+          "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+          "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+          "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+          "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+        },
+        "quality_kind": "GP",
+        "error_kind": "GP",
+        "quality_columns": 49,
+        "error_columns": 69,
+        "whole_quality_supported_by_road": {
+          "gp30_s00": {
+            "rows": 192,
+            "mae": 0.048602492563388076,
+            "interval90_coverage": 0.9947916666666666
+          },
+          "gp30_s01": {
+            "rows": 192,
+            "mae": 0.03311513631732973,
+            "interval90_coverage": 1.0
+          },
+          "gp30_s02": {
+            "rows": 192,
+            "mae": 0.035728655005142294,
+            "interval90_coverage": 0.9479166666666666
+          }
+        },
+        "supported_quality_road_macro_MAE": 0.039148761295286695,
+        "supported_interval90_road_macro_coverage": 0.9809027777777777,
+        "selected_supported_error_precision": 1.0,
+        "review": {
+          "utility_road_macro": 0.18387954349149713,
+          "utility_recall": 0.18446601941747573,
+          "near_error_road_macro": 0.26660154771099304,
+          "near_fn_recall": 0.2546583850931677,
+          "near_fp_recall": 0.4666666666666667,
+          "selected_no_supported_error_fraction": 0.0,
+          "near_review": {
+            "population": 576,
+            "event_rows": 164,
+            "selected_rows": 58,
+            "selected_events": 42,
+            "recall": 0.25609756097560976,
+            "precision": 0.7241379310344828,
+            "normal_selection_rate": 0.038834951456310676,
+            "recall_ceiling_at_budget": 0.35365853658536583,
+            "fraction_of_attainable_events": 0.7241379310344828
+          },
+          "by_road": {
+            "gp30_s00": {
+              "utility": 0.18008474576271186,
+              "near": 0.2318840579710145
+            },
+            "gp30_s01": {
+              "utility": 0.19298245614035087,
+              "near": 0.25757575757575757
+            },
+            "gp30_s02": {
+              "utility": 0.17857142857142858,
+              "near": 0.3103448275862069
+            }
+          },
+          "by_hour": {
+            "5": {
+              "rows": 144,
+              "selected": 15,
+              "near_recall": 0.4
+            },
+            "6": {
+              "rows": 144,
+              "selected": 28,
+              "near_recall": 0.2647058823529412
+            },
+            "13": {
+              "rows": 144,
+              "selected": 3,
+              "near_recall": 0.0
+            },
+            "21": {
+              "rows": 144,
+              "selected": 12,
+              "near_recall": 0.1875
+            }
+          }
+        },
+        "random100_mean": {
+          "utility_recall": 0.10155339805825242,
+          "utility_road_macro": 0.10159432189873761,
+          "near_error_road_macro": 0.10184899974255299,
+          "near_fn_recall": 0.1022360248447205,
+          "near_fp_recall": 0.10933333333333332
+        },
+        "error_population": {
+          "rows": 576,
+          "any_supported_error_frames": 576,
+          "near_supported_error_frames": 164,
+          "near_FN_frames": 161,
+          "near_FP_frames": 15,
+          "far_supported_error_frames": 576,
+          "offroad_FP_frames": 2,
+          "total_weighted_error_utility": 309.0
+        },
+        "windowed_GT_oracle_upper": {
+          "metrics": {
+            "utility_road_macro": 0.2295488979253475,
+            "utility_recall": 0.22653721682847897,
+            "near_error_road_macro": 0.370042251601472,
+            "near_fn_recall": 0.3416149068322981,
+            "near_fp_recall": 0.4,
+            "selected_no_supported_error_fraction": 0.0,
+            "near_review": {
+              "population": 576,
+              "event_rows": 164,
+              "selected_rows": 58,
+              "selected_events": 55,
+              "recall": 0.3353658536585366,
+              "precision": 0.9482758620689655,
+              "normal_selection_rate": 0.007281553398058253,
+              "recall_ceiling_at_budget": 0.35365853658536583,
+              "fraction_of_attainable_events": 0.9482758620689655
+            },
+            "by_road": {
+              "gp30_s00": {
+                "utility": 0.21610169491525424,
+                "near": 0.2898550724637681
+              },
+              "gp30_s01": {
+                "utility": 0.21929824561403508,
+                "near": 0.30303030303030304
+              },
+              "gp30_s02": {
+                "utility": 0.2532467532467532,
+                "near": 0.5172413793103449
+              }
+            },
+            "by_hour": {
+              "5": {
+                "rows": 144,
+                "selected": 6,
+                "near_recall": 0.2
+              },
+              "6": {
+                "rows": 144,
+                "selected": 31,
+                "near_recall": 0.45588235294117646
+              },
+              "13": {
+                "rows": 144,
+                "selected": 3,
+                "near_recall": 0.0
+              },
+              "21": {
+                "rows": 144,
+                "selected": 18,
+                "near_recall": 0.28125
+              }
+            }
+          },
+          "scope": "GT-only descriptive upper bound at the same window and slot budget, without the forced audit slots. Not deployable and not used for adoption or checkpoint choice."
+        },
+        "gates": {
+          "passes": true,
+          "failed_gates": []
+        },
+        "environment": {
+          "classifier": {
+            "weather": {
+              "balanced_accuracy": 0.9965277777777778,
+              "accuracy": 0.9965277777777778,
+              "recall_by_supported_class": {
+                "0": 0.9895833333333334,
+                "1": 1.0,
+                "2": 1.0,
+                "3": 0.9895833333333334,
+                "4": 1.0,
+                "5": 1.0
+              },
+              "supported_classes": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "class_order": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "confusion_matrix": [
+                [
+                  95,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  96,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  96,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  95,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  96,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  96
+                ]
+              ]
+            },
+            "lighting": {
+              "balanced_accuracy": 0.9965277777777778,
+              "accuracy": 0.9965277777777778,
+              "recall_by_supported_class": {
+                "0": 1.0,
+                "1": 0.9930555555555556,
+                "2": 0.9965277777777778
+              },
+              "supported_classes": [
+                0,
+                1,
+                2
+              ],
+              "class_order": [
+                0,
+                1,
+                2
+              ],
+              "confusion_matrix": [
+                [
+                  144,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  143,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  287
+                ]
+              ]
+            },
+            "presence": {
+              "balanced_accuracy": 1.0,
+              "accuracy": 1.0,
+              "recall_by_supported_class": {
+                "1": 1.0
+              },
+              "supported_classes": [
+                1
+              ],
+              "class_order": [
+                0,
+                1
+              ],
+              "confusion_matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  576
+                ]
+              ]
+            }
+          },
+          "cluster_semantic": {
+            "weather": {
+              "balanced_accuracy": 0.9965277777777778,
+              "accuracy": 0.9965277777777778,
+              "recall_by_supported_class": {
+                "0": 0.9895833333333334,
+                "1": 1.0,
+                "2": 1.0,
+                "3": 0.9895833333333334,
+                "4": 1.0,
+                "5": 1.0
+              },
+              "supported_classes": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "class_order": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "confusion_matrix": [
+                [
+                  95,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  96,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  96,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  95,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  96,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  96
+                ]
+              ]
+            },
+            "lighting": {
+              "balanced_accuracy": 0.5763888888888888,
+              "accuracy": 0.6770833333333334,
+              "recall_by_supported_class": {
+                "0": 0.7152777777777778,
+                "1": 0.034722222222222224,
+                "2": 0.9791666666666666
+              },
+              "supported_classes": [
+                0,
+                1,
+                2
+              ],
+              "class_order": [
+                0,
+                1,
+                2
+              ],
+              "confusion_matrix": [
+                [
+                  103,
+                  4,
+                  37
+                ],
+                [
+                  4,
+                  5,
+                  135
+                ],
+                [
+                  1,
+                  5,
+                  282
+                ]
+              ]
+            },
+            "presence": {
+              "balanced_accuracy": 0.9409722222222222,
+              "accuracy": 0.9409722222222222,
+              "recall_by_supported_class": {
+                "1": 0.9409722222222222
+              },
+              "supported_classes": [
+                1
+              ],
+              "class_order": [
+                0,
+                1
+              ],
+              "confusion_matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  34,
+                  542
+                ]
+              ]
+            },
+            "appearance": {
+              "balanced_accuracy": 0.6305287946906444,
+              "accuracy": 0.3993055555555556,
+              "recall_by_supported_class": {
+                "0": 1.0,
+                "1": 0.06936416184971098,
+                "2": 0.8222222222222222
+              },
+              "supported_classes": [
+                0,
+                1,
+                2
+              ],
+              "class_order": [
+                0,
+                1,
+                2
+              ],
+              "confusion_matrix": [
+                [
+                  95,
+                  0,
+                  0
+                ],
+                [
+                  188,
+                  24,
+                  134
+                ],
+                [
+                  0,
+                  24,
+                  111
+                ]
+              ]
+            }
+          },
+          "cluster_ami": {
+            "weather": 0.8669430189701526,
+            "lighting": 0.2147509700678123,
+            "presence": 0.0,
+            "appearance": 0.2508058095911503
+          },
+          "cluster_counts": [
+            69,
+            14,
+            26,
+            88,
+            24,
+            0,
+            24,
+            83,
+            26,
+            8,
+            0,
+            71,
+            0,
+            0,
+            72,
+            71
+          ],
+          "ood_fraction": 0.022569444444444444,
+          "method": "official_e_means_ep20",
+          "representation": "photo12",
+          "k": 16,
+          "scope": "Fixed fit-derived RGB classifiers/cluster maps; SDK weather/hour are evaluation labels only. Appearance is measured brightness, not clock truth."
+        },
+        "error_GP_uncertainty_diagnostic": {
+          "available": true,
+          "groups": {
+            "near_or_offroad_error": {
+              "rows": 165,
+              "mean_sd": 0.04152522198855858,
+              "median_sd": 0.038019290531626206
+            },
+            "retained_near_far_error": {
+              "rows": 412,
+              "mean_sd": 0.03290446722208373,
+              "median_sd": 0.029344002769812007
+            },
+            "no_supported_error": {
+              "rows": 0,
+              "mean_sd": null,
+              "median_sd": null
+            }
+          },
+          "near_error_auc": 0.6223064172389297,
+          "scope": "Post-freeze diagnostic of latent utility SD. No new threshold, feature, probability calibration or selector is fitted on confirmation."
+        },
+        "source_pack_sha256": "9a3b6384459efb2fd0cb6629f03a5c8a1438f8d98ef50ceb9c5f0cab52db233d",
+        "bundle_manifest_sha256": "d2a5d6a4f52edb1b72557527b7e8cbf1f04f07fda1182e2a21e6b375b76cbfa1"
+      },
+      "selected_RF": {
+        "perception_identity": {
+          "schema_version": "ml-perception-identity-1",
+          "kind": "adaptation",
+          "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+          "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+          "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+          "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+        },
+        "quality_kind": "RF",
+        "error_kind": "RF",
+        "quality_columns": 49,
+        "error_columns": 64,
+        "whole_quality_supported_by_road": {
+          "gp30_s00": {
+            "rows": 192,
+            "mae": 0.0640502272709896,
+            "interval90_coverage": 0.921875
+          },
+          "gp30_s01": {
+            "rows": 192,
+            "mae": 0.031074906134493544,
+            "interval90_coverage": 1.0
+          },
+          "gp30_s02": {
+            "rows": 192,
+            "mae": 0.04899431728589674,
+            "interval90_coverage": 0.96875
+          }
+        },
+        "supported_quality_road_macro_MAE": 0.04803981689712663,
+        "supported_interval90_road_macro_coverage": 0.9635416666666666,
+        "selected_supported_error_precision": 1.0,
+        "review": {
+          "utility_road_macro": 0.19385826533462572,
+          "utility_recall": 0.1941747572815534,
+          "near_error_road_macro": 0.2877576363333485,
+          "near_fn_recall": 0.2795031055900621,
+          "near_fp_recall": 0.2,
+          "selected_no_supported_error_fraction": 0.0,
+          "near_review": {
+            "population": 576,
+            "event_rows": 164,
+            "selected_rows": 58,
+            "selected_events": 45,
+            "recall": 0.27439024390243905,
+            "precision": 0.7758620689655172,
+            "normal_selection_rate": 0.03155339805825243,
+            "recall_ceiling_at_budget": 0.35365853658536583,
+            "fraction_of_attainable_events": 0.7758620689655172
+          },
+          "by_road": {
+            "gp30_s00": {
+              "utility": 0.19703389830508475,
+              "near": 0.2608695652173913
+            },
+            "gp30_s01": {
+              "utility": 0.19298245614035087,
+              "near": 0.25757575757575757
+            },
+            "gp30_s02": {
+              "utility": 0.19155844155844157,
+              "near": 0.3448275862068966
+            }
+          },
+          "by_hour": {
+            "5": {
+              "rows": 144,
+              "selected": 19,
+              "near_recall": 0.5333333333333333
+            },
+            "6": {
+              "rows": 144,
+              "selected": 24,
+              "near_recall": 0.22058823529411764
+            },
+            "13": {
+              "rows": 144,
+              "selected": 1,
+              "near_recall": 0.0
+            },
+            "21": {
+              "rows": 144,
+              "selected": 14,
+              "near_recall": 0.21875
+            }
+          }
+        },
+        "random100_mean": {
+          "utility_recall": 0.10155339805825242,
+          "utility_road_macro": 0.10159432189873761,
+          "near_error_road_macro": 0.10184899974255299,
+          "near_fn_recall": 0.1022360248447205,
+          "near_fp_recall": 0.10933333333333332
+        },
+        "error_population": {
+          "rows": 576,
+          "any_supported_error_frames": 576,
+          "near_supported_error_frames": 164,
+          "near_FN_frames": 161,
+          "near_FP_frames": 15,
+          "far_supported_error_frames": 576,
+          "offroad_FP_frames": 2,
+          "total_weighted_error_utility": 309.0
+        },
+        "windowed_GT_oracle_upper": {
+          "metrics": {
+            "utility_road_macro": 0.2295488979253475,
+            "utility_recall": 0.22653721682847897,
+            "near_error_road_macro": 0.370042251601472,
+            "near_fn_recall": 0.3416149068322981,
+            "near_fp_recall": 0.4,
+            "selected_no_supported_error_fraction": 0.0,
+            "near_review": {
+              "population": 576,
+              "event_rows": 164,
+              "selected_rows": 58,
+              "selected_events": 55,
+              "recall": 0.3353658536585366,
+              "precision": 0.9482758620689655,
+              "normal_selection_rate": 0.007281553398058253,
+              "recall_ceiling_at_budget": 0.35365853658536583,
+              "fraction_of_attainable_events": 0.9482758620689655
+            },
+            "by_road": {
+              "gp30_s00": {
+                "utility": 0.21610169491525424,
+                "near": 0.2898550724637681
+              },
+              "gp30_s01": {
+                "utility": 0.21929824561403508,
+                "near": 0.30303030303030304
+              },
+              "gp30_s02": {
+                "utility": 0.2532467532467532,
+                "near": 0.5172413793103449
+              }
+            },
+            "by_hour": {
+              "5": {
+                "rows": 144,
+                "selected": 6,
+                "near_recall": 0.2
+              },
+              "6": {
+                "rows": 144,
+                "selected": 31,
+                "near_recall": 0.45588235294117646
+              },
+              "13": {
+                "rows": 144,
+                "selected": 3,
+                "near_recall": 0.0
+              },
+              "21": {
+                "rows": 144,
+                "selected": 18,
+                "near_recall": 0.28125
+              }
+            }
+          },
+          "scope": "GT-only descriptive upper bound at the same window and slot budget, without the forced audit slots. Not deployable and not used for adoption or checkpoint choice."
+        },
+        "gates": {
+          "passes": true,
+          "failed_gates": []
+        },
+        "environment": {
+          "classifier": {
+            "weather": {
+              "balanced_accuracy": 0.9965277777777778,
+              "accuracy": 0.9965277777777778,
+              "recall_by_supported_class": {
+                "0": 0.9895833333333334,
+                "1": 1.0,
+                "2": 1.0,
+                "3": 0.9895833333333334,
+                "4": 1.0,
+                "5": 1.0
+              },
+              "supported_classes": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "class_order": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "confusion_matrix": [
+                [
+                  95,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  96,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  96,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  95,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  96,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  96
+                ]
+              ]
+            },
+            "lighting": {
+              "balanced_accuracy": 0.9965277777777778,
+              "accuracy": 0.9965277777777778,
+              "recall_by_supported_class": {
+                "0": 1.0,
+                "1": 0.9930555555555556,
+                "2": 0.9965277777777778
+              },
+              "supported_classes": [
+                0,
+                1,
+                2
+              ],
+              "class_order": [
+                0,
+                1,
+                2
+              ],
+              "confusion_matrix": [
+                [
+                  144,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  143,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  287
+                ]
+              ]
+            },
+            "presence": {
+              "balanced_accuracy": 1.0,
+              "accuracy": 1.0,
+              "recall_by_supported_class": {
+                "1": 1.0
+              },
+              "supported_classes": [
+                1
+              ],
+              "class_order": [
+                0,
+                1
+              ],
+              "confusion_matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  576
+                ]
+              ]
+            }
+          },
+          "cluster_semantic": {
+            "weather": {
+              "balanced_accuracy": 0.9965277777777778,
+              "accuracy": 0.9965277777777778,
+              "recall_by_supported_class": {
+                "0": 0.9895833333333334,
+                "1": 1.0,
+                "2": 1.0,
+                "3": 0.9895833333333334,
+                "4": 1.0,
+                "5": 1.0
+              },
+              "supported_classes": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "class_order": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "confusion_matrix": [
+                [
+                  95,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  96,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  96,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  95,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  96,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  96
+                ]
+              ]
+            },
+            "lighting": {
+              "balanced_accuracy": 0.5763888888888888,
+              "accuracy": 0.6770833333333334,
+              "recall_by_supported_class": {
+                "0": 0.7152777777777778,
+                "1": 0.034722222222222224,
+                "2": 0.9791666666666666
+              },
+              "supported_classes": [
+                0,
+                1,
+                2
+              ],
+              "class_order": [
+                0,
+                1,
+                2
+              ],
+              "confusion_matrix": [
+                [
+                  103,
+                  4,
+                  37
+                ],
+                [
+                  4,
+                  5,
+                  135
+                ],
+                [
+                  1,
+                  5,
+                  282
+                ]
+              ]
+            },
+            "presence": {
+              "balanced_accuracy": 0.9409722222222222,
+              "accuracy": 0.9409722222222222,
+              "recall_by_supported_class": {
+                "1": 0.9409722222222222
+              },
+              "supported_classes": [
+                1
+              ],
+              "class_order": [
+                0,
+                1
+              ],
+              "confusion_matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  34,
+                  542
+                ]
+              ]
+            },
+            "appearance": {
+              "balanced_accuracy": 0.6305287946906444,
+              "accuracy": 0.3993055555555556,
+              "recall_by_supported_class": {
+                "0": 1.0,
+                "1": 0.06936416184971098,
+                "2": 0.8222222222222222
+              },
+              "supported_classes": [
+                0,
+                1,
+                2
+              ],
+              "class_order": [
+                0,
+                1,
+                2
+              ],
+              "confusion_matrix": [
+                [
+                  95,
+                  0,
+                  0
+                ],
+                [
+                  188,
+                  24,
+                  134
+                ],
+                [
+                  0,
+                  24,
+                  111
+                ]
+              ]
+            }
+          },
+          "cluster_ami": {
+            "weather": 0.8669430189701526,
+            "lighting": 0.2147509700678123,
+            "presence": 0.0,
+            "appearance": 0.2508058095911503
+          },
+          "cluster_counts": [
+            69,
+            14,
+            26,
+            88,
+            24,
+            0,
+            24,
+            83,
+            26,
+            8,
+            0,
+            71,
+            0,
+            0,
+            72,
+            71
+          ],
+          "ood_fraction": 0.022569444444444444,
+          "method": "official_e_means_ep20",
+          "representation": "photo12",
+          "k": 16,
+          "scope": "Fixed fit-derived RGB classifiers/cluster maps; SDK weather/hour are evaluation labels only. Appearance is measured brightness, not clock truth."
+        },
+        "error_GP_uncertainty_diagnostic": {
+          "available": false
+        },
+        "source_pack_sha256": "9a3b6384459efb2fd0cb6629f03a5c8a1438f8d98ef50ceb9c5f0cab52db233d",
+        "bundle_manifest_sha256": "db087bdc336b23ef1e2d3f5e4b33702f74a96a9665dbcb3070fb71d68dada8c1"
+      },
+      "parent_GP": {
+        "perception_identity": {
+          "schema_version": "ml-perception-identity-1",
+          "kind": "adaptation",
+          "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+          "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+          "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+          "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+        },
+        "quality_kind": "GP",
+        "error_kind": "GP",
+        "quality_columns": 49,
+        "error_columns": 69,
+        "whole_quality_supported_by_road": {
+          "gp30_s00": {
+            "rows": 192,
+            "mae": 0.05972287964893674,
+            "interval90_coverage": 0.9895833333333334
+          },
+          "gp30_s01": {
+            "rows": 192,
+            "mae": 0.04180629233674488,
+            "interval90_coverage": 1.0
+          },
+          "gp30_s02": {
+            "rows": 192,
+            "mae": 0.03830185263534981,
+            "interval90_coverage": 0.9583333333333334
+          }
+        },
+        "supported_quality_road_macro_MAE": 0.046610341540343804,
+        "supported_interval90_road_macro_coverage": 0.982638888888889,
+        "selected_supported_error_precision": 1.0,
+        "review": {
+          "utility_road_macro": 0.14789606800885,
+          "utility_recall": 0.1461038961038961,
+          "near_error_road_macro": 0.17116940549776372,
+          "near_fn_recall": 0.16666666666666666,
+          "near_fp_recall": 0.3,
+          "selected_no_supported_error_fraction": 0.0,
+          "near_review": {
+            "population": 576,
+            "event_rows": 318,
+            "selected_rows": 58,
+            "selected_events": 53,
+            "recall": 0.16666666666666666,
+            "precision": 0.9137931034482759,
+            "normal_selection_rate": 0.01937984496124031,
+            "recall_ceiling_at_budget": 0.18238993710691823,
+            "fraction_of_attainable_events": 0.9137931034482759
+          },
+          "by_road": {
+            "gp30_s00": {
+              "utility": 0.1304945054945055,
+              "near": 0.1417910447761194
+            },
+            "gp30_s01": {
+              "utility": 0.14965986394557823,
+              "near": 0.1717171717171717
+            },
+            "gp30_s02": {
+              "utility": 0.16353383458646617,
+              "near": 0.2
+            }
+          },
+          "by_hour": {
+            "5": {
+              "rows": 144,
+              "selected": 12,
+              "near_recall": 0.19607843137254902
+            },
+            "6": {
+              "rows": 144,
+              "selected": 16,
+              "near_recall": 0.125
+            },
+            "13": {
+              "rows": 144,
+              "selected": 1,
+              "near_recall": 0.0
+            },
+            "21": {
+              "rows": 144,
+              "selected": 29,
+              "near_recall": 0.19858156028368795
+            }
+          }
+        },
+        "random100_mean": {
+          "utility_recall": 0.10064935064935064,
+          "utility_road_macro": 0.1007002740367402,
+          "near_error_road_macro": 0.10063917489202825,
+          "near_fn_recall": 0.10062893081761005,
+          "near_fp_recall": 0.11199999999999999
+        },
+        "error_population": {
+          "rows": 576,
+          "any_supported_error_frames": 576,
+          "near_supported_error_frames": 318,
+          "near_FN_frames": 318,
+          "near_FP_frames": 10,
+          "far_supported_error_frames": 576,
+          "offroad_FP_frames": 0,
+          "total_weighted_error_utility": 462.0
+        },
+        "windowed_GT_oracle_upper": {
+          "metrics": {
+            "utility_road_macro": 0.15886786563478295,
+            "utility_recall": 0.15692640692640691,
+            "near_error_road_macro": 0.1876795464152795,
+            "near_fn_recall": 0.18238993710691823,
+            "near_fp_recall": 0.1,
+            "selected_no_supported_error_fraction": 0.0,
+            "near_review": {
+              "population": 576,
+              "event_rows": 318,
+              "selected_rows": 58,
+              "selected_events": 58,
+              "recall": 0.18238993710691823,
+              "precision": 1.0,
+              "normal_selection_rate": 0.0,
+              "recall_ceiling_at_budget": 0.18238993710691823,
+              "fraction_of_attainable_events": 1.0
+            },
+            "by_road": {
+              "gp30_s00": {
+                "utility": 0.13736263736263737,
+                "near": 0.14925373134328357
+              },
+              "gp30_s01": {
+                "utility": 0.17006802721088435,
+                "near": 0.20202020202020202
+              },
+              "gp30_s02": {
+                "utility": 0.16917293233082706,
+                "near": 0.21176470588235294
+              }
+            },
+            "by_hour": {
+              "5": {
+                "rows": 144,
+                "selected": 8,
+                "near_recall": 0.1568627450980392
+              },
+              "6": {
+                "rows": 144,
+                "selected": 24,
+                "near_recall": 0.2
+              },
+              "13": {
+                "rows": 144,
+                "selected": 0,
+                "near_recall": 0.0
+              },
+              "21": {
+                "rows": 144,
+                "selected": 26,
+                "near_recall": 0.18439716312056736
+              }
+            }
+          },
+          "scope": "GT-only descriptive upper bound at the same window and slot budget, without the forced audit slots. Not deployable and not used for adoption or checkpoint choice."
+        },
+        "gates": {
+          "passes": false,
+          "failed_gates": [
+            "weighted_recall_vs_random"
+          ]
+        },
+        "environment": {
+          "classifier": {
+            "weather": {
+              "balanced_accuracy": 0.9965277777777778,
+              "accuracy": 0.9965277777777778,
+              "recall_by_supported_class": {
+                "0": 0.9895833333333334,
+                "1": 1.0,
+                "2": 1.0,
+                "3": 0.9895833333333334,
+                "4": 1.0,
+                "5": 1.0
+              },
+              "supported_classes": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "class_order": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "confusion_matrix": [
+                [
+                  95,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  96,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  96,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  95,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  96,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  96
+                ]
+              ]
+            },
+            "lighting": {
+              "balanced_accuracy": 0.9965277777777778,
+              "accuracy": 0.9965277777777778,
+              "recall_by_supported_class": {
+                "0": 1.0,
+                "1": 0.9930555555555556,
+                "2": 0.9965277777777778
+              },
+              "supported_classes": [
+                0,
+                1,
+                2
+              ],
+              "class_order": [
+                0,
+                1,
+                2
+              ],
+              "confusion_matrix": [
+                [
+                  144,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  143,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  287
+                ]
+              ]
+            },
+            "presence": {
+              "balanced_accuracy": 1.0,
+              "accuracy": 1.0,
+              "recall_by_supported_class": {
+                "1": 1.0
+              },
+              "supported_classes": [
+                1
+              ],
+              "class_order": [
+                0,
+                1
+              ],
+              "confusion_matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  576
+                ]
+              ]
+            }
+          },
+          "cluster_semantic": {
+            "weather": {
+              "balanced_accuracy": 0.9965277777777778,
+              "accuracy": 0.9965277777777778,
+              "recall_by_supported_class": {
+                "0": 0.9895833333333334,
+                "1": 1.0,
+                "2": 1.0,
+                "3": 0.9895833333333334,
+                "4": 1.0,
+                "5": 1.0
+              },
+              "supported_classes": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "class_order": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "confusion_matrix": [
+                [
+                  95,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  96,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  96,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  95,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  96,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  96
+                ]
+              ]
+            },
+            "lighting": {
+              "balanced_accuracy": 0.5763888888888888,
+              "accuracy": 0.6770833333333334,
+              "recall_by_supported_class": {
+                "0": 0.7152777777777778,
+                "1": 0.034722222222222224,
+                "2": 0.9791666666666666
+              },
+              "supported_classes": [
+                0,
+                1,
+                2
+              ],
+              "class_order": [
+                0,
+                1,
+                2
+              ],
+              "confusion_matrix": [
+                [
+                  103,
+                  4,
+                  37
+                ],
+                [
+                  4,
+                  5,
+                  135
+                ],
+                [
+                  1,
+                  5,
+                  282
+                ]
+              ]
+            },
+            "presence": {
+              "balanced_accuracy": 0.9409722222222222,
+              "accuracy": 0.9409722222222222,
+              "recall_by_supported_class": {
+                "1": 0.9409722222222222
+              },
+              "supported_classes": [
+                1
+              ],
+              "class_order": [
+                0,
+                1
+              ],
+              "confusion_matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  34,
+                  542
+                ]
+              ]
+            },
+            "appearance": {
+              "balanced_accuracy": 0.6305287946906444,
+              "accuracy": 0.3993055555555556,
+              "recall_by_supported_class": {
+                "0": 1.0,
+                "1": 0.06936416184971098,
+                "2": 0.8222222222222222
+              },
+              "supported_classes": [
+                0,
+                1,
+                2
+              ],
+              "class_order": [
+                0,
+                1,
+                2
+              ],
+              "confusion_matrix": [
+                [
+                  95,
+                  0,
+                  0
+                ],
+                [
+                  188,
+                  24,
+                  134
+                ],
+                [
+                  0,
+                  24,
+                  111
+                ]
+              ]
+            }
+          },
+          "cluster_ami": {
+            "weather": 0.8669430189701526,
+            "lighting": 0.2147509700678123,
+            "presence": 0.0,
+            "appearance": 0.2508058095911503
+          },
+          "cluster_counts": [
+            69,
+            14,
+            26,
+            88,
+            24,
+            0,
+            24,
+            83,
+            26,
+            8,
+            0,
+            71,
+            0,
+            0,
+            72,
+            71
+          ],
+          "ood_fraction": 0.022569444444444444,
+          "method": "official_e_means_ep20",
+          "representation": "photo12",
+          "k": 16,
+          "scope": "Fixed fit-derived RGB classifiers/cluster maps; SDK weather/hour are evaluation labels only. Appearance is measured brightness, not clock truth."
+        },
+        "error_GP_uncertainty_diagnostic": {
+          "available": true,
+          "groups": {
+            "near_or_offroad_error": {
+              "rows": 318,
+              "mean_sd": 0.06857037278153319,
+              "median_sd": 0.052607354862209355
+            },
+            "retained_near_far_error": {
+              "rows": 258,
+              "mean_sd": 0.052153782124532755,
+              "median_sd": 0.04915879803004513
+            },
+            "no_supported_error": {
+              "rows": 0,
+              "mean_sd": null,
+              "median_sd": null
+            }
+          },
+          "near_error_auc": 0.5973502023304569,
+          "scope": "Post-freeze diagnostic of latent utility SD. No new threshold, feature, probability calibration or selector is fitted on confirmation."
+        },
+        "source_pack_sha256": "0ca90c7297cd12cd5f6f0d621fb329de22cd3f6a4199225a6545421ffd0beb56",
+        "bundle_manifest_sha256": "b1dfee297415dfe63eb314e14d723561a3c70410eebcfb83b72836d8ffe990ff"
+      }
+    },
+    "original_source_index_key": "confirmation",
+    "source_freeze_sha256": "a41e40a009232d15185736b69c5543ad6b00c70e1b32ba7a7a782ee7fefbac8b",
+    "source_index_sha256": "ecf299f772290629cdad2792cd203740fa08a74adb3f115985f103a6ad722556",
+    "environment_features_sha256": "2cb889cd8f2e8b110b1b0aeea3ab6dd61c5f3756646186359815b89079d9d3e7",
+    "source_sha256": "0bb24d2568405f10b35f1dc05ee3640a3bb39092c1d7b955f54eda56f32b0e0c",
+    "selection_before_GT": true,
+    "no_post_confirmation_retuning": true,
+    "scope": "Whole-image IoU and fixed offline supported-error targets. Windowed10% review is a benchmark distinct from live event clip rates. SDK metadata are diagnostic labels, not online inputs; no visibility/safety ground truth claim."
+  },
+  "decision": {
+    "version": "GP-event-adoption-decision-1",
+    "decided_utc": "2026-11-29T14:55:25.394053+00:00",
+    "neural_development_release_accepted": true,
+    "new_online_pipeline_accepted": true,
+    "online_review_name": "selected_GP",
+    "online_perception_identity": {
+      "schema_version": "ml-perception-identity-1",
+      "kind": "adaptation",
+      "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+    },
+    "online_bundle_manifest_sha256": "d2a5d6a4f52edb1b72557527b7e8cbf1f04f07fda1182e2a21e6b375b76cbfa1",
+    "parent_GP_fallback_accepted": false,
+    "GP_default_is_user_directed": true,
+    "RF_is_diagnostic_only": true,
+    "no_post_confirmation_checkpoint_or_family_substitution": true,
+    "reason": "Dev-chosen GP pair passed prospective confirmation",
+    "source_freeze_sha256": "a41e40a009232d15185736b69c5543ad6b00c70e1b32ba7a7a782ee7fefbac8b",
+    "source_neural_sha256": "d16967dd8ca966b5f8750d70a1af0711e7adb90f4b771cb94b632a65a94dac98",
+    "source_review_sha256": "e7e09dca7f435330fcc61ad61bc670572c2704a4b688848d0fb8a586fee77e92",
+    "source_sha256": "34e9d0cf4d4dc6b29d3030abc30ca99cc4fb9136a7020892d831e98932b98444",
+    "scope": "Fresh same-map offline adoption. Native event-only monitoring, 50-series replay, physical human-wheel tests and40-series hardware are separate validation scopes."
+  },
+  "development_choice": {
+    "version": "GP-event-latest-neural-choice-1",
+    "created_utc": "2026-11-29T13:23:45.593267+00:00",
+    "selected": {
+      "arm": "Random3072",
+      "step": 18000,
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+      },
+      "latest": {
+        "supported_road_macro_iou": 0.5142330842027696,
+        "supported_by_road": {
+          "final29_s09": 0.7878501705075971,
+          "final29_s15": 0.0,
+          "final29_s16": 0.7548490821007118
+        },
+        "near_supported_error_rate": 0.06597222222222222,
+        "rows": 1152
+      },
+      "original_retention": {
+        "pooled_pixel_iou": {
+          "lane": 0.9082128951055888,
+          "drivable": 0.9823814332158295,
+          "white": 0.892768798147626,
+          "yellow": 0.9420688552520804,
+          "stopline": 0.8786712222474675
+        },
+        "rows": 1404,
+        "by_view": {
+          "front": {
+            "lane": 0.8311301506448605,
+            "drivable": 0.9760293929947031
+          },
+          "left": {
+            "lane": 0.9276270929917635,
+            "drivable": 0.9853163132458244
+          },
+          "right": {
+            "lane": 0.9382285968188053,
+            "drivable": 0.9859053862268761
+          }
+        },
+        "near_supported_error_rate": 0.02564102564102564
+      },
+      "passes": true,
+      "failed_gates": [],
+      "latest_macro_gain": 0.03761610522804654,
+      "road_deltas": {
+        "final29_s09": 0.0346477741386112,
+        "final29_s15": 0.0,
+        "final29_s16": 0.07820054154552847
+      },
+      "nonworse_road_fraction": 1.0,
+      "latest_evaluation_sha256": "ec723a102e093ea017f1d413992ff95d855f9a63e32dbd2ce84914d3467c7f06",
+      "retention_evaluation_sha256": "def39eadcb4ea644b4fb49db0b1a1cc77373b63389dcb6bb31125d347495e6d9"
+    },
+    "candidates": [
+      {
+        "arm": "GTEnv3072",
+        "step": 3000,
+        "perception_identity": {
+          "schema_version": "ml-perception-identity-1",
+          "kind": "adaptation",
+          "checkpoint_sha256": "03187c43cf5f062f98ff7b598b29ef0450f27f39b616164501ffd8ce0022026d",
+          "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+          "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+          "adaptation_run_sha256": "4117e66c2d47efdf140498b4b0be233c6cf436d0ba675caac72a63d4fa8a32e2"
+        },
+        "latest": {
+          "supported_road_macro_iou": 0.5080699009208324,
+          "supported_by_road": {
+            "final29_s09": 0.7796699854532605,
+            "final29_s15": 0.0,
+            "final29_s16": 0.7445397173092366
+          },
+          "near_supported_error_rate": 0.08333333333333333,
+          "rows": 1152
+        },
+        "original_retention": {
+          "pooled_pixel_iou": {
+            "lane": 0.9078463921729506,
+            "drivable": 0.9826044869348332,
+            "white": 0.8922515300594782,
+            "yellow": 0.9420634290714665,
+            "stopline": 0.874888820470717
+          },
+          "rows": 1404,
+          "by_view": {
+            "front": {
+              "lane": 0.8296649388700479,
+              "drivable": 0.9763492197412112
+            },
+            "left": {
+              "lane": 0.9275014618887881,
+              "drivable": 0.985456125591836
+            },
+            "right": {
+              "lane": 0.9383940282345139,
+              "drivable": 0.9861188094501643
+            }
+          },
+          "near_supported_error_rate": 0.023504273504273504
+        },
+        "passes": true,
+        "failed_gates": [],
+        "latest_macro_gain": 0.031452921946109325,
+        "road_deltas": {
+          "final29_s09": 0.0264675890842746,
+          "final29_s15": 0.0,
+          "final29_s16": 0.06789117675405332
+        },
+        "nonworse_road_fraction": 1.0,
+        "latest_evaluation_sha256": "38f3d433bd2e2f25899519d3739476ed3dff9174e3957d5ffd5e7dc50a28f94c",
+        "retention_evaluation_sha256": "bdd311ba9a44c4958a47ec482a9ecbee12709561692165947f80a9ef1fc22fcb"
+      },
+      {
+        "arm": "GTEnv3072",
+        "step": 6000,
+        "perception_identity": {
+          "schema_version": "ml-perception-identity-1",
+          "kind": "adaptation",
+          "checkpoint_sha256": "9303ac30833a2332750428a58f98c56c318f058c0aeb4def1b656a25d1808a88",
+          "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+          "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+          "adaptation_run_sha256": "dba406f83fce213f1aaf9782d311f0f00ca8a56b3cb1c1461e6665625c50ff58"
+        },
+        "latest": {
+          "supported_road_macro_iou": 0.5096537063157092,
+          "supported_by_road": {
+            "final29_s09": 0.7797902155581952,
+            "final29_s15": 0.0,
+            "final29_s16": 0.7491709033889324
+          },
+          "near_supported_error_rate": 0.07899305555555555,
+          "rows": 1152
+        },
+        "original_retention": {
+          "pooled_pixel_iou": {
+            "lane": 0.9075963444632744,
+            "drivable": 0.9824528377757479,
+            "white": 0.8919463266795843,
+            "yellow": 0.9418714135799449,
+            "stopline": 0.876332695608257
+          },
+          "rows": 1404,
+          "by_view": {
+            "front": {
+              "lane": 0.8296954907080168,
+              "drivable": 0.9761354429254177
+            },
+            "left": {
+              "lane": 0.9272267817679778,
+              "drivable": 0.9853437320809992
+            },
+            "right": {
+              "lane": 0.9379307737545157,
+              "drivable": 0.9859893071994122
+            }
+          },
+          "near_supported_error_rate": 0.027777777777777776
+        },
+        "passes": true,
+        "failed_gates": [],
+        "latest_macro_gain": 0.033036727340986116,
+        "road_deltas": {
+          "final29_s09": 0.026587819189209272,
+          "final29_s15": 0.0,
+          "final29_s16": 0.07252236283374913
+        },
+        "nonworse_road_fraction": 1.0,
+        "latest_evaluation_sha256": "ff0a96e4cdc3c404b3f474cd31e0df52697e22ed3492d2fc21aaa1adf549fbec",
+        "retention_evaluation_sha256": "9ed0c15d50756167bcf43f104a7b82eeda387566df292d7c9e4a77a9e474ef33"
+      },
+      {
+        "arm": "GTEnv3072",
+        "step": 12000,
+        "perception_identity": {
+          "schema_version": "ml-perception-identity-1",
+          "kind": "adaptation",
+          "checkpoint_sha256": "8775037b5fdd5f26f075229c0a2a8d217fc6a004a6ac2288a94bd7465dbe323e",
+          "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+          "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+          "adaptation_run_sha256": "5f6fffa9edf7bdde094e888c8eac33c82fdf898ff18e8dddc3fe6f43837db3b9"
+        },
+        "latest": {
+          "supported_road_macro_iou": 0.512095696588652,
+          "supported_by_road": {
+            "final29_s09": 0.7829394953645101,
+            "final29_s15": 0.0,
+            "final29_s16": 0.7533475944014455
+          },
+          "near_supported_error_rate": 0.0720486111111111,
+          "rows": 1152
+        },
+        "original_retention": {
+          "pooled_pixel_iou": {
+            "lane": 0.9077366454712413,
+            "drivable": 0.9823308318218645,
+            "white": 0.8922425685634974,
+            "yellow": 0.9416510563364464,
+            "stopline": 0.8765091897157212
+          },
+          "rows": 1404,
+          "by_view": {
+            "front": {
+              "lane": 0.8303471139270875,
+              "drivable": 0.9759853145891301
+            },
+            "left": {
+              "lane": 0.9270772350632707,
+              "drivable": 0.9852456948207757
+            },
+            "right": {
+              "lane": 0.9380177146258885,
+              "drivable": 0.9858701721604108
+            }
+          },
+          "near_supported_error_rate": 0.027777777777777776
+        },
+        "passes": true,
+        "failed_gates": [],
+        "latest_macro_gain": 0.0354787176139289,
+        "road_deltas": {
+          "final29_s09": 0.029737098995524236,
+          "final29_s15": 0.0,
+          "final29_s16": 0.07669905384626219
+        },
+        "nonworse_road_fraction": 1.0,
+        "latest_evaluation_sha256": "afa8289ce14c9333b2f69efe367232b6dd3afc3f0d06784ba93ea1aa60e30c91",
+        "retention_evaluation_sha256": "adf2c49fa5a6c584cb42490f9d16793a30f50a338f34b72c3662fcdf7619ae42"
+      },
+      {
+        "arm": "GTEnv3072",
+        "step": 18000,
+        "perception_identity": {
+          "schema_version": "ml-perception-identity-1",
+          "kind": "adaptation",
+          "checkpoint_sha256": "bcc928d22baa087c5caec2e609e2abe2fa9ae99e8c6c1155ac42d8314e6bcf0d",
+          "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+          "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+          "adaptation_run_sha256": "5dc7b8791979ac7cd8e36ea57d6925d3d1954e8321ae82520adf17903f2f466c"
+        },
+        "latest": {
+          "supported_road_macro_iou": 0.5135234784592398,
+          "supported_by_road": {
+            "final29_s09": 0.7856954688817716,
+            "final29_s15": 0.0,
+            "final29_s16": 0.7548749664959479
+          },
+          "near_supported_error_rate": 0.06944444444444445,
+          "rows": 1152
+        },
+        "original_retention": {
+          "pooled_pixel_iou": {
+            "lane": 0.9079950418345212,
+            "drivable": 0.9821637862265472,
+            "white": 0.8926212765116147,
+            "yellow": 0.9416518256452849,
+            "stopline": 0.8782694105839259
+          },
+          "rows": 1404,
+          "by_view": {
+            "front": {
+              "lane": 0.8306262358314311,
+              "drivable": 0.9757477509042372
+            },
+            "left": {
+              "lane": 0.9272715189198396,
+              "drivable": 0.9851498231788123
+            },
+            "right": {
+              "lane": 0.9383026555248393,
+              "drivable": 0.9856983707901572
+            }
+          },
+          "near_supported_error_rate": 0.02564102564102564
+        },
+        "passes": true,
+        "failed_gates": [],
+        "latest_macro_gain": 0.0369064994845168,
+        "road_deltas": {
+          "final29_s09": 0.03249307251278566,
+          "final29_s15": 0.0,
+          "final29_s16": 0.07822642594076457
+        },
+        "nonworse_road_fraction": 1.0,
+        "latest_evaluation_sha256": "8c873f850d4ded8c4f71d0b22ee1ffd14e7cd9df418ac8d57826be9bfdec3b81",
+        "retention_evaluation_sha256": "6f5c9ea2670c48e27c7d4181ca1791977f96362155a5fbd87d24d01f1f263d5a"
+      },
+      {
+        "arm": "GP3072",
+        "step": 3000,
+        "perception_identity": {
+          "schema_version": "ml-perception-identity-1",
+          "kind": "adaptation",
+          "checkpoint_sha256": "78abb65dadec479fbb9480892ed1a0d3ba86a2304ec2af5ac04f19611e74a805",
+          "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+          "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+          "adaptation_run_sha256": "923960a083c2a8af1f719167b4b41e9cf988005d5c01d46be11145257a1fd4d1"
+        },
+        "latest": {
+          "supported_road_macro_iou": 0.5072326457459199,
+          "supported_by_road": {
+            "final29_s09": 0.7788424239377002,
+            "final29_s15": 0.0,
+            "final29_s16": 0.7428555133000593
+          },
+          "near_supported_error_rate": 0.0876736111111111,
+          "rows": 1152
+        },
+        "original_retention": {
+          "pooled_pixel_iou": {
+            "lane": 0.9080726524633002,
+            "drivable": 0.9828485541587075,
+            "white": 0.892365906178616,
+            "yellow": 0.942638771481404,
+            "stopline": 0.8751175957443169
+          },
+          "rows": 1404,
+          "by_view": {
+            "front": {
+              "lane": 0.8298279745272431,
+              "drivable": 0.9766826051664106
+            },
+            "left": {
+              "lane": 0.9279041914259643,
+              "drivable": 0.9856674085894617
+            },
+            "right": {
+              "lane": 0.9385435745467023,
+              "drivable": 0.9863043251948146
+            }
+          },
+          "near_supported_error_rate": 0.02564102564102564
+        },
+        "passes": true,
+        "failed_gates": [],
+        "latest_macro_gain": 0.030615666771196814,
+        "road_deltas": {
+          "final29_s09": 0.025640027568714308,
+          "final29_s15": 0.0,
+          "final29_s16": 0.06620697274487597
+        },
+        "nonworse_road_fraction": 1.0,
+        "latest_evaluation_sha256": "8d8d06cb45d6983f9c16658fda505acbe77846b04b702e8c754471b21738bab1",
+        "retention_evaluation_sha256": "ebcb4f4e16ccc1b69306662c73f0f5c3464f908563995e58a67766398a5f4e69"
+      },
+      {
+        "arm": "GP3072",
+        "step": 6000,
+        "perception_identity": {
+          "schema_version": "ml-perception-identity-1",
+          "kind": "adaptation",
+          "checkpoint_sha256": "5c3d44094fbe8bed25df18c68848cd766e51378bacb267844038b91dcbf24551",
+          "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+          "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+          "adaptation_run_sha256": "d5351474e6c4f4c170e43781335a3b170b67e831e4921c7ed902b0b4981a1774"
+        },
+        "latest": {
+          "supported_road_macro_iou": 0.5094282481257569,
+          "supported_by_road": {
+            "final29_s09": 0.780010692565957,
+            "final29_s15": 0.0,
+            "final29_s16": 0.7482740518113138
+          },
+          "near_supported_error_rate": 0.07725694444444445,
+          "rows": 1152
+        },
+        "original_retention": {
+          "pooled_pixel_iou": {
+            "lane": 0.9077172293037589,
+            "drivable": 0.98253042034201,
+            "white": 0.8919218203975907,
+            "yellow": 0.9423539403022355,
+            "stopline": 0.8778553258664105
+          },
+          "rows": 1404,
+          "by_view": {
+            "front": {
+              "lane": 0.829917324306936,
+              "drivable": 0.976248526604036
+            },
+            "left": {
+              "lane": 0.9275490659475987,
+              "drivable": 0.9854135964364255
+            },
+            "right": {
+              "lane": 0.9377737941710758,
+              "drivable": 0.986037329225448
+            }
+          },
+          "near_supported_error_rate": 0.02564102564102564
+        },
+        "passes": true,
+        "failed_gates": [],
+        "latest_macro_gain": 0.032811269151033884,
+        "road_deltas": {
+          "final29_s09": 0.026808296196971115,
+          "final29_s15": 0.0,
+          "final29_s16": 0.07162551125613048
+        },
+        "nonworse_road_fraction": 1.0,
+        "latest_evaluation_sha256": "152174f205b6407db3ad50de7fb8a43106421345a2a9ee7458f18c9fb2ce656d",
+        "retention_evaluation_sha256": "f8a11e2003abd23fda2616b55f71670d0bd3e0498da90124f8ff7e80de29a165"
+      },
+      {
+        "arm": "GP3072",
+        "step": 12000,
+        "perception_identity": {
+          "schema_version": "ml-perception-identity-1",
+          "kind": "adaptation",
+          "checkpoint_sha256": "cf7376b6ca5c0f9c7e53e88e10465df149f9d5e4a0be04010bf4a99ad5148e35",
+          "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+          "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+          "adaptation_run_sha256": "5c45368f96d4f092ac05df4d85c76eb545f424c063bcbe0713e6909339f475e7"
+        },
+        "latest": {
+          "supported_road_macro_iou": 0.5125955164975985,
+          "supported_by_road": {
+            "final29_s09": 0.7846505419367039,
+            "final29_s15": 0.0,
+            "final29_s16": 0.7531360075560917
+          },
+          "near_supported_error_rate": 0.06944444444444445,
+          "rows": 1152
+        },
+        "original_retention": {
+          "pooled_pixel_iou": {
+            "lane": 0.9078705195899814,
+            "drivable": 0.9824647275007462,
+            "white": 0.8922697351776603,
+            "yellow": 0.9420748925230422,
+            "stopline": 0.8771546657890575
+          },
+          "rows": 1404,
+          "by_view": {
+            "front": {
+              "lane": 0.830613757326686,
+              "drivable": 0.9761834994985662
+            },
+            "left": {
+              "lane": 0.927346981400486,
+              "drivable": 0.9853352138623099
+            },
+            "right": {
+              "lane": 0.9379332862140922,
+              "drivable": 0.9859850912355116
+            }
+          },
+          "near_supported_error_rate": 0.027777777777777776
+        },
+        "passes": true,
+        "failed_gates": [],
+        "latest_macro_gain": 0.03597853752287544,
+        "road_deltas": {
+          "final29_s09": 0.03144814556771802,
+          "final29_s15": 0.0,
+          "final29_s16": 0.07648746700090836
+        },
+        "nonworse_road_fraction": 1.0,
+        "latest_evaluation_sha256": "35b9031a6407a6fd28ba6c3e884310f2b5fe8ca2e3c585db85b930dea8db56a6",
+        "retention_evaluation_sha256": "c005b643cc0c2fab8275d45905bbd30535e17fd7873a003ba14b000bd1a59a75"
+      },
+      {
+        "arm": "GP3072",
+        "step": 18000,
+        "perception_identity": {
+          "schema_version": "ml-perception-identity-1",
+          "kind": "adaptation",
+          "checkpoint_sha256": "0b92da54fd6344bca0a5e7881a24966b8d18ab7e9241b98e126934d3dc533ecf",
+          "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+          "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+          "adaptation_run_sha256": "5841286a18e53880b839cac06c44c14b4e2de9ee165815f1c057c8f7fe1f1f1e"
+        },
+        "latest": {
+          "supported_road_macro_iou": 0.5138804401202693,
+          "supported_by_road": {
+            "final29_s09": 0.7869245306820156,
+            "final29_s15": 0.0,
+            "final29_s16": 0.7547167896787924
+          },
+          "near_supported_error_rate": 0.06597222222222222,
+          "rows": 1152
+        },
+        "original_retention": {
+          "pooled_pixel_iou": {
+            "lane": 0.9081721586416827,
+            "drivable": 0.9823458038587078,
+            "white": 0.8927174615385307,
+            "yellow": 0.9420554826311353,
+            "stopline": 0.8786087747215277
+          },
+          "rows": 1404,
+          "by_view": {
+            "front": {
+              "lane": 0.8309396928298532,
+              "drivable": 0.9759727342322868
+            },
+            "left": {
+              "lane": 0.9275965897166633,
+              "drivable": 0.9852854344411195
+            },
+            "right": {
+              "lane": 0.9382565553962212,
+              "drivable": 0.9858866980362083
+            }
+          },
+          "near_supported_error_rate": 0.02564102564102564
+        },
+        "passes": true,
+        "failed_gates": [],
+        "latest_macro_gain": 0.037263461145546295,
+        "road_deltas": {
+          "final29_s09": 0.03372213431302973,
+          "final29_s15": 0.0,
+          "final29_s16": 0.0780682491236091
+        },
+        "nonworse_road_fraction": 1.0,
+        "latest_evaluation_sha256": "a06d5b19c212c2ca6a22e709164f5db9b24888e68bc5faf0ff49dff47794193d",
+        "retention_evaluation_sha256": "258da0c0ea5e622c61bbdb2f3e26edfea07c97751a02daa12fbefc07ad4d7fa4"
+      },
+      {
+        "arm": "Random3072",
+        "step": 3000,
+        "perception_identity": {
+          "schema_version": "ml-perception-identity-1",
+          "kind": "adaptation",
+          "checkpoint_sha256": "77e5ab6ec84eae93bd25dd6941ab44728bbafad21412fb3e0382c50005461178",
+          "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+          "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+          "adaptation_run_sha256": "ffb49a3184341c2f7f6f096a035e710293956611ba70a785012dc7c1959b7206"
+        },
+        "latest": {
+          "supported_road_macro_iou": 0.5081183745991714,
+          "supported_by_road": {
+            "final29_s09": 0.7805009106468009,
+            "final29_s15": 0.0,
+            "final29_s16": 0.7438542131507134
+          },
+          "near_supported_error_rate": 0.08159722222222222,
+          "rows": 1152
+        },
+        "original_retention": {
+          "pooled_pixel_iou": {
+            "lane": 0.9082468254922617,
+            "drivable": 0.9827671241169327,
+            "white": 0.8925943676861765,
+            "yellow": 0.9426920924282401,
+            "stopline": 0.874026555273758
+          },
+          "rows": 1404,
+          "by_view": {
+            "front": {
+              "lane": 0.83008563751807,
+              "drivable": 0.9766270616169479
+            },
+            "left": {
+              "lane": 0.9281899877763754,
+              "drivable": 0.9855749882440672
+            },
+            "right": {
+              "lane": 0.9385851762268933,
+              "drivable": 0.9862072694013114
+            }
+          },
+          "near_supported_error_rate": 0.023504273504273504
+        },
+        "passes": true,
+        "failed_gates": [],
+        "latest_macro_gain": 0.03150139562444837,
+        "road_deltas": {
+          "final29_s09": 0.027298514277815045,
+          "final29_s15": 0.0,
+          "final29_s16": 0.06720567259553012
+        },
+        "nonworse_road_fraction": 1.0,
+        "latest_evaluation_sha256": "63306f249209c65c59ffa4a00294a1dbd1f8729c6b627bcce96d45746ce0d728",
+        "retention_evaluation_sha256": "e4a1d9ff6dcaba6576a50e87f5a2e54a24b5115017bf18b40f60d19b7d4a9744"
+      },
+      {
+        "arm": "Random3072",
+        "step": 6000,
+        "perception_identity": {
+          "schema_version": "ml-perception-identity-1",
+          "kind": "adaptation",
+          "checkpoint_sha256": "7343ea86b3db73d0e6b0d4da2364728bd0fbc8b0c1c548a95f4b1e5cdb287f95",
+          "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+          "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+          "adaptation_run_sha256": "efa8a04b705c66e5ce8b8b10948f290869c10b547c8ba9ca00d11f910d92bff9"
+        },
+        "latest": {
+          "supported_road_macro_iou": 0.5098936125269903,
+          "supported_by_road": {
+            "final29_s09": 0.7812122761883632,
+            "final29_s15": 0.0,
+            "final29_s16": 0.7484685613926074
+          },
+          "near_supported_error_rate": 0.0763888888888889,
+          "rows": 1152
+        },
+        "original_retention": {
+          "pooled_pixel_iou": {
+            "lane": 0.9076774516457046,
+            "drivable": 0.9826864767554504,
+            "white": 0.8918138501757249,
+            "yellow": 0.9424689496876975,
+            "stopline": 0.8773958511914967
+          },
+          "rows": 1404,
+          "by_view": {
+            "front": {
+              "lane": 0.82994755139309,
+              "drivable": 0.976462359136649
+            },
+            "left": {
+              "lane": 0.9275696155390472,
+              "drivable": 0.9855339556320207
+            },
+            "right": {
+              "lane": 0.9376275475354295,
+              "drivable": 0.9861722148811664
+            }
+          },
+          "near_supported_error_rate": 0.02564102564102564
+        },
+        "passes": true,
+        "failed_gates": [],
+        "latest_macro_gain": 0.03327663355226723,
+        "road_deltas": {
+          "final29_s09": 0.028009879819377304,
+          "final29_s15": 0.0,
+          "final29_s16": 0.07182002083742411
+        },
+        "nonworse_road_fraction": 1.0,
+        "latest_evaluation_sha256": "d399eb7776b0c40f17cc04aa383fe5646e8d680c13f8efa36a52f0f84d0a43a8",
+        "retention_evaluation_sha256": "bb78727f4164ea0c340756ff6ca3d047a43654ef7a53aa86fc534bff51ba6a68"
+      },
+      {
+        "arm": "Random3072",
+        "step": 12000,
+        "perception_identity": {
+          "schema_version": "ml-perception-identity-1",
+          "kind": "adaptation",
+          "checkpoint_sha256": "79483b6d298d9ef0089762a1475c4812f03f4f6b69f508ee79c51a3e53658412",
+          "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+          "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+          "adaptation_run_sha256": "3263ea76015373b72620c492a56b08bdf2487125208e5dac4aaa296d42cf3370"
+        },
+        "latest": {
+          "supported_road_macro_iou": 0.5128745890661731,
+          "supported_by_road": {
+            "final29_s09": 0.7852815941386805,
+            "final29_s15": 0.0,
+            "final29_s16": 0.7533421730598387
+          },
+          "near_supported_error_rate": 0.0720486111111111,
+          "rows": 1152
+        },
+        "original_retention": {
+          "pooled_pixel_iou": {
+            "lane": 0.9079287774445572,
+            "drivable": 0.9825678609611644,
+            "white": 0.8923802217282536,
+            "yellow": 0.942011742660837,
+            "stopline": 0.8772182459138981
+          },
+          "rows": 1404,
+          "by_view": {
+            "front": {
+              "lane": 0.8307138679240442,
+              "drivable": 0.9763263252538988
+            },
+            "left": {
+              "lane": 0.9273942690027248,
+              "drivable": 0.9854235575911834
+            },
+            "right": {
+              "lane": 0.9379955971663534,
+              "drivable": 0.9860627816597954
+            }
+          },
+          "near_supported_error_rate": 0.027777777777777776
+        },
+        "passes": true,
+        "failed_gates": [],
+        "latest_macro_gain": 0.036257610091450065,
+        "road_deltas": {
+          "final29_s09": 0.03207919776969459,
+          "final29_s15": 0.0,
+          "final29_s16": 0.07669363250465544
+        },
+        "nonworse_road_fraction": 1.0,
+        "latest_evaluation_sha256": "b0246d9966fa315aa6f2780c0d5297c8ae62d1e5ccae1c4cb03241d4401bc7aa",
+        "retention_evaluation_sha256": "d8667a78790f8ebd47c7202b309bc41dc5c5b3924edd8038ed2c0cff6250b596"
+      },
+      {
+        "arm": "Random3072",
+        "step": 18000,
+        "perception_identity": {
+          "schema_version": "ml-perception-identity-1",
+          "kind": "adaptation",
+          "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+          "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+          "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+          "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+        },
+        "latest": {
+          "supported_road_macro_iou": 0.5142330842027696,
+          "supported_by_road": {
+            "final29_s09": 0.7878501705075971,
+            "final29_s15": 0.0,
+            "final29_s16": 0.7548490821007118
+          },
+          "near_supported_error_rate": 0.06597222222222222,
+          "rows": 1152
+        },
+        "original_retention": {
+          "pooled_pixel_iou": {
+            "lane": 0.9082128951055888,
+            "drivable": 0.9823814332158295,
+            "white": 0.892768798147626,
+            "yellow": 0.9420688552520804,
+            "stopline": 0.8786712222474675
+          },
+          "rows": 1404,
+          "by_view": {
+            "front": {
+              "lane": 0.8311301506448605,
+              "drivable": 0.9760293929947031
+            },
+            "left": {
+              "lane": 0.9276270929917635,
+              "drivable": 0.9853163132458244
+            },
+            "right": {
+              "lane": 0.9382285968188053,
+              "drivable": 0.9859053862268761
+            }
+          },
+          "near_supported_error_rate": 0.02564102564102564
+        },
+        "passes": true,
+        "failed_gates": [],
+        "latest_macro_gain": 0.03761610522804654,
+        "road_deltas": {
+          "final29_s09": 0.0346477741386112,
+          "final29_s15": 0.0,
+          "final29_s16": 0.07820054154552847
+        },
+        "nonworse_road_fraction": 1.0,
+        "latest_evaluation_sha256": "ec723a102e093ea017f1d413992ff95d855f9a63e32dbd2ce84914d3467c7f06",
+        "retention_evaluation_sha256": "def39eadcb4ea644b4fb49db0b1a1cc77373b63389dcb6bb31125d347495e6d9"
+      }
+    ],
+    "parent": {
+      "latest": {
+        "supported_road_macro_iou": 0.47661697897472305,
+        "supported_by_road": {
+          "final29_s09": 0.7532023963689859,
+          "final29_s15": 0.0,
+          "final29_s16": 0.6766485405551833
+        },
+        "near_supported_error_rate": 0.1675347222222222,
+        "rows": 1152
+      },
+      "original_retention": {
+        "pooled_pixel_iou": {
+          "lane": 0.8930405974203163,
+          "drivable": 0.9825445017606497,
+          "white": 0.8760218926029711,
+          "yellow": 0.9306734624312172,
+          "stopline": 0.8678567651413664
+        },
+        "rows": 1404,
+        "by_view": {
+          "front": {
+            "lane": 0.8034294688843503,
+            "drivable": 0.9761026663972426
+          },
+          "left": {
+            "lane": 0.9147034717658231,
+            "drivable": 0.9854366502606575
+          },
+          "right": {
+            "lane": 0.9278468599555643,
+            "drivable": 0.9862090605633869
+          }
+        },
+        "near_supported_error_rate": 0.05128205128205128
+      }
+    },
+    "selection_uses_latest_development": true,
+    "old_confirmation_is_now_development": true,
+    "new_confirmation_accessed": false,
+    "GT_environment_arm_is_an_oracle_intervention": true,
+    "gates_sha256": "af0dc8d3233f1134c2e500269e0784f823a5ad7294910d91df1948638e2c4fdb",
+    "completion_sha256": "fd21cee6fc5b6959cd54f78f394e84bbc7324285323d0081fe98cb757ae2cb27",
+    "source_sha256": "3fae782c53fa062e065797a2705da8a5b131e21c9ee0c465e2be8c25dbd9f30e",
+    "scope": "Neural Dev choice only. GP-vs-random selection effects require matched arms; objective and checkpoint selection gains are separate. Fresh confirmation cannot choose another winner."
+  },
+  "development_diagnostics": {
+    "label_acquisition": {
+      "version": "GP-label-acquisition-development-1",
+      "rows": 1152,
+      "eligible_quality_rows": 808,
+      "baseline_road_macro_mae": 0.0520819154179891,
+      "labels_per_fold": 12,
+      "random_trials": 100,
+      "folds": [
+        {
+          "held_road": "final29_s09",
+          "evaluation_rows": 384,
+          "label_pool_rows": 768,
+          "methods": {
+            "pointwise_variance": {
+              "labels_requested": 12,
+              "usable_quality_labels": 1,
+              "base_held_road_mae": 0.07807634589767977,
+              "updated_held_road_mae": 0.07819749450046115,
+              "requested_label_mean_abs_prediction_error": 0.08216386583499591,
+              "selected_ID_sha256": "0f08038d686539f0106cb139793036e277e35ac2c013f006d572d8af2108ffe0"
+            },
+            "conditional_information": {
+              "labels_requested": 12,
+              "usable_quality_labels": 3,
+              "base_held_road_mae": 0.07807634589767977,
+              "updated_held_road_mae": 0.07834590314198765,
+              "requested_label_mean_abs_prediction_error": 0.06055613804915524,
+              "selected_ID_sha256": "bd79da1557c41a7502a5ab1508d992070a48868118841482abc6726e29ad5fe2"
+            },
+            "supported_conditional_information": {
+              "labels_requested": 12,
+              "usable_quality_labels": 3,
+              "base_held_road_mae": 0.07807634589767977,
+              "updated_held_road_mae": 0.0780256328484815,
+              "requested_label_mean_abs_prediction_error": 0.04997142624053882,
+              "selected_ID_sha256": "b490e9804e9b1f7580f0e88098bb2eb3869f25932cd6426588139b703ea3759b"
+            }
+          },
+          "random_mean": {
+            "labels_requested": 12.0,
+            "usable_quality_labels": 6.51,
+            "base_held_road_mae": 0.07807634589767976,
+            "updated_held_road_mae": 0.07787027294381006,
+            "requested_label_mean_abs_prediction_error": 0.051959244317319186
+          },
+          "random_updated_mae_std": 0.0003019086387905133
+        },
+        {
+          "held_road": "final29_s15",
+          "evaluation_rows": 40,
+          "label_pool_rows": 768,
+          "methods": {
+            "pointwise_variance": {
+              "labels_requested": 12,
+              "usable_quality_labels": 12,
+              "base_held_road_mae": 0.022688050527380266,
+              "updated_held_road_mae": 0.0226098343549744,
+              "requested_label_mean_abs_prediction_error": 0.061861920812186916,
+              "selected_ID_sha256": "fcda13aa0f5dbcd9b704f501ac510b2e9ab13936bd68ec178585e461c6c82398"
+            },
+            "conditional_information": {
+              "labels_requested": 12,
+              "usable_quality_labels": 12,
+              "base_held_road_mae": 0.022688050527380266,
+              "updated_held_road_mae": 0.022212048629508853,
+              "requested_label_mean_abs_prediction_error": 0.07362484957988906,
+              "selected_ID_sha256": "b2bafd169b0387e26b536fc00ccdfd17d7b4c5cd11a479e4218453c20d8647f8"
+            },
+            "supported_conditional_information": {
+              "labels_requested": 12,
+              "usable_quality_labels": 12,
+              "base_held_road_mae": 0.022688050527380266,
+              "updated_held_road_mae": 0.022433481737046714,
+              "requested_label_mean_abs_prediction_error": 0.07188232695478232,
+              "selected_ID_sha256": "400c6de806c0a23489bc95e586cfa7b414595498347221b1a8120c9e075556df"
+            }
+          },
+          "random_mean": {
+            "labels_requested": 12.0,
+            "usable_quality_labels": 12.0,
+            "base_held_road_mae": 0.02268805052738026,
+            "updated_held_road_mae": 0.022569728650758094,
+            "requested_label_mean_abs_prediction_error": 0.06515859830306385
+          },
+          "random_updated_mae_std": 0.00023618380749085388
+        },
+        {
+          "held_road": "final29_s16",
+          "evaluation_rows": 384,
+          "label_pool_rows": 768,
+          "methods": {
+            "pointwise_variance": {
+              "labels_requested": 12,
+              "usable_quality_labels": 1,
+              "base_held_road_mae": 0.05548134982890728,
+              "updated_held_road_mae": 0.05548176154920339,
+              "requested_label_mean_abs_prediction_error": 0.08216386583499591,
+              "selected_ID_sha256": "0f08038d686539f0106cb139793036e277e35ac2c013f006d572d8af2108ffe0"
+            },
+            "conditional_information": {
+              "labels_requested": 12,
+              "usable_quality_labels": 3,
+              "base_held_road_mae": 0.05548134982890728,
+              "updated_held_road_mae": 0.05548931638849459,
+              "requested_label_mean_abs_prediction_error": 0.045480134419452346,
+              "selected_ID_sha256": "d56472b2aa8da9c9b4705bfdfeff2d6237753e67c0924db895dd18957a7f662b"
+            },
+            "supported_conditional_information": {
+              "labels_requested": 12,
+              "usable_quality_labels": 3,
+              "base_held_road_mae": 0.05548134982890728,
+              "updated_held_road_mae": 0.05545797266276831,
+              "requested_label_mean_abs_prediction_error": 0.048402679477126696,
+              "selected_ID_sha256": "bbfc0f42054055b2e4db9d6fa7c821093e7eabfbd078f1a2bcbf092b575d17ba"
+            }
+          },
+          "random_mean": {
+            "labels_requested": 12.0,
+            "usable_quality_labels": 6.51,
+            "base_held_road_mae": 0.05548134982890729,
+            "updated_held_road_mae": 0.05524807004214556,
+            "requested_label_mean_abs_prediction_error": 0.07446027105585974
+          },
+          "random_updated_mae_std": 0.0001598392230478554
+        }
+      ],
+      "summary": {
+        "pointwise_variance": {
+          "mean_updated_road_mae": 0.05209636346821298,
+          "mean_usable_labels": 4.666666666666667
+        },
+        "conditional_information": {
+          "mean_updated_road_mae": 0.052015756053330364,
+          "mean_usable_labels": 6.0
+        },
+        "supported_conditional_information": {
+          "mean_updated_road_mae": 0.051972362416098844,
+          "mean_usable_labels": 6.0
+        },
+        "random_mean": {
+          "mean_updated_road_mae": 0.051896023878904574,
+          "mean_usable_labels": 8.339999999999998
+        }
+      },
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+      },
+      "bundle_manifest_sha256": "d2a5d6a4f52edb1b72557527b7e8cbf1f04f07fda1182e2a21e6b375b76cbfa1",
+      "dev_pack_sha256": "32d330d40abdc0c359c6fa4751f5eb2d30ad8351d53c26994d8b5ae347b4c6ec",
+      "dev_predictions_sha256": "31ddccca50a91a2074ac4aa0481db690eb74520fc7687d565307b79f6b9201fd",
+      "implementation_sha256": "ea807cd6abc69345e0a83523487593d3d08bedecfa9dcc7c6181e8dffe2696c4",
+      "selection_uses_GT": false,
+      "conditioning_uses_acquired_GT": true,
+      "perception_network_updated": false,
+      "scope": "Explicitly reopened latest development. Leave-one-road label acquisition diagnostic on one map; frozen-hyperparameter GP update. Pending labels are not available online. No new independent-test claim."
+    },
+    "thresholds": {
+      "version": "GP-threshold-development-1",
+      "role": "latest opened development, not independent test",
+      "rows": 1152,
+      "budget_fraction": 0.1,
+      "window": 100,
+      "audit_fraction": 0.1,
+      "results": {
+        "GP_raw_mean": {
+          "selected": 116,
+          "near_errors": 41,
+          "near_errors_total": 89,
+          "near_error_recall": 0.4606741573033708,
+          "weighted_error_recall": 0.21409921671018275,
+          "selected_with_supported_error_fraction": 0.7672413793103449,
+          "near_fn_recall": 0.4473684210526316,
+          "near_fp_recall": 0.5714285714285714
+        },
+        "GP_bounded_mean": {
+          "selected": 116,
+          "near_errors": 41,
+          "near_errors_total": 89,
+          "near_error_recall": 0.4606741573033708,
+          "weighted_error_recall": 0.21409921671018275,
+          "selected_with_supported_error_fraction": 0.7672413793103449,
+          "near_fn_recall": 0.4473684210526316,
+          "near_fp_recall": 0.5714285714285714
+        },
+        "GP_isotonic_mean": {
+          "selected": 116,
+          "near_errors": 39,
+          "near_errors_total": 89,
+          "near_error_recall": 0.43820224719101125,
+          "weighted_error_recall": 0.20974760661444736,
+          "selected_with_supported_error_fraction": 0.7844827586206896,
+          "near_fn_recall": 0.4342105263157895,
+          "near_fp_recall": 0.5
+        },
+        "mean_shortfall_0.4": {
+          "selected": 116,
+          "near_errors": 24,
+          "near_errors_total": 89,
+          "near_error_recall": 0.2696629213483146,
+          "weighted_error_recall": 0.1514360313315927,
+          "selected_with_supported_error_fraction": 0.6810344827586207,
+          "near_fn_recall": 0.3026315789473684,
+          "near_fp_recall": 0.07142857142857142
+        },
+        "mean_shortfall_0.5": {
+          "selected": 116,
+          "near_errors": 24,
+          "near_errors_total": 89,
+          "near_error_recall": 0.2696629213483146,
+          "weighted_error_recall": 0.1514360313315927,
+          "selected_with_supported_error_fraction": 0.6810344827586207,
+          "near_fn_recall": 0.3026315789473684,
+          "near_fp_recall": 0.07142857142857142
+        },
+        "mean_shortfall_0.6": {
+          "selected": 116,
+          "near_errors": 24,
+          "near_errors_total": 89,
+          "near_error_recall": 0.2696629213483146,
+          "weighted_error_recall": 0.1514360313315927,
+          "selected_with_supported_error_fraction": 0.6810344827586207,
+          "near_fn_recall": 0.3026315789473684,
+          "near_fp_recall": 0.07142857142857142
+        },
+        "mean_shortfall_0.7": {
+          "selected": 116,
+          "near_errors": 24,
+          "near_errors_total": 89,
+          "near_error_recall": 0.2696629213483146,
+          "weighted_error_recall": 0.1514360313315927,
+          "selected_with_supported_error_fraction": 0.6810344827586207,
+          "near_fn_recall": 0.3026315789473684,
+          "near_fp_recall": 0.07142857142857142
+        },
+        "mean_shortfall_0.8": {
+          "selected": 116,
+          "near_errors": 24,
+          "near_errors_total": 89,
+          "near_error_recall": 0.2696629213483146,
+          "weighted_error_recall": 0.1514360313315927,
+          "selected_with_supported_error_fraction": 0.6810344827586207,
+          "near_fn_recall": 0.3026315789473684,
+          "near_fp_recall": 0.07142857142857142
+        },
+        "calibrated_low_iou_0.5": {
+          "selected": 116,
+          "near_errors": 23,
+          "near_errors_total": 89,
+          "near_error_recall": 0.25842696629213485,
+          "weighted_error_recall": 0.144473455178416,
+          "selected_with_supported_error_fraction": 0.6379310344827587,
+          "near_fn_recall": 0.3026315789473684,
+          "near_fp_recall": 0.0
+        },
+        "calibrated_low_iou_0.7": {
+          "selected": 116,
+          "near_errors": 32,
+          "near_errors_total": 89,
+          "near_error_recall": 0.3595505617977528,
+          "weighted_error_recall": 0.18189730200174065,
+          "selected_with_supported_error_fraction": 0.6982758620689655,
+          "near_fn_recall": 0.42105263157894735,
+          "near_fp_recall": 0.0
+        },
+        "calibrated_low_iou_0.8": {
+          "selected": 116,
+          "near_errors": 32,
+          "near_errors_total": 89,
+          "near_error_recall": 0.3595505617977528,
+          "weighted_error_recall": 0.18189730200174065,
+          "selected_with_supported_error_fraction": 0.6982758620689655,
+          "near_fn_recall": 0.42105263157894735,
+          "near_fp_recall": 0.0
+        },
+        "inferred_weather_relative_shortfall": {
+          "selected": 116,
+          "near_errors": 14,
+          "near_errors_total": 89,
+          "near_error_recall": 0.15730337078651685,
+          "weighted_error_recall": 0.11662315056570931,
+          "selected_with_supported_error_fraction": 0.6724137931034483,
+          "near_fn_recall": 0.18421052631578946,
+          "near_fp_recall": 0.0
+        },
+        "SDK_weather_relative_shortfall_oracle": {
+          "selected": 116,
+          "near_errors": 14,
+          "near_errors_total": 89,
+          "near_error_recall": 0.15730337078651685,
+          "weighted_error_recall": 0.11575282854656223,
+          "selected_with_supported_error_fraction": 0.6637931034482759,
+          "near_fn_recall": 0.18421052631578946,
+          "near_fp_recall": 0.0
+        }
+      },
+      "unconstrained_within_window_utility_oracle": {
+        "selected": 116,
+        "near_errors": 52,
+        "near_errors_total": 89,
+        "near_error_recall": 0.5842696629213483,
+        "weighted_error_recall": 0.26979982593559615,
+        "selected_with_supported_error_fraction": 0.9655172413793104,
+        "near_fn_recall": 0.5131578947368421,
+        "near_fp_recall": 0.9285714285714286
+      },
+      "weather_IoU_reference_lower_quintiles": {
+        "0": 0.8041702918987041,
+        "1": 0.8072142348687784,
+        "2": 0.7958828668873584,
+        "3": 0.7019765970904491,
+        "4": 0.7585001920397391,
+        "5": 0.4393483709273183
+      },
+      "recording_score_gate_tradeoff": {
+        "GP_raw_mean": {
+          "0.01": {
+            "entry_score": 0.8631278843786411,
+            "development_frame_trigger_rate": 0.0390625,
+            "development_trigger_supported_error_precision": 0.8666666666666667,
+            "development_near_error_recall": 0.4044943820224719,
+            "scope": "Pointwise score threshold; not consecutive/cooldown clip rate."
+          },
+          "0.05": {
+            "entry_score": 0.6119999794683029,
+            "development_frame_trigger_rate": 0.11371527777777778,
+            "development_trigger_supported_error_precision": 0.9236641221374046,
+            "development_near_error_recall": 0.8202247191011236,
+            "scope": "Pointwise score threshold; not consecutive/cooldown clip rate."
+          },
+          "0.1": {
+            "entry_score": 0.4097347747216149,
+            "development_frame_trigger_rate": 0.2777777777777778,
+            "development_trigger_supported_error_precision": 0.934375,
+            "development_near_error_recall": 0.9438202247191011,
+            "scope": "Pointwise score threshold; not consecutive/cooldown clip rate."
+          }
+        },
+        "GP_bounded_mean": {
+          "0.01": {
+            "entry_score": 0.8631278843786411,
+            "development_frame_trigger_rate": 0.03819444444444445,
+            "development_trigger_supported_error_precision": 0.8636363636363636,
+            "development_near_error_recall": 0.4044943820224719,
+            "scope": "Pointwise score threshold; not consecutive/cooldown clip rate."
+          },
+          "0.05": {
+            "entry_score": 0.6119999794683029,
+            "development_frame_trigger_rate": 0.109375,
+            "development_trigger_supported_error_precision": 0.9206349206349206,
+            "development_near_error_recall": 0.8089887640449438,
+            "scope": "Pointwise score threshold; not consecutive/cooldown clip rate."
+          },
+          "0.1": {
+            "entry_score": 0.4097347747216149,
+            "development_frame_trigger_rate": 0.2734375,
+            "development_trigger_supported_error_precision": 0.9333333333333333,
+            "development_near_error_recall": 0.9438202247191011,
+            "scope": "Pointwise score threshold; not consecutive/cooldown clip rate."
+          }
+        },
+        "GP_isotonic_mean": {
+          "0.01": {
+            "entry_score": 0.9654545455545456,
+            "development_frame_trigger_rate": 0.05555555555555555,
+            "development_trigger_supported_error_precision": 0.890625,
+            "development_near_error_recall": 0.550561797752809,
+            "scope": "Pointwise score threshold; not consecutive/cooldown clip rate."
+          },
+          "0.05": {
+            "entry_score": 0.6176900585795323,
+            "development_frame_trigger_rate": 0.08680555555555555,
+            "development_trigger_supported_error_precision": 0.9,
+            "development_near_error_recall": 0.7303370786516854,
+            "scope": "Pointwise score threshold; not consecutive/cooldown clip rate."
+          },
+          "0.1": {
+            "entry_score": 0.3716956803063186,
+            "development_frame_trigger_rate": 0.4236111111111111,
+            "development_trigger_supported_error_precision": 0.9631147540983607,
+            "development_near_error_recall": 0.898876404494382,
+            "scope": "Pointwise score threshold; not consecutive/cooldown clip rate."
+          }
+        }
+      },
+      "isotonic_knots": [
+        {
+          "x": [
+            -0.2057048112067045,
+            -0.04604253533564595,
+            -0.04601090129506569,
+            -0.013988094335429052,
+            -0.013875199251548592,
+            0.022781674222514883,
+            0.022939901777818822,
+            0.03639035141676296,
+            0.036566531002802063,
+            0.048114042814144165,
+            0.04814918675411406,
+            0.07658214751825891,
+            0.07667483674607377,
+            0.08464359878393492,
+            0.08471168093355111,
+            0.10371501244607434,
+            0.10375820663070193,
+            0.17223233744773314,
+            0.1725942888190536,
+            0.4284217908506456,
+            0.45643492675229547,
+            0.5217380022510021,
+            0.5245169162201176,
+            0.6283479995369285,
+            0.6393410088859185,
+            0.7806152386039154,
+            0.7975820120031972,
+            1.089053399623895
+          ],
+          "y": [
+            0.0,
+            0.0,
+            0.01507537688442211,
+            0.01507537688442211,
+            0.029850746268656716,
+            0.029850746268656716,
+            0.03508771929824561,
+            0.03508771929824561,
+            0.05405405405405406,
+            0.05405405405405406,
+            0.09917355371900827,
+            0.09917355371900827,
+            0.10526315789473684,
+            0.10526315789473684,
+            0.1346153846153846,
+            0.1346153846153846,
+            0.1590909090909091,
+            0.1590909090909091,
+            0.3262411347517731,
+            0.3262411347517731,
+            0.6111111111111112,
+            0.6111111111111112,
+            0.8709677419354839,
+            0.8709677419354839,
+            0.92,
+            0.92,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "x": [
+            0.13327037306823997,
+            0.40506555399914834,
+            0.40618934984657457,
+            0.5119657783323768,
+            0.5175280039814849,
+            0.5444289882830793,
+            0.5452936133228734,
+            0.6074331924910632,
+            0.6084878953595358,
+            0.7025994347858557,
+            0.7030279301189858,
+            0.8162827553534819,
+            0.8340749475446831,
+            0.9037233823745509,
+            0.9055999619407061,
+            0.9798813598351778,
+            0.9799042035253291,
+            1.0014863000057797,
+            1.001511253828932,
+            1.0143731356467465,
+            1.0144163577216059,
+            1.107075766669174
+          ],
+          "y": [
+            0.0,
+            0.0,
+            0.02631578947368421,
+            0.02631578947368421,
+            0.0625,
+            0.0625,
+            0.10344827586206896,
+            0.10344827586206896,
+            0.18181818181818182,
+            0.18181818181818182,
+            0.25,
+            0.25,
+            0.5,
+            0.5,
+            0.9738219895287958,
+            0.9738219895287958,
+            0.9907692307692307,
+            0.9907692307692307,
+            0.991304347826087,
+            0.991304347826087,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "x": [
+            -0.057391607369665934,
+            0.37865694789615995,
+            0.44983790144311525,
+            0.5942881485374384,
+            0.9428437030387548,
+            1.0538348972301137
+          ],
+          "y": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.3333333333333333,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+      },
+      "bundle_manifest_sha256": "d2a5d6a4f52edb1b72557527b7e8cbf1f04f07fda1182e2a21e6b375b76cbfa1",
+      "dev_pack_sha256": "32d330d40abdc0c359c6fa4751f5eb2d30ad8351d53c26994d8b5ae347b4c6ec",
+      "cal_pack_sha256": "4b7c66d5a69d4f989c5be5e78af8aefde84335ca83a75aebc4dfac4a28a66782",
+      "source_sha256": "9bd87e26877fe5441d3d525ee90d79d8ccdb32c273f8a4cf3d3d84cdf7379069",
+      "caveats": [
+        "Weather-relative IoU references are triage baselines, not visibility or safety truth.",
+        "Isotonic calibration is fitted on Cal and chosen on Dev; its in-Cal event gate is a research diagnostic, not calibrated coverage.",
+        "The deployed 0.7 is not the supported-error recording threshold."
+      ]
+    },
+    "encoding_comparison": {
+      "role": "latest opened development",
+      "JPEG90": {
+        "parent": {
+          "supported_road_macro_iou": 0.4783273791071621,
+          "supported_by_road": {
+            "final29_s09": 0.7564874733411026,
+            "final29_s15": 0.0,
+            "final29_s16": 0.6784946639803838
+          },
+          "near_supported_error_rate": 0.16927083333333334,
+          "rows": 1152
+        },
+        "selected": {
+          "supported_road_macro_iou": 0.5073412803104262,
+          "supported_by_road": {
+            "final29_s09": 0.7781356339228506,
+            "final29_s15": 0.0,
+            "final29_s16": 0.7438882070084283
+          },
+          "near_supported_error_rate": 0.07725694444444445,
+          "rows": 1152
+        }
+      },
+      "source_pack_sha256": {
+        "parent": "0817fca71d1d5a6c61828b36fc1bec9c51f40d99bc85a7782a56b88121cbc69b",
+        "selected": "32d330d40abdc0c359c6fa4751f5eb2d30ad8351d53c26994d8b5ae347b4c6ec"
+      },
+      "scope": "Encoding-aligned Dev diagnostic; raw-PNG development choice is unchanged. This is not fresh confirmation."
+    },
+    "error_feature_choice": {
+      "selected": {
+        "GP": "support",
+        "RF": "support"
+      },
+      "development_assessment_sha256": "8e7dcc23cbcebee9951c22b0cbfd8098f61a7641e3fbf104e4e79fa8b9f64c26",
+      "fresh_confirmation_accessed": false,
+      "GP_default_is_user_directed": true,
+      "tolerance": {
+        "utility_road_macro": 0.005,
+        "near_error_road_macro": 0.01
+      }
+    },
+    "feature_ledger": {
+      "status": "candidate",
+      "quality_columns": 49,
+      "supported_error_columns": 69,
+      "RGB_environment_columns": 408,
+      "runtime_primary_union_columns": 471,
+      "model_union_columns": 69,
+      "model_fitting_constants": [],
+      "environment_embedding_representation": "photo12",
+      "environment_embedding_active_dimensions": 11,
+      "histogram_bins_not_individually_ablated": true,
+      "all_named_columns_have_intent": true,
+      "environment_histogram_columns_used_by_any_tree": 400,
+      "environment_histogram_columns_unused_by_trees": [],
+      "environment_constants_on_quality_fit_subset": [
+        "hood.glare_fraction"
+      ],
+      "input_sha256": {
+        "fit": "eab4461408e5ee336a76a666c54b08a4cbaa7a943a1cbe573520a855c6d6dcec",
+        "schema": "d4b108571a88f8c81b5e543c6d5e36b250d50d68315783b6ebe2c9eb89aae1c8",
+        "quality": "85bb3c21ef3a8f19836ada27b128a677eafbdbf5d96bbd87aecab19b58f87e6a",
+        "error": "68b1787c00bee58664f5c5d1df64d949b81f4941be324abad1f604226db1b009",
+        "environment": "cccd2e08004980f4f024b114900547297467c1ae067fcaabb1944d55edcbb528"
+      },
+      "ledger_sha256": "c83805c2f75a79e901bff1d080c8042243e966a765d02d6148667e5c23226a75",
+      "source_sha256": "272d11621289e177a06f1aa5a52fd1d7172ffb4a346fb5eae5fd2bbceb169479",
+      "diagnostic_input_sha256": {
+        "quality_permutation": "fc2be757a070da06526c091d212c8ad4e0fd5c8451a9e6b5dba152bf73a7e138",
+        "error_permutation": "93d974349e78ee6f63db1c9943ad095d6bead089ba65d6504f3e5fa581e18dcd",
+        "histograms": "ae62f0120ae75d748d763b6349d3ad505a9ca1a9b55fd7a238ddced52b38b3d8"
+      }
+    }
+  },
+  "limitations": [
+    "Same-map prospective roads, not a new city.",
+    "One optimizer seed and one selection draw per neural arm.",
+    "IoU/MAE use the 0\u20131 scale. Uncertainty is not a failure probability.",
+    "Windowed 10% review recall is distinct from live clip recording rate.",
+    "Native ROS and physical wheel/hardware evidence are reported separately."
+  ]
+}
