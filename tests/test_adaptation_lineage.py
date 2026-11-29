@@ -30,3 +30,12 @@ class AdaptationLineageTest(unittest.TestCase):
             with self.subTest(field=field):
                 new,replay,parent=self.fixture();new[0][field]=parent[0][field]
                 with self.assertRaises(ValueError):validate_cumulative_membership(new,replay,parent)
+
+    def test_replay_only_control_is_explicit_and_keeps_every_parent(self):
+        _,replay,parent=self.fixture()
+        with self.assertRaises(ValueError):validate_cumulative_membership([],replay,parent)
+        result=validate_cumulative_membership([],replay,parent,allow_empty_new=True)
+        self.assertEqual(result['new_unique_rows'],0)
+        self.assertEqual(result['cumulative_training_rows'],len(parent))
+        with self.assertRaises(ValueError):
+            validate_cumulative_membership([],replay[:-1],parent,allow_empty_new=True)

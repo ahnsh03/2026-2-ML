@@ -1,7 +1,8 @@
 """Membership checks for a cumulative update, independent of the tensor runtime."""
 
 
-def validate_cumulative_membership(new_rows, replay_rows, parent_membership):
+def validate_cumulative_membership(new_rows, replay_rows, parent_membership, *, allow_empty_new=False):
+    if type(allow_empty_new)is not bool:raise ValueError('explicit replay-control flag required')
     def mapping(rows):
         by_id = {row['sample_id']: row['pixel_sha256'] for row in rows}
         if len(by_id) != len(rows) or len(set(by_id.values())) != len(rows):
@@ -11,7 +12,7 @@ def validate_cumulative_membership(new_rows, replay_rows, parent_membership):
     parent = mapping(parent_membership)
     replay = mapping(replay_rows)
     new = mapping(new_rows)
-    if not parent or not new:
+    if not parent or(not new and not allow_empty_new):
         raise ValueError('cumulative update requires a nonempty parent and new bank')
     if parent != replay:
         raise ValueError('cumulative replay must preserve every exact parent training member')

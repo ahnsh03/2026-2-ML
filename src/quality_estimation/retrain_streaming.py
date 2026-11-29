@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from datetime import datetime,timezone
 import json
+import math
 import os
 from pathlib import Path
 import shutil
@@ -45,6 +46,23 @@ def atomic_checkpoint(path,state):
     temp=path.with_suffix('.tmp.pt');torch.save(state,temp);temp.replace(path)
 
 
+def adaptation_criterion(protocol):
+    """Explicit, recorded loss interventions; historical defaults stay unchanged."""
+    settings=protocol.get('loss_kwargs',{})
+    allowed={'road_marking_tversky_alpha','road_marking_class_weights',
+             'drivable_weight','road_marking_weight'}
+    if not isinstance(settings,dict) or set(settings)-allowed:
+        raise ValueError('unsupported adaptation loss intervention')
+    for key,value in settings.items():
+        values=value if key=='road_marking_class_weights' else [value]
+        if not isinstance(values,(list,tuple)) or not values or any(
+                isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) for v in values):
+            raise ValueError('finite numeric adaptation loss settings required')
+        if key.endswith('_weight') and value<=0:
+            raise ValueError('positive supervised head weight required')
+    return MaskedTwinLiteLoss(task_spec=ROAD_MARKING_TASK,**settings)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ['new-manifest','replay-manifest','protocol','cache','output-dir']:p.add_argument('--'+name,type=Path,required=True)
@@ -63,10 +81,13 @@ def main():
     if a.parent_adaptation_run is None and any(r.get('source_role')!='f0_train' for r in replay):raise ValueError('unverified replay membership')
     if a.arm not in protocol['selection_arms']:raise ValueError('arm not preregistered')
     parent_identity=None;lineage=None
+    cumulative_control=protocol.get('cumulative_replay_only')is True
+    if cumulative_control and(a.arm!='ReplayOnlyCumulative'or new or protocol['new_per_batch']!=0):
+        raise ValueError('cumulative replay control requires its explicit empty-new protocol')
     if a.parent_adaptation_run is not None:
         if control:raise ValueError('legacy replay-replacement control cannot be cumulative')
         checkpoint,parent_identity,parent_membership=resolve_quality_perception(a.parent_adaptation_run,a.checkpoint)
-        lineage=validate_cumulative_membership(new,replay,parent_membership)
+        lineage=validate_cumulative_membership(new,replay,parent_membership,allow_empty_new=cumulative_control)
         expected=protocol.get('parent_perception_identity')
         if expected!=parent_identity:raise ValueError('cumulative protocol must bind exact parent identity')
     else:
@@ -77,6 +98,7 @@ def main():
         for source,name in [(a.protocol,'protocol.json'),(a.new_manifest,'new_manifest.jsonl'),(a.replay_manifest,'replay_manifest.jsonl')]:shutil.copyfile(source,out/name)
         write_json(out/'training_membership.json',[dict(sample_id=r['sample_id'],parent_session_id=r.get('parent_session_id',r.get('group')),
                 pixel_sha256=r['pixel_sha256'],input_sha256=r['expected_sha256'],cache_receipt_sha256=r['cache_receipt_sha256']) for r in rows])
+    criterion=adaptation_criterion(protocol)
     metadata=dict(schema_version='ml-perception-adaptation-1',status='running',created_utc=datetime.now(timezone.utc).isoformat(),
                   arm=a.arm,seed=protocol['seed'],initial_checkpoint_sha256=DEFAULT_CHECKPOINT_SHA256,target_policy_sha256=POLICY_SHA256,
                   new_rows=0 if control else len(new),replacement_replay_rows=len(new) if control else 0,replay_rows=len(replay),steps=protocol['steps'],protocol_sha256=sha256_file(a.protocol),
@@ -85,6 +107,13 @@ def main():
                   final_test_accessed=False,quality_regressor_recalibrated_for_f1=False,
                   selection='fixed optimizer step; no test/checkpoint selection',strict_bitwise_determinism=False,
                   precision=protocol['precision'],allowed_nondeterministic_operations=['adaptive_avg_pool2d_backward_cuda'])
+    metadata['loss_intervention']=protocol.get('loss_kwargs',{})
+    metadata['cumulative_replay_only_control']=cumulative_control
+    milestones=protocol.get('export_checkpoints_at',[])
+    if(not isinstance(milestones,list)or len(set(milestones))!=len(milestones)
+       or any(type(v)is not int or not 1<=v<=protocol['steps']or v%protocol.get('checkpoint_every',500)for v in milestones)):
+        raise ValueError('milestone steps must be unique fixed checkpoint boundaries')
+    metadata['export_checkpoints_at']=milestones
     metadata['runtime_hardware']=dict(torch=torch.__version__,numpy=np.__version__,opencv=cv2.__version__,
         cuda_runtime=torch.version.cuda,gpu_name=torch.cuda.get_device_name(0)if torch.cuda.is_available()else None,
         compute_capability=list(torch.cuda.get_device_capability(0))if torch.cuda.is_available()else None,
@@ -124,7 +153,7 @@ def main():
     for layer in model.modules():
         if isinstance(layer,torch.nn.modules.batchnorm._BatchNorm):layer.eval()
     buffers={k:v.detach().cpu().clone() for k,v in model.named_buffers() if k.endswith(('running_mean','running_var','num_batches_tracked'))}
-    criterion=MaskedTwinLiteLoss(task_spec=ROAD_MARKING_TASK).to(device)
+    criterion=criterion.to(device)
     optimizer=torch.optim.AdamW(model.parameters(),lr=protocol['learning_rate'],weight_decay=protocol['weight_decay'])
     start=0;prior_seconds=0.
     if a.resume:
@@ -139,6 +168,24 @@ def main():
         state=dict(model_state_dict=model.state_dict(),optimizer=optimizer.state_dict(),step=step,elapsed_seconds=prior_seconds+time.monotonic()-began,
                    protocol_sha256=sha256_file(a.protocol),torch_rng=torch.get_rng_state(),cuda_rng=torch.cuda.get_rng_state_all())
         atomic_checkpoint(out/'latest.pt',state)
+        if step in milestones:
+            destination=out/'milestones'/('step_'+str(step).zfill(6)+'.pt')
+            if not destination.exists():
+                destination.parent.mkdir(exist_ok=True)
+                snapshot=dict(model_state_dict={k:v.detach().cpu()for k,v in model.state_dict().items()},
+                    task_spec=ROAD_MARKING_TASK.as_dict(),upstream_commit=loaded.upstream_commit,
+                    epoch=None,adaptation_steps=step,initial_checkpoint_sha256=DEFAULT_CHECKPOINT_SHA256,
+                    source_weights=loaded.weights,adaptation_protocol_sha256=sha256_file(a.protocol))
+                if parent_identity is not None:snapshot['parent_perception_identity']=parent_identity
+                atomic_checkpoint(destination,snapshot)
+                write_json(destination.with_suffix('.json'),dict(step=step,
+                    checkpoint_sha256=sha256_file(destination),protocol_sha256=sha256_file(a.protocol),
+                    parent_perception_identity=parent_identity,
+                    elapsed_seconds=prior_seconds+time.monotonic()-began,
+                    selection='fixed milestone, not selected using confirmation'))
+            receipt=json.loads(destination.with_suffix('.json').read_text())
+            if receipt['step']!=step or receipt['checkpoint_sha256']!=sha256_file(destination):
+                raise ValueError('milestone checkpoint changed')
     try:
         with (out/'training_steps.jsonl').open('a' if a.resume else 'x') as stream:
             for step,batch in enumerate(loader,start+1):
@@ -184,6 +231,9 @@ def main():
         hashes={name:sha256_file(out/name) for name in ['checkpoint.pt','training_membership.json','protocol.json','summary.json','new_manifest.jsonl','replay_manifest.jsonl','training_steps.jsonl','source/retrain_streaming.py','source/adaptation_cache.py']}
         if parent_identity is not None:
             for name in ['parent_lineage.json','source/adaptation_lineage.py']:hashes[name]=sha256_file(out/name)
+        for step in milestones:
+            for suffix in ['.pt','.json']:
+                name='milestones/step_'+str(step).zfill(6)+suffix;hashes[name]=sha256_file(out/name)
         write_json(out/'run.json',dict(metadata,status='complete',checkpoint_sha256=hashes['checkpoint.pt'],artifact_sha256=hashes))
         (out/'_SUCCESS').write_text(sha256_file(out/'run.json')+'\n')
     except BaseException as exc:
