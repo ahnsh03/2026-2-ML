@@ -1,5 +1,8 @@
-ARG ROS_BASE_IMAGE=ml-shadow-ros:noetic-20261129
+ARG ROS_BASE_IMAGE=ros:noetic
 FROM ${ROS_BASE_IMAGE}
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ros-noetic-rosbridge-server python3-opencv \
+    && rm -rf /var/lib/apt/lists/*
 COPY docker/online-ros/environment.sh /etc/ml-quality-ros.sh
 COPY docker/online-ros/entrypoint.sh /usr/local/bin/ml-quality-ros-entrypoint
 RUN chmod +x /usr/local/bin/ml-quality-ros-entrypoint \
