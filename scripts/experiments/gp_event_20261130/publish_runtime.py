@@ -68,6 +68,7 @@ def main():
             a.perception_version,sha256_file(a.freeze),sha256_file(a.decision),True)
         directory=root/development_release;spec=read(directory/'release.json')
         _,run,_=load_adaptation(ready['perception_run'])
+        training_summary=read(Path(ready['perception_run'])/'summary.json')
         step=run.get('selected_checkpoint_step',run['steps'])
         exposure=checkpoint_exposure(ready['perception_run'],step)
         spec.update(selected_checkpoint_step=step,completed_source_execution_steps=run['steps'],
@@ -76,6 +77,13 @@ def main():
             unique_new_rows_seen=exposure['unique_new_rows_seen'],unique_replay_rows_seen=exposure['unique_replay_rows_seen'],
             optimizer_new_draws=exposure['selected_new_draws'],optimizer_replay_draws=exposure['selected_replay_draws'],
             training_rows_definition='Available unique cumulative manifest rows; actual selected-checkpoint exposure is separately counted.',
+            training_selection_arm=run['arm'],training_seed=run['seed'],
+            selection_arm_uses_GT_for_ranking=run['arm']=='GTEnv3072',
+            completed_source_training_elapsed_seconds=training_summary['elapsed_seconds'],
+            selected_checkpoint_training_elapsed_seconds=training_summary.get('selected_checkpoint_active_seconds',training_summary['elapsed_seconds']),
+            training_bitwise_deterministic=run['strict_bitwise_determinism'],
+            source_training_implementation_sha256=run['source_sha256'],
+            source_new_manifest_sha256=run['artifact_sha256']['new_manifest.jsonl'],
             loss_intervention=run.get('loss_intervention',{}),
             source_protocol_sha256=run['protocol_sha256'],source_exposure_selected_ID_sha256=exposure['unique_selected_ID_sha256'],
             scope='Dev-selected checkpoint passed prospectively frozen same-map neural confirmation. Complete original replay membership remains external. Online GP pair acceptance and human-wheel/hardware checks are separate.')
