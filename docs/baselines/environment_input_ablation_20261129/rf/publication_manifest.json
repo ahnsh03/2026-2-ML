@@ -1,0 +1,52 @@
+{
+  "source_run": "rf_environment_ablation_20261129_v1",
+  "files": {
+    "REPORT.txt": {
+      "source_relative": "report/REPORT.txt",
+      "original_sha256": "bc070c76e327270527889215f23f03403c8bb162208a3339f1b32c614f92dca5",
+      "published_sha256": "bc070c76e327270527889215f23f03403c8bb162208a3339f1b32c614f92dca5"
+    },
+    "comparison.csv": {
+      "source_relative": "report/comparison.csv",
+      "original_sha256": "5ceaf6b596b72b94adfbfcc7e457023a32d84cb33ba5b1c5053a524ea7bbad06",
+      "published_sha256": "5ceaf6b596b72b94adfbfcc7e457023a32d84cb33ba5b1c5053a524ea7bbad06"
+    },
+    "environment_feature_importance.csv": {
+      "source_relative": "report/environment_feature_importance.csv",
+      "original_sha256": "ba091d458b93d673eb2ce7b9eef4f65dcf3d2d6f49aabb0dcb17e7e2e218a9ef",
+      "published_sha256": "ba091d458b93d673eb2ce7b9eef4f65dcf3d2d6f49aabb0dcb17e7e2e218a9ef"
+    },
+    "comparison.png": {
+      "source_relative": "report/comparison.png",
+      "original_sha256": "5f2d3dfab463a6db5173041003d84306c87bf108f44da8b7e6b188c40e336c36",
+      "published_sha256": "5f2d3dfab463a6db5173041003d84306c87bf108f44da8b7e6b188c40e336c36"
+    },
+    "comparison.svg": {
+      "source_relative": "report/comparison.svg",
+      "original_sha256": "8aac130d6628f0f6fbc6956035241975b4a0ca2e1d1a7bf0620aa48cf12057b5",
+      "published_sha256": "dbebb34a7ae9074f96004b498c5c1b2a27c06b4fea344d94ef5f6315e1f5a389"
+    },
+    "protocol.json": {
+      "source_relative": "run/protocol.json",
+      "original_sha256": "c0c50254e348659d3d3e01a38bf517e27c5dde5ad674a65f44d548a99783a6d5",
+      "published_sha256": "2369deb2a9ce914e685abcb85d757f2d929f80005ccfc84ea26e21119b331905"
+    },
+    "summary.json": {
+      "source_relative": "run/summary.json",
+      "original_sha256": "9635378e18214f80acdcd6b1aeecedec9d5440770cf974262b7ba1badb887e9c",
+      "published_sha256": "9635378e18214f80acdcd6b1aeecedec9d5440770cf974262b7ba1badb887e9c"
+    },
+    "verification.json": {
+      "source_relative": "VERIFICATION.json",
+      "original_sha256": "32525777c8d0649d8e328e03058c9bf3415320ebd46f5e3fd444fa3c78d345f4",
+      "published_sha256": "32525777c8d0649d8e328e03058c9bf3415320ebd46f5e3fd444fa3c78d345f4"
+    },
+    "copy_receipts.json": {
+      "source_relative": "copy_receipts.json",
+      "original_sha256": "0bb37288f649b15927cc90d439cff7419da534c20de904d471c75e8b363d8220",
+      "published_sha256": "81975cc3d4a9a74698a5f03469a4c29a9e40c07ad3d6db32574dbe92214b8d0c"
+    }
+  },
+  "scope": "Aggregate evidence for historical r2 native-input research; no production promotion.",
+  "transforms": "Private absolute paths replaced by aliases in JSON/text; CSV line endings normalized. Published projections can differ from original bytes. Raw input packs, fitted models and per-frame predictions are excluded. SVG trailing line whitespace normalized; XML element/attribute tokens verified unchanged."
+}
