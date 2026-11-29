@@ -1,9 +1,9 @@
 {
   "version": "online-review-runtime-1",
-  "runtime_version": "gp-event-20261130",
+  "runtime_version": "gp-event-20261130-op2",
   "perception_release": "models/perception/m-v6-r3-20261130",
   "review_root": "models/review/gp-event-20261130",
-  "event_policy": "models/review/gp-event-20261130/recording_policy.json",
+  "event_policy": "models/review/gp-event-20261130/recording_policy_operational_v2.json",
   "exploration_policy": "models/review/gp-event-20261130/exploration_policy.json",
   "perception_identity": {
     "schema_version": "ml-perception-identity-1",
@@ -14,10 +14,12 @@
     "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
   },
   "bundle_manifest_sha256": "d2a5d6a4f52edb1b72557527b7e8cbf1f04f07fda1182e2a21e6b375b76cbfa1",
-  "recording_policy_sha256": "fa4dd2f5eced5a0348e0dedba0672b2313fedccd4d2774ff5329aafb83e604b8",
+  "recording_policy_sha256": "9e171a0467195908e18ba96d1e2bcac6b7e3901194fdb9fb88c79c00c2ac3a58",
   "exploration_policy_sha256": "edd1c6ad89035c65da817796fd7f409032256fafc7c915b746c99b434a898ea4",
   "source_adoption_decision_sha256": "f8a57484b1a633209ac8598f30d112cc01106677858e6cbb3060b7f1b91f8001",
   "default_GT_audit_recording_enabled": false,
   "automatic_training_admission": false,
-  "uses_online_ground_truth": false
+  "uses_online_ground_truth": false,
+  "previous_runtime_sha256": "324ac74e548df5898ca7aa767ed536202dbd1f4914b7316f3beb98baae1e2f4a",
+  "operational_policy_revision": 2
 }
