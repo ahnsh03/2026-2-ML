@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "tests_passed": 31,
+  "artifact_hashes_verified": 53,
+  "gp_models": 16,
+  "prediction_files": 24,
+  "frozen_selections": 48,
+  "equal_review_budgets": true,
+  "all_predictions_finite": true,
+  "covariance_nonnegative": true,
+  "model_reload_exact": true,
+  "render_note": "First rendering stopped on tiny negative floating-point errorbar length after metrics were frozen. Clamped errorbar widths to nonnegative and used --render-only; no training, predictions, selections or metrics were changed.",
+  "production_changed": false
+}

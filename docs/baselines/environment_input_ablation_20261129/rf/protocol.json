@@ -1,0 +1,157 @@
+{
+  "version": "rf-environment-ablation-1",
+  "created_utc": "2026-11-29T12:43:55.705404+00:00",
+  "scope": "New feature-ablation experiment on historical r2 native packs; not latest JPEG90 runtime evaluation or new untouched confirmation.",
+  "rows": {
+    "fit": 2500,
+    "development": 334,
+    "confirmation": 590
+  },
+  "base_columns": [
+    "near_left.chroma",
+    "near_left.blue_minus_red",
+    "near_left.edge_density",
+    "near_right.median_residual",
+    "hood.intensity",
+    "hood.dark_channel",
+    "hood.dark_fraction",
+    "hood.intensity_median",
+    "hood.blue_minus_red",
+    "hood.edge_density",
+    "near_left.drivable_fraction",
+    "near_left.lane_fraction",
+    "near_left.lane_probability",
+    "near_left.lane_weighted_entropy",
+    "near_left.lane_weighted_probability",
+    "near_right.drivable_fraction",
+    "near_right.lane_fraction",
+    "near_right.lane_probability",
+    "near_right.lane_weighted_entropy",
+    "near_right.lane_weighted_probability",
+    "global.lane_fraction",
+    "global.lane_probability",
+    "global.lane_weighted_entropy",
+    "global.lane_weighted_probability",
+    "global.top_entropy",
+    "near_minus_far.lane_fraction",
+    "near_minus_far.lane_probability",
+    "near_minus_far.lane_drivable_disagreement",
+    "upper_top_left.intensity",
+    "upper_top_left.intensity_std",
+    "upper_top_left.dark_fraction",
+    "upper_top_left.intensity_p90_minus_p10",
+    "upper_top_left.saturation_median",
+    "upper_top_left.blue_minus_red",
+    "upper_top_left.hue_cos",
+    "upper_top_left.hue_sin",
+    "upper_top_right.intensity",
+    "upper_top_right.intensity_std",
+    "upper_top_right.dark_fraction",
+    "upper_top_right.intensity_p90_minus_p10",
+    "upper_top_right.saturation_median",
+    "upper_top_right.blue_minus_red",
+    "upper_top_right.hue_cos",
+    "upper_top_right.hue_sin",
+    "hood.intensity_std",
+    "hood.intensity_p90_minus_p10",
+    "hood.saturation_median",
+    "hood.hue_cos",
+    "hood.hue_sin"
+  ],
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+  },
+  "rgb_encoding": "native",
+  "seeds": [
+    281128,
+    281129,
+    281130
+  ],
+  "cluster_k": 16,
+  "emeans_nepochs": 20,
+  "kmeans_max_iter": 20,
+  "kmeans_n_init": 1,
+  "cluster_initialization": "same kmeans++ centers per paired seed",
+  "arms": [
+    "baseline",
+    "photo12",
+    "emeans",
+    "kmeans"
+  ],
+  "cluster_features": "16 one-hot cluster indicators plus16 Euclidean distances",
+  "rf_parameters": {
+    "n_estimators": 160,
+    "max_depth": 12,
+    "min_samples_leaf": 3,
+    "max_features": 24,
+    "n_jobs": 1
+  },
+  "max_features_reason": "Same absolute24 candidate inputs per split; avoids increasing RF split search as feature count grows.",
+  "classifier_parameters": {
+    "n_estimators": 160,
+    "max_depth": 16,
+    "min_samples_leaf": 2,
+    "max_features": 0.5,
+    "class_weight": "balanced_subsample",
+    "random_state": 281128,
+    "n_jobs": 1
+  },
+  "classifier_training": "Train-only25m-buffered50m-block3fold cross-fit weather/presence; full training classifier for external transforms.",
+  "validation_role": "No CV model selection or hyperparameter tuning; already inspected development334 and confirmation590 are diagnostics.",
+  "primary_metric": "weighted balanced Brier of near/far/offroad error heads; report recall at fixed10% budget too",
+  "review": {
+    "weights": [
+      1.0,
+      0.25,
+      0.5
+    ],
+    "budget": 0.1,
+    "audit_fraction": 0.1,
+    "grouping": "global",
+    "modes": [
+      "global",
+      "window100"
+    ]
+  },
+  "role_audit": {
+    "fit__development": {
+      "id_overlap": 0,
+      "pixel_overlap": 0,
+      "minimum_position_distance_m": 29.278545076590262
+    },
+    "fit__confirmation": {
+      "id_overlap": 0,
+      "pixel_overlap": 0,
+      "minimum_position_distance_m": 46.28289056863196
+    },
+    "development__confirmation": {
+      "id_overlap": 0,
+      "pixel_overlap": 0,
+      "minimum_position_distance_m": 40.02199291981679
+    }
+  },
+  "input_sha256": {
+    "$EXPERIMENTS/rf_environment_ablation_20261129_v1/inputs/quality_fit.npz": "86d8018836390c11f6ba5cbb50e9b64d86810ad6af3ff0ff81c21b64fd4a459a",
+    "$EXPERIMENTS/rf_environment_ablation_20261129_v1/inputs/development.npz": "873d2094e0f070aba0725e1c68ca2b888304accf600c7179a8cfa825bb2aaa31",
+    "$EXPERIMENTS/r2_official_reproduction_20261129/nas_metadata/confirmation/packs_selected/confirmation.npz": "1cd98fba01e34ad65163b93eaa5e0d3aa7bc8f232244a30990dcf9398c4a0a2b",
+    "$EXPERIMENTS/rf_environment_ablation_20261129_v1/inputs/schema.json": "d4b108571a88f8c81b5e543c6d5e36b250d50d68315783b6ebe2c9eb89aae1c8",
+    "$EXPERIMENTS/rf_environment_ablation_20261129_v1/inputs/fit_histograms.npz": "77903b5194c0a6d4a3a34a83d3672081f2ca6776bbdc6773f691b2def88bc528",
+    "$EXPERIMENTS/rf_environment_ablation_20261129_v1/inputs/development_histograms.npz": "783562555a514e913df1e45e405b777f15bf5e8bf5b4cce724e3b9f1810000d5",
+    "$EXPERIMENTS/rf_environment_ablation_20261129_v1/inputs/confirmation_histograms.npz": "79271256685baba4982c770bc485e77daeb9fb63e34f34cdbee2a2ab2f917ff1"
+  },
+  "reference_columns_sha256": "bfff0480b64aafe8b722f4a9a4ff256e3585d606a0498f0f53d31553e1adcc97",
+  "libraries": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "faiss-cpu": "1.16.0",
+    "joblib": "1.6.0"
+  },
+  "no_runtime_changes": true,
+  "no_post_evaluation_selection": true
+}

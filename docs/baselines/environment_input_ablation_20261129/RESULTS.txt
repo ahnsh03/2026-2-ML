@@ -1,0 +1,83 @@
+e-means 환경 정보를 RF·GP 입력에 추가한 대조 실험 · 장원태 · 2026-11-29
+
+목적
+환경 특징을 모델에 직접 추가하는 효과와 군집 표현으로 바꾸는 효과를 구분한다.
+같은 자료에서 기본49열 / photo12추가61열 / e-means정보추가81열 / KMeans정보추가81열을 비교했다.
+현재 운영 모델·환경·정책·manifest는 변경하지 않았다.
+
+결과를 읽는 범위
+최신 JPEG90 환경갱신 원본 입력을 확보하지 못해, NAS에서 확보한 과거 r2 native 입력을 사용했다.
+학습2500장·개발334장·기존확인590장, ID/디코딩 픽셀 교집합0이다. 평가 자료는 이미 확인한 자료다.
+이는 새 입력을 추가한 연구 진단이며 새 미사용 시험 성적이나 현재 배포 모델 교체 근거가 아니다.
+기본 모델도 같은 조건으로 새로 적합했다. 기본 RF는 배포된 숲을 재생한 결과가 아니다.
+GP 오류 모델은 RF와 맞추기 위해49개 기본 열로 적합했고, 배포 대조 오류GP69의 재현과 구분한다.
+
+photo12 정의
+RGB 분류기의 날씨6확률+근거리 차선표시 지원유무2확률을 제곱근으로 변환한8값과 광도요약4값이다.
+광도요약은 보닛/상부의 밝기, 상부 밝기표준편차, 보닛glare, 보닛/전역dark에서 만든다.
+광도는 학습 자료의 평균·표준편차로 표준화하고[-3,3]으로clip 후0.25배한다.
+SDK 날씨와 GT표시 지원 라벨은 분류기 학습에만 사용하며, 평가 입력은 RGB로부터 예측한다.
+RF학습용 확률은50m지리블록·25m완충3fold의 held-out 예측으로 만들어 자기 정답의 직접 누수를 피했다.
+환경 분류기와 군집은 학습2500장에만 적합했다. 전체 환경 히스토그램파일의3118장을 그대로 학습에 넣지 않았다.
+
+군집 입력
+K16·3시드, 같은 kmeans++ 초기 중심에서 공식e-means20pass와KMeans20iteration/n_init1을 비교했다.
+군집 번호를 순서 있는 정수로 넣지 않고16개one-hot과16개중심거리로 넣었다.
+같은 반복 횟수는 같은 연산량을 뜻하지 않는다. RF는 모든 arm에서 분기 후보24개를 고정했다.
+GP는 RGB/인지/관계/추가환경 묶음을 균형화한 isotropic Matérn3/2, 파라미터를 고정하고 추가 탐색하지 않았다.
+GP는 RF실험에서 동결한 분류기·OOF표현·정규화·군집 중심을 그대로 재사용했다.
+
+RF 결과: balanced Brier, 낮을수록 좋음
+                       개발334     기존확인590
+기본 RF                0.077892    0.187361
+RF + photo12           0.081280    0.183975
+RF + e-means           0.089820    0.184822
+RF + KMeans            0.085238    0.184695
+590장 중59장 검수의 근거리 오류발견 평균: 기본51.33 / photo12 51.67 / e-means52.00 / KMeans51.67.
+개발 오차는 악화됐으며590장 검수의 작은 이득만으로 일관된 개선을 주장하지 않는다.
+
+GP 품질 결과: 구간평균 IoU MAE, 낮을수록 좋음
+                       개발334     기존확인590
+기본 GP                0.046542    0.031364
+GP + photo12           0.046048    0.027990
+GP + e-means           0.047671    0.030304
+GP + KMeans            0.047685    0.030155
+이 설정의 IoU 예측은photo12를 직접 넣었을 때 두 자료에서 가장 낮은 오차였다.
+GP 오류 head의590장/59장 검수 발견 평균: 기본50.67 / photo12 52.00 / e-means52.00 / KMeans51.67.
+개발334장/34장 검수에서는 기본30장, 세추가방식29장으로 검수 이득도 일관되지 않았다.
+
+평가 해석
+Brier는 근/원/비도로 오류점수의 평가이고 IoU MAE는 별도 품질GP의 평가다.
+검수 발견 수는 군집/감사3시드 평균이며 소수는 한 번의 실제 발견 수가 아니다. 독립도로 신뢰구간이 아니다.
+GP기본/photo12는 결정적 적합을 재사용하고, 군집 arm은3개중심 seed를 사용한다.
+100행 창 결과는 보존된pack순서의 블록 진단이며 실시간 ROS 시험이 아니다. 전체풀 결과와 별도CSV에 있다.
+GP구간은 보정하지 않은 관측평균±1.64485SD 참조이며 배포된Cal잔차 구간·안전보장과 다르다.
+군집 정보의 추가 이득은 일관되지 않았고, 이 결과로 운영 모델을 변경하지 않았다.
+
+공유 파일
+rf/: 결과CSV·추가입력 중요도·그림·protocol·summary·검증·복사해시.
+gp/: 품질/검수CSV·그림·protocol·summary·검증.
+publication_manifest.json은 원본/게시본SHA를 구분한다. JSON/text의 개인경로는 별칭으로 바꿨다.
+게시본은 원본바이트 검사에 대신 넣을 수 없다. 데이터·모델·프레임별 예측은 외부 실험 볼륨에 유지한다.
+
+재실행 준비
+Python3.12 환경에서 numpy/scipy/scikit-learn/faiss-cpu(faiss.contrib.e_means)/joblib/matplotlib/threadpoolctl/pytest 필요.
+원본 실행의 정확한 라이브러리 버전은rf/protocol.json에 있다. RF_STUDY는 외부의 새 실험 디렉터리다.
+RF_STUDY/inputs/에 다음 원본 파일을 준비한다. NAS scene 경로는ml_scene_cycle_20261128 기준이다.
+quality_fit.npz/.json: provisional_Coverage2048_refit/packs/quality_fit.npz/.json
+development.npz/.json, schema.json: 같은packs폴더
+fit_histograms.npz: fit_environment_rgb400.npz
+development_histograms.npz: development_environment_features.npz
+confirmation_histograms.npz: confirmation/environment_features.npz
+CONFIRMATION은 confirmation/packs_selected/confirmation.npz와 같은이름.json을 가리킨다.
+raw는git에 없다. 사본 해시는rf/copy_receipts.json 및rf/protocol.json의 원본SHA와 대조한다.
+
+명령 (저장소 루트; 모든 결과 디렉터리는 새 경로)
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 scripts/run_rf_environment_ablation.py --inputs "$RF_STUDY/inputs" --confirmation "$CONFIRMATION" --base-bundle models/review/final-cycle-20261129/primary --output "$RF_STUDY/run"
+PYTHONPATH=src python3 scripts/summarize_rf_environment_ablation.py --run "$RF_STUDY/run" --output "$RF_STUDY/report"
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 scripts/run_gp_environment_ablation.py --rf-study "$RF_STUDY" --reference-gp models/review/final-cycle-20261129/GP_only --output "$GP_RUN"
+GP는앞단계가생성한원본RF실험을받는다. protocol의원본입력절대경로가유효한상태에서실행한다.
+기존원본실험을다른PC로이동해그절대경로를복원하지못하면, 원본입력으로RF단계부터새경로에서실행한다.
+
+테스트
+PYTHONPATH=src python3 -m pytest -q tests/test_rf_environment.py tests/test_gp_environment.py tests/test_support_review_selection.py tests/test_review_targets.py tests/test_roi9_comparisons.py

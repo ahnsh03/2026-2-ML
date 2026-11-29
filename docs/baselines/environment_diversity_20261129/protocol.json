@@ -1,0 +1,49 @@
+{
+  "version": "rf-first-environment-diversity-1",
+  "created_utc": "2026-11-29T13:15:31.911672+00:00",
+  "scope": "New policy comparison on historical r2 native packs, not latest JPEG90 or untouched confirmation.",
+  "methods": [
+    "rf_only",
+    "rf_emeans_diversity",
+    "rf_kmeans_diversity",
+    "random"
+  ],
+  "seeds": [
+    281128,
+    281129,
+    281130
+  ],
+  "budgets": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "primary_budget": 0.1,
+  "audit_fraction": 0.1,
+  "diversity_fraction_of_non_audit": 0.2,
+  "rf_candidate_multiplier": 3,
+  "algorithm": "Keep top80% of non-audit RF priority slots. Fill remaining20% from top3x priority candidates, preferring least represented clusters within selected priority, then RF score/ID. Audit10% of total budget from remaining.",
+  "no_policy_search": true,
+  "no_refit": true,
+  "no_runtime_change": true,
+  "same_rf_scores": "Frozen baseline49 RF scores, not environment-augmented RF or production-forest replay.",
+  "representative_rule": "Three nearest actual images per cluster, distances/IDs only; no weather, hour or errors used for choice.",
+  "primary_representative_seed": 281128,
+  "representative_cohort": "confirmation590",
+  "independent_semantic_metrics": "SDK weather/hour evaluate clusters; photo12 itself includes supervised weather/presence probabilities.",
+  "source_rf_artifacts_sha256": "9b0aebf2b228a32d792e2d46d18d2f51fa0e20345e3e7ed75605878c71bc5fcf",
+  "source_protocol_sha256": "c0c50254e348659d3d3e01a38bf517e27c5dde5ad674a65f44d548a99783a6d5",
+  "cluster_source_sha256": {
+    "$EXPERIMENTS/rf_environment_ablation_20261129_v1/run/clusters/emeans_281128.npz": "fc4677418fe6f45d025e8ddc95ba0cb476c87c9af22bf1e5104d80e2e4110ee7",
+    "$EXPERIMENTS/rf_environment_ablation_20261129_v1/run/clusters/emeans_281129.npz": "1734b266f4bca4d77642648e0d1b5e9611b515d52bca50bb07f989a3e46adc25",
+    "$EXPERIMENTS/rf_environment_ablation_20261129_v1/run/clusters/emeans_281130.npz": "4b79278f7f67c4ae472fc4b4d590eea7ff5470d98956541c9e8b4605e8f9fd43",
+    "$EXPERIMENTS/rf_environment_ablation_20261129_v1/run/clusters/kmeans_281128.npz": "dbac93a4474f57010d9bedd89097f8b0a302ffeb1233a37fa9b0000f61ec107e",
+    "$EXPERIMENTS/rf_environment_ablation_20261129_v1/run/clusters/kmeans_281129.npz": "d8f91b589df7b4101191036fdded59f8735ac0d78d950e374d78d2e9fee8c26d",
+    "$EXPERIMENTS/rf_environment_ablation_20261129_v1/run/clusters/kmeans_281130.npz": "aef626201c883c5defebb175983850bad5ae911a6ac4609fcc7e1fdd521fd0ec"
+  },
+  "rgb_manifest_sha256": "d3353538cdf10cc32c20ae5c8bd9a39a84ca310f41fd78e8e0c603b0b9bff852",
+  "input_sha256": {
+    "$EXPERIMENTS/rf_environment_ablation_20261129_v1/inputs/development.npz": "873d2094e0f070aba0725e1c68ca2b888304accf600c7179a8cfa825bb2aaa31",
+    "$EXPERIMENTS/r2_official_reproduction_20261129/nas_metadata/confirmation/packs_selected/confirmation.npz": "1cd98fba01e34ad65163b93eaa5e0d3aa7bc8f232244a30990dcf9398c4a0a2b"
+  }
+}

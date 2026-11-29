@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "selection_runs": 72,
+  "budgets": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "rf_baseline_exact_replays": 6,
+  "candidate_only_diversity": true,
+  "representative_panels": 96,
+  "unique_source_rgb": 59,
+  "files_and_decoded_rgb_hashes_verified": true,
+  "each_method_representatives_unique": 48,
+  "gt_labels_not_used_in_choices": true,
+  "no_runtime_change": true,
+  "tests_passed": 40,
+  "findings_sha256": "93fa8e2304b7732e88f9e5c90017a141a07204786beb90e44a2bf2818635c4b1",
+  "original_summary_sha256": "3209df6a03d9e8f4e9adb69b0d7e714beab8514729077825407d11540cbefc78"
+}

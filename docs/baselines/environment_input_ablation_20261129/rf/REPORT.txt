@@ -1,0 +1,44 @@
+RF에 e-means 환경 정보를 추가하는 통제 비교 · 2026-11-29
+
+이 실험은 기존 군집 결과 재생이 아니라, 환경 표현을 RF 입력에 실제 추가해 새로 학습한 비교다.
+현재 배포 설정은 변경하지 않았다. 입력은 확보된 과거 r2 native 자료이며 최신4,270장/JPEG90 결과로 해석하지 않는다.
+
+조건: 같은 r2 인지 정체성, 학습2500/개발334/기존 확인590. 현재 운영의49개 오류 입력 열 이름을 기준으로 모든 RF를 새로 적합했다.
+기준49열, photo12 추가61열, e-means 군집 표시16+중심거리16 추가81열, KMeans 동일 추가81열.
+모든 오류 head는 같은160개 트리/깊이12/leaf3/분기당 후보24개.3개 paired 시드. BO/추가 튜닝 없음.
+photo12 분류기는 학습2500장만 사용.50m 블록·25m 완충3fold에서 각 학습행의 held-out 날씨/표시 확률을 만들고 전체 학습 분류기로 외부 자료를 변환했다.
+군집은 학습의 cross-fitted photo12에만 적합. 두 알고리즘은 같은 kmeans++ 초기 중심,K16,각20pass/iteration. 같은 반복은 같은 연산량을 뜻하지 않는다.
+모든 예측/선택 ID를 고정한 뒤 개발/확인 GT counts를 읽어 집계했다. 자료는 과거에 이미 확인했으므로 새 독립 시험이 아니다.
+
+전체 풀10% 검수 결과 (3시드 평균; 소수 발견 수는 한 번의 실제 발견 수가 아니다)
+
+development
+baseline: balanced Brier 0.077892; near 30.67/47 회수; 검수34/334; utility macro recall 0.357041
+photo12: balanced Brier 0.081280; near 30.67/47 회수; 검수34/334; utility macro recall 0.357852
+emeans: balanced Brier 0.089820; near 30.67/47 회수; 검수34/334; utility macro recall 0.354254
+kmeans: balanced Brier 0.085238; near 31.00/47 회수; 검수34/334; utility macro recall 0.349041
+e-means의 Brier 감소(양수=개선): 기준 대비 -0.011928, photo12 대비 -0.008540, KMeans 대비 -0.004583
+e-means의 near 발견 수 변화: 기준 대비 +0.00, photo12 대비 +0.00, KMeans 대비 -0.33
+
+confirmation
+baseline: balanced Brier 0.187361; near 51.33/107 회수; 검수59/590; utility macro recall 0.290203
+photo12: balanced Brier 0.183975; near 51.67/107 회수; 검수59/590; utility macro recall 0.290255
+emeans: balanced Brier 0.184822; near 52.00/107 회수; 검수59/590; utility macro recall 0.293462
+kmeans: balanced Brier 0.184695; near 51.67/107 회수; 검수59/590; utility macro recall 0.292106
+e-means의 Brier 감소(양수=개선): 기준 대비 +0.002540, photo12 대비 -0.000847, KMeans 대비 -0.000126
+e-means의 near 발견 수 변화: 기준 대비 +0.67, photo12 대비 +0.33, KMeans 대비 +0.33
+
+입력 사용 확인: environment_feature_importance.csv는 추가 입력의 불순도 중요도 합계다. 0이 아닌 값은 실제 사용을 뜻하지만 성능 개선·인과 기여를 입증하지 않는다.
+불순도 중요도는 연속값 거리 등에 편향될 수 있다. 성능은 고정 평가 자료의 오차·검수 결과로 판단한다.
+
+해석·제한
+balanced Brier는 근/원/비도로 목표별0/1클래스의 오차를 균등 평균하고0.6/0.25/0.15로 가중한다. 검수 가치의 가중치1/0.25/0.5와는 별개다.
+global 검수는 자료 전체의ceil10%. window100은 저장된pack 순서의100행 블록과 누적ceil10% 차분이다. 실제 시간순 주행 시험으로 주장하지 않는다.
+검수는 각 예산의floor10%를 잔여에서 감사 추출한다. 같은seed라도 우선 선택이 다르면 감사 후보 집합도 달라진다.
+3시드의 범위는 독립 도로의 신뢰구간이 아니다. 개발3/확인4구간, 같은 지도, 과거 인지학습 노출의 한계가 있다.
+cross-fit 학습 표현과 전체 학습 분류기의 평가 표현 사이의 분포 차이는 남는다. 확인 자료로 재선택·재조정하지 않는다.
+초기 병렬 숲 재로딩 검사에서 최대2.22e-16의 합산 순서 차이가 나서 중단·보존했다. 최종은 직렬 계산으로 재실행했고 모든 모델의 저장/재로딩 예측이 완전히 일치했다.
+입력 정렬·군집 표현·Brier·검수 선택 관련 테스트로 검증했다. 역할 사이ID/픽셀 중복0, 특징/모델/선택/결과SHA와 소스를 원본run에 보존했다.
+
+재실행: PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 scripts/run_rf_environment_ablation.py --inputs INPUTS --confirmation CONFIRMATION.npz --base-bundle models/review/final-cycle-20261129/primary --output NEW_RUN
+집계: PYTHONPATH=src python3 scripts/summarize_rf_environment_ablation.py --run NEW_RUN --output NEW_REPORT
