@@ -66,13 +66,31 @@ conditions-stop)
   [[ -z "$root_override" ]] || ML_SHADOW_ROOT="$root_override"
   root="${ML_SHADOW_ROOT:-${ML_OUTPUT_ROOT:-$repo/../outputs}/shadow}"
   mkdir -p "$root";touch "$root/SWEEP_STOP" ;;
-export)
-  [[ $# -eq 1 ]] || { echo 'Usage: ./scripts/online.sh export /path/to/stopped-session' >&2;exit 2; }
-  session="$(realpath "$1")"
-  [[ -f "$session/archive/receiver_done.json" ]] || { echo 'Stop the receiver before export.' >&2;exit 2; }
-  profile_override="${ML_GPU_PROFILE:-}";config="${ML_LOCAL_ENV:-$repo/config/local.env}"
+export|replay)
+  [[ $# -le 1 ]] || { echo 'Usage: ./scripts/online.sh export|replay [stopped-session]' >&2;exit 2; }
+  profile_override="${ML_GPU_PROFILE:-}";root_override="${ML_SHADOW_ROOT:-}";config="${ML_LOCAL_ENV:-$repo/config/local.env}"
   if [[ -f "$config" ]];then set -a;source "$config";set +a;fi
   [[ -z "$profile_override" ]] || ML_GPU_PROFILE="$profile_override"
+  [[ -z "$root_override" ]] || ML_SHADOW_ROOT="$root_override"
+  if [[ $# -eq 1 ]];then session="$(realpath "$1")"
+  else
+    root="${ML_SHADOW_ROOT:-${ML_OUTPUT_ROOT:-$repo/../outputs}/shadow}"
+    [[ -f "$root/active.json" ]] || { echo 'No recorded session; run start first or specify its path.' >&2;exit 2; }
+    session="$(python3 - "$root" <<'PY'
+from pathlib import Path
+import json,sys
+root=Path(sys.argv[1]).resolve();session=Path(json.loads((root/'active.json').read_text())['session']).resolve()
+session.relative_to(root)
+print(session)
+PY
+)"
+  fi
+  [[ -f "$session/archive/receiver_done.json" ]] || { echo 'Stop the receiver before export/replay.' >&2;exit 2; }
+  if [[ "$command" == replay ]];then
+    "$repo/scripts/shadow.sh" replay "$session" --processed-only
+    exit 0
+  fi
+  [[ -f "$session/event_policy.json" ]] || { echo 'This session has no event-recording policy; use an online recording session.' >&2;exit 2; }
   source "$repo/scripts/gpu_profiles.sh";ml_resolve_gpu_profile "${ML_GPU_PROFILE:-auto}"
   name="$(date -u +%Y%m%dT%H%M%S)-$$";output="$session/exports/$name";mkdir -p "$output"
   base=(docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1
@@ -90,7 +108,9 @@ export)
 ./scripts/online.sh stop                     # flush clips, stop our weather sweep
 ./scripts/online.sh conditions --weather 0 1 3 --hours 7 13 21 --dwell 30
 ./scripts/online.sh conditions-stop            # restore initial weather/hour
-./scripts/online.sh export /path/to/session     # GT-pending RGB index + MP4
+./scripts/online.sh export                    # latest stopped session: GT-pending RGB + MP4
+./scripts/online.sh replay                    # latest session: exact IDs and inference batches
+./scripts/online.sh export /path/to/session   # optional historical session
 
 Use config/local.env: ML_SHADOW_ROOT, ML_GPU_PROFILE, optional ML_SIM_PROTO_ROOT.
 The observer does not change weather or vehicle control. conditions is optional
