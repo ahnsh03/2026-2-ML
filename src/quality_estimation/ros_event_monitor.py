@@ -97,9 +97,9 @@ def render_hud(source,response,status,image_mode='paired_prediction'):
         text('%s / cluster %s'%(weather,p['environment_cluster']),x,y,.48);y+=24
         lighting=['day','twilight','night'][p['predicted_lighting']]
         text('%s | OOD %s'%(lighting,p['environment_ood']),x,y,.48);y+=30
-        text('Last inference age %.2f s'%max(0,age or 0),x,y,.43)
+        text('Scored RGB age %.2f s'%max(0,age or 0),x,y,.43)
         latency=status.get('source_to_prediction_latency_seconds',{}).get('p95')
-        if latency is not None:text('%.2f Hz | P95 %.2f s'%(status.get('realized_inference_hz',0),latency),x,615,.44)
+        if latency is not None:text('%.2f Hz | RX->GP P95 %.2f s'%(status.get('realized_inference_hz',0),latency),x,615,.42)
     text('Clips %d | Review %d | GT audit %d'%(status['episodes'],status['failure_review_requests'],status['GT_audit_requests']),978,642,.42)
     text('Idle RGB saved: 0',978,674,.51,(120,220,120))
     text('GT pending; no auto admission',978,702,.4,(180,190,200))
