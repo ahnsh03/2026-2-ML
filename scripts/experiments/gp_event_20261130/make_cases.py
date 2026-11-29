@@ -75,17 +75,17 @@ def main():
     plt.rcParams.update({'font.family':'DejaVu Sans','font.size':12,'savefig.dpi':180})
     for number,(label,i,criterion)in enumerate(choices,1):
         item=cases[i];rgb=cv2.resize(item['rgb'],(640,360),interpolation=cv2.INTER_AREA);target=item['target'][12:372]
-        panels=[rgb,overlay(rgb,target),overlay(rgb,outputs['parent_GP',i]),overlay(rgb,outputs['selected_GP',i])]
-        titles=['RGB / JPEG90 approximation','Actual semantic GT','Parent r2 / IoU %.3f'%ious['parent_GP'][i],'Dev-chosen child / IoU %.3f'%ious['selected_GP'][i]]
+        panels=[rgb,palette[target],overlay(rgb,outputs['parent_GP',i]),overlay(rgb,outputs['selected_GP',i])]
+        titles=['RGB / JPEG90 approximation','GT marking mask (from Semantic)','Parent r2 / IoU %.3f'%ious['parent_GP'][i],'Dev-chosen child / IoU %.3f'%ious['selected_GP'][i]]
         prefix=f'{number:02d}_{label}';directory=a.output/prefix;directory.mkdir()
-        for name,image in [('rgb',rgb),('GT_mask',palette[target]),('GT_overlay',panels[1]),('parent_prediction_mask',palette[outputs['parent_GP',i]]),('child_prediction_mask',palette[outputs['selected_GP',i]])]:
+        for name,image in [('rgb',rgb),('GT_mask',palette[target]),('GT_overlay',overlay(rgb,target)),('parent_prediction_mask',palette[outputs['parent_GP',i]]),('child_prediction_mask',palette[outputs['selected_GP',i]])]:
             if not cv2.imwrite(str(directory/(name+'.png')),cv2.cvtColor(image,cv2.COLOR_RGB2BGR)):raise OSError('case write failed')
         for shape,suffix,size in [((1,4),'wide',(18,3.5)),((2,2),'grid',(11,6.8))]:
             fig,axes=plt.subplots(*shape,figsize=size)
             for ax,image,title in zip(np.ravel(axes),panels,titles):ax.imshow(image);ax.set_title(title,fontsize=11);ax.axis('off')
             fig.suptitle(label.replace('_',' ').title()+' | child − parent IoU: %+.3f'%gain[i],weight='bold',fontsize=14)
             fig.text(.5,.015,'White / yellow: scored lane markings. Red: stopline, displayed separately and excluded from lane IoU.',ha='center',fontsize=9)
-            fig.tight_layout(rect=(0,.035,1,.95));fig.savefig(a.output/(prefix+'_'+suffix+'.png'),bbox_inches='tight');plt.close(fig)
+            fig.tight_layout(rect=(0,.045,1,.93),h_pad=2.8,w_pad=.6);fig.savefig(a.output/(prefix+'_'+suffix+'.png'),bbox_inches='tight');plt.close(fig)
         records.append(dict(case=prefix,weather=rows[i]['weather'],hour=rows[i]['hour'],selection_criterion=criterion,source_RGB_sha256=rows[i]['expected_sha256']['rgb'],source_semantic_sha256=rows[i]['expected_sha256']['semantic'],decoded_original_pixel_sha256=item['pixel_sha256'],input_pixel_sha256=item['input_pixel_sha256'],parent_iou=float(ious['parent_GP'][i]),child_iou=float(ious['selected_GP'][i]),lane_GT_pixels=int(gt[i].sum()),all_nine_region_counts_match_scored_pack=True))
     (a.output/'case_evidence.json').write_text(json.dumps(dict(version='paired-real-GT-case-1',cases=records,source_freeze_sha256=sha256_file(a.freeze),source_index_sha256=sha256_file(a.index),source_pack_sha256={k:sha256_file(v['pack'])for k,v in candidates.items()if k in packs},perception_identity={k:v['perception_identity']for k,v in candidates.items()if k in packs},source_sha256=sha256_file(Path(__file__)),scope='Actual simulator RGB/GT and separately inferred masks, checked against complete scored ROI counts. Representative and post-hoc extremes are labeled; no synthetic GT or outcome-based retraining.'),indent=2,allow_nan=False)+'\n')
     print('PAIRED GT CASES',len(records),flush=True)
