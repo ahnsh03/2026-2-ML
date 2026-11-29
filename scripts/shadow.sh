@@ -13,6 +13,7 @@ runtime_defaults="$(python3 - "$repo/models/catalog.json" <<'PY'
 from pathlib import Path
 import json,sys
 d=json.load(open(sys.argv[1]));print(d['perception_release']);print(str(Path(d['reference_review_bundle']).parent))
+print('true' if d.get('comparison_review_bundles') else 'false')
 PY
 )"
 mapfile -t default_runtime <<< "$runtime_defaults"
@@ -72,7 +73,8 @@ resolve_runtime() {
 run_worker() {
   local archive="$1" output="$2";shift 2
   local comparisons=(--gp-bundle "$review_root/GP_only" --rf-bundle "$review_root/RF_only")
-  if [[ "${replay_primary_only:-false}" == true ]];then comparisons=();fi
+  if [[ "${replay_primary_only:-false}" == true ]] ||
+     [[ "$review_root" == "${default_runtime[1]}" && "${default_runtime[2]}" == false ]];then comparisons=();fi
   docker run --rm "${gpu[@]}" --user "$(id -u):$(id -g)" -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1 \
     -e PYTHONPATH=/workspace/src -e OPENBLAS_NUM_THREADS=2 -e OMP_NUM_THREADS=2 \
     -v "$repo":/workspace:ro -v "$archive":/archive:ro -v "$output":/result -w /workspace \
@@ -160,6 +162,7 @@ PY
   docker inspect -f 'Worker running: {{.State.Running}}; exit: {{.State.ExitCode}}' "$worker" 2>/dev/null || true ;;
 start)
   transport=ros;seconds=600;hz=1;window=100;record=false;event_policy="";event_flags=();receiver_flags=();primary_only=false
+  if [[ "$review_root" == "${default_runtime[1]}" && "${default_runtime[2]}" == false ]];then primary_only=true;fi
   while [[ $# -gt 0 ]]; do
     case "$1" in --transport) transport="$2";shift 2;;--seconds)seconds="$2";shift 2;;--hz)hz="$2";shift 2;;--window)window="$2";shift 2;;--record)record=true;shift;;--event-policy)event_policy="$2";shift 2;;--primary-only)primary_only=true;shift;;*) echo "Unknown option: $1" >&2;exit 2;;esac
   done

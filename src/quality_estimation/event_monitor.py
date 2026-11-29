@@ -175,6 +175,11 @@ class EventOnlyMonitor:
             else:
                 event=self.failure_gate.update(source['source_id'],score,elapsed,
                 metadata=dict(estimated_iou=pred['estimated_iou'],error_task_scores=pred['error_task_scores'],
+                    error_task_names=self.context.get('review_target_names'),
+                    contextual_review_enabled=pred.get('contextual_review_enabled',False),
+                    contextual_entry_raw=pred.get('contextual_entry_raw'),
+                    contextual_reference_used=pred.get('contextual_reference_used',False),
+                    environment_cluster=pred.get('environment_cluster'),
                     quality_predictive_scale=pred['quality_predictive_scale'],
                     source_received_utc=source['metadata']['received_utc'],
                     source_rgb_sha256=response['rgb_sha256'],recording_purpose='predicted_error_review'))
@@ -224,6 +229,15 @@ class EventOnlyMonitor:
                 estimated_iou=pred['estimated_iou']if pred else None,
                 quality_interval90=[pred['interval90_lower'],pred['interval90_upper']]if pred else None,
                 predicted_review_score=pred['review_score']if pred else None,
+                contextual_review_enabled=pred.get('contextual_review_enabled',False)if pred else False,
+                contextual_entry_raw=pred.get('contextual_entry_raw')if pred else None,
+                contextual_reference_used=pred.get('contextual_reference_used',False)if pred else False,
+                review_context_grouping=self.context.get('review_context_grouping'),
+                environment_cluster=pred.get('environment_cluster')if pred else None,
+                appearance_bin=pred.get('appearance_bin')if pred else None,
+                environment_ood=pred.get('environment_ood')if pred else None,
+                review_target_names=self.context.get('review_target_names'),
+                review_utility_weights=self.review_policy.get('utility_weights'),
                 recording_entry_score=self.failure_gate.threshold,
                 source_age_seconds=(time.monotonic()-self.started-self.prediction_source['elapsed'])if self.prediction_source else None,
                 uses_ground_truth=False,automatic_training_admission=False,emits_vehicle_commands=False)

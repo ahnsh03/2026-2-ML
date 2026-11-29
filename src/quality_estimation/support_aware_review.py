@@ -37,6 +37,7 @@ class SupportAwareReview:
                     expected=tolerant_review_definition(definition['radius'],definition['target_mode'])
                 else:expected=visibility_review_definition(definition['proxy_name'],definition['target_mode'])
                 expected_sha=visibility_definition_sha256(expected);self.error_names=expected['error_target_names']
+                self.near_metric_name='offline_trained_review_deficit_or_event_score_not_iou_or_recall'
             else:expected=review_target_definition();expected_sha=review_target_definition_sha256()
             if(self.spec['review_target_definition_sha256']!=expected_sha or definition!=expected):
                 raise ValueError('supported-error target definition differs from the fitted bundle')
@@ -94,6 +95,11 @@ class SupportAwareReview:
                 raise ValueError('context gate belongs to different review targets')
             if self.conditioning.get('utility_weights')!=self.weights.tolist():
                 raise ValueError('context gate belongs to different review weights')
+            if 'calibration_normal_target_definition'in self.conditioning:
+                normal=self.conditioning['calibration_normal_target_definition']
+                expected=tolerant_review_definition(1,'binary_events')
+                if normal!=expected or self.conditioning.get('calibration_normal_target_definition_sha256')!=visibility_definition_sha256(expected):
+                    raise ValueError('context gate normal-target definition differs')
 
     def verify_unchanged(self):
         required={'quality_model.npz','calibration.json','policy.json','environment/environment_manifest.json'}
@@ -148,6 +154,7 @@ class SupportAwareReview:
             adjusted=conditioned_review_score(utility,error[:,0],env,self.conditioning)
             score=adjusted['normalized_review_score']
             extra=dict(contextual_review_enabled=np.ones(len(x),bool),
+                       raw_error_task_mean=error,
                        contextual_entry_raw=adjusted['effective_entry_score'],
                        contextual_reference_used=adjusted['used_group_reference'],
                        contextual_near_override=np.full(len(x),self.conditioning['near_override'],bool),

@@ -41,3 +41,12 @@ def test_near_override_survives_a_lenient_context_threshold():
                                 grouping='cluster', near_override=True)
     result = conditioned_review_score(np.zeros(200), np.full(200, spec['near_override_cutoff'] * 2), env, spec)
     assert (result['normalized_review_score'] >= 2).all()
+
+
+def test_global_control_keeps_one_cutoff_even_when_ood_scores_are_high():
+    score,env,roads=data();env['environment_ood'][100:]=True
+    spec=fit_conditioned_gate(score,score,np.ones(200,bool),env,roads,grouping='global')
+    applied=conditioned_review_score(score,score,env,spec)
+    assert not spec['groups']
+    assert (applied['effective_entry_score']==spec['global_entry_score']).all()
+    assert not applied['used_group_reference'].any()

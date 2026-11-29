@@ -55,6 +55,10 @@ class LiveGPScorer:
             perception_release=Path(release).name,bundle_name=Path(bundle).parent.name,
             quality_columns=len(self.review.quality_columns),review_columns=len(self.review.error_columns),
             review_policy=self.review.policy,review_policy_sha256=sha256_file(Path(bundle)/'policy.json'),
+            review_target_names=self.review.error_names,
+            review_target_definition_sha256=self.review.spec.get('review_target_definition_sha256'),
+            contextual_review_enabled=self.review.conditioning is not None,
+            review_context_grouping=self.review.conditioning['grouping']if self.review.conditioning else None,
             source_union_columns=len(self.scorer.columns),device=str(self.scorer.device),
             gpu=torch.cuda.get_device_name(self.scorer.device)if self.scorer.device.type=='cuda'else None,
             torch=torch.__version__,opencv=cv2.__version__,numpy=np.__version__,
@@ -92,8 +96,11 @@ class LiveGPScorer:
         x=self.scorer.take(features,self.review.columns)
         env=self.scorer.take(features,self.review.environment.columns)
         pred={k:v[0].tolist()for k,v in self.review.predict(x,env).items()}
-        raw_error,_=self.review.errors.predict(x[:,self.review.error_take],observation=False)
-        pred['raw_error_task_mean']=raw_error[0].tolist()
+        # New context bundles expose the same already-computed raw means.
+        # Preserve the historical prediction schema for old offline bundles.
+        if 'raw_error_task_mean'not in pred:
+            raw_error,_=self.review.errors.predict(x[:,self.review.error_take],observation=False)
+            pred['raw_error_task_mean']=raw_error[0].tolist()
         quality=x[0,self.review.quality_take]
         acquisition=self.history(session_id).preview(quality)
         acquisition['session_id']=session_id

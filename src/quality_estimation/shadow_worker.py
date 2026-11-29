@@ -18,7 +18,7 @@ from .runtime_catalog import verify_repository_bundle
 from .shadow_replay import validate_batch_plan
 from .shadow_artifacts import output_hashes
 from .event_recording import ReviewTrigger,recording_priority
-from .review_targets import ERROR_TARGET_NAMES,review_target_definition,review_target_definition_sha256
+from .review_targets import review_target_definition,review_target_definition_sha256
 
 
 class PersistentReviewScorer:
@@ -75,15 +75,19 @@ def main():
                 'src/quality_estimation/event_recording.py','src/quality_estimation/runtime_catalog.py',
                 'src/quality_estimation/perception_identity.py','src/quality_estimation/spatial_features.py','src/common/bridge.py',
                 'src/quality_estimation/review_targets.py','src/quality_estimation/shadow_artifacts.py']
+    components += ['src/quality_estimation/conditioned_review.py',
+                   'src/quality_estimation/rgb_context_embedding.py',
+                   'src/quality_estimation/tolerant_review.py',
+                   'src/quality_estimation/visibility_targets.py']
     implementation_sha256={name:sha256_file(repo_root/name)for name in components}
     context=dict(code_git_head=git_head(repo_root),implementation_sha256=implementation_sha256,schema='persistent-review-shadow-1',started_utc=utc(),perception_identity=identity,bundle_manifest_sha256=scorer.bundle_hashes,
         warmup_seconds=warmup_seconds,feature_columns=scorer.columns,window=a.window,budget_fraction=a.fraction,device=a.device,torch=torch.__version__,numpy=np.__version__,opencv=cv2.__version__,replay_batch_plan_sha256=batch_plan_sha,
         camera=dict(view='front',width=1280,height=720,profile=scorer.reviews['primary'].profile.version,regions_sha256=scorer.reviews['primary'].profile.regions_sha256),
         runtime_hardware=dict(device=str(scorer.device),cuda_runtime=torch.version.cuda,gpu_name=torch.cuda.get_device_name(scorer.device)if scorer.device.type=='cuda'else None,capability=list(torch.cuda.get_device_capability(scorer.device))if scorer.device.type=='cuda'else None),uses_ground_truth=False,emits_vehicle_commands=False,automatic_training_admission=False,queue='bounded_latest_batch'if a.watch else'complete_replay',source_sha256=source_digest)
-    context['review_target_definition']=review_target_definition()
+    context['review_target_definition']=scorer.reviews['primary'].spec.get('review_target_definition',review_target_definition())
     context['quality_training_rgb_input_transform']=scorer.reviews['primary'].spec.get('training_rgb_input_transform',{'kind':'native'})
     context['runtime_rgb_transform']='Decode original received bytes once; never apply the offline JPEG approximation twice.'
-    context['review_target_definition_sha256']=review_target_definition_sha256()
+    context['review_target_definition_sha256']=scorer.reviews['primary'].spec.get('review_target_definition_sha256',review_target_definition_sha256())
     context['review_target_binding']={name:'declared'if 'review_target_definition_sha256'in model.spec else'legacy_default_recorded'for name,model in scorer.reviews.items()}
     gate=None;trigger_stream=None
     if a.event_policy:
@@ -138,8 +142,8 @@ def main():
                     streams['predictions'].write(json.dumps(result,allow_nan=False)+'\n');streams['processed_rgb'].write(json.dumps(row,allow_nan=False)+'\n')
                     if gate and not (a.archive/'STOP').exists() and not (a.archive/'receiver_done.json').exists():
                         pp=result['review']['primary'];event=gate.update(item['sample_id'],recording_priority(pp,scorer.reviews['primary'].policy),time.monotonic()-started,
-                            metadata=dict(estimated_iou=pp['estimated_iou'],error_task_scores=pp['error_task_scores'],error_task_names=list(ERROR_TARGET_NAMES),
-                                dominant_predicted_review_component=ERROR_TARGET_NAMES[int(np.argmax(np.asarray(pp['error_task_scores'])*scorer.reviews['primary'].weights))],
+                            metadata=dict(estimated_iou=pp['estimated_iou'],error_task_scores=pp['error_task_scores'],error_task_names=scorer.reviews['primary'].error_names,
+                                dominant_predicted_review_component=scorer.reviews['primary'].error_names[int(np.argmax(np.asarray(pp['error_task_scores'])*scorer.reviews['primary'].weights))],
                                 predicted_weather=pp['predicted_weather'],predicted_lighting=pp['predicted_lighting'],
                                 environment_cluster=pp['environment_cluster'],environment_ood=pp['environment_ood'],
                                 rgb_sha256=item['sha256'],event_policy_sha256=policy_sha))

@@ -3,7 +3,10 @@ from pathlib import Path
 import argparse
 import json
 import shutil
+import inspect
+import sys
 import numpy as np
+import faiss
 from scipy.spatial.distance import cdist
 from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
@@ -61,13 +64,21 @@ def main():
                     shutil.copyfile(a.reference_environment / file, root / file)
                 np.savez_compressed(root / 'transforms.npz', **t)
                 np.savez_compressed(root / 'centers.npz', centers=centers, active=active)
-                manifest = dict(reference.spec, representation=representation, method='official_e_means_ep20',
+                manifest = dict(version='rgb-scene-environment-1',
+                    profile=schema['profile'], regions_sha256=schema['regions_sha256'],
+                    ordered_features=reference.columns, classifier_ordered_features=reference.hist_columns,
+                    minimum_weather_confidence=reference.spec.get('minimum_weather_confidence',.5),
+                    minimum_presence_confidence=reference.spec.get('minimum_presence_confidence',.6),
+                    representation=representation, method='official_e_means_ep20',
                     seed=seed, k=k, cluster_distance_limits=limits, ood_classifier_checks=False,
                     training_source_sha256=sha256_file(Path(__file__)),
                     fit_pack_sha256=sha256_file(a.fit_pack), fit_histogram_sha256=sha256_file(a.fit_histograms),
                     fitting_role_index_sha256=role_sha,
                     representation_scope='Unsupervised RGB PCA and photometric context' if representation=='photometric_pca8'
                     else 'RGB PCA/photo context plus a frozen supervised RGB marking-presence classifier',
+                    semantic_mapping_scope='No old cluster semantic labels transferred; frozen RGB classifiers are separate diagnostic outputs',
+                    offline_fit_execution=dict(python=sys.version.split()[0],numpy=np.__version__,faiss=faiss.__version__,
+                        official_e_means_source_sha256=sha256_file(Path(inspect.getfile(NumpyEmeans)))),
                     assignment='Nearest final center, shared offline/online implementation')
                 manifest['artifact_sha256'] = {f.name: sha256_file(f) for f in root.iterdir()}
                 (root / 'environment_manifest.json').write_text(json.dumps(manifest, indent=2, allow_nan=False) + '\n')

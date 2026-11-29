@@ -3,7 +3,9 @@ from pathlib import Path
 import argparse
 import json
 import time
+import sys
 import numpy as np
+import scipy
 from common.bridge import sha256_file
 from quality_estimation.support_aware_review import SupportAwareReview
 from quality_estimation.spatial_gp import SpatialQualityGP
@@ -54,6 +56,7 @@ def main():
         record=dict(target_mode=mode,definition=definition,target_definition_sha256=visibility_definition_sha256(definition),
             fitted_rows=len(x),positive_events=target['error_targets'].sum(0).astype(int).tolist(),target_means=y.mean(0).tolist(),
             columns=model.error_columns,parameters=params,perception_identity=model.identity,
+            execution_environment=dict(python=sys.version.split()[0],numpy=np.__version__,scipy=scipy.__version__),
             fitting_pack_sha256=sha256_file(a.fit_pack),role_index_sha256=role_sha,target_pack_sha256=sha256_file(a.target_pack),
             model_sha256=sha256_file(out),source_sha256=sha256_file(Path(__file__)),seconds=time.monotonic()-began,
             whole_IoU_target_changed=False,RGB_copies=0)

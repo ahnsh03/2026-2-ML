@@ -89,6 +89,24 @@ class SupportAwareReviewTests(unittest.TestCase):
             path.write_text(json.dumps(spec))
             with self.assertRaisesRegex(ValueError,'review weights'):SupportAwareReview(root)
 
+    def test_context_gate_records_calibration_normality_separately_from_gp_targets(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);self.fixture_v2(root)
+            path=root/'review_conditioning.json';gate=json.loads(path.read_text())
+            normal=tolerant_review_definition(1,'binary_events')
+            gate.update(calibration_normal_target_definition=normal,
+                        calibration_normal_target_definition_sha256=visibility_definition_sha256(normal))
+            def write_gate():
+                path.write_text(json.dumps(gate));manifest=root/'bundle_manifest.json'
+                spec=json.loads(manifest.read_text())
+                spec['artifact_sha256']['review_conditioning.json']=sha256_file(path)
+                manifest.write_text(json.dumps(spec))
+            write_gate();SupportAwareReview(root)
+            normal['support_pixels']=5
+            gate['calibration_normal_target_definition_sha256']=visibility_definition_sha256(normal)
+            write_gate()
+            with self.assertRaisesRegex(ValueError,'normal-target definition'):SupportAwareReview(root)
+
     def test_visibility_bundle_rejects_unrecorded_target_change(self):
         with tempfile.TemporaryDirectory()as temporary:
             root=Path(temporary);self.fixture_v2(root);path=root/'bundle_manifest.json';spec=json.loads(path.read_text())

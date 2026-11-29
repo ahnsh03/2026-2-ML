@@ -4,7 +4,10 @@ import argparse
 import itertools
 import json
 import time
+import sys
 import numpy as np
+import scipy
+import sklearn
 from sklearn.metrics import average_precision_score, mean_absolute_error
 from sklearn.model_selection import GroupKFold
 from common.bridge import sha256_file
@@ -95,6 +98,8 @@ def main():
                 np.savez_compressed(a.output / (name + '_oof.npz'),
                                     ids=data['ids'], error=oof, critical=critical)
                 record.update(model_file=path.name, model_sha256=sha256_file(path),
+                    execution_environment=dict(python=sys.version.split()[0],numpy=np.__version__,
+                        scipy=scipy.__version__,sklearn=sklearn.__version__),
                     definition=definition, target_definition_sha256=visibility_definition_sha256(definition),
                     fitted_rows=len(x), columns=model.error_columns,
                     perception_identity=model.identity, fitting_pack_sha256=sha256_file(a.fit_pack),

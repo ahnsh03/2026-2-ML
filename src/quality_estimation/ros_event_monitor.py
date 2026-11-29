@@ -87,28 +87,37 @@ def render_hud(source,response,status,image_mode='paired_prediction'):
             text('Last model mask / not GT',658,419,.45,(225,230,235))
     else:text('Paired prediction overlay / not GT. Image updates at inference rate.',18,704,.48,(170,180,190))
     x=977;y=90
-    text('WHOLE-IMAGE LANE IoU',x,y,.53);y+=44
+    text('WHOLE-IMAGE LANE IoU',x,y,.53);y+=40
     if response is None:
         text('Waiting for GP...',x,y,.55)
     else:
         p=response['prediction'];a=response['acquisition']
-        text('EST. '+format(p['estimated_iou'],'.3f'),x,y,.98,(140,150,160)if stale else(255,220,90),2);y+=38
-        text('Empirical 90% interval',x,y,.48);y+=25
-        text('[%.3f, %.3f]'%(p['interval90_lower'],p['interval90_upper']),x,y,.63);y+=35
-        text('GP predictive SD %.3f'%p['quality_predictive_scale'],x,y,.48);y+=27
-        text('REVIEW score %.3f'%p['review_score'],x,y,.55);y+=25
-        text('Review gate %.3f'%status['recording_entry_score'],x,y,.48);y+=35
-        text('Raw GP error scores',x,y,.5);y+=25
-        for title,value in zip(['Near','Far','Off-road FP'],p.get('raw_error_task_mean',p['error_task_scores'])):
-            text('%s  %.3f'%(title,value),x,y,.51);y+=24
-        y+=12;text('GT EXPLORATION [%s]'%('ON'if status.get('GT_audit_recording_enabled')else'OFF'),x,y,.5,(40,190,255));y+=26
-        text('Information %.3f nats'%a['information_gain_nats'],x,y,.48);y+=25
-        text('Pending GT anchors %d'%a['pending_audit_labels'],x,y,.48);y+=33
-        text('Inferred environment',x,y,.5);y+=25
+        text('EST. '+format(p['estimated_iou'],'.3f'),x,y,.98,(140,150,160)if stale else(255,220,90),2);y+=33
+        text('90%% interval [%.3f, %.3f]'%(p['interval90_lower'],p['interval90_upper']),x,y,.47);y+=25
+        text('GP predictive SD %.3f'%p['quality_predictive_scale'],x,y,.48);y+=34
+        contextual=p.get('contextual_review_enabled',False)
+        text(('REVIEW ratio 'if contextual else'REVIEW score ')+format(p['review_score'],'.3f'),x,y,.55);y+=25
+        if contextual:
+            text('Utility %.3f / local cut %.3f'%(p['utility_raw_mean'],p['contextual_entry_raw']),x,y,.43);y+=23
+            if p.get('contextual_near_override'):
+                text('Common near cut %.3f'%p['contextual_near_cutoff'],x,y,.43);y+=23
+            text('Entry %.2f | reference %s'%(status['recording_entry_score'],
+                'context'if p['contextual_reference_used']else'global'),x,y,.44);y+=27
+        else:
+            text('Review gate %.3f'%status['recording_entry_score'],x,y,.48);y+=28
+        text('Raw GP review components',x,y,.47);y+=23
+        weights=status.get('review_utility_weights')or[1.,.25,.5]
+        far_title='Far (diagnostic)'if weights[1]==0 else'Far'
+        for title,value in zip(['Near',far_title,'Off-road FP'],p.get('raw_error_task_mean',p['error_task_scores'])):
+            text('%s  %.3f'%(title,value),x,y,.48);y+=23
+        y+=8;text('GT EXPLORATION [%s]'%('ON'if status.get('GT_audit_recording_enabled')else'OFF'),x,y,.48,(40,190,255));y+=24
+        text('Information %.3f nats'%a['information_gain_nats'],x,y,.46);y+=23
+        text('Pending GT anchors %d'%a['pending_audit_labels'],x,y,.46);y+=29
+        text('Inferred RGB context',x,y,.48);y+=23
         weather=['sunny','cloudy','foggy','storm','rainy','snowy'][p['predicted_weather']]
-        text('%s / cluster %s'%(weather,p['environment_cluster']),x,y,.48);y+=24
+        text('%s / cluster %s'%(weather,p['environment_cluster']),x,y,.46);y+=23
         lighting=['day','twilight','night'][p['predicted_lighting']]
-        text('%s | OOD %s'%(lighting,p['environment_ood']),x,y,.48);y+=30
+        text('%s | OOD %s'%(lighting,p['environment_ood']),x,y,.46);y+=27
         text('Scored RGB age %.2f s'%max(0,age or 0),x,y,.43)
         latency=status.get('source_to_prediction_latency_seconds',{}).get('p95')
         if latency is not None:text('%.2f Hz | RX->GP P95 %.2f s'%(status.get('realized_inference_hz',0),latency),x,615,.42)

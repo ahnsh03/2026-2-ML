@@ -17,7 +17,7 @@ def main():
  if git(repo,'status','--porcelain','--',*source_paths):raise ValueError('commit the packaged source before release; documentation changes may remain')
  checkpoint,identity,_=resolve_quality_perception(a.adaptation_run,a.checkpoint)
  version=json.loads((a.bundle/'bundle_manifest.json').read_text())['version']
- review_type=SupportAwareReview if version=='support-aware-review-bundle-1'else EnvironmentReview
+ review_type=SupportAwareReview if version in ['support-aware-review-bundle-1','support-aware-review-bundle-2']else EnvironmentReview
  review=review_type(a.bundle,perception_identity=identity)
  if a.examples<1:raise ValueError('positive example count required')
  out.mkdir(parents=True,exist_ok=False);code=out/'code';code.mkdir();commit=git(repo,'rev-parse','HEAD');archive=out/'source_archive.tar'

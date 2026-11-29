@@ -8,6 +8,7 @@ import argparse
 import json
 import math
 import numpy as np
+from sklearn.metrics import adjusted_mutual_info_score, balanced_accuracy_score
 from common.bridge import sha256_file
 from quality_estimation.conditioned_review import fit_conditioned_gate, conditioned_review_score
 from quality_estimation.region_feature_views import feature_matrix
@@ -88,6 +89,8 @@ def main():
     for role,entry in spec['datasets'].items():
         pack=Path(entry['pack']);receipt=json.loads(pack.with_suffix('.json').read_text())
         validate_pack_perception(receipt,model.identity,'model_state_dict')
+        if role=='calibration'and receipt.get('role')!='calibration_only':
+            raise ValueError('thresholds require an explicitly separate calibration population')
         if receipt['sha256']!=sha256_file(pack):raise ValueError('feature pack changed')
         data[role]=load(pack);dense_path=Path(entry['dense']);dense=load(dense_path)
         dense_receipt=json.loads(dense_path.with_suffix('.json').read_text())
@@ -111,8 +114,20 @@ def main():
             vector=np.c_[hist[role]['X'],data[role]['rgb'][:,[schema['rgb'].index(n)for n in PHOTO_COLUMNS]]]
             pred=env.predict(vector);environment[name][role]=pred
             np.savez_compressed(a.output/'predictions'/('environment_'+name+'_'+role+'.npz'),ids=data[role]['ids'],**pred)
+        audit={}
+        for role,pred in environment[name].items():
+            hour=data[role]['hour']
+            light=np.where(np.isin(hour,[0,1,2,3,4,5,19,20,21,22,23]),2,
+                np.where(np.isin(hour,[6,7,18]),1,0))
+            audit[role]=dict(ood_rate=float(pred['environment_ood'].mean()),
+                cluster_weather_AMI=float(adjusted_mutual_info_score(data[role]['weather'],pred['environment_cluster'])),
+                cluster_lighting_AMI=float(adjusted_mutual_info_score(light,pred['environment_cluster'])),
+                frozen_RGB_weather_balanced_accuracy=float(balanced_accuracy_score(data[role]['weather'],pred['predicted_weather'])),
+                frozen_RGB_lighting_balanced_accuracy=float(balanced_accuracy_score(light,pred['predicted_lighting'])),
+                cluster_counts={str(c):int((pred['environment_cluster']==c).sum())for c in np.unique(pred['environment_cluster'])})
         environment_records[name]=dict(bundle=str(root),manifest_sha256=sha256_file(root/'environment_manifest.json'),
-            representation=env.spec['representation'])
+            representation=env.spec['representation'],audit=audit,
+            simulator_labels_used_only_for_offline_audit=True)
     predictions={};model_records={}
     entries=[dict(name='legacy_GP_control',model=None)]+spec['error_models']
     for entry in entries:
@@ -148,12 +163,13 @@ def main():
                             grouping=grouping,maximum_normal_rate=.05,near_override=guard)
                         gate.update(utility_weights=weights.tolist())
                         policies[name]=dict(error_model=model_name,environment=env_name,gate=gate,
-                            publishable=model_name!='legacy_GP_control')
+                            publishable=True,existing_error_GP_reused=model_name=='legacy_GP_control')
                         for role in results:
                             error=predictions[model_name][role]
                             applied=conditioned_review_score(error@weights,error[:,0],environment[env_name][role],gate)
                             score=applied['normalized_review_score']
-                            results[role][name]=score_summary(score,score>=1,data[role],targets[role],raw[role])
+                            results[role][name]=dict(score_summary(score,score>=1,data[role],targets[role],raw[role]),
+                                eligible_context_reference_rate=float(applied['used_group_reference'].mean()))
                         r=results['development'][name]
                         summary_rows.append(dict(name=name,model=model_name,environment=env_name,
                             grouping=grouping,near_guard=guard,far_weight=far_weight,
@@ -181,6 +197,7 @@ def main():
         uses_calibration_GT=True,normal_definition_is_not_a_safety_claim=True,
         inputs_sha256=sha256_file(a.inputs),source_sha256=sha256_file(Path(__file__)),confirmation_accessed=False)
     (a.output/'policies.json').write_text(json.dumps(policies,indent=2,allow_nan=False)+'\n')
+    out['policies_sha256']=sha256_file(a.output/'policies.json')
     (a.output/'summary.json').write_text(json.dumps(out,indent=2,allow_nan=False)+'\n')
     print('COMPLETE',len(policies),'Dev policies, no confirmation access',flush=True)
 

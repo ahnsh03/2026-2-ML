@@ -37,7 +37,9 @@ def fit_conditioned_gate(score, near_score, normal, environment, roads, *,
     global_cut = max(.01, conservative_upper_cutoff(score[normal], rate))
     near_cut = max(.01, conservative_upper_cutoff(near_score[normal], rate)) if near_override else None
     entries = {}
-    for label in np.unique(groups):
+    # A genuine common-cutoff control must not create a second cutoff for
+    # non-OOD rows by treating the literal "global" label as a local group.
+    for label in ([] if grouping == 'global' else np.unique(groups)):
         take = (groups == label) & normal & ~np.asarray(environment['environment_ood'], bool)
         n = int(take.sum());nr = len(np.unique(roads[take]))
         eligible = n >= minimum_normal and nr >= minimum_roads
