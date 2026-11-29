@@ -13,9 +13,89 @@ from quality_estimation.spatial_gp import SpatialQualityGP
 from quality_estimation.spatial_identity import bind_model_perception
 from quality_estimation.review_targets import ERROR_TARGET_NAMES,review_target_definition,review_target_definition_sha256
 from quality_estimation.support_aware_review import SupportAwareReview
+from quality_estimation.visibility_targets import visibility_review_definition, visibility_definition_sha256
+from quality_estimation.tolerant_review import tolerant_review_definition
 
 
 class SupportAwareReviewTests(unittest.TestCase):
+    def fixture_v2(self, root, definition=None):
+        x,e,identity=self.fixture(root)
+        model=SpatialQualityGP.load(root/'error_model.npz')
+        definition=visibility_review_definition() if definition is None else definition
+        model.target_names_=np.array(definition['error_target_names'])
+        (root/'error_model.npz').unlink();model.save(root/'error_model.npz')
+        hashes={p.name:sha256_file(p)for p in root.glob('*.npz')}
+        for name in ['policy.json','calibration.json']:
+            path=root/name;doc=json.loads(path.read_text());doc['model_sha256']=hashes
+            if name=='policy.json':doc['information_fraction']=0.
+            path.write_text(json.dumps(doc))
+        target_sha=visibility_definition_sha256(definition)
+        gate=dict(version='RGB-conditioned-review-gate-1',grouping='global',
+                  global_entry_score=.5,groups={},near_override=False,
+                  near_override_cutoff=None,perception_identity=identity,
+                  error_model_sha256=sha256_file(root/'error_model.npz'),
+                  environment_manifest_sha256=sha256_file(root/'environment/environment_manifest.json'),
+                  target_definition_sha256=target_sha)
+        gate['utility_weights']=[1.,.25,.5]
+        (root/'review_conditioning.json').write_text(json.dumps(gate))
+        path=root/'bundle_manifest.json';spec=json.loads(path.read_text())
+        spec.update(version='support-aware-review-bundle-2',review_target_definition=definition,
+                    review_target_definition_sha256=target_sha,review_conditioning_file='review_conditioning.json')
+        spec['artifact_sha256']={str(p.relative_to(root)):sha256_file(p)for p in root.rglob('*')
+                                if p.is_file()and p!=path}
+        path.write_text(json.dumps(spec));return x,e,identity
+
+    def test_visibility_bundle_applies_context_ratio_without_changing_quality(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);x,e,_=self.fixture_v2(root);model=SupportAwareReview(root)
+            result=model.predict(x,e);raw=model.errors.predict(x,observation=False)[0]@model.weights
+            np.testing.assert_allclose(result['review_score'],raw/.5)
+            expected=model.model.predict(x)[0][:,0]
+            np.testing.assert_allclose(result['estimated_iou'],np.clip(expected,0,1))
+            self.assertTrue(result['contextual_review_enabled'].all())
+            self.assertFalse(result['review_score_is_probability'].any())
+            for i in range(0,len(x),6):
+                small=model.predict(x[i:i+6],e[i:i+6])
+                np.testing.assert_allclose(small['review_score'],result['review_score'][i:i+6],atol=1e-9)
+
+    def test_conditional_gate_rejects_changed_environment_semantics(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);self.fixture_v2(root)
+            path=root/'environment/environment_manifest.json';env=json.loads(path.read_text())
+            env['minimum_weather_confidence']=.1;path.write_text(json.dumps(env))
+            path=root/'bundle_manifest.json';spec=json.loads(path.read_text())
+            spec['artifact_sha256']['environment/environment_manifest.json']=sha256_file(root/'environment/environment_manifest.json')
+            path.write_text(json.dumps(spec))
+            with self.assertRaisesRegex(ValueError,'environment mapping'):SupportAwareReview(root)
+
+    def test_tolerant_target_bundle_uses_the_same_online_features_without_gt(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary)
+            x,e,_=self.fixture_v2(root,tolerant_review_definition(1,'continuous_severity'))
+            review=SupportAwareReview(root)
+            result=review.predict(x,e)
+            self.assertEqual(review.errors.target_names_.tolist(),
+                ['near_tolerant_deficit','far_tolerant_deficit','offroad_tolerant_fp_deficit'])
+            self.assertTrue(np.isfinite(result['review_score']).all())
+            self.assertTrue(result['contextual_review_enabled'].all())
+
+    def test_context_gate_rejects_a_reweighted_utility_even_if_file_hashes_are_updated(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);self.fixture_v2(root)
+            path=root/'policy.json';policy=json.loads(path.read_text())
+            policy['utility_weights']=[1.,0.,.5];path.write_text(json.dumps(policy))
+            path=root/'bundle_manifest.json';spec=json.loads(path.read_text())
+            spec['artifact_sha256']['policy.json']=sha256_file(root/'policy.json')
+            path.write_text(json.dumps(spec))
+            with self.assertRaisesRegex(ValueError,'review weights'):SupportAwareReview(root)
+
+    def test_visibility_bundle_rejects_unrecorded_target_change(self):
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);self.fixture_v2(root);path=root/'bundle_manifest.json';spec=json.loads(path.read_text())
+            spec['review_target_definition']['visibility_proxy']['contrast']=.9
+            path.write_text(json.dumps(spec))
+            with self.assertRaisesRegex(ValueError,'target definition'):SupportAwareReview(root)
+
     def test_new_bundles_reject_a_different_supported_error_definition(self):
         with tempfile.TemporaryDirectory()as temporary:
             root=Path(temporary);self.fixture(root,'RF');path=root/'bundle_manifest.json';spec=json.loads(path.read_text())

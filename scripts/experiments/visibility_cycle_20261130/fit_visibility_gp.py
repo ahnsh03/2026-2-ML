@@ -11,11 +11,12 @@ from quality_estimation.spatial_identity import bind_model_perception, validate_
 from quality_estimation.region_feature_views import feature_matrix
 from quality_estimation.review_targets import support_aware_targets
 from quality_estimation.visibility_targets import visible_error_severity
+from quality_estimation.fit_population import require_fitting_population
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    for name in ['bundle', 'fit-pack', 'dense-pack', 'schema', 'output']:
+    for name in ['bundle', 'fit-pack', 'fit-index', 'dense-pack', 'schema', 'output']:
         p.add_argument('--' + name, type=Path, required=True)
     p.add_argument('--targets', nargs='+', default=['counts_contrast02', 'counts_contrast04', 'counts_contrast02_cnr1'])
     p.add_argument('--severity', action='store_true', help='Regress continuous valid-region deficits instead of binary events')
@@ -39,8 +40,7 @@ def main():
         raise ValueError('fixed-X and visibility targets differ in membership')
     if not np.array_equal(data['input_pixel_sha256'], dense['input_pixel_sha256']):
         raise ValueError('fixed-X and visibility targets use different RGB pixels')
-    if set(data['cohort'].tolist()) - {'train', 'quality_fit'}:
-        raise ValueError('only fitting-role rows may update a GP')
+    role_sha = require_fitting_population(data['ids'].tolist(), a.fit_index, receipt)
     x = feature_matrix(data, schema, bundle.error_columns)
     if not np.array_equal(data['counts'], dense['counts']):
         raise ValueError('original dense count parity failed')
@@ -66,6 +66,7 @@ def main():
                       rows=len(y), positive_counts=(y > 0).sum(0).astype(int).tolist(), target_means=y.mean(0).tolist(),
                       columns=bundle.error_columns, recipe=recipe, perception_identity=bundle.identity,
                       fit_pack_sha256=sha256_file(a.fit_pack), dense_pack_sha256=sha256_file(a.dense_pack),
+                      fitting_role_index_sha256=role_sha,
                       model_sha256=sha256_file(dest), target_proxy_receipt_sha256=sha256_file(a.dense_pack.with_suffix('.json')),
                       source_sha256=sha256_file(Path(__file__)), elapsed_seconds=time.monotonic() - began,
                       model_target_semantics='RGB-GT photometric visibility-proxy labels, not original raw-GT events or human-validated visibility',

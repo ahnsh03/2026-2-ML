@@ -26,6 +26,25 @@ def visibility_definition_sha256(spec):
     return hashlib.sha256(json.dumps(spec, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
+def visibility_review_definition(proxy='contrast02', target_mode='continuous_severity'):
+    options = dict(contrast02=visibility_definition(.02),
+                   contrast04=visibility_definition(.04),
+                   contrast02_cnr1=visibility_definition(.02, 1.), raw=None)
+    if proxy not in options or target_mode not in ['continuous_severity', 'binary_events']:
+        raise ValueError('unknown visibility review target recipe')
+    names = (['near_visible_deficit', 'far_visible_deficit', 'offroad_fp_deficit']
+             if target_mode == 'continuous_severity' else
+             ['near_visible_supported_error', 'far_visible_supported_error', 'offroad_supported_fp'])
+    return dict(version='visibility-review-target-definition-1', profile='roi9-front-v1',
+                count_grid_hw=[360, 640], visibility_proxy=options[proxy], proxy_name=proxy,
+                support_pixels=50, evaluation_correct_fraction=.8, target_mode=target_mode,
+                error_target_names=names, whole_frame_target='unchanged white+yellow raw-GT lane IoU',
+                counts='TP/FN on retained GT; predictions outside all GT remain FP; predictions on excluded GT ignored',
+                target='max(supported FN fraction, supported FP fraction); offroad supported FP fraction'
+                if target_mode == 'continuous_severity' else 'supported recall or precision below0.8',
+                scope='Offline photometric review targets, not human-validated physical visibility or safety labels')
+
+
 def local_visibility_cues(rgb, gt):
     rgb = np.asarray(rgb)
     gt = np.asarray(gt, bool)

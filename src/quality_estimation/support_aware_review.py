@@ -16,6 +16,9 @@ from .scene_environment import SceneEnvironment
 from .review_targets import ERROR_TARGET_NAMES,gaussian_utility,review_target_definition,review_target_definition_sha256
 from .environment_selection import calibrated_priority,thresholds
 from .support_review_selection import select_supported_review
+from .visibility_targets import visibility_review_definition, visibility_definition_sha256
+from .conditioned_review import conditioned_review_score
+from .tolerant_review import tolerant_review_definition
 
 
 class SupportAwareReview:
@@ -24,11 +27,20 @@ class SupportAwareReview:
 
     def __init__(self,bundle,*,perception_identity=None):
         self.root=Path(bundle).resolve();self.spec=json.loads((self.root/'bundle_manifest.json').read_text())
-        if self.spec['version']!='support-aware-review-bundle-1':raise ValueError('unknown support-aware bundle')
+        if self.spec['version']not in ['support-aware-review-bundle-1','support-aware-review-bundle-2']:raise ValueError('unknown support-aware bundle')
+        self.error_names=list(ERROR_TARGET_NAMES)
         if 'review_target_definition_sha256'in self.spec:
-            if(self.spec['review_target_definition_sha256']!=review_target_definition_sha256()
-                    or self.spec.get('review_target_definition')!=review_target_definition()):
+            definition=self.spec.get('review_target_definition')
+            if self.spec['version']=='support-aware-review-bundle-2':
+                if not isinstance(definition,dict):raise ValueError('v2 requires an explicit review target definition')
+                if definition.get('version')=='tolerance-aware-review-target-definition-1':
+                    expected=tolerant_review_definition(definition['radius'],definition['target_mode'])
+                else:expected=visibility_review_definition(definition['proxy_name'],definition['target_mode'])
+                expected_sha=visibility_definition_sha256(expected);self.error_names=expected['error_target_names']
+            else:expected=review_target_definition();expected_sha=review_target_definition_sha256()
+            if(self.spec['review_target_definition_sha256']!=expected_sha or definition!=expected):
                 raise ValueError('supported-error target definition differs from the fitted bundle')
+        elif self.spec['version']=='support-aware-review-bundle-2':raise ValueError('v2 requires review target provenance')
         self.identity=validate_identity(self.spec['perception_identity'])
         if self.spec.get('perception_weights')!=('ema_state_dict'if self.identity['kind']=='baseline'else'model_state_dict'):
             raise ValueError('support-aware perception weight state differs')
@@ -43,8 +55,8 @@ class SupportAwareReview:
         if self.kind not in ['GP','RF']or self.error_kind not in ['GP','RF']:raise ValueError('unknown support-aware model family')
         self.model=self.load_model(self.root/self.model_filename,self.kind,self.quality_columns,self.target_names)
         self.error_files=['error_model.npz']if self.error_kind=='GP'else['error_model_'+str(i)+'.npz'for i in range(3)]
-        self.errors=self.load_model(self.root/'error_model.npz','GP',self.error_columns,list(ERROR_TARGET_NAMES))if self.error_kind=='GP'else[
-            self.load_model(self.root/name,'RF',self.error_columns,[target])for name,target in zip(self.error_files,ERROR_TARGET_NAMES)]
+        self.errors=self.load_model(self.root/'error_model.npz','GP',self.error_columns,self.error_names)if self.error_kind=='GP'else[
+            self.load_model(self.root/name,'RF',self.error_columns,[target])for name,target in zip(self.error_files,self.error_names)]
         self.environment=SceneEnvironment(self.root/'environment')
         self.calibration=json.loads((self.root/'calibration.json').read_text());self.policy=json.loads((self.root/'policy.json').read_text())
         hashes={name:sha256_file(self.root/name)for name in [self.model_filename]+self.error_files}
@@ -66,11 +78,28 @@ class SupportAwareReview:
             raise ValueError('RF error model has no GP latent uncertainty')
         lookup={n:i for i,n in enumerate(self.columns)}
         self.quality_take=[lookup[n]for n in self.quality_columns];self.error_take=[lookup[n]for n in self.error_columns]
+        self.conditioning=None
+        if 'review_conditioning_file'in self.spec:
+            self.conditioning=json.loads((self.root/self.spec['review_conditioning_file']).read_text())
+            if (self.error_kind!='GP'or self.policy['mode']!='supported_utility'or self.policy['beta']!=0
+                    or self.policy['information_fraction']!=0):
+                raise ValueError('context-normalized units cannot mix GP SD or quality probability')
+            if self.conditioning.get('perception_identity')!=self.identity:
+                raise ValueError('context gate belongs to different perception')
+            if self.conditioning.get('error_model_sha256')!=sha256_file(self.root/self.error_files[0]):
+                raise ValueError('context gate belongs to different error model')
+            if self.conditioning.get('environment_manifest_sha256')!=sha256_file(self.root/'environment/environment_manifest.json'):
+                raise ValueError('context gate belongs to different environment mapping')
+            if self.conditioning.get('target_definition_sha256')!=self.spec.get('review_target_definition_sha256'):
+                raise ValueError('context gate belongs to different review targets')
+            if self.conditioning.get('utility_weights')!=self.weights.tolist():
+                raise ValueError('context gate belongs to different review weights')
 
     def verify_unchanged(self):
         required={'quality_model.npz','calibration.json','policy.json','environment/environment_manifest.json'}
         required.update('environment/'+name for name in ['weather.npz','lighting.npz','presence.npz','centers.npz','transforms.npz'])
         required.update(['error_model.npz']if self.spec['error_kind']=='GP'else['error_model_'+str(i)+'.npz'for i in range(3)])
+        if 'review_conditioning_file'in self.spec:required.add(self.spec['review_conditioning_file'])
         if not required.issubset(self.spec['artifact_sha256']):raise ValueError('incomplete support-aware inventory')
         for name,digest in self.spec['artifact_sha256'].items():
             path=(self.root/name).resolve();path.relative_to(self.root)
@@ -114,6 +143,15 @@ class SupportAwareReview:
         qscore=calibrated_priority(mean,self.residuals,scale=scale,threshold=threshold)
         score=qscore if self.policy['mode']=='quality_probability'else utility
         lower,upper=self.interval
+        extra={}
+        if self.conditioning is not None:
+            adjusted=conditioned_review_score(utility,error[:,0],env,self.conditioning)
+            score=adjusted['normalized_review_score']
+            extra=dict(contextual_review_enabled=np.ones(len(x),bool),
+                       contextual_entry_raw=adjusted['effective_entry_score'],
+                       contextual_reference_used=adjusted['used_group_reference'],
+                       contextual_near_override=np.full(len(x),self.conditioning['near_override'],bool),
+                       contextual_near_cutoff=np.full(len(x),self.conditioning['near_override_cutoff']or 0.,float))
         return dict(estimated_iou=mean,quality_predictive_scale=scale,interval90_lower=np.clip(mean+lower*scale,0,1),
                     interval90_upper=np.clip(mean+upper*scale,0,1),low_quality_probability=low,review_score=score,
                     review_score_is_probability=np.full(len(x),self.policy['mode']=='quality_probability',bool),
@@ -122,7 +160,7 @@ class SupportAwareReview:
                     error_task_scores=np.clip(error,0,1),utility_raw_mean=utility,utility_latent_sd=usd,
                     near_minus_far_error_score=contrast,near_minus_far_error_latent_sd=contrast_sd,
                     review_group=groups,review_threshold=threshold,
-                    review_threshold_used=np.full(len(x),self.policy['mode']=='quality_probability',bool),**env)
+                    review_threshold_used=np.full(len(x),self.policy['mode']=='quality_probability',bool),**extra,**env)
 
     def select_with_features(self,ids,predictions,budget,vectors,*,seed=281128):
         covariance=None;noise=None

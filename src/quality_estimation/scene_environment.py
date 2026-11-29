@@ -6,6 +6,7 @@ from scipy.spatial.distance import cdist
 from common.bridge import sha256_file
 from .portable_forest import PortableForest
 from .spatial_features import SpatialProfile
+from .rgb_context_embedding import rgb_context_embedding
 
 PHOTO_COLUMNS=['hood.intensity','upper_top_left.intensity','upper_top_right.intensity',
                'upper_top_left.intensity_std','upper_top_right.intensity_std','hood.glare_fraction',
@@ -37,7 +38,8 @@ class SceneEnvironment:
                 raise ValueError('RGB environment classifier target order differs')
         with np.load(self.root/'centers.npz',allow_pickle=False)as z:self.centers=z['centers'];self.active=z['active']
         with np.load(self.root/'transforms.npz',allow_pickle=False)as z:self.transforms={k:z[k]for k in z.files}
-        dimensions={'rgb_hist_pca16':len(self.transforms['pca_variance']),'prob11':11,'photo12':12}
+        dimensions={'rgb_hist_pca16':len(self.transforms['pca_variance']),'prob11':11,'photo12':12,
+                    'photometric_pca8':8,'photometric_presence_pca10':10}
         self.representation=self.spec['representation']
         if self.representation not in dimensions:raise ValueError('unknown RGB environment representation')
         if (self.centers.ndim!=2 or self.centers.shape[1]!=len(self.active) or self.active.dtype.kind not in 'iu'
@@ -63,10 +65,13 @@ class SceneEnvironment:
         if self.representation=='rgb_hist_pca16':
             embedding=(((hist-t['hist_mean'])/t['hist_scale']-t['pca_mean'])@t['pca_components'].T)/np.sqrt(t['pca_variance'])
         elif self.representation=='prob11':embedding=np.sqrt(np.maximum(np.c_[prob['weather'],prob['lighting'],prob['presence']],0))
-        else:embedding=np.c_[np.sqrt(np.maximum(np.c_[prob['weather'],prob['presence']],0)),np.clip((photo-t['photo_mean'])/t['photo_scale'],-3,3)*.25]
+        elif self.representation=='photo12':embedding=np.c_[np.sqrt(np.maximum(np.c_[prob['weather'],prob['presence']],0)),np.clip((photo-t['photo_mean'])/t['photo_scale'],-3,3)*.25]
+        else:embedding=rgb_context_embedding(hist,photo,prob['presence'],t,self.representation)
         distance=cdist(embedding[:,self.active],self.centers,'sqeuclidean');groups=distance.argmin(1);nearest=np.sqrt(distance.min(1))
         limits=np.array([self.spec['cluster_distance_limits'].get(str(int(g)),0.)for g in groups])
-        ood=(nearest>limits)|(prob['weather'].max(1)<self.spec.get('minimum_weather_confidence',.5))|(prob['presence'].max(1)<self.spec.get('minimum_presence_confidence',.6))
+        ood=(nearest>limits)
+        if self.spec.get('ood_classifier_checks',True):
+            ood|=(prob['weather'].max(1)<self.spec.get('minimum_weather_confidence',.5))|(prob['presence'].max(1)<self.spec.get('minimum_presence_confidence',.6))
         return dict(environment_cluster=groups,environment_distance=nearest,environment_ood=ood,
                     predicted_weather=prob['weather'].argmax(1),weather_confidence=prob['weather'].max(1),
                     predicted_lighting=prob['lighting'].argmax(1),lighting_confidence=prob['lighting'].max(1),
