@@ -8,6 +8,7 @@ from datetime import datetime,timezone
 import argparse,json,os,shutil
 from common.bridge import sha256_file
 from quality_estimation.perception_identity import load_adaptation,identity_from_adaptation
+from quality_estimation.training_exposure import checkpoint_exposure
 
 
 def materialize(source,output,step):
@@ -32,6 +33,9 @@ def materialize(source,output,step):
     link(checkpoint,output/'checkpoint.pt');files.append('checkpoint.pt')
     link(source/'run.json',output/'source_execution_run.json');files.append('source_execution_run.json')
     link(source/(name+'.json'),output/'selected_checkpoint_receipt.json');files.append('selected_checkpoint_receipt.json')
+    exposure=checkpoint_exposure(source,step)
+    (output/'selected_exposure.json').write_text(json.dumps(exposure,indent=2,allow_nan=False)+'\n')
+    files.append('selected_exposure.json')
     history=[json.loads(v)for v in (source/'training_steps.jsonl').read_text().splitlines()]
     exact=next(v for v in history if v['step']==step)
     summary=json.loads((source/'summary.json').read_text())

@@ -23,6 +23,7 @@ def main():
     parser.add_argument('--original-ego',type=Path)
     parser.add_argument('--source-phase',default='after_r1_training')
     parser.add_argument('--source-key-prefix',default='scene28')
+    parser.add_argument('--support-origin',default='',help='Explicit prospective support-selection origin, e.g. map geometry without a camera/GT scout')
     parser.add_argument('--frames-per-condition',type=int,default=0,help='Optional equal-size deterministic geometry-only evaluation subset per drive')
     args=parser.parse_args();study=args.study.resolve();root=study/args.cohort;registry=root/'registry'
     if registry.exists():raise ValueError('cohort registry already exists; preserve the frozen index')
@@ -54,7 +55,7 @@ def main():
                 source_key=args.source_key_prefix+'_'+args.cohort+'_'+row['site'],parent_session_id=summary['run_id'],
                 simulator_release='26.R1',original_hw=[720,1280],collection_plan_sha256=digest,
                 expected_support_stratum=routes[summary['route_id']]['expected_support_stratum'],
-                role_origin='Frozen before model evaluation; scout-presence support only.'))
+                role_origin=args.support_origin or 'Frozen before model evaluation; scout-presence support only.'))
         summaries.append(summary)
     if len(summaries)!=complete['conditions']:raise ValueError('cohort condition inventory differs')
     def verify(item):
