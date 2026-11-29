@@ -33,6 +33,8 @@ def fit_conditioned_gate(score, near_score, normal, environment, roads, *,
         raise ValueError('nonfinite calibration score')
     if minimum_normal < 30 or minimum_roads < 2 or shrinkage < 0:
         raise ValueError('insufficient group evidence requirements')
+    if len(np.unique(roads[normal]))<minimum_roads:
+        raise ValueError('the common normal reference needs separate calibration roads')
     rate = maximum_normal_rate / 2 if near_override else maximum_normal_rate
     global_cut = max(.01, conservative_upper_cutoff(score[normal], rate))
     near_cut = max(.01, conservative_upper_cutoff(near_score[normal], rate)) if near_override else None
@@ -50,6 +52,8 @@ def fit_conditioned_gate(score, near_score, normal, environment, roads, *,
                                   local_cutoff=local, shrinkage_weight=weight,
                                   entry_score=float(threshold))
     return dict(version='RGB-conditioned-review-gate-1', grouping=grouping,
+                calibration_normal_rows=int(normal.sum()),
+                calibration_normal_roads=len(np.unique(roads[normal])),
                 global_entry_score=global_cut, groups=entries, near_override=near_override,
                 near_override_cutoff=near_cut, maximum_cal_normal_rate=maximum_normal_rate,
                 minimum_normal=minimum_normal, minimum_roads=minimum_roads, shrinkage=shrinkage,

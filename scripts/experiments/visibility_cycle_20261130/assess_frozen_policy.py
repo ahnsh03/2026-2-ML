@@ -34,6 +34,7 @@ def judge(candidate,legacy,random_recall,gates):
         (p['junction']['review_normals']>=gates['minimum_intersection_review_normals'],'junction_normal_support')]
     required=[b['overall']['critical_recall'],p['overall']['critical_recall'],
               p['night']['normal_false_request_rate'],p['day']['normal_false_request_rate'],
+              p['junction']['normal_false_request_rate'],
               lb['overall']['critical_recall'],lp['overall']['critical_recall'],
               lp['night']['normal_false_request_rate'],lp['day']['normal_false_request_rate']]
     if any(v is None or not np.isfinite(v) for v in required):
@@ -46,6 +47,8 @@ def judge(candidate,legacy,random_recall,gates):
         (b['overall']['critical_recall']+EPS>=gates['minimum_random_enrichment']*random_recall,'random_enrichment'),
         (p['night']['normal_false_request_rate']<=gates['maximum_night_normal_pointwise_false_request']+EPS,'night_normal_FPR'),
         (p['day']['normal_false_request_rate']<=gates['maximum_day_normal_pointwise_false_request']+EPS,'day_normal_FPR')])
+    checks.append((p['junction']['normal_false_request_rate']<=gates['maximum_junction_normal_pointwise_false_request']+EPS,
+                   'junction_normal_FPR'))
     assessed=[]
     for metric in ['raw_fixed_budget','raw_pointwise']:
         after=candidate[metric]['overall']['near_fp_recall'];before=legacy[metric]['overall']['near_fp_recall']
@@ -168,6 +171,8 @@ def main():
             raw_IoU_below07=int((take&(raw['whole_frame_iou']<.7)).sum()),
             fraction_raw_IoU_below07=float((raw['whole_frame_iou'][take]<.7).mean())if take.any()else None)
     report=dict(version='frozen-visibility-policy-assessment-1',results=results,decisions=decisions,
+        perception_identity=freeze['perception_identity'],
+        candidate_bundle_manifests={name:entry['bundle_manifest_sha256']for name,entry in freeze['candidates'].items()},
         selected_candidate=selected,online_candidate_accepted=selected is not None,
         conditional_benefit_over_same_GP_global=conditional_gain,
         random=dict(repeats=100,critical_recall_mean=random_mean,

@@ -25,9 +25,13 @@ def main():
     validate_pack_perception(receipt,model.identity,'model_state_dict')
     if receipt.get('role')!='calibration_only'or receipt['sha256']!=sha256_file(a.cal_pack):
         raise ValueError('separate unchanged Cal population required')
+    if receipt['schema_sha256']!=sha256_file(a.schema):raise ValueError('Cal feature schema differs')
     tr=json.loads(a.target_pack.with_suffix('.json').read_text())
     if tr['sha256']!=sha256_file(a.target_pack)or tr['perception_identity']!=model.identity:
         raise ValueError('Cal target identity differs')
+    if (model.conditioning['calibration_pack_sha256']!=sha256_file(a.cal_pack)or
+        model.conditioning['calibration_target_pack_sha256']!=sha256_file(a.target_pack)):
+        raise ValueError('recording policy Cal differs from the fitted context references')
     with np.load(a.cal_pack)as z:data={k:z[k]for k in z.files}
     with np.load(a.target_pack)as z:
         for key in ['ids','input_pixel_sha256','counts']:

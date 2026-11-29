@@ -8,6 +8,7 @@ def gates():
         minimum_pointwise_critical_recall=.5,maximum_fixed_budget_recall_drop_over_legacy=.03,
         minimum_random_enrichment=1.5,maximum_night_normal_pointwise_false_request=.1,
         maximum_day_normal_pointwise_false_request=.1,maximum_raw_near_FP_recall_drop=.03,
+        maximum_junction_normal_pointwise_false_request=.1,
         acceptance_paths=dict(A_better_budget_retrieval=dict(minimum_fixed_budget_critical_recall_gain=.03),
             B_fewer_normal_night_requests_with_noninferior_recall=dict(
                 minimum_night_normal_FPR_absolute_reduction=.05,maximum_pointwise_critical_recall_drop=.03,
@@ -47,3 +48,11 @@ def test_three_percentage_point_boundary_is_not_rejected_by_binary_float_roundin
     result=judge(metrics(budget=.43,point=.9,night=.07,selected=151),metrics(),.1,gates())
     assert result['accepted']
     assert result['acceptance_paths']==['A_better_budget_retrieval']
+
+
+def test_good_average_day_and_night_rates_cannot_hide_junction_false_requests():
+    candidate=metrics(budget=.6,point=.9,night=.07,selected=100)
+    candidate['pointwise']['junction']['normal_false_request_rate']=.5
+    result=judge(candidate,metrics(),.1,gates())
+    assert not result['accepted']
+    assert 'junction_normal_FPR'in result['failed_gates']

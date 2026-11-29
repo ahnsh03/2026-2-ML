@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 from quality_estimation.conditioned_review import fit_conditioned_gate, conditioned_review_score
 
 
@@ -50,3 +51,9 @@ def test_global_control_keeps_one_cutoff_even_when_ood_scores_are_high():
     assert not spec['groups']
     assert (applied['effective_entry_score']==spec['global_entry_score']).all()
     assert not applied['used_group_reference'].any()
+
+
+def test_common_normal_reference_cannot_be_fitted_on_only_one_road():
+    score,env,roads=data();roads[:]='road_a'
+    with pytest.raises(ValueError,match='separate calibration roads'):
+        fit_conditioned_gate(score,score,np.ones(200,bool),env,roads,grouping='global')
