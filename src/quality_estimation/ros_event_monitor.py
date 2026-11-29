@@ -15,6 +15,7 @@ import numpy as np
 
 from .camera_udp import atomic_json,jpeg_size,utc
 from .event_monitor import EventOnlyMonitor
+from common.bridge import sha256_file
 
 
 def get_json(url,timeout=3):
@@ -25,6 +26,17 @@ def post_json(url,value,timeout=3):
     request=urllib.request.Request(url,data=json.dumps(value,allow_nan=False).encode(),
                                    headers={'Content-Type':'application/json'})
     with urllib.request.urlopen(request,timeout=timeout)as response:return json.load(response)
+
+
+def verify_service_source(context,repo_root):
+    """Refuse a service loaded before the mounted inference code was updated."""
+    root=Path(repo_root).resolve()
+    files=context.get('implementation_sha256')
+    if not files:raise ValueError('GPU service has no inference-source fingerprint')
+    for relative,digest in files.items():
+        path=(root/relative).resolve();path.relative_to(root)
+        if not path.is_file()or sha256_file(path)!=digest:
+            raise ValueError('GPU inference code changed after startup; restart ml-quality-gpu before launching the observer')
 
 
 def render_hud(source,response,status,image_mode='paired_prediction'):
@@ -132,6 +144,7 @@ def main():
     if context['uses_ground_truth']or context['emits_vehicle_commands']:raise ValueError('GT-free observer service required')
     manifest=Path(rospy.get_param('~runtime_manifest','/workspace/models/online/current.json'))
     root=manifest.resolve().parents[2]
+    verify_service_source(context,root)
     runtime=json.loads(manifest.read_text())
     gate_override=rospy.get_param('~recording_policy','')
     audit_override=rospy.get_param('~exploration_policy','')
