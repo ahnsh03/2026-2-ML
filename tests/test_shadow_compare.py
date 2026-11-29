@@ -65,6 +65,12 @@ class ShadowCompareTests(unittest.TestCase):
             self.write(b,'context.json',c);self.seal(b)
             with self.assertRaisesRegex(ValueError,'different replay contract'):verify(a,b)
 
+    def test_changed_worker_source_is_rejected_even_if_predictions_match(self):
+        with tempfile.TemporaryDirectory()as d:
+            a,b=self.pair(d);c=json.loads((b/'context.json').read_text());c['source_sha256']='different-worker'
+            self.write(b,'context.json',c);self.seal(b)
+            with self.assertRaisesRegex(ValueError,'source_sha256'):verify(a,b)
+
     def test_omitted_completed_frames_are_rejected(self):
         with tempfile.TemporaryDirectory()as d:
             a,b=self.pair(d);run=json.loads((b/'run.json').read_text());run['processed']=3

@@ -23,6 +23,7 @@ def verify(live,replay):
             raise ValueError('incomplete or altered session')
     c=[read(p/'context.json')for p in [live,replay]]
     for key in ['perception_identity','bundle_manifest_sha256','feature_columns','window','budget_fraction',
+        'source_sha256','schema','camera','review_target_definition_sha256','review_target_binding','review_target_definition',
         'implementation_sha256','device','torch','numpy','opencv','runtime_hardware','runtime_rgb_transform','quality_training_rgb_input_transform']:
         if c[0].get(key)!=c[1].get(key):raise ValueError('different replay contract: '+key)
     if any(v['uses_ground_truth']or v['emits_vehicle_commands']or v['automatic_training_admission']for v in c):
@@ -42,7 +43,9 @@ def verify(live,replay):
         elif isinstance(a,list):
             if not isinstance(b,list)or len(a)!=len(b):raise ValueError('different lengths: '+path)
             for i,(x,y)in enumerate(zip(a,b)):compare(x,y,path+'.'+str(i))
-        elif isinstance(a,(float,int))and not isinstance(a,bool):
+        elif isinstance(a,bool):
+            if type(b)is not bool or a!=b:raise ValueError('different boolean: '+path)
+        elif isinstance(a,(float,int)):
             if not isinstance(b,(float,int))or isinstance(b,bool)or not math.isfinite(a)or not math.isfinite(b):raise ValueError('nonfinite or changed numeric type: '+path)
             deltas.append(abs(a-b))
         elif a!=b:raise ValueError('different value: '+path)
@@ -55,7 +58,9 @@ def verify(live,replay):
         compare({k:v for k,v in a.items()if k not in ['processed_utc','batch_seconds']},
             {k:v for k,v in b.items()if k not in ['processed_utc','batch_seconds']},str(i))
     with np.load(live/'features.npz',allow_pickle=False)as a,np.load(replay/'features.npz',allow_pickle=False)as b:
-        if set(a.files)!=set(b.files)or a['X'].shape!=b['X'].shape:raise ValueError('feature schema/shape differs')
+        if (set(a.files)!=set(b.files)or a['X'].shape!=b['X'].shape or a['X'].ndim!=2
+                or a['X'].dtype!=b['X'].dtype or a['X'].dtype.kind!='f'
+                or a['X'].shape!=(len(ids[0]),len(c[0]['feature_columns']))):raise ValueError('feature schema/shape/dtype differs')
         for key in ['ids','ordered_features']:
             if not np.array_equal(a[key],b[key]):raise ValueError('different feature '+key)
         if (a['ids'].tolist()!=ids[0]or a['ordered_features'].tolist()!=c[0]['feature_columns']
