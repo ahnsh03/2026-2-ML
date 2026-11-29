@@ -94,6 +94,17 @@ def main():
             raise ValueError('decision and report sources differ')
     result = dict(version='public-GP-event-evidence-1',
                   original_source_sha256={k: sha256_file(v) for k, v in paths.items()},
+                  public_freeze=dict(
+                      frozen_utc=freeze['frozen_utc'],
+                      confirmation_not_collected_at_freeze=freeze['confirmation_not_collected_at_freeze'],
+                      latest_development_is_opened_old_confirmation=freeze['latest_development_is_opened_old_confirmation'],
+                      plan_sha256=freeze['confirmation_plan_sha256'],
+                      gates_sha256=freeze['gates_sha256'], gates=freeze['gates'],
+                      implementation_sha256=freeze['implementation_sha256'],
+                      perception_identity={k: v['perception_identity'] for k, v in freeze['perception_models'].items()},
+                      review_bundles=[{k: v[k] for k in ['name', 'bundle_manifest_sha256', 'perception_identity']}
+                                      for v in freeze['review_candidates']],
+                      fallback_rule=freeze['fallback_rule']),
                   neural=neural, review=review, decision=decision,
                   development_choice=read(paths['development_choice']),
                   development_diagnostics=diagnostics,
