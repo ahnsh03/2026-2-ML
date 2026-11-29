@@ -65,7 +65,7 @@ def render_hud(source,response,status,image_mode='paired_prediction'):
     width=cv2.getTextSize(caption,cv2.FONT_HERSHEY_SIMPLEX,.5,1)[0][0]
     text(caption,max(510,1260-width),34,.5,(170,190,200))
     text(label,18,640,.8,color,2)
-    text('Manual wheel control stays with the driver. No GT is read online.',18,678,.55)
+    text('This observer sends no vehicle commands. No GT is read online.',18,678,.55)
     if image_mode=='live_rgb':
         text('Live RGB; GP values and small mask use the last scored frame.',18,704,.48,(170,180,190))
         if mask is not None and mask.shape==(360,640):

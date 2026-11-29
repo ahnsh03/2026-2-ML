@@ -75,6 +75,8 @@ def main():
     temporary.rename(output)
     receipt.write_text(json.dumps(dict(version='actual-HUD-demo-video-1',process_started_utc=started,
         encoder_stopped_utc=ended,recorder_wall_seconds=elapsed,initial_status=first,final_status=last,
+        ffmpeg_version=subprocess.check_output([str(a.ffmpeg),'-version'],text=True,timeout=10).splitlines()[0],
+        ffmpeg_binary_sha256=hashlib.sha256(a.ffmpeg.read_bytes()).hexdigest(),encoder_returncode=code,
         status_samples=rows,video=output.name,video_sha256=hashlib.sha256(output.read_bytes()).hexdigest(),
         state_series_sha256=hashlib.sha256(states.read_bytes()).hexdigest(),QA=qa,
         source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
