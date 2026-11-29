@@ -1,0 +1,22 @@
+{
+  "version": "GP-event-release-validation-1",
+  "tests": {
+    "passed": 533,
+    "framework": "pytest8.3.5",
+    "execution": "rtx50 software image on CPU; native5070Ti and neural training are separate evidence",
+    "log_sha256": "39da877a75eb1c9fe6c18a586a752c11c94c65b0bc931ecdca1152804fae1215"
+  },
+  "frozen_scientific_files_verified": 33,
+  "current_file_links_checked": 154,
+  "missing_current_file_links": 0,
+  "tracked_JSON_parse_failures": 0,
+  "new_private_path_candidates": 0,
+  "binary_string_arrays_checked": 45,
+  "binary_metadata_private_path_hits": 0,
+  "inference_NPZ_files_finite_and_model_bound": 23,
+  "Git_files_at_or_above_100MB": 0,
+  "actual40GPU": false,
+  "actual_human_wheel_test": false,
+  "secondary_full_budget_replay_control": "running; cannot replace frozen primary",
+  "final_deployed_checkout_smoke": "pending after final GPU restart"
+}

@@ -1,0 +1,36 @@
+{
+  "original_and_legacy_retention": {
+    "rows": 2725,
+    "overlap": {
+      "sample_ids": 0,
+      "decoded_original_pixels": 0,
+      "original_RGB_bytes": 0
+    },
+    "available_keys": {
+      "sample_ids": 2725,
+      "decoded_original_pixels": 2725,
+      "original_RGB_bytes": 2725
+    },
+    "source_manifest_sha256": "b3ccae894f202cfafb4c6830ccd3c072d7e2d1a2b779103021c0f4cc13ddc1f6"
+  },
+  "latest_development": {
+    "rows": 1152,
+    "overlap": {
+      "sample_ids": 0,
+      "decoded_original_pixels": 0,
+      "original_RGB_bytes": 0
+    },
+    "available_keys": {
+      "sample_ids": 1152,
+      "decoded_original_pixels": 1152,
+      "original_RGB_bytes": 1152
+    },
+    "source_manifest_sha256": "9ad081d6c83c5eafa053bdb3a697c68c40b03aef15ccec4e7d25b4067b85441e"
+  },
+  "training_rows": 34193,
+  "training_unique_keys": {
+    "sample_ids": 34193,
+    "decoded_original_pixels": 34193,
+    "original_RGB_bytes": 34193
+  }
+}

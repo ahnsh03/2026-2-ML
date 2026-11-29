@@ -36,7 +36,7 @@ The GP default provides whole-image IoU and a model-implied GT-acquisition crite
 
 `information = 0.5 * log(1 + conditional latent quality variance / fitted residual-noise variance)`
 
-Planned annotation anchors discount redundant covariance. No GT is observed online; no predictive mean or weights are updated during driving. A separate optional GT-audit mode may record uncertain normal scenes, tagged as annotation exploration rather than failure. It is disabled by default.
+Planned annotation anchors discount redundant covariance. No GT is observed online; no predictive mean or weights are updated during driving. A separate optional GT-audit mode may record uncertain normal scenes, tagged as annotation exploration rather than failure. It is disabled by default. Without enabling extra recording, an offline planner can also prioritize existing review anchors:8GT candidates were proposed from14retained triggers with zero new RGB files or observed labels. This is model-implied planning, not measured label efficiency.
 
 On the latest Dev, the12-request conditional-information diagnostic did **not** outperform random label acquisition: MAE0.05202 versus random0.05190. Therefore acquisition is an implemented research interface, not a demonstrated label-efficiency gain.
 
@@ -59,6 +59,7 @@ A separate low-speed research driver supplies the continuous demonstration route
 - `figures/08_loss_replay_diagnostics`:2k loss/replay diagnostic, distinct from18k selection.
 - `figures/09_development_feature_views`: latest-Dev feature-view decision.
 - `cases/*_wide.png` and `cases/*_grid.png`: true paired RGB/GT/parent/child cases, including the largest regression. Red stoplines are shown but excluded from the lane IoU.
+- `recording_recovery/11_native_recording_recovery`: actual estimated-quality/review/recording telemetry, including normal recovery.
 - `feature_ledger.csv`: every selected model/environment feature and its purpose.
 - [Continuous real-time HUD video](videos/README.md), `figures/06_smooth_drive`, and [native operational receipts](operational_evidence.json).
 

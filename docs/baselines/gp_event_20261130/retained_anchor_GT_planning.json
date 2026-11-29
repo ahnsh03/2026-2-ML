@@ -1,0 +1,39 @@
+{
+  "version": "retained-anchor-GT-plan-1",
+  "runtime": "gp-event-20261130-op2",
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+  },
+  "bundle_manifest_sha256": "d2a5d6a4f52edb1b72557527b7e8cbf1f04f07fda1182e2a21e6b375b76cbfa1",
+  "candidate_unique_original_JPEGs": 14,
+  "planned_GT_requests": 8,
+  "selected_conditional_information_nats": [
+    0.6865277082737757,
+    0.38530740692026677,
+    0.23705329139444603,
+    0.21642798953886846,
+    0.18779350384456828,
+    0.1692178471221277,
+    0.1481789700361986,
+    0.13848644829978043
+  ],
+  "assumed_GP_residual_noise_variance_IoU_squared": 0.002554565978179301,
+  "original_RGB_bytes_copied": 0,
+  "new_RGB_recorded": 0,
+  "GT_labels_observed": 0,
+  "predictive_mean_updated": false,
+  "automatic_training_admission": false,
+  "source_manifest_sha256": "9c703aa482f256d87307c79686dd918dc5c4293ee3efcd306c3b27f9dcb1fe46",
+  "source_sha256": "b4c83ac8135081b486095afaecf6bd946de1f4f7089bb34690840d7f4403cb9d",
+  "candidate_quality_vectors_sha256": "8f389da612e5a58d18f42a915fb3930e2c22dfb34de66b2cedf794e7543f0e31",
+  "source_prediction_ledgers_sha256": [
+    "484f7d672ddbbd20ffbb55ad4b708c573092b906b8a5ca27418caddce54f72f1",
+    "b111ea822574a553f0b4ef2697feb0cabe6c0c38194868f8f45cab0b953592c8"
+  ],
+  "scope": "Only retained trigger anchors, not all clip frames or idle scenes. Greedy conditional covariance planning across sessions starts from the frozen fitted GP. No GT labels are assumed already observed. Exact GT join/annotation consistency QA is still required. Latest-Dev label-budget experiments did not establish an advantage over random annotation."
+}

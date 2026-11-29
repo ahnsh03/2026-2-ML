@@ -1,0 +1,34 @@
+{
+  "version": "rtx40-image-CPU-compatibility-1",
+  "inference_device": "cpu",
+  "physical_40_series_GPU": false,
+  "source_native_JPEG_sha256": "80e9d7404aeda2b6fced92ba92a4c76bd3e1794e2f819efc247af80335056c51",
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+  },
+  "bundle_manifest_sha256": "d2a5d6a4f52edb1b72557527b7e8cbf1f04f07fda1182e2a21e6b375b76cbfa1",
+  "quality_columns": 49,
+  "review_columns": 69,
+  "numerical_environment": {
+    "torch": "2.1.2",
+    "numpy": "1.24.4",
+    "scipy": "1.10.1",
+    "opencv": "4.9.0",
+    "python": "3.10.13",
+    "device": "cpu"
+  },
+  "within_CPU_repetition_maximum_absolute_difference": 0.0,
+  "cross_environment_diagnostic": {
+    "IoU_difference_from_5070Ti": 3.4268693138717055e-07,
+    "review_utility_difference_from_5070Ti": -3.7327349722282577e-07,
+    "maximum_source_feature_difference": 5.960464477539063e-08
+  },
+  "CPU_model_loading_and_original_JPEG_inference_verified": true,
+  "uses_GT": false,
+  "scope": "Serialized model compatibility in the existing40-profile software image on CPU only. Cross-environment drift is descriptive, not bit equivalence or actual40 CUDA validation."
+}

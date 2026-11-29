@@ -12,8 +12,10 @@ The original event exit policy failed recovery; the historical failure is retain
 
 - `figures/`: PNG and SVG numerical figures;06 is measured speed/tracking, not a synthetic trajectory.
 - `cases/`: RGB, real Semantic-derived GT, parent/child predictions, wide and grid composites; includes largest regression.
+- [Native recording/recovery timeline](recording_recovery/11_native_recording_recovery.png): estimated quality, raw review utility and actual recording state.
 - `online_screens/`: actual MONITORING → RECORDING → recovered MONITORING HUD.
 - `videos/`:60s1280×72010fps real-time excerpt, English VTT, poster, source/timing hashes.
+- [Retained-anchor GT planning](retained_anchor_GT_planning.json):8planned labels from14existing triggers, with no new RGB recording or observed GT.
 - `feature_ledger.csv`: selected-feature definitions and development diagnostics.
 
 The immutable offline export's receipt covers its own files. Native proof and presentation assets have separate receipts; do not treat one receipt as a hash of the entire directory. Full original images, GT, optimizer state, source video and frame ledgers remain on the experiment volume.
