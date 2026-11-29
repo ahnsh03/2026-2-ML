@@ -87,7 +87,7 @@ def render_hud(source,response,status,image_mode='paired_prediction'):
             text('Last model mask / not GT',658,419,.45,(225,230,235))
     else:text('Paired prediction overlay / not GT. Image updates at inference rate.',18,704,.48,(170,180,190))
     x=977;y=90
-    text('WHOLE-IMAGE IoU',x,y,.58);y+=44
+    text('WHOLE-IMAGE LANE IoU',x,y,.53);y+=44
     if response is None:
         text('Waiting for GP...',x,y,.55)
     else:
