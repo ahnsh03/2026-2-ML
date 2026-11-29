@@ -1,0 +1,9 @@
+ARG ROS_BASE_IMAGE=ml-shadow-ros:noetic-20261129
+FROM ${ROS_BASE_IMAGE}
+COPY docker/online-ros/environment.sh /etc/ml-quality-ros.sh
+COPY docker/online-ros/entrypoint.sh /usr/local/bin/ml-quality-ros-entrypoint
+RUN chmod +x /usr/local/bin/ml-quality-ros-entrypoint \
+    && printf '\nsource /etc/ml-quality-ros.sh\n' >> /root/.bashrc
+ENV PYTHONDONTWRITEBYTECODE=1
+ENTRYPOINT ["/usr/local/bin/ml-quality-ros-entrypoint"]
+CMD ["roslaunch", "rosbridge_server", "rosbridge_websocket.launch", "address:=0.0.0.0", "port:=9090"]

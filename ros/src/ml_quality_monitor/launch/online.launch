@@ -1,0 +1,25 @@
+<launch>
+  <arg name="server_url" default="http://ml-quality-gpu:8081"/>
+  <arg name="runtime_manifest" default="/workspace/models/online/current.json"/>
+  <arg name="recording_policy" default=""/>
+  <arg name="exploration_policy" default=""/>
+  <arg name="output_root" default="/sessions/events"/>
+  <arg name="image_topic" default="/image_jpeg/compressed"/>
+  <arg name="frame_id" default="Camera-1"/>
+  <arg name="inference_hz" default="2"/>
+  <arg name="maximum_seconds" default="14400"/>
+  <arg name="web_port" default="8765"/>
+  <node pkg="ml_quality_monitor" type="quality_monitor_node.py" name="ml_quality_monitor" output="screen" required="true">
+    <env name="PYTHONPATH" value="$(find ml_quality_monitor)/../../../src:$(optenv PYTHONPATH)"/>
+    <param name="server_url" value="$(arg server_url)"/>
+    <param name="runtime_manifest" value="$(arg runtime_manifest)"/>
+    <param name="recording_policy" value="$(arg recording_policy)"/>
+    <param name="exploration_policy" value="$(arg exploration_policy)"/>
+    <param name="output_root" value="$(arg output_root)"/>
+    <param name="image_topic" value="$(arg image_topic)"/>
+    <param name="frame_id" value="$(arg frame_id)"/>
+    <param name="inference_hz" value="$(arg inference_hz)"/>
+    <param name="maximum_seconds" value="$(arg maximum_seconds)"/>
+    <param name="web_port" value="$(arg web_port)"/>
+  </node>
+</launch>

@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>ml_quality_monitor</name>
+  <version>0.1.0</version>
+  <description>GT-free GP quality HUD and event-only RGB recorder for manual driving.</description>
+  <maintainer email="ml@todo.todo">2026-2-ML team</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>rospy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+</package>

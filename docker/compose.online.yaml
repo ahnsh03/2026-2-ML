@@ -1,0 +1,54 @@
+name: ml-quality-online
+services:
+  inference50:
+    profiles: [rtx50]
+    image: ml-perception:rtx50-cu128
+    container_name: ml-quality-gpu
+    gpus: all
+    shm_size: 1gb
+    working_dir: /repo
+    environment:
+      PYTHONPATH: /repo/src:/repo/ros/src/data_collection/src
+      PYTHONDONTWRITEBYTECODE: "1"
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+    volumes:
+      - ..:/repo:ro
+    ports:
+      - "127.0.0.1:8081:8081"
+    command: [python, -B, -u, -m, quality_estimation.live_service, --runtime, /repo/models/online/current.json]
+  inference40:
+    profiles: [rtx40]
+    image: ml-perception:rtx40-cu118
+    container_name: ml-quality-gpu
+    gpus: all
+    shm_size: 1gb
+    working_dir: /repo
+    environment:
+      PYTHONPATH: /repo/src:/repo/ros/src/data_collection/src
+      PYTHONDONTWRITEBYTECODE: "1"
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+    volumes:
+      - ..:/repo:ro
+    ports:
+      - "127.0.0.1:8081:8081"
+    command: [python, -B, -u, -m, quality_estimation.live_service, --runtime, /repo/models/online/current.json]
+  ros:
+    profiles: [ros]
+    image: ml-quality-ros:noetic-20261130
+    build:
+      context: ..
+      dockerfile: docker/online-ros/Dockerfile
+    container_name: ml-quality-ros
+    environment:
+      ROS_PACKAGE_PATH: /workspace/ros/src:/opt/ros/noetic/share
+      PYTHONPATH: /workspace/src:/opt/ros/noetic/lib/python3/dist-packages
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ..:/workspace:ro
+      - ${ML_SHADOW_ROOT:?Set ML_SHADOW_ROOT to the local recording volume}:/sessions
+    ports:
+      - "9090:9090"
+      - "127.0.0.1:8765:8765"
+    command: [roslaunch, rosbridge_server, rosbridge_websocket.launch, address:=0.0.0.0, port:=9090]
