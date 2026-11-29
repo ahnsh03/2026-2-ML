@@ -24,7 +24,10 @@ def read(path):return json.loads(Path(path).read_text())
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ['freeze','index','data-root','output']:p.add_argument('--'+name,type=Path,required=True)
-    p.add_argument('--device',default='cuda');a=p.parse_args()
+    p.add_argument('--device',default='cuda')
+    p.add_argument('--representative-hours',nargs=4,type=int,default=[13,6,21,5],
+        help='Display hours for Sunny/Rainy/Snowy/Foggy; does not change source metadata or metrics')
+    a=p.parse_args()
     if a.output.exists():raise ValueError('preserve prior case figures')
     freeze=read(a.freeze);index=read(a.index);rows=index['confirmation']['rows'];ids=[r['sample_id']for r in rows]
     candidates={r['name']:r for r in freeze['review_candidates']};packs={}
@@ -39,7 +42,8 @@ def main():
     ious={name:pack['counts'].sum(1)[:,0]/np.maximum(pack['counts'].sum((1,2)),1)for name,pack in packs.items()}
     gain=ious['selected_GP']-ious['parent_GP'];valid=gt.sum(1)>=50;choices=[]
     first_road=sorted({r['site']for r in rows})[0]
-    for label,weather,hour in [('sunny_day',0,13),('rainy_twilight',4,6),('snowy_night',5,21),('foggy_dawn',2,5)]:
+    for weather_name,weather,hour in zip(['sunny','rainy','snowy','foggy'],[0,4,5,2],a.representative_hours):
+        label=weather_name+'_h'+str(hour).zfill(2)
         part=[i for i,r in enumerate(rows)if r['site']==first_road and r['weather']==weather and r['hour']==hour]
         if not part:raise ValueError('predefined representative condition absent')
         choices.append((label,part[len(part)//2],'Fixed first-road midpoint in this weather/hour condition; no quality ranking.'))
@@ -82,7 +86,7 @@ def main():
             fig.suptitle(label.replace('_',' ').title()+' | child − parent IoU: %+.3f'%gain[i],weight='bold',fontsize=14)
             fig.text(.5,.015,'White / yellow: scored lane markings. Red: stopline, displayed separately and excluded from lane IoU.',ha='center',fontsize=9)
             fig.tight_layout(rect=(0,.035,1,.95));fig.savefig(a.output/(prefix+'_'+suffix+'.png'),bbox_inches='tight');plt.close(fig)
-        records.append(dict(case=prefix,selection_criterion=criterion,source_RGB_sha256=rows[i]['expected_sha256']['rgb'],source_semantic_sha256=rows[i]['expected_sha256']['semantic'],decoded_original_pixel_sha256=item['pixel_sha256'],input_pixel_sha256=item['input_pixel_sha256'],parent_iou=float(ious['parent_GP'][i]),child_iou=float(ious['selected_GP'][i]),lane_GT_pixels=int(gt[i].sum()),all_nine_region_counts_match_scored_pack=True))
+        records.append(dict(case=prefix,weather=rows[i]['weather'],hour=rows[i]['hour'],selection_criterion=criterion,source_RGB_sha256=rows[i]['expected_sha256']['rgb'],source_semantic_sha256=rows[i]['expected_sha256']['semantic'],decoded_original_pixel_sha256=item['pixel_sha256'],input_pixel_sha256=item['input_pixel_sha256'],parent_iou=float(ious['parent_GP'][i]),child_iou=float(ious['selected_GP'][i]),lane_GT_pixels=int(gt[i].sum()),all_nine_region_counts_match_scored_pack=True))
     (a.output/'case_evidence.json').write_text(json.dumps(dict(version='paired-real-GT-case-1',cases=records,source_freeze_sha256=sha256_file(a.freeze),source_index_sha256=sha256_file(a.index),source_pack_sha256={k:sha256_file(v['pack'])for k,v in candidates.items()if k in packs},perception_identity={k:v['perception_identity']for k,v in candidates.items()if k in packs},source_sha256=sha256_file(Path(__file__)),scope='Actual simulator RGB/GT and separately inferred masks, checked against complete scored ROI counts. Representative and post-hoc extremes are labeled; no synthetic GT or outcome-based retraining.'),indent=2,allow_nan=False)+'\n')
     print('PAIRED GT CASES',len(records),flush=True)
 
