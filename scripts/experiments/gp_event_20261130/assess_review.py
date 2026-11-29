@@ -128,6 +128,15 @@ def main():
         keys = ['utility_recall', 'utility_road_macro', 'near_error_road_macro', 'near_fn_recall', 'near_fp_recall']
         random_mean = {key: float(np.mean([r[key] for r in random if r[key] is not None]))
                        if any(r[key] is not None for r in random) else None for key in keys}
+        oracle=np.concatenate([window[np.argsort(-target['review_utility'][window],kind='stable')
+            [:math.ceil(len(window)*gates['review']['selection_fraction'])]]for window in windows])
+        oracle_metrics=metrics(oracle,data,target)
+        prevalence=dict(rows=len(ids),any_supported_error_frames=int(target['error_targets'].any(1).sum()),
+            near_supported_error_frames=int(target['near']['error'].sum()),
+            near_FN_frames=int(target['near']['false_negative'].sum()),near_FP_frames=int(target['near']['false_positive'].sum()),
+            far_supported_error_frames=int(target['error_targets'][:,1].sum()),
+            offroad_FP_frames=int(target['error_targets'][:,2].sum()),
+            total_weighted_error_utility=float(target['review_utility'].sum()))
         truth = target['whole_frame_iou']
         valid = np.isfinite(truth) & (target['whole_gt_pixels'] >= gates['neural']['minimum_whole_quality_GT_pixels'])
         covered = (pred['interval90_lower'] <= truth) & (truth <= pred['interval90_upper'])
@@ -149,6 +158,9 @@ def main():
             supported_interval90_road_macro_coverage=coverage,
             selected_supported_error_precision=1 - selected_no_error if selected_no_error is not None else None,
             review=value, random100_mean=random_mean,
+            error_population=prevalence,
+            windowed_GT_oracle_upper=dict(metrics=oracle_metrics,
+                scope='GT-only descriptive upper bound at the same window and slot budget, without the forced audit slots. Not deployable and not used for adoption or checkpoint choice.'),
             gates=judge(mae, coverage, value['utility_recall'], random_mean['utility_recall'],
                         {k: v['rows'] for k, v in by_road.items()}, gates),
             environment=environment_summary(model, pred, data, target),
