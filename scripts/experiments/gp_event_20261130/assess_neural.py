@@ -122,6 +122,27 @@ def main():
         failures.append('fresh_supported_quality_rows_per_road')
     if freeze['perception_models']['selected']['perception_identity'] == freeze['perception_models']['parent_r2']['perception_identity']:
         failures.append('no_new_neural_checkpoint')
+    controls={};control_rows={}
+    for item in freeze.get('neural_controls',[]):
+        name=item['name'];raw=load(Path(inputs[name]));paired(parent,raw)
+        if raw[0]['perception_identity']!=item['perception_identity']:
+            raise ValueError('a neural diagnostic control changed checkpoint')
+        metrics,rows,pack=operational_evaluation(item['pack'],item['perception_identity'],ids,transform)
+        if(not np.array_equal(base_pack['counts'][:,:,0]+base_pack['counts'][:,:,2],pack['counts'][:,:,0]+pack['counts'][:,:,2])
+                or base_pack['input_pixel_sha256'].tolist()!=pack['input_pixel_sha256'].tolist()):
+            raise ValueError('control GT or camera input differs')
+        controls[name]=dict(metrics=metrics,raw_secondary=latest_metrics(raw),selection_arm=item['selection_arm'],
+            step=item['step'],perception_identity=item['perception_identity'],diagnostic_only=True)
+        control_rows[name]=rows
+    comparisons={}
+    for step in sorted({v['step']for v in controls.values()}):
+        gp='GP3072_step'+str(step);random='Random3072_step'+str(step)
+        if gp not in controls or random not in controls:raise ValueError('unpaired GP/random neural control')
+        g=controls[gp]['metrics'];r=controls[random]['metrics']
+        comparisons[str(step)]=dict(GP_minus_random_road_macro_iou=g['supported_road_macro_iou']-r['supported_road_macro_iou'],
+            GP_minus_random_near_error_rate=g['near_supported_error_rate']-r['near_supported_error_rate'],
+            paired_condition_bootstrap=condition_bootstrap(control_rows[random],control_rows[gp]),
+            interpretation='Same parent, objective, seed, optimizer budget, replay and condition counts. One selection draw and one training seed; this does not choose a new primary.')
     result = dict(version='gp-event-neural-confirmation-1', passes=not failures, failed_gates=failures,
         parent=bm, selected=cm, road_macro_iou_gain=gain, by_road_iou_gain=delta,
         nonworse_road_fraction=nonworse, supported_rows_by_road=support,
@@ -130,6 +151,7 @@ def main():
         primary_RGB_encoding=transform,
         uncompressed_cached_secondary=dict(parent=raw_bm,selected=raw_cm,
             scope='Secondary raw PNG evaluation; primary fresh gates use the fixed JPEG90 online approximation.'),
+        neural_diagnostic_controls=controls,GP_vs_random_matched_neural_comparisons=comparisons,
         operational_parent_pack_sha256=sha256_file(Path(by_name['parent_GP']['pack'])),
         operational_selected_pack_sha256=sha256_file(Path(by_name['selected_GP']['pack'])),
         source_freeze_sha256=sha256_file(a.freeze), source_index_sha256=sha256_file(a.source_index),

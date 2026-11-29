@@ -46,6 +46,7 @@ def main():
     for name in ['freeze', 'source-index', 'environment-features', 'schema', 'output']:
         p.add_argument('--' + name, type=Path, required=True)
     p.add_argument('--role', choices=['development', 'confirmation'], default='confirmation')
+    p.add_argument('--source-key',help='Preserve the original index key when an old confirmation is explicitly reopened as development')
     a = p.parse_args()
     if a.output.exists():
         raise ValueError('preserve assessment evidence')
@@ -53,9 +54,11 @@ def main():
     gates = spec['gates']
     schema = read(a.schema)
     index = read(a.source_index)
-    if a.role not in index:
+    source_key=a.source_key or a.role
+    if a.role=='confirmation'and source_key!='confirmation':raise ValueError('fresh confirmation cannot change the source role')
+    if source_key not in index:
         raise ValueError('the requested assessment role is absent from the index')
-    source = index[a.role]['rows']
+    source = index[source_key]['rows']
     ids, pixels = [r['sample_id'] for r in source], [r['pixel_sha256'] for r in source]
     if len(ids) != len(set(ids)) or len(pixels) != len(set(pixels)):
         raise ValueError('duplicate assessment source')
@@ -155,6 +158,7 @@ def main():
         model.verify_unchanged()
         print('REVIEW', name, mae, value['utility_recall'], results[name]['gates'], flush=True)
     report = dict(version='gp-event-version-matched-review-assessment-1', role=a.role, results=results,
+        original_source_index_key=source_key,
         source_freeze_sha256=sha256_file(a.freeze), source_index_sha256=sha256_file(a.source_index),
         environment_features_sha256=sha256_file(a.environment_features), source_sha256=sha256_file(Path(__file__)),
         selection_before_GT=True, no_post_confirmation_retuning=True,

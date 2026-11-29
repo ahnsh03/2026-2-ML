@@ -35,6 +35,10 @@ def main():
     chosen = identity_from_adaptation(selected['perception_run'])
     if chosen != selected['perception_identity']:
         raise ValueError('selected neural run changed')
+    if chosen!=parent and choice['selected'].get('passes')is not True:
+        raise ValueError('the new neural checkpoint did not pass development retention')
+    if choice['gates_sha256']!=sha256_file(s/'protocol/neural_development_gates.json'):
+        raise ValueError('development retention gates changed after selection')
     for relative, digest in selected['artifact_sha256'].items():
         if sha256_file(Path(selected['stage']) / relative) != digest:
             raise ValueError('prepared review artifact changed: ' + relative)
@@ -79,13 +83,35 @@ def main():
         'scripts/experiments/gp_event_20261130/assess_neural.py',
         'scripts/experiments/gp_event_20261130/freeze_confirmation.py',
         'scripts/experiments/gp_event_20261130/calibrate_event_policies.py',
+        'scripts/experiments/gp_event_20261130/decide_adoption.py',
+        'scripts/experiments/final_cycle_20261129/select_review.py',
+        'scripts/experiments/final_cycle_20261129/assess_review.py',
+        'scripts/experiments/scene_cycle_20261128/assess_confirmation.py',
         'scripts/experiments/roi9_drive_20261126/collect.py',
         'scripts/experiments/scene_cycle_20261128/register_cohort.py',
         'scripts/experiments/roi9_gp_20261125/extract.py',
         'src/quality_estimation/review_targets.py', 'src/quality_estimation/perception_data.py',
         'src/quality_estimation/region_candidates.py', 'src/quality_estimation/spatial_gp.py',
         'src/quality_estimation/support_aware_review.py', 'src/quality_estimation/evaluate_cached_perception.py',
+        'src/quality_estimation/support_review_selection.py','src/quality_estimation/evidence_metrics.py',
+        'src/quality_estimation/region_feature_views.py','src/quality_estimation/selected_region_features.py',
+        'src/quality_estimation/roi10.py','src/quality_estimation/spatial_features.py',
+        'src/quality_estimation/labels.py','src/quality_estimation/scene_environment.py',
+        'src/quality_estimation/rgb_encoding.py','src/common/bridge.py',
     ]
+    complete=read(s/'reports/long_adaptation_complete.json')
+    matched_step=choice['selected'].get('step',18000) or 18000
+    controls=[]
+    for arm in complete['records']:
+        if arm['arm']not in ['GP3072','Random3072']:continue
+        for step in sorted({matched_step,18000}):
+            item=next(v for v in arm['candidates']if v['step']==step)
+            name=arm['arm']+'_step'+str(step)
+            controls.append(dict(name=name,selection_arm=arm['arm'],step=step,run=item['run'],
+                perception_identity=identity_from_adaptation(item['run']),
+                pack=str(c/('packs_'+name)/'confirmation.npz'),diagnostic_only=True,
+                scope='Predeclared matched GP-vs-random neural comparison; cannot replace the primary using confirmation outcomes.'))
+            inventory[str(Path(item['run'])/'run.json')]=sha256_file(Path(item['run'])/'run.json')
     result = dict(version='gp-event-model-policy-freeze-1', frozen_utc=datetime.now(timezone.utc).isoformat(),
         confirmation_not_collected_at_freeze=True, latest_development_is_opened_old_confirmation=True,
         confirmation_plan_sha256=sha256_file(plan), gates_sha256=sha256_file(gates_path), gates=gates,
@@ -94,6 +120,8 @@ def main():
         perception_models=dict(selected=dict(run=selected['perception_run'], perception_identity=chosen),
                                parent_r2=dict(run=str(a.parent_run), perception_identity=parent)),
         review_candidates=candidates, primary_review_name='selected_GP', parent_review_name='parent_GP',
+        neural_controls=controls,matched_neural_control_step=matched_step,
+        training_bank_parity_sha256=sha256_file(s/'reports/GP_random_bank_parity.json'),
         diagnostic_control_name='selected_RF', artifact_sha256=inventory,
         selected_recording_policy=selected['recording_policy'], selected_exploration_policy=selected['exploration_policy'],
         parent_recording_policy=str(a.parent_policies / 'recording_policy.json'),
