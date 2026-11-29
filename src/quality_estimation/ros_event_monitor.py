@@ -143,7 +143,7 @@ def main():
     context=health['context']
     if context['uses_ground_truth']or context['emits_vehicle_commands']:raise ValueError('GT-free observer service required')
     manifest=Path(rospy.get_param('~runtime_manifest','/workspace/models/online/current.json'))
-    root=manifest.resolve().parents[2]
+    root=Path(__file__).resolve().parents[2]
     verify_service_source(context,root)
     runtime=json.loads(manifest.read_text())
     gate_override=rospy.get_param('~recording_policy','')
