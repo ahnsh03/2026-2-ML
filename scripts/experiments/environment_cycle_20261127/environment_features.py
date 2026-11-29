@@ -6,7 +6,7 @@ import cv2,numpy as np
 from quality_estimation.region_candidates import candidate_schema,native_histograms,extract_candidates
 from quality_estimation.spatial_features import SpatialProfile
 from quality_estimation.image_io import read_image,decoded_pixel_sha256
-from quality_estimation.rgb_encoding import input_transform,jpeg_roundtrip_rgb
+from quality_estimation.rgb_encoding import input_transform,jpeg_roundtrip_rgb,validate_source_reencoding
 
 
 def main():
@@ -18,6 +18,7 @@ def main():
     if a.output.exists():raise ValueError('feature output exists')
     if a.rgb_output and a.rgb_output.exists():raise ValueError('RGB feature output exists')
     rows=[json.loads(s) for s in a.index.read_text().splitlines() if s.strip()]
+    validate_source_reencoding(rows,a.jpeg_quality)
     profile=SpatialProfile.load();columns=[n for n in candidate_schema(profile)['histograms'] if '.sharpness_' not in n];assert len(columns)==400
     cv2.setNumThreads(1);start=time.monotonic()
     def one(r):

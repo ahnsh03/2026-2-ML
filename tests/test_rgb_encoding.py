@@ -4,10 +4,17 @@ import tempfile
 import unittest
 import cv2
 import numpy as np
-from quality_estimation.rgb_encoding import jpeg_roundtrip_rgb,input_transform
+from quality_estimation.rgb_encoding import jpeg_roundtrip_rgb,input_transform,validate_source_reencoding
 
 
 class RGBEncodingTests(unittest.TestCase):
+    def test_received_event_jpegs_cannot_be_compressed_again(self):
+        for row in [dict(offline_reencode_forbidden=True),dict(source_rgb_encoding='received_original_jpeg')]:
+            with self.assertRaisesRegex(ValueError,'native decoding'):
+                validate_source_reencoding([row],90)
+            validate_source_reencoding([row],None)
+        validate_source_reencoding([dict(source_rgb_encoding='native_png')],90)
+
     def test_roundtrip_preserves_shape_source_and_channel_order(self):
         rgb=np.zeros((80,120,3),np.uint8);rgb[:,:60,0]=220;rgb[:,60:,2]=220
         original=rgb.copy();decoded=jpeg_roundtrip_rgb(rgb,90)

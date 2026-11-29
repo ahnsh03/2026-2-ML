@@ -10,6 +10,15 @@ def input_transform(jpeg_quality=None):
     return dict(kind='opencv_jpeg_roundtrip',quality=jpeg_quality)
 
 
+def validate_source_reencoding(rows, jpeg_quality=None):
+    """Received event JPEGs must be decoded once, without another JPEG roundtrip."""
+    transform=input_transform(jpeg_quality)
+    if transform['kind']=='native':return
+    if any(row.get('offline_reencode_forbidden')is True
+           or row.get('source_rgb_encoding')=='received_original_jpeg' for row in rows):
+        raise ValueError('received original JPEG requires native decoding; disable the offline JPEG approximation')
+
+
 def jpeg_roundtrip_rgb(rgb,quality=90):
     input_transform(quality)
     if rgb.dtype!=np.uint8 or rgb.ndim!=3 or rgb.shape[2]!=3:

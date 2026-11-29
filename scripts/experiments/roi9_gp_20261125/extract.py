@@ -101,6 +101,8 @@ def main():
             continue
         start = time.monotonic()
         records = index[key]["rows"]
+        from quality_estimation.rgb_encoding import validate_source_reencoding
+        validate_source_reencoding(records,a.jpeg_quality)
         dataset = NativeSamples(a.data_root, records)if a.jpeg_quality is None else JpegNativeSamples(a.data_root,records,a.jpeg_quality)
         loader = DataLoader(
             dataset,
