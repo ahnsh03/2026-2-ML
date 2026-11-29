@@ -89,6 +89,7 @@ def main():
         'scripts/experiments/scene_cycle_20261128/assess_confirmation.py',
         'scripts/experiments/roi9_drive_20261126/collect.py',
         'scripts/experiments/scene_cycle_20261128/register_cohort.py',
+        'scripts/experiments/environment_cycle_20261127/environment_features.py',
         'scripts/experiments/roi9_gp_20261125/extract.py',
         'src/quality_estimation/review_targets.py', 'src/quality_estimation/perception_data.py',
         'src/quality_estimation/region_candidates.py', 'src/quality_estimation/spatial_gp.py',
@@ -98,6 +99,9 @@ def main():
         'src/quality_estimation/roi10.py','src/quality_estimation/spatial_features.py',
         'src/quality_estimation/labels.py','src/quality_estimation/scene_environment.py',
         'src/quality_estimation/rgb_encoding.py','src/common/bridge.py',
+        'src/quality_estimation/native.py','src/quality_estimation/build_dataset.py',
+        'src/quality_estimation/road_structure_features.py',
+        'src/camera_semantic_perception/geometry.py',
     ]
     complete=read(s/'reports/long_adaptation_complete.json')
     matched_step=choice['selected'].get('step',18000) or 18000
