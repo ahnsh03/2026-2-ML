@@ -76,6 +76,17 @@ def main():
         for bar,value in zip(bars,vals):ax.text(bar.get_x()+bar.get_width()/2,bar.get_height()+max(vals)*.025,f'{value:.3f}'if ax is axes[0]else f'{value:.2f}%',ha='center')
     fig.suptitle('Prospective confirmation on newly collected segments',weight='bold');fig.text(.5,-.01,'576 frames / 72 conditions / three same-map roads; paired JPEG90 approximation. Dev winner is fixed before collection.',ha='center',fontsize=9)
     fig.tight_layout();export(fig,'03_fresh_neural_confirmation');records['neural_confirmation']=neural
+    contrasts=neural['GP_vs_random_matched_neural_comparisons']
+    fig,ax=plt.subplots(figsize=(8.2,4.3));steps=sorted(contrasts,key=int)
+    for i,step in enumerate(steps):
+        value=contrasts[step];lo,hi=value['paired_condition_bootstrap']['interval95']
+        ax.vlines(i,lo*100,hi*100,color='#226eb5',lw=2)
+        ax.hlines([lo*100,hi*100],i-.07,i+.07,color='#226eb5')
+        ax.scatter([i],[value['GP_minus_random_road_macro_iou']*100],s=60,color='#226eb5',zorder=3)
+    ax.axhline(0,color='#89949e',ls='--');ax.set_xticks(range(len(steps)),[f'{int(v):,} steps'for v in steps]);ax.set_xlim(-.5,len(steps)-.5)
+    ax.set_ylabel('GP − random lane IoU (percentage points)');ax.set_title('Matched neural updates: selection effect',weight='bold',pad=14)
+    fig.text(.5,-.025,'Same parent, objective, seed, replay and condition counts. Paired weather/hour-block intervals within fixed roads; one training seed.',ha='center',fontsize=8)
+    fig.tight_layout();export(fig,'07_matched_GP_random')
     name='selected_GP';result=review['results'][name]
     keys=['selected_GP','selected_RF'];keys=[k for k in keys if k in review['results']]
     labels=['Random (100 draws)']+[{'selected_GP':'Selected GP','parent_GP':'Parent GP','selected_RF':'RF diagnostic'}[k]for k in keys]
