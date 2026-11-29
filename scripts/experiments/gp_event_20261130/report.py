@@ -77,6 +77,7 @@ def main():
                  development_choice=s/'protocol/neural_development_choice.json')
     optional = dict(label_acquisition='reports/acquisition_selected_latest_development.json',
                     thresholds='reports/threshold_selected_latest_development.json',
+                    encoding_comparison='reports/latest_development_encoding_comparison.json',
                     error_feature_choice='review_selected/error_feature_choice.json',
                     feature_ledger='selected_feature_ledger/summary.json')
     diagnostics = {}
