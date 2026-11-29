@@ -75,6 +75,15 @@ def main():
                  review=s/'confirmation/review_assessment/summary.json',
                  decision=s/'confirmation/adoption_decision.json',
                  development_choice=s/'protocol/neural_development_choice.json')
+    optional = dict(label_acquisition='reports/acquisition_selected_latest_development.json',
+                    thresholds='reports/threshold_selected_latest_development.json',
+                    error_feature_choice='review_selected/error_feature_choice.json',
+                    feature_ledger='selected_feature_ledger/summary.json')
+    diagnostics = {}
+    for name, relative in optional.items():
+        if (s/relative).is_file():
+            paths['development_'+name] = s/relative
+            diagnostics[name] = read(s/relative)
     freeze, neural, review = validate(paths['freeze'], paths['neural'], paths['review'])
     verify_neural_numbers(freeze, neural)
     decision = read(paths['decision'])
@@ -87,6 +96,7 @@ def main():
                   original_source_sha256={k: sha256_file(v) for k, v in paths.items()},
                   neural=neural, review=review, decision=decision,
                   development_choice=read(paths['development_choice']),
+                  development_diagnostics=diagnostics,
                   limitations=['Same-map prospective roads, not a new city.',
                                'One optimizer seed and one selection draw per neural arm.',
                                'IoU/MAE use the 0–1 scale. Uncertainty is not a failure probability.',
@@ -118,8 +128,21 @@ def main():
                      f"{value['review']['utility_recall']:.6f} | {value['random100_mean']['utility_recall']:.6f} |")
     lines += ['', 'RF is a diagnostic control; it cannot replace the GP default after this confirmation.',
               'The aggregate JSON preserves error populations, the non-deployable GT oracle bound, raw secondary results, '
-              'matched GP/random neural comparisons and failed gates. A failed outcome remains a failed outcome.', '',
-              '## Limits', '', *['- '+v for v in result['limitations']], '',
+              'matched GP/random neural comparisons and failed gates. A failed outcome remains a failed outcome.']
+    if 'label_acquisition' in diagnostics:
+        acquisition = diagnostics['label_acquisition']
+        lines += ['', '## GT exploration: opened-development diagnostic', '',
+                  f"Baseline road-macro MAE: {acquisition['baseline_road_macro_mae']:.6f}. "
+                  f"There are {acquisition['labels_per_fold']} requested labels per held-road fold.", '',
+                  '| Selection | Updated road-macro MAE | Mean usable quality labels |',
+                  '|---|---:|---:|']
+        for name, value in acquisition['summary'].items():
+            lines.append(f"| {name} | {value['mean_updated_road_mae']:.6f} | {value['mean_usable_labels']:.2f} |")
+        lines += ['', 'Conditional GP information is an optional model-implied exploration criterion. '
+                  'Its value must be measured after GT acquisition; this small diagnostic does not establish superiority over random. '
+                  'Labels without sufficient whole-image lane support cannot condition the quality GP. '
+                  'This is not a new independent test, a neural retraining experiment, or an online GT update.']
+    lines += ['', '## Limits', '', *['- '+v for v in result['limitations']], '',
               '## Provenance', '', '[Aggregate metrics and original source hashes](aggregate_evidence.json). '
               'Row memberships and private paths were omitted; the public file hash is distinct from the original source hashes.']
     report = out/'README.md'; report.write_text('\n'.join(lines)+'\n')
