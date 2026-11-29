@@ -1,0 +1,758 @@
+{
+  "source_study_summary_sha256": "3209df6a03d9e8f4e9adb69b0d7e714beab8514729077825407d11540cbefc78",
+  "source_representatives_sha256": "be1e9a18abba643ddb535b704b90521ca54592aa4c195772e62c7494b5a0a011",
+  "same_images_and_membership": true,
+  "image_edits": "Only figure layout/display scaling. No cropping, retouching, exposure changes or image synthesis.",
+  "projection": "PCA fit on original training embedding only, not chosen among multiple projections. Labels remain original high-dimensional e-means/KMeans assignments.",
+  "display_order": "Sort all16 clusters by post-hoc dominant SDK weather, then cluster ID. Mixed clusters remain visible. Display sorting changes no sample choices.",
+  "image_receipts": [
+    {
+      "method": "emeans",
+      "cluster": 0,
+      "rank": 1,
+      "sample_id": "confirmation28e030_scene28_s04_w1_h13_f0000",
+      "sha256": "c34666582b86b4676288077c3b6a5fc463963d37223f91c37cc0164d7d41ec1a"
+    },
+    {
+      "method": "emeans",
+      "cluster": 0,
+      "rank": 2,
+      "sample_id": "confirmation28e030_scene28_s04_w1_h13_f0003",
+      "sha256": "f41b85f10435f1a795f5ec802038c3f7a48ad93ae47dd561e6985ad57298d239"
+    },
+    {
+      "method": "emeans",
+      "cluster": 0,
+      "rank": 3,
+      "sample_id": "confirmation28e053_scene28_s05_w1_h07_f0006",
+      "sha256": "cf2b9e6311ece8af05d697c010a4f9e38b877aefa031b65684f3f8d57e5294f2"
+    },
+    {
+      "method": "emeans",
+      "cluster": 1,
+      "rank": 1,
+      "sample_id": "confirmation28e037_scene28_s04_w3_h07_f0006",
+      "sha256": "b202c3a65a128bfbe7edab19716706a537654acff407d97b6f32ea9d292224d5"
+    },
+    {
+      "method": "emeans",
+      "cluster": 1,
+      "rank": 2,
+      "sample_id": "confirmation28e062_scene28_s05_w3_h13_f0000",
+      "sha256": "80a2a59164c026ad9816ffd9589816c434455d7f68be77760d3d005efa762d0f"
+    },
+    {
+      "method": "emeans",
+      "cluster": 1,
+      "rank": 3,
+      "sample_id": "confirmation28e062_scene28_s05_w3_h13_f0009",
+      "sha256": "c42367ba809313a2d96ecd11043fe6d18f25e2947f5820a48af7d122a4506fb9"
+    },
+    {
+      "method": "emeans",
+      "cluster": 2,
+      "rank": 1,
+      "sample_id": "confirmation28e034_scene28_s04_w2_h13_f0012",
+      "sha256": "e0a24f99c4e8af37617300eb6be64c92bb15fb6151dfb16725aea88a5d1ddfe0"
+    },
+    {
+      "method": "emeans",
+      "cluster": 2,
+      "rank": 2,
+      "sample_id": "confirmation28e034_scene28_s04_w2_h13_f0009",
+      "sha256": "1182750db1789ef01bf6e53641113d35cb3504a0ebbb38a1e743472c8709dd5f"
+    },
+    {
+      "method": "emeans",
+      "cluster": 2,
+      "rank": 3,
+      "sample_id": "confirmation28e034_scene28_s04_w2_h13_f0006",
+      "sha256": "71a45ff216f4b07620f2c05e7150b8177f43409a51179aaa6743f1c493d95c08"
+    },
+    {
+      "method": "emeans",
+      "cluster": 3,
+      "rank": 1,
+      "sample_id": "confirmation28e049_scene28_s05_w0_h07_f0009",
+      "sha256": "1c74acd113e6e5f1b58a0eb75f6b779f15a6b560f1d41552c86b257d50739dad"
+    },
+    {
+      "method": "emeans",
+      "cluster": 3,
+      "rank": 2,
+      "sample_id": "confirmation28e049_scene28_s05_w0_h07_f0003",
+      "sha256": "f6e776ab0b6c5c3d4068d51a34ffad71a157375191db4d925b3cf8dbb46c7769"
+    },
+    {
+      "method": "emeans",
+      "cluster": 3,
+      "rank": 3,
+      "sample_id": "confirmation28e025_scene28_s04_w0_h07_f0009",
+      "sha256": "7849006d87276b50d886cefa780d70b1f721f126453a28c0d57c1e32eb2c35cf"
+    },
+    {
+      "method": "emeans",
+      "cluster": 4,
+      "rank": 1,
+      "sample_id": "confirmation28e052_scene28_s05_w1_h05_f0009",
+      "sha256": "b47b2025a0816988d67008937b15aaddaf7c42c040435e16e1727ebb332ffa17"
+    },
+    {
+      "method": "emeans",
+      "cluster": 4,
+      "rank": 2,
+      "sample_id": "confirmation28e031_scene28_s04_w1_h20_f0003",
+      "sha256": "2b4099d89679e19e5b0b788af4beec47fe3c95bff9ec543a34a67dc46cb897fe"
+    },
+    {
+      "method": "emeans",
+      "cluster": 4,
+      "rank": 3,
+      "sample_id": "confirmation28e052_scene28_s05_w1_h05_f0006",
+      "sha256": "6efcf54bb3711af2b69c75318fda3ba69555c537daee25712c33156b95432e73"
+    },
+    {
+      "method": "emeans",
+      "cluster": 5,
+      "rank": 1,
+      "sample_id": "confirmation28e016_scene28_s01_w4_h05_f0015",
+      "sha256": "62e264f91b72563b5886b3309066bd09d8ba710849d9832b7f2761b1c85f959a"
+    },
+    {
+      "method": "emeans",
+      "cluster": 5,
+      "rank": 2,
+      "sample_id": "confirmation28e043_scene28_s04_w4_h20_f0003",
+      "sha256": "cb16a4ddd747e47712c4e22d23d75cadee78ca5340dfe4f9b4084f8b419ddd9c"
+    },
+    {
+      "method": "emeans",
+      "cluster": 5,
+      "rank": 3,
+      "sample_id": "confirmation28e043_scene28_s04_w4_h20_f0000",
+      "sha256": "38242635b6d9007ffd42450129e721a89bf313ddfd07d2c13b0d0777991c18c0"
+    },
+    {
+      "method": "emeans",
+      "cluster": 6,
+      "rank": 1,
+      "sample_id": "confirmation28e044_scene28_s04_w5_h05_f0006",
+      "sha256": "0b572fcd78bab4266a306216c4f97ef822906aaebb71d0b8a50400e52a05a957"
+    },
+    {
+      "method": "emeans",
+      "cluster": 6,
+      "rank": 2,
+      "sample_id": "confirmation28e068_scene28_s05_w5_h05_f0003",
+      "sha256": "4740309348dc15044bd81a91431d299040645d06070e83c7d2ab197997e09c12"
+    },
+    {
+      "method": "emeans",
+      "cluster": 6,
+      "rank": 3,
+      "sample_id": "confirmation28e020_scene28_s01_w5_h05_f0003",
+      "sha256": "c40bfd35888e3fe087397d0799ad65766a653eccb91e9d2c8f1c2fab8353317b"
+    },
+    {
+      "method": "emeans",
+      "cluster": 7,
+      "rank": 1,
+      "sample_id": "confirmation28e027_scene28_s04_w0_h20_f0003",
+      "sha256": "61db520d4884cccfaf976a8840e92cde826879763f18eba884e6f9e798fc0e16"
+    },
+    {
+      "method": "emeans",
+      "cluster": 7,
+      "rank": 2,
+      "sample_id": "confirmation28e027_scene28_s04_w0_h20_f0006",
+      "sha256": "160ac2c9f321bcbff6ca02b27f5c2ad22bbe36dde6aae433f65be134869672a8"
+    },
+    {
+      "method": "emeans",
+      "cluster": 7,
+      "rank": 3,
+      "sample_id": "confirmation28e003_scene28_s01_w0_h20_f0006",
+      "sha256": "8f52ba42093f58d5fb48a297ab340ba516125294dd4a818eca759e8260cfe938"
+    },
+    {
+      "method": "emeans",
+      "cluster": 8,
+      "rank": 1,
+      "sample_id": "confirmation28e041_scene28_s04_w4_h07_f0006",
+      "sha256": "8a76fb11dc39c9e3f04078f6e62cd5c22a15df2d5c490ce35f1a15063bc55e2a"
+    },
+    {
+      "method": "emeans",
+      "cluster": 8,
+      "rank": 2,
+      "sample_id": "confirmation28e089_scene28_s10_w4_h07_f0000",
+      "sha256": "d24029747a6217a6f78154c2d415353f4cd56d30551969e75bc5709bff483527"
+    },
+    {
+      "method": "emeans",
+      "cluster": 8,
+      "rank": 3,
+      "sample_id": "confirmation28e089_scene28_s10_w4_h07_f0009",
+      "sha256": "2c0102f4d51ad4e5c0e93d66f9cdbbdb45ac4b40c38639c32de08386c9993971"
+    },
+    {
+      "method": "emeans",
+      "cluster": 9,
+      "rank": 1,
+      "sample_id": "confirmation28e070_scene28_s05_w5_h13_f0009",
+      "sha256": "89c062b9ee13003ef07044381104502cf7897d6507ece558539e177c50204461"
+    },
+    {
+      "method": "emeans",
+      "cluster": 9,
+      "rank": 2,
+      "sample_id": "confirmation28e022_scene28_s01_w5_h13_f0006",
+      "sha256": "12a502896805563d197a6a483accfb5c4f6a376b97608ba468c2312daf8ef5b6"
+    },
+    {
+      "method": "emeans",
+      "cluster": 9,
+      "rank": 3,
+      "sample_id": "confirmation28e022_scene28_s01_w5_h13_f0012",
+      "sha256": "a91d6460c37be68c57d283562b994b70053c5bfa63f0da2cfe92d34076252b63"
+    },
+    {
+      "method": "emeans",
+      "cluster": 10,
+      "rank": 1,
+      "sample_id": "confirmation28e017_scene28_s01_w4_h07_f0018",
+      "sha256": "77c8039df6794f329e8ee35dd1e0df28a3359917d43e1bb0397f29a77336e51c"
+    },
+    {
+      "method": "emeans",
+      "cluster": 10,
+      "rank": 2,
+      "sample_id": "confirmation28e017_scene28_s01_w4_h07_f0015",
+      "sha256": "a3e43a9a1cac43196a4528e7e56b5b44344a76e04f4a7e2eb7fd94fe8acc9410"
+    },
+    {
+      "method": "emeans",
+      "cluster": 10,
+      "rank": 3,
+      "sample_id": "confirmation28e017_scene28_s01_w4_h07_f0006",
+      "sha256": "0b85fc0cba9941c14a2da7dfa06da2466fe409310abf39c081c42a82fc1b208a"
+    },
+    {
+      "method": "emeans",
+      "cluster": 11,
+      "rank": 1,
+      "sample_id": "confirmation28e036_scene28_s04_w3_h05_f0000",
+      "sha256": "23e1a2e3ef089d42caac9a67afeed19bbdf3aac884829394c2b7a5241ddfac90"
+    },
+    {
+      "method": "emeans",
+      "cluster": 11,
+      "rank": 2,
+      "sample_id": "confirmation28e036_scene28_s04_w3_h05_f0003",
+      "sha256": "3deba8b52cf9668e1196ee4b66b00346787eca5c24eed34580789b0612bbe028"
+    },
+    {
+      "method": "emeans",
+      "cluster": 11,
+      "rank": 3,
+      "sample_id": "confirmation28e063_scene28_s05_w3_h20_f0006",
+      "sha256": "6f314dd84d180e9752b59f2e8187893411c9d89c90ee3199524ecb956fba08bb"
+    },
+    {
+      "method": "emeans",
+      "cluster": 12,
+      "rank": 1,
+      "sample_id": "confirmation28e029_scene28_s04_w1_h07_f0012",
+      "sha256": "d89f29911eeb5d8ab4b294a2d8d265f3f8577cb2147cdc06139e90e5035a9a3f"
+    },
+    {
+      "method": "emeans",
+      "cluster": 12,
+      "rank": 2,
+      "sample_id": "confirmation28e030_scene28_s04_w1_h13_f0012",
+      "sha256": "ab7e3a87128401400000bde5ccc151463519ad503fa2fd504f45263dd7b0eb06"
+    },
+    {
+      "method": "emeans",
+      "cluster": 12,
+      "rank": 3,
+      "sample_id": "confirmation28e030_scene28_s04_w1_h13_f0006",
+      "sha256": "b0f673be4585463cba4e13b043a7096e2de7bb078b9acdaaf2601d65fa8e6c28"
+    },
+    {
+      "method": "emeans",
+      "cluster": 13,
+      "rank": 1,
+      "sample_id": "confirmation28e000_scene28_s01_w0_h05_f0012",
+      "sha256": "fe626c058889ae4b73065ddc1305caa8929fee6c721d8e5a0da3afc59c9c02b6"
+    },
+    {
+      "method": "emeans",
+      "cluster": 13,
+      "rank": 2,
+      "sample_id": "confirmation28e024_scene28_s04_w0_h05_f0000",
+      "sha256": "a610a6ddf98662e65a026e3c74636f7344138c3682e35066fe68ec7906fce52b"
+    },
+    {
+      "method": "emeans",
+      "cluster": 13,
+      "rank": 3,
+      "sample_id": "confirmation28e000_scene28_s01_w0_h05_f0006",
+      "sha256": "3ded55619266e19b3e675400b1283a30e2276f2aecb017e7bd3783c6a70daa15"
+    },
+    {
+      "method": "emeans",
+      "cluster": 14,
+      "rank": 1,
+      "sample_id": "confirmation28e008_scene28_s01_w2_h05_f0000",
+      "sha256": "0273deb7d2e1e5ec6f5f2f26f1c3565bc22d25f2369efcebb36df43b0503bf24"
+    },
+    {
+      "method": "emeans",
+      "cluster": 14,
+      "rank": 2,
+      "sample_id": "confirmation28e008_scene28_s01_w2_h05_f0009",
+      "sha256": "826d43f3c0c2266458924d24581716c4a030f1356f1fc2c538a60c2067da721f"
+    },
+    {
+      "method": "emeans",
+      "cluster": 14,
+      "rank": 3,
+      "sample_id": "confirmation28e008_scene28_s01_w2_h05_f0006",
+      "sha256": "82740bfd06f92cef9f046317c363c33ec7a8bc43178e5f071788838ad06aaac3"
+    },
+    {
+      "method": "emeans",
+      "cluster": 15,
+      "rank": 1,
+      "sample_id": "confirmation28e046_scene28_s04_w5_h13_f0006",
+      "sha256": "d47e20b5035239c009bdedf6af7c69937ca975f280a9011df026b66b6466fab7"
+    },
+    {
+      "method": "emeans",
+      "cluster": 15,
+      "rank": 2,
+      "sample_id": "confirmation28e046_scene28_s04_w5_h13_f0015",
+      "sha256": "48bc40e01c8d3985e5392a9d14cf430f64f91d97160e280d10cff9b811e0b5a2"
+    },
+    {
+      "method": "emeans",
+      "cluster": 15,
+      "rank": 3,
+      "sample_id": "confirmation28e094_scene28_s10_w5_h13_f0012",
+      "sha256": "c028028952a9a09980537eb37366709284abed4a87aee261e520374c75641f23"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 0,
+      "rank": 1,
+      "sample_id": "confirmation28e030_scene28_s04_w1_h13_f0000",
+      "sha256": "c34666582b86b4676288077c3b6a5fc463963d37223f91c37cc0164d7d41ec1a"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 0,
+      "rank": 2,
+      "sample_id": "confirmation28e030_scene28_s04_w1_h13_f0003",
+      "sha256": "f41b85f10435f1a795f5ec802038c3f7a48ad93ae47dd561e6985ad57298d239"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 0,
+      "rank": 3,
+      "sample_id": "confirmation28e053_scene28_s05_w1_h07_f0006",
+      "sha256": "cf2b9e6311ece8af05d697c010a4f9e38b877aefa031b65684f3f8d57e5294f2"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 1,
+      "rank": 1,
+      "sample_id": "confirmation28e037_scene28_s04_w3_h07_f0006",
+      "sha256": "b202c3a65a128bfbe7edab19716706a537654acff407d97b6f32ea9d292224d5"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 1,
+      "rank": 2,
+      "sample_id": "confirmation28e037_scene28_s04_w3_h07_f0003",
+      "sha256": "0fa0429107b07a5f63cd2a742ba9e98660d61692f3026d8d37af3baf3151a96f"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 1,
+      "rank": 3,
+      "sample_id": "confirmation28e062_scene28_s05_w3_h13_f0009",
+      "sha256": "c42367ba809313a2d96ecd11043fe6d18f25e2947f5820a48af7d122a4506fb9"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 2,
+      "rank": 1,
+      "sample_id": "confirmation28e011_scene28_s01_w2_h20_f0000",
+      "sha256": "531aeba98e3f55e1ba746f0000b34ec058f6c06b5111245fdbc65495bda38303"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 2,
+      "rank": 2,
+      "sample_id": "confirmation28e011_scene28_s01_w2_h20_f0015",
+      "sha256": "401e7b98fec234b1592efc46b5ba74378b2de94b601fd58251e3d2c526506fe3"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 2,
+      "rank": 3,
+      "sample_id": "confirmation28e011_scene28_s01_w2_h20_f0009",
+      "sha256": "0d04486f93bcc70c7e17ee4722c986411ce2bd60968c681e9f690e6e72d17eeb"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 3,
+      "rank": 1,
+      "sample_id": "confirmation28e049_scene28_s05_w0_h07_f0009",
+      "sha256": "1c74acd113e6e5f1b58a0eb75f6b779f15a6b560f1d41552c86b257d50739dad"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 3,
+      "rank": 2,
+      "sample_id": "confirmation28e049_scene28_s05_w0_h07_f0003",
+      "sha256": "f6e776ab0b6c5c3d4068d51a34ffad71a157375191db4d925b3cf8dbb46c7769"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 3,
+      "rank": 3,
+      "sample_id": "confirmation28e025_scene28_s04_w0_h07_f0009",
+      "sha256": "7849006d87276b50d886cefa780d70b1f721f126453a28c0d57c1e32eb2c35cf"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 4,
+      "rank": 1,
+      "sample_id": "confirmation28e052_scene28_s05_w1_h05_f0009",
+      "sha256": "b47b2025a0816988d67008937b15aaddaf7c42c040435e16e1727ebb332ffa17"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 4,
+      "rank": 2,
+      "sample_id": "confirmation28e052_scene28_s05_w1_h05_f0006",
+      "sha256": "6efcf54bb3711af2b69c75318fda3ba69555c537daee25712c33156b95432e73"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 4,
+      "rank": 3,
+      "sample_id": "confirmation28e031_scene28_s04_w1_h20_f0003",
+      "sha256": "2b4099d89679e19e5b0b788af4beec47fe3c95bff9ec543a34a67dc46cb897fe"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 5,
+      "rank": 1,
+      "sample_id": "confirmation28e016_scene28_s01_w4_h05_f0015",
+      "sha256": "62e264f91b72563b5886b3309066bd09d8ba710849d9832b7f2761b1c85f959a"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 5,
+      "rank": 2,
+      "sample_id": "confirmation28e043_scene28_s04_w4_h20_f0003",
+      "sha256": "cb16a4ddd747e47712c4e22d23d75cadee78ca5340dfe4f9b4084f8b419ddd9c"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 5,
+      "rank": 3,
+      "sample_id": "confirmation28e043_scene28_s04_w4_h20_f0000",
+      "sha256": "38242635b6d9007ffd42450129e721a89bf313ddfd07d2c13b0d0777991c18c0"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 6,
+      "rank": 1,
+      "sample_id": "confirmation28e044_scene28_s04_w5_h05_f0006",
+      "sha256": "0b572fcd78bab4266a306216c4f97ef822906aaebb71d0b8a50400e52a05a957"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 6,
+      "rank": 2,
+      "sample_id": "confirmation28e068_scene28_s05_w5_h05_f0003",
+      "sha256": "4740309348dc15044bd81a91431d299040645d06070e83c7d2ab197997e09c12"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 6,
+      "rank": 3,
+      "sample_id": "confirmation28e020_scene28_s01_w5_h05_f0003",
+      "sha256": "c40bfd35888e3fe087397d0799ad65766a653eccb91e9d2c8f1c2fab8353317b"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 7,
+      "rank": 1,
+      "sample_id": "confirmation28e027_scene28_s04_w0_h20_f0003",
+      "sha256": "61db520d4884cccfaf976a8840e92cde826879763f18eba884e6f9e798fc0e16"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 7,
+      "rank": 2,
+      "sample_id": "confirmation28e000_scene28_s01_w0_h05_f0009",
+      "sha256": "6aede27845b2027441cd250e7f6d5100216ae4aba999643a59afd8c11561dbdf"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 7,
+      "rank": 3,
+      "sample_id": "confirmation28e000_scene28_s01_w0_h05_f0015",
+      "sha256": "777d5f0fef637d7cecfe1e7525b24c1ef45c2ca9af6040f9b58349a54d097a28"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 8,
+      "rank": 1,
+      "sample_id": "confirmation28e041_scene28_s04_w4_h07_f0006",
+      "sha256": "8a76fb11dc39c9e3f04078f6e62cd5c22a15df2d5c490ce35f1a15063bc55e2a"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 8,
+      "rank": 2,
+      "sample_id": "confirmation28e041_scene28_s04_w4_h07_f0012",
+      "sha256": "7ae0ea8b5a2c54733e8796e0aefe9c0611f3a831f120463e22ab6390ff1cc457"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 8,
+      "rank": 3,
+      "sample_id": "confirmation28e086_scene28_s10_w3_h13_f0018",
+      "sha256": "3fd0638c495b8aae9d9cbf2bd2dbe89b54295dae941652a275645e55defb8427"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 9,
+      "rank": 1,
+      "sample_id": "confirmation28e070_scene28_s05_w5_h13_f0009",
+      "sha256": "89c062b9ee13003ef07044381104502cf7897d6507ece558539e177c50204461"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 9,
+      "rank": 2,
+      "sample_id": "confirmation28e022_scene28_s01_w5_h13_f0006",
+      "sha256": "12a502896805563d197a6a483accfb5c4f6a376b97608ba468c2312daf8ef5b6"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 9,
+      "rank": 3,
+      "sample_id": "confirmation28e022_scene28_s01_w5_h13_f0012",
+      "sha256": "a91d6460c37be68c57d283562b994b70053c5bfa63f0da2cfe92d34076252b63"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 10,
+      "rank": 1,
+      "sample_id": "confirmation28e017_scene28_s01_w4_h07_f0018",
+      "sha256": "77c8039df6794f329e8ee35dd1e0df28a3359917d43e1bb0397f29a77336e51c"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 10,
+      "rank": 2,
+      "sample_id": "confirmation28e017_scene28_s01_w4_h07_f0015",
+      "sha256": "a3e43a9a1cac43196a4528e7e56b5b44344a76e04f4a7e2eb7fd94fe8acc9410"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 10,
+      "rank": 3,
+      "sample_id": "confirmation28e017_scene28_s01_w4_h07_f0006",
+      "sha256": "0b85fc0cba9941c14a2da7dfa06da2466fe409310abf39c081c42a82fc1b208a"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 11,
+      "rank": 1,
+      "sample_id": "confirmation28e036_scene28_s04_w3_h05_f0000",
+      "sha256": "23e1a2e3ef089d42caac9a67afeed19bbdf3aac884829394c2b7a5241ddfac90"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 11,
+      "rank": 2,
+      "sample_id": "confirmation28e036_scene28_s04_w3_h05_f0003",
+      "sha256": "3deba8b52cf9668e1196ee4b66b00346787eca5c24eed34580789b0612bbe028"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 11,
+      "rank": 3,
+      "sample_id": "confirmation28e063_scene28_s05_w3_h20_f0006",
+      "sha256": "6f314dd84d180e9752b59f2e8187893411c9d89c90ee3199524ecb956fba08bb"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 12,
+      "rank": 1,
+      "sample_id": "confirmation28e029_scene28_s04_w1_h07_f0012",
+      "sha256": "d89f29911eeb5d8ab4b294a2d8d265f3f8577cb2147cdc06139e90e5035a9a3f"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 12,
+      "rank": 2,
+      "sample_id": "confirmation28e030_scene28_s04_w1_h13_f0012",
+      "sha256": "ab7e3a87128401400000bde5ccc151463519ad503fa2fd504f45263dd7b0eb06"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 12,
+      "rank": 3,
+      "sample_id": "confirmation28e030_scene28_s04_w1_h13_f0006",
+      "sha256": "b0f673be4585463cba4e13b043a7096e2de7bb078b9acdaaf2601d65fa8e6c28"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 13,
+      "rank": 1,
+      "sample_id": "confirmation28e034_scene28_s04_w2_h13_f0012",
+      "sha256": "e0a24f99c4e8af37617300eb6be64c92bb15fb6151dfb16725aea88a5d1ddfe0"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 13,
+      "rank": 2,
+      "sample_id": "confirmation28e034_scene28_s04_w2_h13_f0009",
+      "sha256": "1182750db1789ef01bf6e53641113d35cb3504a0ebbb38a1e743472c8709dd5f"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 13,
+      "rank": 3,
+      "sample_id": "confirmation28e034_scene28_s04_w2_h13_f0006",
+      "sha256": "71a45ff216f4b07620f2c05e7150b8177f43409a51179aaa6743f1c493d95c08"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 14,
+      "rank": 1,
+      "sample_id": "confirmation28e058_scene28_s05_w2_h13_f0009",
+      "sha256": "264b80740cb6638fb05c10aec5055cd71d68b4d2fb4304217a84daaa0caa2b46"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 14,
+      "rank": 2,
+      "sample_id": "confirmation28e058_scene28_s05_w2_h13_f0015",
+      "sha256": "2099ba853adbcbb7827153137920c02accd64506fc3c5c2bffaa9b0bfb1a08b1"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 14,
+      "rank": 3,
+      "sample_id": "confirmation28e058_scene28_s05_w2_h13_f0000",
+      "sha256": "3c4e3bd6ecf2eb74188cc229cfa018868832a8f5f07c4576063f604d424143d0"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 15,
+      "rank": 1,
+      "sample_id": "confirmation28e046_scene28_s04_w5_h13_f0006",
+      "sha256": "d47e20b5035239c009bdedf6af7c69937ca975f280a9011df026b66b6466fab7"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 15,
+      "rank": 2,
+      "sample_id": "confirmation28e046_scene28_s04_w5_h13_f0015",
+      "sha256": "48bc40e01c8d3985e5392a9d14cf430f64f91d97160e280d10cff9b811e0b5a2"
+    },
+    {
+      "method": "kmeans",
+      "cluster": 15,
+      "rank": 3,
+      "sample_id": "confirmation28e094_scene28_s10_w5_h13_f0012",
+      "sha256": "c028028952a9a09980537eb37366709284abed4a87aee261e520374c75641f23"
+    }
+  ],
+  "methods": {
+    "emeans": {
+      "display_order": [
+        3,
+        7,
+        13,
+        0,
+        4,
+        12,
+        2,
+        14,
+        1,
+        11,
+        5,
+        10,
+        6,
+        9,
+        15,
+        8
+      ],
+      "frames": 590,
+      "clusters": 16,
+      "pca_training_variance_explained": 0.4218108057975769,
+      "source_metrics": {
+        "method": "emeans",
+        "cohort": "confirmation",
+        "rows": "590",
+        "nonempty_clusters": "16",
+        "weather_ami": "0.7071190843968963",
+        "hour_ami": "0.2474730394119558",
+        "weather_hour_ami": "0.7102281448749734",
+        "fit_mapped_weather_balanced_accuracy": "0.916218891402715",
+        "silhouette": "0.42736005783081055",
+        "seed_ari": "0.8495884512293039",
+        "mean_center_squared_distance": "0.22092256928410994"
+      },
+      "projected_assignments_sha256": "510e0a6759021d1f451578f79f35a4af29b4de4c2a1e9ae1542d27b676a01e43"
+    },
+    "kmeans": {
+      "display_order": [
+        3,
+        7,
+        0,
+        4,
+        12,
+        2,
+        13,
+        14,
+        1,
+        11,
+        5,
+        10,
+        6,
+        9,
+        15,
+        8
+      ],
+      "frames": 590,
+      "clusters": 16,
+      "pca_training_variance_explained": 0.4218108057975769,
+      "source_metrics": {
+        "method": "kmeans",
+        "cohort": "confirmation",
+        "rows": "590",
+        "nonempty_clusters": "16",
+        "weather_ami": "0.7213222096092635",
+        "hour_ami": "0.2728553998677012",
+        "weather_hour_ami": "0.7443940922008159",
+        "fit_mapped_weather_balanced_accuracy": "0.9437924208144798",
+        "silhouette": "0.4081382751464844",
+        "seed_ari": "0.8045263891682694",
+        "mean_center_squared_distance": "0.22437916824665938"
+      },
+      "projected_assignments_sha256": "b20fd1a2a7aca9dfed3589925037eee17cafff82a4d5d1ba96ca898326170a71"
+    }
+  }
+}
