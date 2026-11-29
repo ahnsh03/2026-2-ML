@@ -1,6 +1,7 @@
 """Export English paper-page figures from sealed GP-cycle evidence."""
 from pathlib import Path
-import argparse,json
+import argparse,json,sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')

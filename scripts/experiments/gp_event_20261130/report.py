@@ -7,6 +7,9 @@ from pathlib import Path
 import argparse
 import json
 import math
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from common.bridge import sha256_file
 from scripts.experiments.gp_event_20261130.decide_adoption import choose, validate
