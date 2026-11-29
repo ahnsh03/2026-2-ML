@@ -13,4 +13,6 @@ PYTHONPATH=src python3 -m quality_estimation.active_perception
 
 Q49/검수69의 입력 순서는 번들 manifest를 따른다. GP_only는 채택 GP의 별칭이고 RF_only는 고정 비교용이다. 새 확인 결과로 사후 primary를 바꾸지 않았다. 환경 모듈은408원천 특징을 사용하며 전체 원천 합집합471열과 회귀 입력69열을 구분한다.
 
+번들 안 `policy.json`의 `adopted:false`/`frozen_confirmation_candidate`는 동결 당시 설정을 보존한 값이다. 현재 채택 결과는 별도 `adoption.json`, catalog와 current 포인터로 판단한다. 이 값을 사후 바꾸면 검증한 정책/번들 해시가 달라지므로 채택 표시를 위해 가중치나 동결 정책을 덮어쓰지 않는다.
+
 40/50프로필은 [개발환경](../docs/guides/개발환경.md), 갱신 기준은 [재학습 가이드](../docs/guides/인지모델_재학습과_갱신판정.md)를 따른다. 실제40계열 재현과 사람의 휠 조작 시험은 별도다.

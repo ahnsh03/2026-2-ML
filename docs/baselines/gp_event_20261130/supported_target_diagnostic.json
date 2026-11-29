@@ -1,0 +1,259 @@
+{
+  "version": "supported-target-saturation-diagnostic-1",
+  "target_definition": {
+    "version": "supported-error-target-definition-1",
+    "profile": "roi9-front-v1",
+    "count_grid_hw": [
+      360,
+      640
+    ],
+    "support_pixels": 50,
+    "correct_fraction": 0.8,
+    "bands": {
+      "near": [
+        6,
+        7
+      ],
+      "far": [
+        4,
+        5
+      ],
+      "offroad": [
+        0,
+        1,
+        2,
+        3,
+        8
+      ]
+    },
+    "targets": [
+      "near_supported_error",
+      "far_supported_error",
+      "offroad_supported_fp"
+    ],
+    "whole_frame_target": "white+yellow lane IoU; empty union undefined",
+    "near_far_event": "supported recall below correct_fraction OR supported precision below correct_fraction",
+    "offroad_event": "supported precision below correct_fraction; image bands are not semantic road masks"
+  },
+  "cohorts": {
+    "fit": {
+      "rows": 2500,
+      "bands": {
+        "near": {
+          "GT_supported_rows": 2126,
+          "prediction_supported_rows": 2149,
+          "false_negative_rows": 301,
+          "false_positive_rows": 92,
+          "error_rows": 367,
+          "supported_recall_percentiles10_50_90": [
+            0.7443130302232637,
+            0.947036092534284,
+            0.9827437446074202
+          ],
+          "supported_precision_percentiles10_50_90": [
+            0.8956319718877144,
+            0.960644007155635,
+            0.9814736388055605
+          ]
+        },
+        "far": {
+          "GT_supported_rows": 2257,
+          "prediction_supported_rows": 2063,
+          "false_negative_rows": 2256,
+          "false_positive_rows": 1071,
+          "error_rows": 2263,
+          "supported_recall_percentiles10_50_90": [
+            0.10197904371913777,
+            0.34407796101949023,
+            0.5433120773797406
+          ],
+          "supported_precision_percentiles10_50_90": [
+            0.6480845652519472,
+            0.796,
+            0.891566265060241
+          ]
+        },
+        "offroad": {
+          "GT_supported_rows": 1,
+          "prediction_supported_rows": 28,
+          "false_negative_rows": 1,
+          "false_positive_rows": 28,
+          "error_rows": 29,
+          "supported_recall_percentiles10_50_90": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "supported_precision_percentiles10_50_90": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "source_pack_sha256": "eab4461408e5ee336a76a666c54b08a4cbaa7a943a1cbe573520a855c6d6dcec"
+    },
+    "latest_development": {
+      "rows": 1152,
+      "bands": {
+        "near": {
+          "GT_supported_rows": 768,
+          "prediction_supported_rows": 776,
+          "false_negative_rows": 76,
+          "false_positive_rows": 14,
+          "error_rows": 89,
+          "supported_recall_percentiles10_50_90": [
+            0.8028415364275368,
+            0.9775162726180436,
+            0.9903339814013101
+          ],
+          "supported_precision_percentiles10_50_90": [
+            0.9171001857449332,
+            0.9579906225448845,
+            0.9773146097935874
+          ]
+        },
+        "far": {
+          "GT_supported_rows": 800,
+          "prediction_supported_rows": 766,
+          "false_negative_rows": 782,
+          "false_positive_rows": 400,
+          "error_rows": 793,
+          "supported_recall_percentiles10_50_90": [
+            0.19754295141654343,
+            0.4576452615838112,
+            0.7486515086515086
+          ],
+          "supported_precision_percentiles10_50_90": [
+            0.7142857142857143,
+            0.7976988924678993,
+            0.8717082467082466
+          ]
+        },
+        "offroad": {
+          "GT_supported_rows": 1,
+          "prediction_supported_rows": 0,
+          "false_negative_rows": 1,
+          "false_positive_rows": 0,
+          "error_rows": 1,
+          "supported_recall_percentiles10_50_90": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "supported_precision_percentiles10_50_90": null
+        }
+      },
+      "source_pack_sha256": "32d330d40abdc0c359c6fa4751f5eb2d30ad8351d53c26994d8b5ae347b4c6ec"
+    },
+    "calibration": {
+      "rows": 1219,
+      "bands": {
+        "near": {
+          "GT_supported_rows": 985,
+          "prediction_supported_rows": 1003,
+          "false_negative_rows": 156,
+          "false_positive_rows": 28,
+          "error_rows": 179,
+          "supported_recall_percentiles10_50_90": [
+            0.6705476165523849,
+            0.9642233856893543,
+            0.9868377603755275
+          ],
+          "supported_precision_percentiles10_50_90": [
+            0.9370450757611442,
+            0.9755387303436226,
+            0.9869333778464201
+          ]
+        },
+        "far": {
+          "GT_supported_rows": 987,
+          "prediction_supported_rows": 998,
+          "false_negative_rows": 982,
+          "false_positive_rows": 149,
+          "error_rows": 997,
+          "supported_recall_percentiles10_50_90": [
+            0.3498843930635838,
+            0.4792332268370607,
+            0.6745629277633959
+          ],
+          "supported_precision_percentiles10_50_90": [
+            0.7791853294384941,
+            0.8679245283018868,
+            0.9283150183150184
+          ]
+        },
+        "offroad": {
+          "GT_supported_rows": 0,
+          "prediction_supported_rows": 4,
+          "false_negative_rows": 0,
+          "false_positive_rows": 4,
+          "error_rows": 4,
+          "supported_recall_percentiles10_50_90": null,
+          "supported_precision_percentiles10_50_90": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "source_pack_sha256": "4b7c66d5a69d4f989c5be5e78af8aefde84335ca83a75aebc4dfac4a28a66782"
+    },
+    "prospective_confirmation": {
+      "rows": 576,
+      "bands": {
+        "near": {
+          "GT_supported_rows": 576,
+          "prediction_supported_rows": 576,
+          "false_negative_rows": 161,
+          "false_positive_rows": 15,
+          "error_rows": 164,
+          "supported_recall_percentiles10_50_90": [
+            0.6409646041131323,
+            0.8720744680851065,
+            0.9790686130784068
+          ],
+          "supported_precision_percentiles10_50_90": [
+            0.9243225761337016,
+            0.9728478572694228,
+            0.9850550683860646
+          ]
+        },
+        "far": {
+          "GT_supported_rows": 576,
+          "prediction_supported_rows": 561,
+          "false_negative_rows": 576,
+          "false_positive_rows": 170,
+          "error_rows": 576,
+          "supported_recall_percentiles10_50_90": [
+            0.18382207360802516,
+            0.36452621275431263,
+            0.5775246607444547
+          ],
+          "supported_precision_percentiles10_50_90": [
+            0.6666666666666666,
+            0.8476190476190476,
+            0.9197080291970803
+          ]
+        },
+        "offroad": {
+          "GT_supported_rows": 0,
+          "prediction_supported_rows": 2,
+          "false_negative_rows": 0,
+          "false_positive_rows": 2,
+          "error_rows": 2,
+          "supported_recall_percentiles10_50_90": null,
+          "supported_precision_percentiles10_50_90": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "source_pack_sha256": "9a3b6384459efb2fd0cb6629f03a5c8a1438f8d98ef50ceb9c5f0cab52db233d"
+    }
+  },
+  "source_sha256": "90e95cc5f7567e8d6f5f55f88b5492702c88c6234a2d0f17f5c0558e641efd7b",
+  "changes_to_frozen_targets_or_policy": false,
+  "scope": "Post-freeze descriptive audit. Precision/recall0.8 and support50 define offline review labels, not the whole-IoU0.7 diagnostic or live recording score. No physical visibility ground truth is established. All supported far errors in confirmation are disclosed; this limits interpretation of any-error precision."
+}

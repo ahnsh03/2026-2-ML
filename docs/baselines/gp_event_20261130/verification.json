@@ -7,7 +7,7 @@
     "log_sha256": "39da877a75eb1c9fe6c18a586a752c11c94c65b0bc931ecdca1152804fae1215"
   },
   "frozen_scientific_files_verified": 33,
-  "current_file_links_checked": 154,
+  "current_file_links_checked": 172,
   "missing_current_file_links": 0,
   "tracked_JSON_parse_failures": 0,
   "new_private_path_candidates": 0,
@@ -17,6 +17,37 @@
   "Git_files_at_or_above_100MB": 0,
   "actual40GPU": false,
   "actual_human_wheel_test": false,
-  "secondary_full_budget_replay_control": "running; cannot replace frozen primary",
-  "final_deployed_checkout_smoke": "pending after final GPU restart"
+  "secondary_full_budget_replay_control": {
+    "completed": true,
+    "report": "full_budget_replay_ablation.json",
+    "sha256": "6b6285ea5b27904afc8a8449aa376b07595307c0e62c9a9fbe67aca3c9727960",
+    "primary_adoption_changed": false,
+    "new_bank_incremental_benefit_established": false
+  },
+  "final_deployed_checkout_smoke": {
+    "verified": true,
+    "receipt": "final_checkout_readiness.json",
+    "sha256": "9de082a09fde4fe8e8ff55f9d7933ebd4afbfa3ff72de86fb972d7a994e50887",
+    "scored_frames": 79,
+    "realized_inference_hz": 1.9641250397451957,
+    "accepted_receiver_to_result_P95_seconds": 0.23169366898946464,
+    "idle_RGB_files_written": 0,
+    "vehicle_commands": false
+  },
+  "updated_utc": "2026-11-29T16:38:53.175358+00:00",
+  "historical_private_path_candidate": {
+    "count": 1,
+    "new_in_this_cycle": false,
+    "unchanged_from_precycle_commit": true
+  },
+  "new_diagnostic_Python_AST_passed": 3,
+  "evidence_sha256": {
+    "full_budget_replay_registration.json": "8acddb920692c1bc8502b43931364647cee5b2537caf6cfaab5cb4031071e0ed",
+    "supported_target_diagnostic.json": "3a52d62af9b1f1caa5de15e93d965cc67d69c90bc770b6df06d6671ca8b0b04a",
+    "alignment_summary.json": "767f52ec158a429e9f00fecc1d7e18e33403635113cf636a6e2201111e5f69ac",
+    "GT_planning/planning_figure_data.json": "a693b374a0729d74fbf2864bb26b30cd435d8c9374e589fe1addf4d5c6aad79c",
+    "figures/control_figure_data.json": "02f9b29dfca53ee5a5358981a21af0b65fbfde86a0118b201814b68276d1d81e",
+    "operational_evidence.json": "71c755b442522ebc506bdf2ddeb041141333929138473991973e7bfd71281c6a",
+    "videos/video_receipt.json": "4636f473029b6c7138d9e7675ac28eefeed09c9d4d6ce777e1099debe90e0785"
+  }
 }

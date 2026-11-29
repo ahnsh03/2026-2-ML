@@ -1,0 +1,49 @@
+{
+  "version": "full-budget-replay-control-registration-1",
+  "registered_utc": "2026-11-29T14:19:55.862067+00:00",
+  "registered_before_primary_outcomes": true,
+  "primary_adoption_can_change": false,
+  "partial_conditions_captured_at_registration": 49,
+  "source_primary_freeze_sha256": "a41e40a009232d15185736b69c5543ad6b00c70e1b32ba7a7a782ee7fefbac8b",
+  "source_confirmation_plan_sha256": "6d08c268dd40dc2def200eb759429705baabb9d69ec4316c3b48b3ed13a47bfa",
+  "replay_training_protocol_sha256": "53f0f925187ac35b8f2b4d8f2fdf699f0af39bf495577370b3f1c971d3dd8fcf",
+  "analysis_implementation_sha256": "c471c814a27b1baba99a97019d7975fced7ceaeeafc133728d7443e2b463905c",
+  "registration_scope": "Additional analysis fixed after partial capture but before collection completion or primary GT outcomes. Original primary checkpoint/GP/policies/gates remain unchanged. Training waits until native latency/video measurements are sealed.",
+  "interpretation": "Fixed total optimizer budget: new banks replace half the base draws. One seed. This is not a comparison at equal original-data exposure. GT-guided ranking is an oracle intervention, distinct from GP/random selectors.",
+  "models": {
+    "replay_only": {
+      "perception_identity": null
+    },
+    "Random_selected": {
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+      }
+    },
+    "GP_selected": {
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "0b92da54fd6344bca0a5e7881a24966b8d18ab7e9241b98e126934d3dc533ecf",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "5841286a18e53880b839cac06c44c14b4e2de9ee165815f1c057c8f7fe1f1f1e"
+      }
+    },
+    "GT_guided": {
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "bcc928d22baa087c5caec2e609e2abe2fa9ae99e8c6c1155ac42d8314e6bcf0d",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "5dc7b8791979ac7cd8e36ea57d6925d3d1954e8321ae82520adf17903f2f466c"
+      }
+    }
+  },
+  "source_original_registration_sha256": "671b61ce55b1fb71be5018ab3509cde0807b8fb759ac9e72f0d843c98c337c3e"
+}

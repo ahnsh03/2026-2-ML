@@ -4,7 +4,7 @@ A simulator-based data flywheel for TwinLiteNet+ Medium. Nine fixed image region
 
 ## Main results
 
-The perception checkpoint and the GP/policies were chosen using development data and frozen before a new capture cohort. The prospective cohort contains576 frames: three same-map routes × six weather settings × four hours × eight frames. It is a new capture, not a new city. The original perception-training trajectories can overlap these locations.
+The perception checkpoint and the GP/policies were chosen using development data and frozen before a new capture cohort. The prospective cohort contains576 frames: three same-map routes × six weather settings × four hours × eight frames. It is a new capture, not a new city. A100-frame Sunny13 content-edge audit favored the matched Semantic frame over nearby frames in all tested comparisons (median boundary cost0.556px versus1.847px). This checks content alignment only; sensor exposure timestamps are unavailable and all-weather GT correctness is not certified. The original perception-training trajectories can overlap these locations.
 
 | Prospective same-map confirmation | Parent r2 | Development-chosen r3 |
 |---|---:|---:|
@@ -20,7 +20,7 @@ Paired weather/hour-block bootstrap for the lane-IoU gain: **+0.05450**,95% inte
 | Near-error recall ↑ |25.61% (42/164)|27.44% (45/164)|
 | Near-error precision among58 selected frames ↑ |72.41%|77.59%|
 
-The matched random100-draw reference averages10.16% weighted-error recall. Thus GP achieves about1.82× that reference. Weighted recall is not selection accuracy or the online recording rate. All576 frames have supported far-field errors, making the broader any-error precision uninformative here; report the near-error denominator explicitly. The windowed GT oracle reaches22.65% weighted recall under a looser no-audit constraint and is not deployable.
+The matched random100-draw reference averages10.16% weighted-error recall. Thus GP achieves about1.82× that reference. Weighted recall is not selection accuracy or the online recording rate. Offline FN/FP labels use at least50support pixels on the640×360 grid and recall/precision below0.8, an engineering review target rather than a physical-visibility standard. All576 frames have supported far-field errors (median supported far recall0.365), making the broader any-error precision uninformative here; report the near-error denominator explicitly. The windowed GT oracle reaches22.65% weighted recall under a looser no-audit constraint and is not deployable.
 
 GP's90% empirical quality interval covers98.09% of supported confirmation values. This conservative result supports neither narrow uncertainty nor a safety guarantee. E-means uses photo12, which includes RGB-predicted weather/presence probabilities trained with simulator labels; this is classifier-assisted clustering, not unsupervised weather discovery. These clusters agree strongly with weather (AMI0.867), but their mapped lighting balanced accuracy is only0.576. Do not present clusters as reliable time-of-day labels or justify lower failure requirements for poor weather from this result.
 
@@ -28,7 +28,18 @@ GP's90% empirical quality interval covers98.09% of supported confirmation values
 
 Matched GP, random and GT-guided3072-image banks were trained from the same parent, with the same18,000-step budget and full31,121-image accumulated replay membership. The development winner was the random-selected child, fixed before prospective confirmation. It saw all34,193 unique new+replay members during training.
 
-**The perception improvement is real on this cohort, but a causal advantage of GP selection over random selection was not established.** The matched GP child is0.00230 lower in confirmation lane IoU. A balanced-loss intervention also improved a replay-only2,000-step diagnostic. A separately registered full-budget replay-only ablation addresses that alternative explanation; it cannot replace the frozen primary model. One training seed is a limitation.
+**The perception improvement is real on this cohort, but a causal advantage of GP selection over random selection was not established.** The matched GP child is0.00230 lower in confirmation lane IoU. The completed full-budget replay-only control also questions whether adding the3,072 images caused the parent-to-child gain:
+
+| Secondary matched-budget control, same576 frames | Lane IoU ↑ | Near-error incidence ↓ |
+|---|---:|---:|
+| Accumulated replay only |0.74107|26.91%|
+| Random bank + replay, primary r3 |0.74175|28.47%|
+| GP bank + replay |0.73945|29.51%|
+| GT-guided bank + replay |0.73976|28.82%|
+
+The random-bank-minus-replay IoU difference is **+0.00068**, with a paired within-road block95% interval **[−0.00332,+0.00528]**. Thus the incremental value of the new bank is not established. Balanced-loss training on accumulated replay reproduces most of the parent-to-child improvement. All four arms share the parent, objective, total18k steps, batch size and one optimizer seed. The replay-only arm uses16replay draws per batch rather than8replay+8new, so original-data exposure is not matched and this is not a pure loss-only contrast.
+
+The secondary analysis was registered after49conditions had been captured but before collection completion and primary outcome access. It cannot replace the frozen primary. On the latest raw Dev, r3 was better than replay-only: IoU0.51423 versus0.50918, near errors76/1152 versus105/1152. We retain the development-chosen r3 rather than selecting again on confirmation results. [Registration](full_budget_replay_registration.json) · [Secondary results](full_budget_replay_ablation.json)
 
 ## Uncertainty has a distinct role
 
@@ -48,6 +59,8 @@ The browser HUD shows estimated IoU, an empirical interval, GP uncertainty, raw 
 
 A separate low-speed research driver supplies the continuous demonstration route. Its vehicle control is not part of the user's observer launch. A recording-termination issue found in the first native check is retained as a failed check; an explicit operational hysteresis revision is evaluated separately from the frozen offline benchmark.
 
+After teammate integration and the secondary training job, a final40-second native launch scored79frames at1.964Hz with P95 0.232s, zero idle image files and no vehicle-command publications. The observer is stopped at handoff; only inference and the ROS bridge remain ready. [Final checkout readiness](final_checkout_readiness.json)
+
 ## Figure and caption inventory
 
 - `figures/01_pipeline`: GT-free online inputs, two GP roles, guarded offline update loop.
@@ -58,7 +71,9 @@ A separate low-speed research driver supplies the continuous demonstration route
 - `figures/07_matched_GP_random`: the negative GP-minus-random neural-selection contrast.
 - `figures/08_loss_replay_diagnostics`:2k loss/replay diagnostic, distinct from18k selection.
 - `figures/09_development_feature_views`: latest-Dev feature-view decision.
+- `figures/10_full_budget_replay_control`: matched-budget accumulated replay versus three added-data banks; incremental new-data benefit is not established.
 - `cases/*_wide.png` and `cases/*_grid.png`: true paired RGB/GT/parent/child cases, including the largest regression. Red stoplines are shown but excluded from the lane IoU.
+- `GT_planning/12_GP_annotation_planning`:fitted-GP correlation and hypothetical latent-variance reduction for the8planned labels; no new labels or mean updates.
 - `recording_recovery/11_native_recording_recovery`: actual estimated-quality/review/recording telemetry, including normal recovery.
 - `feature_ledger.csv`: every selected model/environment feature and its purpose.
 - [Continuous real-time HUD video](videos/README.md), `figures/06_smooth_drive`, and [native operational receipts](operational_evidence.json).
@@ -66,5 +81,7 @@ A separate low-speed research driver supplies the continuous demonstration route
 ## Public claims and remaining validation
 
 The website can claim prospective same-map perception improvement, GT-free quality estimation, supported-error enrichment and functioning event-only collection when the corresponding operational receipts pass. It must distinguish those results from human wheel testing, actual40-series GPU reproduction, new-city generalization, GT reconstruction from ROS headers, and a proven active-learning advantage.
+
+Further policy/model tuning requires a new confirmation cohort. The576frames are now opened evidence; neither threshold tuning nor the secondary control makes them an untouched future test set.
 
 Internal completion: December4. English eight-minute presentation: December9. Public English project page submission: December13. The scientific result and limitations should remain visible together.

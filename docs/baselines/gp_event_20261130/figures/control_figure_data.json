@@ -1,0 +1,150 @@
+{
+  "models": {
+    "replay_only": {
+      "fresh_JPEG90": {
+        "supported_road_macro_iou": 0.7410742812561,
+        "supported_by_road": {
+          "gp30_s00": 0.6394684922249616,
+          "gp30_s01": 0.7678270579134366,
+          "gp30_s02": 0.8159272936299016
+        },
+        "near_supported_error_rate": 0.2690972222222222,
+        "rows": 576
+      },
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "87db0bd373ae94605bd4e69e1db1954740733b4e7b662c90a70682448d0281da",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "9d24679ec4e6cd1bec8fe3dd516568a8ef012fc2d14459067186d8729e4f3544"
+      },
+      "source_pack_sha256": "d9ff2373b64d9cbf7a3b80e3a22d891ef6afc6e0840cdfa627ec400859dda1e6"
+    },
+    "Random_selected": {
+      "fresh_JPEG90": {
+        "supported_road_macro_iou": 0.7417534957485289,
+        "supported_by_road": {
+          "gp30_s00": 0.6565626546056365,
+          "gp30_s01": 0.7567886448640714,
+          "gp30_s02": 0.8119091877758788
+        },
+        "near_supported_error_rate": 0.2847222222222222,
+        "rows": 576
+      },
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+      },
+      "source_pack_sha256": "9a3b6384459efb2fd0cb6629f03a5c8a1438f8d98ef50ceb9c5f0cab52db233d"
+    },
+    "GP_selected": {
+      "fresh_JPEG90": {
+        "supported_road_macro_iou": 0.7394549068212752,
+        "supported_by_road": {
+          "gp30_s00": 0.6561445587097414,
+          "gp30_s01": 0.7516955942822623,
+          "gp30_s02": 0.8105245674718219
+        },
+        "near_supported_error_rate": 0.2951388888888889,
+        "rows": 576
+      },
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "0b92da54fd6344bca0a5e7881a24966b8d18ab7e9241b98e126934d3dc533ecf",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "5841286a18e53880b839cac06c44c14b4e2de9ee165815f1c057c8f7fe1f1f1e"
+      },
+      "source_pack_sha256": "e358463d4aea9fc38be746856e1bd7b9c9a6361ac1f03f4fa0112c457cf6c5e9"
+    },
+    "GT_guided": {
+      "fresh_JPEG90": {
+        "supported_road_macro_iou": 0.7397569018677266,
+        "supported_by_road": {
+          "gp30_s00": 0.6576239245852179,
+          "gp30_s01": 0.751781480547625,
+          "gp30_s02": 0.8098653004703368
+        },
+        "near_supported_error_rate": 0.2881944444444444,
+        "rows": 576
+      },
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "bcc928d22baa087c5caec2e609e2abe2fa9ae99e8c6c1155ac42d8314e6bcf0d",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "5dc7b8791979ac7cd8e36ea57d6925d3d1954e8321ae82520adf17903f2f466c"
+      },
+      "source_pack_sha256": "fe8f2f1d1ff2251fe6c55eb77f0d98da7cb7261b14bb09230328599c4d59be51"
+    }
+  },
+  "comparisons": {
+    "Random_selected": {
+      "new_bank_minus_replay_only_IoU": 0.0006792144924289145,
+      "new_bank_minus_replay_only_near_error_rate": 0.015625,
+      "paired_condition_bootstrap": {
+        "draws": 2000,
+        "seed": 301130,
+        "interval95": [
+          -0.00331541577383292,
+          0.005280746573044877
+        ],
+        "included_roads": [
+          "gp30_s00",
+          "gp30_s01",
+          "gp30_s02"
+        ],
+        "scope": "Paired weather/hour-block bootstrap within fixed supported roads; unsupported planned roads fail a separate support gate. Not a confidence interval over new cities or training seeds."
+      },
+      "uses_GT_for_new_bank_ranking": false
+    },
+    "GP_selected": {
+      "new_bank_minus_replay_only_IoU": -0.0016193744348247385,
+      "new_bank_minus_replay_only_near_error_rate": 0.026041666666666685,
+      "paired_condition_bootstrap": {
+        "draws": 2000,
+        "seed": 301130,
+        "interval95": [
+          -0.005835878666090133,
+          0.0031183804043303674
+        ],
+        "included_roads": [
+          "gp30_s00",
+          "gp30_s01",
+          "gp30_s02"
+        ],
+        "scope": "Paired weather/hour-block bootstrap within fixed supported roads; unsupported planned roads fail a separate support gate. Not a confidence interval over new cities or training seeds."
+      },
+      "uses_GT_for_new_bank_ranking": false
+    },
+    "GT_guided": {
+      "new_bank_minus_replay_only_IoU": -0.0013173793883733964,
+      "new_bank_minus_replay_only_near_error_rate": 0.01909722222222221,
+      "paired_condition_bootstrap": {
+        "draws": 2000,
+        "seed": 301130,
+        "interval95": [
+          -0.00559653427105156,
+          0.0034927596142961
+        ],
+        "included_roads": [
+          "gp30_s00",
+          "gp30_s01",
+          "gp30_s02"
+        ],
+        "scope": "Paired weather/hour-block bootstrap within fixed supported roads; unsupported planned roads fail a separate support gate. Not a confidence interval over new cities or training seeds."
+      },
+      "uses_GT_for_new_bank_ranking": true
+    }
+  },
+  "source_report_sha256": "6b6285ea5b27904afc8a8449aa376b07595307c0e62c9a9fbe67aca3c9727960",
+  "source_sha256": "9d1f788f8dcaae4f2fe4bd78a02e2277886db5e7680d804f54ea60d29330ae73",
+  "primary_adoption_changed": false
+}

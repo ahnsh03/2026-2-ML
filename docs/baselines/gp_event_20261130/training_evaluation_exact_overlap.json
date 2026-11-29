@@ -32,5 +32,20 @@
     "sample_ids": 34193,
     "decoded_original_pixels": 34193,
     "original_RGB_bytes": 34193
-  }
+  },
+  "prospective_confirmation": {
+    "rows": 576,
+    "overlap": {
+      "sample_ids": 0,
+      "decoded_original_pixels": 0,
+      "original_RGB_bytes": 0
+    },
+    "available_keys": {
+      "sample_ids": 576,
+      "decoded_original_pixels": 576,
+      "original_RGB_bytes": 576
+    },
+    "source_manifest_sha256": "ecf299f772290629cdad2792cd203740fa08a74adb3f115985f103a6ad722556"
+  },
+  "scope": "Exact ID/originalRGB/decoded-pixel overlap against the known cumulative training manifests. This does not prove geographic or full-field-of-view independence."
 }

@@ -12,6 +12,10 @@
 8. `report.py`: 동결된 수치에서 인지 gate와 게시 결정을 다시 확인하고, 개인 경로·선택 표본 ID를 제외한 영문 집계 보고서를 만든다. 원본 입력 해시와 공개 파일 해시를 별도로 남긴다.
 9. `make_figures.py`와 `make_cases.py`: 같은 결과의 영문 그림과 실제 RGB/GT/부모·자식 예측 사례를 생성한다. GT 사례는 정량 평가의 픽셀·카운트와 대조하며 시연 이미지나 가짜 GT로 대체하지 않는다.
 10. `record_debug_video.py`: 명시적으로 시연 HUD를 녹화한다. 벽시계 타임스탬프·실제 영상 길이·FFmpeg 신원을 검수한다. 이 발표용 영상과 event-only 원본 데이터 수집은 별개다.
+11. `export_gt_exploration_queue.py`: 이미 저장한 trigger anchor의 모델 신원·JPEG·품질 벡터를 확인하고, 같은 GP의 조건부 공분산으로 GT 우선 확인 목록을 만든다. 새 GT 관측·RGB 녹화·평균 갱신은 하지 않는다.
+12. `diagnose_review_targets.py`: fit/Dev/Cal/새 확인 팩의 지원 FP/FN 정답 분포를 집계한다. 새 확인에서 원거리 오류가 포화한 사실을 숨기거나 새 임계 적합에 이용하지 않는다.
+13. `assess_replay_control.py`와 `plot_full_replay_control.py`: 별도 등록한 동일 예산 replay-only 보조 대조를 집계·그림으로 만든다. primary 채택 결과를 바꾸지 않는다.
+14. `plot_gt_planning.py`: 실제 GP의 후보 공분산과 가상 GT 확보 후 잠재분산을 그린다. 실제 라벨 효율이나 정확도 향상 그림이 아니다.
 
 학습은 `quality_estimation.retrain_streaming`, 실시간 수동 주행은 `roslaunch ml_quality_monitor online.launch`를 사용한다. 실제 장비의 데이터 경로는 로컬 환경파일과 실험 원장에 둔다. 기본 런치는 오류 검수 구간만 녹화한다. GT 탐색 녹화는 `enable_gt_audit:=true`로 별도 활성화하며, 불확실성이 높다는 이유로 실패라고 부르지 않는다.
 
