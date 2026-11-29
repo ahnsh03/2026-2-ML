@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from common.bridge import sha256_file
+from quality_estimation.shadow_artifacts import verify_outputs
 
 
 def make_batch_plan(predictions, manifest):
@@ -44,6 +45,7 @@ def main():
     parser.add_argument('--review', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
+    verify_outputs(args.review)
     files = [args.review / n for n in ['predictions.jsonl', 'processed_rgb.jsonl']]
     records = [[json.loads(line) for line in f.read_text().splitlines()] for f in files]
     plan = make_batch_plan(*records)

@@ -16,6 +16,7 @@ from .roi10 import reduce_heads
 from .selected_region_features import extract_selected_features
 from .runtime_catalog import verify_repository_bundle
 from .shadow_replay import validate_batch_plan
+from .shadow_artifacts import output_hashes
 from .event_recording import ReviewTrigger,recording_priority
 from .review_targets import ERROR_TARGET_NAMES,review_target_definition,review_target_definition_sha256
 
@@ -73,7 +74,7 @@ def main():
                 'src/quality_estimation/road_structure_features.py','src/camera_semantic_perception/geometry.py','src/quality_estimation/shadow_replay.py',
                 'src/quality_estimation/event_recording.py','src/quality_estimation/runtime_catalog.py',
                 'src/quality_estimation/perception_identity.py','src/quality_estimation/spatial_features.py','src/common/bridge.py',
-                'src/quality_estimation/review_targets.py']
+                'src/quality_estimation/review_targets.py','src/quality_estimation/shadow_artifacts.py']
     implementation_sha256={name:sha256_file(repo_root/name)for name in components}
     context=dict(code_git_head=git_head(repo_root),implementation_sha256=implementation_sha256,schema='persistent-review-shadow-1',started_utc=utc(),perception_identity=identity,bundle_manifest_sha256=scorer.bundle_hashes,
         warmup_seconds=warmup_seconds,feature_columns=scorer.columns,window=a.window,budget_fraction=a.fraction,device=a.device,torch=torch.__version__,numpy=np.__version__,opencv=cv2.__version__,replay_batch_plan_sha256=batch_plan_sha,
@@ -166,6 +167,7 @@ def main():
         if trigger_stream:trigger_stream.close()
         status=dict(status='failed'if error else'complete'if processed else'no_input',reason=reason,processed=processed,inference_skipped=skipped,archive_rows_seen=seen,selection_windows=windows,seconds=time.monotonic()-started,
                     mean_processing_seconds_per_frame=float(np.mean(latencies))if latencies else None,error=error,finished_utc=utc(),context_sha256=sha256_file(a.output/'context.json'),input_manifest_sha256=sha256_file(a.manifest or a.archive/'rgb.jsonl')if(a.manifest or a.archive/'rgb.jsonl').exists()else None)
+        status['artifact_sha256']=output_hashes(a.output)
         atomic_json(a.output/'status.json',status);atomic_json(a.output/'run.json',status)
         if error is None and processed:(a.output/'_SUCCESS').write_text(sha256_file(a.output/'run.json')+'\n')
     print(json.dumps(status))
