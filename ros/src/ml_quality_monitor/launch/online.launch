@@ -10,6 +10,7 @@
   <arg name="maximum_seconds" default="14400"/>
   <arg name="web_port" default="8765"/>
   <arg name="enable_gt_audit" default="false"/>
+  <arg name="debug_image_mode" default="live_rgb"/>
   <node pkg="ml_quality_monitor" type="quality_monitor_node.py" name="ml_quality_monitor" output="screen" required="true">
     <env name="PYTHONPATH" value="$(find ml_quality_monitor)/../../../src:$(optenv PYTHONPATH)"/>
     <param name="server_url" value="$(arg server_url)"/>
@@ -23,5 +24,6 @@
     <param name="maximum_seconds" value="$(arg maximum_seconds)"/>
     <param name="web_port" value="$(arg web_port)"/>
     <param name="enable_gt_audit" value="$(arg enable_gt_audit)" type="bool"/>
+    <param name="debug_image_mode" value="$(arg debug_image_mode)"/>
   </node>
 </launch>

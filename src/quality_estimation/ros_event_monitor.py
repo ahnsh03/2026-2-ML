@@ -27,9 +27,12 @@ def post_json(url,value,timeout=3):
     with urllib.request.urlopen(request,timeout=timeout)as response:return json.load(response)
 
 
-def render_hud(source,response,status):
-    """Actual RGB and predicted marking overlay, with estimated quantities labeled."""
+def render_hud(source,response,status,image_mode='paired_prediction'):
+    """Live RGB or a paired overlay, never an old mask painted on a newer frame."""
+    if image_mode not in ['live_rgb','paired_prediction']:raise ValueError('unknown debug image mode')
     canvas=np.full((720,1280,3),(27,23,18),np.uint8)
+    mask=None
+    palette=np.array([[0,0,0],[255,245,225],[0,210,255],[70,80,255]],np.uint8)
     if source is not None:
         image=cv2.imdecode(np.frombuffer(source['data'],np.uint8),cv2.IMREAD_COLOR)
         if image is not None:
@@ -37,9 +40,9 @@ def render_hud(source,response,status):
             if response is not None:
                 mask=cv2.imdecode(np.frombuffer(base64.b64decode(response['marking_class_mask_png']),np.uint8),cv2.IMREAD_GRAYSCALE)
                 if mask is not None and mask.shape==(360,640):
-                    mask=cv2.resize(mask,(960,540),interpolation=cv2.INTER_NEAREST)
-                    palette=np.array([[0,0,0],[255,245,225],[0,210,255],[70,80,255]],np.uint8)
-                    used=mask>0;image[used]=(.55*image[used]+.45*palette[mask[used]]).astype(np.uint8)
+                    if image_mode=='paired_prediction':
+                        enlarged=cv2.resize(mask,(960,540),interpolation=cv2.INTER_NEAREST)
+                        used=enlarged>0;image[used]=(.55*image[used]+.45*palette[enlarged[used]]).astype(np.uint8)
             canvas[65:605,:960]=image
     def text(value,x,y,size=.6,color=(230,230,230),thickness=1):
         cv2.putText(canvas,str(value),(x,y),cv2.FONT_HERSHEY_SIMPLEX,size,color,thickness,cv2.LINE_AA)
@@ -63,14 +66,21 @@ def render_hud(source,response,status):
     text(caption,max(510,1260-width),34,.5,(170,190,200))
     text(label,18,640,.8,color,2)
     text('Manual wheel control stays with the driver. No GT is read online.',18,678,.55)
-    text('Overlay: model prediction, not ground truth.',18,704,.48,(170,180,190))
+    if image_mode=='live_rgb':
+        text('Live RGB; GP values and small mask use the last scored frame.',18,704,.48,(170,180,190))
+        if mask is not None and mask.shape==(360,640):
+            small=cv2.resize(palette[mask],(300,169),interpolation=cv2.INTER_NEAREST)
+            canvas[426:595,650:950]=small
+            cv2.rectangle(canvas,(650,402),(949,425),(27,23,18),-1)
+            text('Last model mask / not GT',658,419,.45,(225,230,235))
+    else:text('Paired prediction overlay / not GT. Image updates at inference rate.',18,704,.48,(170,180,190))
     x=977;y=90
     text('WHOLE-IMAGE IoU',x,y,.58);y+=44
     if response is None:
         text('Waiting for GP...',x,y,.55)
     else:
         p=response['prediction'];a=response['acquisition']
-        text('EST. '+format(p['estimated_iou'],'.3f'),x,y,.98,(255,220,90),2);y+=38
+        text('EST. '+format(p['estimated_iou'],'.3f'),x,y,.98,(140,150,160)if stale else(255,220,90),2);y+=38
         text('Empirical 90% interval',x,y,.48);y+=25
         text('[%.3f, %.3f]'%(p['interval90_lower'],p['interval90_upper']),x,y,.63);y+=35
         text('GP predictive SD %.3f'%p['quality_predictive_scale'],x,y,.48);y+=27
@@ -87,7 +97,7 @@ def render_hud(source,response,status):
         text('%s / cluster %s'%(weather,p['environment_cluster']),x,y,.48);y+=24
         lighting=['day','twilight','night'][p['predicted_lighting']]
         text('%s | OOD %s'%(lighting,p['environment_ood']),x,y,.48);y+=30
-        text('Source age %.2f s'%max(0,age or 0),x,y,.48)
+        text('Last inference age %.2f s'%max(0,age or 0),x,y,.43)
         latency=status.get('source_to_prediction_latency_seconds',{}).get('p95')
         if latency is not None:text('%.2f Hz | P95 %.2f s'%(status.get('realized_inference_hz',0),latency),x,615,.44)
     text('Clips %d | Review %d | GT audit %d'%(status['episodes'],status['failure_review_requests'],status['GT_audit_requests']),978,642,.42)
@@ -110,6 +120,8 @@ def main():
     timeout=float(rospy.get_param('~service_timeout',2.))
     hz=float(rospy.get_param('~inference_hz',2.))
     seconds=float(rospy.get_param('~maximum_seconds',14400.))
+    image_mode=rospy.get_param('~debug_image_mode','live_rgb')
+    if image_mode not in ['live_rgb','paired_prediction']:raise ValueError('unknown debug image mode')
     if not 0<hz<=10 or not 0<timeout<=5 or not 0<seconds<=43200:raise ValueError('bounded live inference settings required')
     started=time.monotonic();health=None
     while not rospy.is_shutdown()and time.monotonic()-started<120:
@@ -142,6 +154,10 @@ def main():
         enable_gt_audit=rospy.get_param('~enable_gt_audit',False),
         minimum_free_bytes=int(rospy.get_param('~minimum_free_bytes',20*1024**3)),
         maximum_bytes=int(rospy.get_param('~maximum_event_bytes',2*1024**3)))
+    atomic_json(output/'observer_configuration.json',dict(debug_image_mode=image_mode,
+        target_image_refresh_hz=10,target_inference_hz=hz,
+        live_RGB_and_prediction_mask_are_separate=image_mode=='live_rgb',
+        changes_vehicle_control=False))
     atomic_json(output_root/'active.json',dict(session=str(output),schema='event-only-active-1'))
     topic=rospy.get_param('~image_topic','/image_jpeg/compressed')
     frame_id=rospy.get_param('~frame_id','Camera-1')
@@ -224,10 +240,12 @@ def main():
             core.tick();now=time.monotonic();status=core.status()
             if now-last_status>=1:
                 atomic_json(output/'status.json',status);status_publisher.publish(String(data=json.dumps(status,allow_nan=False)));last_status=now
-            if now-last_render>=.2:
+            if now-last_render>=.1:
                 with core.lock:
-                    response=core.last_prediction;source=core.prediction_source or core.latest_frame()
-                jpeg=render_hud(source,response,status);web_frame[0]=jpeg
+                    status=core.status()
+                    response=core.last_prediction
+                    source=core.latest_frame()if image_mode=='live_rgb'else core.prediction_source or core.latest_frame()
+                jpeg=render_hud(source,response,status,image_mode);web_frame[0]=jpeg
                 message=CompressedImage();message.header.stamp=rospy.Time.now();message.header.frame_id='ml_quality_debug';message.format='jpeg';message.data=jpeg;image_publisher.publish(message);last_render=now
             stop.wait(.01)
     finally:
