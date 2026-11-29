@@ -61,7 +61,7 @@ def main():
         if identity!=candidates[name]['perception_identity']:raise ValueError('case model differs from the frozen checkpoint')
         with torch.inference_mode():
             for i,item in cases.items():
-                _,mark=loaded.model(torch.from_numpy(item['image'][None]).to(a.device));mask=mark.argmax(1)[0].cpu().numpy()[12:372].astype(np.uint8)
+                _,mark=loaded.model(torch.from_numpy(item['image'][None]).to(a.device));mask=mark.float().softmax(1).argmax(1)[0].cpu().numpy()[12:372].astype(np.uint8)
                 target=item['target'][12:372];pred=np.isin(mask,[1,2]);truth=np.isin(target,[1,2])
                 counts=np.stack([np.bincount(regions[m],minlength=9)for m in [pred&truth,pred&~truth,~pred&truth]],1)
                 if not np.array_equal(counts,packs[name]['counts'][i]):raise ValueError('re-rendered masks differ from the scored RGB/GT pair')
