@@ -69,6 +69,18 @@ def main():
     axes[0].set_ylabel('Supported road-macro IoU ↑');axes[1].set_ylabel('Near-field supported error rate (%) ↓');axes[0].legend(fontsize=8)
     fig.suptitle('Latest development: matched training budgets',weight='bold');fig.text(.5,-.02,'1,152 frames / three fixed roads; raw PNG; one training seed. Objective changes also improve replay-only control.',ha='center',fontsize=9)
     fig.tight_layout();export(fig,'02_development_training');records['development']=dict(parent=base,trajectories=trajectories)
+    pilots=evidence('reports/neural_pilots_complete.json');pilot_values=[]
+    for item in pilots['records']:
+        pilot_values.append(dict(name=item['name'],**latest_metrics(load(Path(item['run'])/'eval_latest'))))
+    pilot_values.append(dict(name='ReplayOnly_alpha0.5',**latest_metrics(load(s/'runs/ReplayOnlyCumulative2000/eval_latest'))))
+    labels=[v['name'].replace('Alpha','alpha=').replace('_New','\nnew/batch=').replace('ReplayOnly_alpha0.5','Replay only\nalpha=0.5')for v in pilot_values]
+    fig,axes=plt.subplots(1,2,figsize=(13,4.2));palette=['#a5b4c3'if'09'in v['name']else'#226eb5'for v in pilot_values];palette[-1]='#df8e2f'
+    for ax,field,multiplier,ylabel in [(axes[0],'supported_road_macro_iou',1,'Supported road-macro IoU ↑'),(axes[1],'near_supported_error_rate',100,'Near supported-error rate (%) ↓')]:
+        ax.bar(labels,[v[field]*multiplier for v in pilot_values],color=palette)
+        ax.axhline(base[field]*multiplier,ls='--',color='#ad3e45',label='Parent r2');ax.set_ylabel(ylabel);ax.tick_params(axis='x',labelsize=8);ax.legend(fontsize=8)
+    fig.suptitle('Loss and new/replay batch diagnostics: 2,000 steps',weight='bold')
+    fig.text(.5,-.025,'Latest Dev, raw PNG. Same parent and 3,072-row GT-guided bank; replay-only adds no new rows. This is distinct from the 18k-step selector comparison.',ha='center',fontsize=8)
+    fig.tight_layout();export(fig,'08_loss_replay_diagnostics');records['development_pilots']=pilot_values
     neural=evidence('confirmation/neural_confirmation.json');review=evidence('confirmation/review_assessment/summary.json');decision=evidence('confirmation/adoption_decision.json')
     fig,axes=plt.subplots(1,2,figsize=(11.8,4.2));bm,cm=neural['parent'],neural['selected']
     labels=['Parent r2','Dev-chosen child'];colors2=['#8798a9','#226eb5']
