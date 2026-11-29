@@ -133,6 +133,7 @@ def main():
     sid=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')+'-'+uuid.uuid4().hex[:8]
     output=output_root/sid
     core=EventOnlyMonitor(output,context,gate,audit,review_policy,
+        enable_gt_audit=rospy.get_param('~enable_gt_audit',False),
         minimum_free_bytes=int(rospy.get_param('~minimum_free_bytes',20*1024**3)),
         maximum_bytes=int(rospy.get_param('~maximum_event_bytes',2*1024**3)))
     atomic_json(output_root/'active.json',dict(session=str(output),schema='event-only-active-1'))

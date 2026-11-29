@@ -15,7 +15,7 @@ class EventOnlyMonitorTest(unittest.TestCase):
         acquisition=dict(enabled=audit,perception_checkpoint_sha256='a'*64,bundle_manifest_sha256='b'*64,
                          information_gain_threshold_nats=.2)
         return EventOnlyMonitor(root,context,policy,acquisition,
-                                dict(mode='supported_utility',beta=0),minimum_free_bytes=0)
+                                dict(mode='supported_utility',beta=0),minimum_free_bytes=0,enable_gt_audit=audit)
 
     def frame(self,core,elapsed,score=0,ig=0):
         data=b'declared-mock-JPEG-for-recorder-unit-test'+str(elapsed).encode()
@@ -94,6 +94,21 @@ class EventOnlyMonitorTest(unittest.TestCase):
                 core.label_commit_finished(request['source_id'],dict(GT_labels_observed=True,changes_predictive_mean=True))
             core.label_commit_finished(request['source_id'],dict(GT_labels_observed=False,changes_predictive_mean=False))
             self.assertIsNone(core.next_label_commit());core.close()
+
+    def test_default_launch_does_not_save_uncertain_normal_frames(self):
+        with tempfile.TemporaryDirectory()as tmp:
+            root=Path(tmp)
+            prototype=self.make(root/'explicit-audit',audit=True)
+            core=EventOnlyMonitor(root/'default',prototype.context,prototype.recording_policy,
+                prototype.audit_policy,prototype.review_policy,minimum_free_bytes=0)
+            prototype.close()
+            for second in range(8):self.frame(core,second,score=0.,ig=10.)
+            self.assertFalse(core.status()['GT_audit_recording_enabled'])
+            self.assertEqual(core.status()['GT_audit_requests'],0)
+            self.assertEqual(list((root/'default').rglob('*.jpg')),[])
+            self.frame(core,8,score=.9,ig=10.);self.frame(core,9,score=.9,ig=10.)
+            self.assertEqual(core.status()['failure_review_requests'],1)
+            core.close()
 
 
 if __name__=='__main__':unittest.main()

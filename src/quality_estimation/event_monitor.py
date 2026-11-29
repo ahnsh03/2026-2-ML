@@ -19,13 +19,15 @@ from .label_acquisition import AuditTrigger
 
 class EventOnlyMonitor:
     def __init__(self,output,service_context,recording_policy,audit_policy,review_policy,
-                 *,minimum_free_bytes=20*1024**3,maximum_bytes=2*1024**3):
+                 *,minimum_free_bytes=20*1024**3,maximum_bytes=2*1024**3,enable_gt_audit=False):
         self.output=Path(output)
         self.output.mkdir(parents=True,exist_ok=False)
         (self.output/'archive').mkdir();(self.output/'review').mkdir()
         self.context=dict(service_context)
         self.recording_policy=dict(recording_policy)
         self.audit_policy=dict(audit_policy)
+        if type(enable_gt_audit)is not bool:raise ValueError('GT-audit recording must be explicitly enabled as a boolean')
+        self.audit_enabled=enable_gt_audit and audit_policy.get('enabled',True)
         self.review_policy=dict(review_policy)
         self.identity=service_context['perception_identity']
         self.bundle=service_context['bundle_manifest_sha256']
@@ -73,6 +75,7 @@ class EventOnlyMonitor:
             event_policy_sha256=hashlib.sha256((self.output/'event_policy.json').read_bytes()).hexdigest(),
             exploration_policy_sha256=hashlib.sha256((self.output/'exploration_policy.json').read_bytes()).hexdigest(),
             uses_ground_truth=False,automatic_training_admission=False,
+            GT_audit_recording_enabled=self.audit_enabled,
             review_score_is_probability=False,idle_prediction_history_saved=False))
 
     def observe(self,data,metadata,elapsed=None):
@@ -177,7 +180,7 @@ class EventOnlyMonitor:
                     source_rgb_sha256=response['rgb_sha256'],recording_purpose='predicted_error_review'))
                 if event is not None and self.continuous:self.failure_active=True
             is_audit=False
-            if (event is None and not self.failure_active and self.recorder.active is None and self.audit_policy.get('enabled',True)
+            if (event is None and not self.failure_active and self.recorder.active is None and self.audit_enabled
                     and self.audit_gate.offer(source['source_id'],acq['information_gain_nats'],elapsed)):
                 event=dict(version='rgb-review-trigger-1',sample_id=source['source_id'],created_utc=utc(),
                     reason='uncertainty_GT_audit',score=acq['information_gain_nats'],
@@ -208,6 +211,7 @@ class EventOnlyMonitor:
                 received_messages=self.received_callbacks,ingested_frames=self.received,
                 latest_slot_overwrites=self.latest_slot_overwrites,scored_frames=self.scored,
                 failure_review_requests=self.failures,GT_audit_requests=self.audit_requests,
+                GT_audit_recording_enabled=self.audit_enabled,
                 predicted_failure_episode_active=self.failure_active,continuation_segments=self.continuations,
                 acquisition_commits_pending=len(self.pending_commits),
                 event_raw_bytes=self.recorder.total,RAM_ring_bytes=self.recorder.ring_size,

@@ -5,6 +5,7 @@ import base64
 from collections import OrderedDict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+from importlib.metadata import version as package_version
 import re
 import sys
 import threading
@@ -16,7 +17,7 @@ import numpy as np
 import torch
 
 from camera_semantic_perception.geometry import letterbox_bgr
-from common.bridge import sha256_file
+from common.bridge import sha256_file,git_head
 from .camera_udp import jpeg_size, utc
 from .image_io import decoded_pixel_sha256
 from .label_acquisition import PlannedLabelHistory
@@ -48,6 +49,7 @@ class LiveGPScorer:
             except ValueError:continue
             if path.suffix=='.py'and path.is_file():files[relative]=sha256_file(path)
         self.context=dict(version='live-gp-service-1',started_utc=utc(),
+            code_git_head=git_head(root),python=sys.version.split()[0],scipy=package_version('scipy'),
             service_instance_id=uuid.uuid4().hex,
             perception_identity=self.scorer.identity,bundle_manifest_sha256=self.scorer.bundle_hashes['primary'],
             perception_release=Path(release).name,bundle_name=Path(bundle).parent.name,

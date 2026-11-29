@@ -44,6 +44,7 @@ def materialize(source,output,step):
     metadata=dict(run,checkpoint_sha256=sha256_file(checkpoint),selected_checkpoint_step=step,
         completed_source_execution_steps=run['steps'],source_execution_run_sha256=sha256_file(source/'run.json'),
         materialized_utc=datetime.now(timezone.utc).isoformat(),
+        materializer_sha256=sha256_file(Path(__file__)),
         selection='Predeclared checkpoint candidate evaluated on latest development, never fresh confirmation',
         artifact_sha256={relative:sha256_file(output/relative)for relative in files})
     (output/'run.json').write_text(json.dumps(metadata,indent=2,allow_nan=False)+'\n')
