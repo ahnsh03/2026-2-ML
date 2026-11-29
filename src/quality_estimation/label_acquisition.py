@@ -27,12 +27,12 @@ def conditional_label_information(covariance, noise_variance):
 
 
 class PlannedLabelHistory:
-    """Bounded covariance deduplication of actually recorded GT-audit anchors."""
+    """Discount covariance redundancy among recorded review/audit future-GT anchors."""
     def __init__(self,gp,maximum_pending=16):
         if not 1<=maximum_pending<=64:raise ValueError('bounded pending-label history required')
         self.gp=gp;self.maximum_pending=maximum_pending;self.ids=[];self.points=[]
         self.noise=float(gp.noise_variance*gp.y_scale_[0]**2)
-        if not math.isfinite(self.noise) or self.noise<=0:raise ValueError('positive physical IoU label noise required')
+        if not math.isfinite(self.noise) or self.noise<=0:raise ValueError('positive assumed GP residual-noise variance in IoU-squared units required')
 
     def preview(self,point):
         x=np.asarray(point,float)
