@@ -7,6 +7,8 @@ New review pipeline accepted: **True**. Frozen fallback: `none`.
 
 [한국어 실험·결정·다음 단위](../../experiments/최종_환경스윕과_온라인녹화_20261129.md) · [Generated result with actual live evidence](reports/result_with_online.md) · [Exact frozen adoption decision](reports/adoption_decision.json) · [Simple manual-wheel commands](../../guides/온라인_녹화_실행.md)
 
+[English project-page content handoff](PROJECT_PAGE_BRIEF.md) summarizes the current method and results without turning diagnostic controls into adopted models.
+
 ## Fixed data roles
 
 | Role | Successful conditions | Raw front RGB frames | Evaluation/fit role |
@@ -90,3 +92,5 @@ One optimizer seed, same-map correlated scenes, sparse normal marked night suppo
 The 10 minute session includes a deliberate native publishing interruption: maximum scored-source gap **38.20 seconds**, one sequence reset, explicit camera ROS Connect, same observer recovery. This is not automatic simulator reconnection or rosbridge crash recovery. [Gap and reconnect](reports/actual_ros_gap_final.json) · [Reconnect receipt](reports/actual_ros_reconnect_result.json)
 
 [Packaged three-family GPU smoke](reports/packaged_family_smoke.json) checks one RGB example only; it is separate from the two actual ROS sessions.
+
+Optional `--compare` native ROS integration: **176 frames, three families, no inference skips, finite outputs and exact replay**. Its 471-column source union does not change the default49-column heads. This extra180-second run has no GT accuracy claim and is separate from the two main sessions. [Receipt](reports/actual_three_family_ROS.json) · [Actual partial condition schedule](reports/three_family_condition_scope.json) · [Primary timeline with all-family scoring](figures/online_compare) · [Source hashes](supplemental_runtime_receipt.json)

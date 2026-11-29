@@ -1,0 +1,106 @@
+{
+  "version": "actual-three-family-ROS-software-check-1",
+  "status": "passed",
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+  },
+  "bundle_manifest_sha256": {
+    "primary": "bfff0480b64aafe8b722f4a9a4ff256e3585d606a0498f0f53d31553e1adcc97",
+    "GP": "b1dfee297415dfe63eb314e14d723561a3c70410eebcfb83b72836d8ffe990ff",
+    "RF": "d8e98cb2fedcd7b27df887404d4a647f18fb2a6636dd3657d822250bde2c3866"
+  },
+  "runtime_hardware": {
+    "device": "cuda",
+    "cuda_runtime": "12.8",
+    "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+    "capability": [
+      12,
+      0
+    ]
+  },
+  "received_messages": 3597,
+  "scored_frames": 176,
+  "inference_skipped": 0,
+  "clips": 2,
+  "raw_feature_union_columns": 471,
+  "model_input_widths": {
+    "primary": {
+      "quality": 49,
+      "error": 49
+    },
+    "GP": {
+      "quality": 49,
+      "error": 69
+    },
+    "RF": {
+      "quality": 28,
+      "error": 49
+    }
+  },
+  "receiver_to_score_p95_seconds": 0.19559074999999998,
+  "all_family_predictions_finite": true,
+  "exact_replay": {
+    "status": "passed",
+    "utc": "2026-11-29T06:23:29.542474+00:00",
+    "rows": 176,
+    "feature_columns": 471,
+    "feature_max_difference": 0.0,
+    "prediction_max_difference": 0,
+    "candidates_exact": true,
+    "candidate_rows": 54,
+    "modern_outputs_sealed": true,
+    "perception_identity": {
+      "schema_version": "ml-perception-identity-1",
+      "kind": "adaptation",
+      "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+    },
+    "bundle_manifest_sha256": {
+      "primary": "bfff0480b64aafe8b722f4a9a4ff256e3585d606a0498f0f53d31553e1adcc97",
+      "GP": "b1dfee297415dfe63eb314e14d723561a3c70410eebcfb83b72836d8ffe990ff",
+      "RF": "d8e98cb2fedcd7b27df887404d4a647f18fb2a6636dd3657d822250bde2c3866"
+    },
+    "backend": {
+      "device": "cuda",
+      "torch": "2.7.1+cu128",
+      "numpy": "2.2.6",
+      "opencv": "5.1.0"
+    },
+    "input_sha256": {
+      "live": {
+        "context.json": "43dc247de64e9cfa2916c36202ad2ec9ac9d468218aacc9c0a913fafae084b5d",
+        "run.json": "31ef1638250f7c31ff803bf63adec247e78a950956ff88268467b5a37a61c5c8",
+        "processed_rgb.jsonl": "daf77314eea9794f97683f4f9a0be3c1a4cb174189a80a675808dd6bdca8736b",
+        "features.npz": "a6fe83b34e1f8e3146ca380c50aeefaa18843aa4b9f566b0f31c1c4e7708cb23",
+        "predictions.jsonl": "5795436bbc9dd33fe0b48163107eed990b44e321d8f736320bba4ca44b90f99b",
+        "candidates.jsonl": "efa25d38c679a4dea2dcd45492038b44710ef6117bb5da5039391d5738005dab"
+      },
+      "replay": {
+        "context.json": "5987561ccf19b37cd57ab507831a513b9b14e390a2e83a478aa2fb868952d776",
+        "run.json": "97e7aeb6ead94c4a65c9c4fbb228fa62a4fa62f9bb3f11982f14c6126976730e",
+        "processed_rgb.jsonl": "daf77314eea9794f97683f4f9a0be3c1a4cb174189a80a675808dd6bdca8736b",
+        "features.npz": "a6fe83b34e1f8e3146ca380c50aeefaa18843aa4b9f566b0f31c1c4e7708cb23",
+        "predictions.jsonl": "3aebb77db593fbb50cc74ea0bd00267d1bb7ad07913977ee66f2528c1f9b3829",
+        "candidates.jsonl": "efa25d38c679a4dea2dcd45492038b44710ef6117bb5da5039391d5738005dab"
+      }
+    },
+    "source_sha256": "4d90eadcf04c28ae0aef69d8e71e1569b3d4c8fac51dc1bf317fce07ef14cb09",
+    "uses_ground_truth": false,
+    "emits_vehicle_commands": false,
+    "scope": "Exact processed RGB population and inference batches on the same software/backend; this is reproducibility, not new accuracy evidence."
+  },
+  "source_context_sha256": "43dc247de64e9cfa2916c36202ad2ec9ac9d468218aacc9c0a913fafae084b5d",
+  "source_run_sha256": "31ef1638250f7c31ff803bf63adec247e78a950956ff88268467b5a37a61c5c8",
+  "uses_ground_truth": false,
+  "changes_adopted_model_features_policy": false,
+  "emits_vehicle_commands": false,
+  "physical_wheel_input_test": false,
+  "scope": "Additional180second stationary native ROS integration check of the optional--compare path during weather/hour changes.471source columns are a union for all families/environment; default quality/review49columns are unchanged. No GT accuracy claim or new adoption decision."
+}
