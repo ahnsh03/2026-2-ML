@@ -73,7 +73,7 @@ def main():
     for item in pilots['records']:
         pilot_values.append(dict(name=item['name'],**latest_metrics(load(Path(item['run'])/'eval_latest'))))
     pilot_values.append(dict(name='ReplayOnly_alpha0.5',**latest_metrics(load(s/'runs/ReplayOnlyCumulative2000/eval_latest'))))
-    labels=[v['name'].replace('Alpha','alpha=').replace('_New','\nnew/batch=').replace('ReplayOnly_alpha0.5','Replay only\nalpha=0.5')for v in pilot_values]
+    labels=[v['name'].replace('Alpha09','alpha=0.9').replace('Alpha05','alpha=0.5').replace('_New','\nnew/batch=').replace('ReplayOnly_alpha0.5','Replay only\nalpha=0.5')for v in pilot_values]
     fig,axes=plt.subplots(1,2,figsize=(13,4.2));palette=['#a5b4c3'if'09'in v['name']else'#226eb5'for v in pilot_values];palette[-1]='#df8e2f'
     for ax,field,multiplier,ylabel in [(axes[0],'supported_road_macro_iou',1,'Supported road-macro IoU ↑'),(axes[1],'near_supported_error_rate',100,'Near supported-error rate (%) ↓')]:
         ax.bar(labels,[v[field]*multiplier for v in pilot_values],color=palette)
