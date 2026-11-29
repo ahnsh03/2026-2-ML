@@ -80,11 +80,12 @@ def main():
     keys=['selected_GP','selected_RF'];keys=[k for k in keys if k in review['results']]
     labels=['Random (100 draws)']+[{'selected_GP':'Selected GP','parent_GP':'Parent GP','selected_RF':'RF diagnostic'}[k]for k in keys]
     values=[result['random100_mean']['utility_recall']*100]+[review['results'][k]['review']['utility_recall']*100 for k in keys]
-    fig,ax=plt.subplots(figsize=(8.4,4.3));bars=ax.bar(labels,values,color=['#a8b1ba']+['#226eb5'if'GP'in k else'#df8e2f'for k in keys],width=.6)
+    labels.append('GT-only upper bound');values.append(result['windowed_GT_oracle_upper']['metrics']['utility_recall']*100)
+    fig,ax=plt.subplots(figsize=(8.4,4.3));bars=ax.bar(labels,values,color=['#a8b1ba']+['#226eb5'if'GP'in k else'#df8e2f'for k in keys]+['#c2ccd4'],width=.6);bars[-1].set_hatch('//')
     ax.set_ylabel('Weighted supported-error recall (%) ↑');ax.set_ylim(0,max(values)*1.25);ax.set_title('Error recovery under the same 10% review budget',weight='bold',pad=16)
     for b,v in zip(bars,values):ax.text(b.get_x()+b.get_width()/2,v+max(values)*.025,f'{v:.2f}%',ha='center')
-    fig.text(.5,-.025,'GP and RF share the same Dev-chosen perception version. One fixed selection policy per family; not a multi-seed claim.',ha='center',fontsize=8)
-    fig.tight_layout();export(fig,'04_fresh_review');records['review_confirmation']={k:{field:v[field] for field in ['quality_kind','error_kind','quality_columns','error_columns','supported_quality_road_macro_MAE','supported_interval90_road_macro_coverage','review','random100_mean','gates']}for k,v in review['results'].items()}
+    fig.text(.5,-.025,'Same perception for GP/RF/random. GT-only upper bound knows the targets and omits forced audit slots; it is not deployable.',ha='center',fontsize=8)
+    fig.tight_layout();export(fig,'04_fresh_review');records['review_confirmation']={k:{field:v[field] for field in ['quality_kind','error_kind','quality_columns','error_columns','supported_quality_road_macro_MAE','supported_interval90_road_macro_coverage','review','random100_mean','error_population','windowed_GT_oracle_upper','gates']}for k,v in review['results'].items()}
     predpath=s/'confirmation/review_assessment'/(name+'_predictions.npz')
     with np.load(predpath)as z:pred={k:z[k]for k in z.files}
     freeze=evidence('protocol/confirmation_models_policy_frozen.json');candidate=next(v for v in freeze['review_candidates']if v['name']==name)
