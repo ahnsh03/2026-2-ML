@@ -111,7 +111,21 @@ replay)
     PYTHONPATH="$repo/src" python3 "$repo/src/quality_estimation/shadow_replay.py" --review "$source_session/review" --output "$out/batch_plan.json"
     manifest_flags=(--manifest /result/processed_source.jsonl --replay-batches /result/batch_plan.json)
   fi
-  run_worker "$archive" "$out" --window "$replay_window" --fraction "$replay_fraction" "${manifest_flags[@]}";echo "Output: $out" ;;
+  run_worker "$archive" "$out" --window "$replay_window" --fraction "$replay_fraction" "${manifest_flags[@]}"
+  if [[ "$processed" == true && "$current_model" != true ]];then
+    if python3 - "$source_session/review/run.json" <<'PY'
+import json,sys
+with open(sys.argv[1])as f:sealed=json.load(f).get('artifact_sha256')
+sys.exit(0 if sealed is not None else 1)
+PY
+    then
+      docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1 \
+        -e PYTHONPATH=/workspace/src -v "$repo":/workspace:ro -v "$source_session":/recorded:ro -v "$out":/result \
+        -w /workspace "$ML_RESOLVED_IMAGE" python3 -B -m quality_estimation.shadow_compare \
+        --live /recorded/review --replay /result/review --output /result/exact_replay.json
+    else echo 'Legacy source has no sealed output inventory; automatic integrity comparison is unavailable.';fi
+  fi
+  echo "Output: $out" ;;
 
 status|stop)
   [[ -f "$root/active.json" ]] || { echo 'No recorded shadow session.';exit 0; }

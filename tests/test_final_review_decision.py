@@ -2,6 +2,7 @@ import copy
 import unittest
 from scripts.experiments.final_cycle_20261129.select_review import choose
 from scripts.experiments.final_cycle_20261129.choose_perception import judge
+from scripts.experiments.final_cycle_20261129.report import validate_online
 
 
 class FinalReviewDecisionTests(unittest.TestCase):
@@ -52,6 +53,36 @@ class NeuralAdoptionGateTests(unittest.TestCase):
         self.assertIn('original_lane',judge(p,c,d)['failed_gates'])
     def test_improvement_with_retention_and_near_guards_passes(self):
         self.assertTrue(judge(*self.inputs())['passes'])
+
+
+class OnlineEvidenceTests(unittest.TestCase):
+    def inputs(self):
+        prior=dict(name='previous_runtime',perception_identity=dict(checkpoint_sha256='parent'),bundle_manifest_sha256='prior-bundle')
+        freeze=dict(review_candidates=[prior]);decision=dict(new_online_pipeline_accepted=False)
+        live=dict(actual_gpu_test=True,actual_simulator=True,observer_emits_vehicle_commands=False,
+            physical_wheel_input_test=False,received_messages=200,scored_frames=10,clips=1,
+            perception_identity=prior['perception_identity'],bundle_manifest_sha256=prior['bundle_manifest_sha256'])
+        return freeze,decision,live
+
+    def test_retained_reference_is_bound_just_as_strictly_as_new_adoption(self):
+        freeze,decision,live=self.inputs();validate_online(freeze,decision,live)
+        live['bundle_manifest_sha256']='another-bundle'
+        with self.assertRaisesRegex(ValueError,'different accepted or retained'):validate_online(freeze,decision,live)
+
+    def test_new_adoption_cannot_use_the_old_runtime_live_report(self):
+        freeze,decision,live=self.inputs()
+        decision.update(new_online_pipeline_accepted=True,online_perception_identity=dict(checkpoint_sha256='new'),online_bundle_manifest_sha256='new-bundle')
+        with self.assertRaisesRegex(ValueError,'different accepted or retained'):validate_online(freeze,decision,live)
+
+    def test_impossible_or_nonfinite_online_counts_are_rejected(self):
+        for field,value in [('scored_frames',201),('clips',-1),('clips',float('nan')),('scored_frames',True)]:
+            with self.subTest(field=field,value=value):
+                freeze,decision,live=self.inputs();live[field]=value
+                with self.assertRaises(ValueError):validate_online(freeze,decision,live)
+
+    def test_truthy_strings_cannot_be_reported_as_hardware_validation(self):
+        freeze,decision,live=self.inputs();live['actual_gpu_test']='yes'
+        with self.assertRaisesRegex(ValueError,'explicit boolean'):validate_online(freeze,decision,live)
 
 
 if __name__=='__main__':unittest.main()

@@ -8,6 +8,23 @@ def number(value,digits=4):return 'undefined'if value is None else f'{value:.{di
 def read(path):return json.loads(Path(path).read_text())
 
 
+def validate_online(freeze,decision,live):
+    for key in ['actual_gpu_test','actual_simulator','observer_emits_vehicle_commands','physical_wheel_input_test']:
+        if type(live.get(key))is not bool:raise ValueError('online evidence requires an explicit boolean: '+key)
+    if live['observer_emits_vehicle_commands']:raise ValueError('RGB observer cannot claim vehicle actuation')
+    for key in ['received_messages','scored_frames','clips']:
+        if type(live.get(key))is not int or live[key]<0:raise ValueError('invalid online population: '+key)
+    if live['scored_frames']>live['received_messages']:raise ValueError('more scored frames than received messages')
+    if decision['new_online_pipeline_accepted']:
+        identity=decision['online_perception_identity'];bundle=decision['online_bundle_manifest_sha256']
+    else:
+        prior=next((v for v in freeze['review_candidates']if v['name']=='previous_runtime'),None)
+        if prior is None:raise ValueError('retained runtime has no frozen reference identity')
+        identity=prior['perception_identity'];bundle=prior['bundle_manifest_sha256']
+    if live.get('perception_identity')!=identity or live.get('bundle_manifest_sha256')!=bundle:
+        raise ValueError('live evidence uses a different accepted or retained runtime')
+
+
 def validate(freeze_path,neural_path,review_path,decision_path):
     freeze,neural,review,decision=map(read,[freeze_path,neural_path,review_path,decision_path])
     def finite(value):
@@ -66,7 +83,7 @@ def main():
         '|---|---|---|---:|---:|---:|']
     for name,result in review['results'].items():
         lines.append(f"| {name} | {result['quality_kind']} / {result['quality_columns']} | {result['error_kind']} / {result['error_columns']} | {number(result['supported_quality_macro_mae'])} | {number(result['supported_interval90_macro_coverage'])} | {number(result.get('supported_interval90_macro_mean_width'))} |")
-    lines+=['','These are compiled inference widths. Original fitting widths remain in each model record. Constant/unused fitted inputs are removed only with an exact function-equivalence check. Empty IoU unions remain undefined.','',
+    lines+=['','Exported input widths are shown. Fresh compiled candidates remove constant/unused fitted inputs only with an exact function-equivalence check; the previous-runtime reference retains its historical interface. Original fitting widths remain in each model record. Empty IoU unions remain undefined.','',
         f"Review is evaluated in windows of {review['window']} frames with a {number(review['budget_fraction']*100,1)}% budget and the same partial-window rule as online. All RGB selections were frozen before GT was attached.",'',
         '| Candidate | Frames | Near events | Selected / found | Near recall | Window-only oracle bound | Utility recall | Random utility recall |',
         '|---|---:|---:|---|---:|---:|---:|---:|']
@@ -88,10 +105,7 @@ def main():
         '## Live observer','']
     if a.online:
         live=read(a.online)
-        if decision['new_online_pipeline_accepted']:
-            if(live.get('perception_identity')!=decision['online_perception_identity']
-                or live.get('bundle_manifest_sha256')!=decision['online_bundle_manifest_sha256']):
-                raise ValueError('live evidence uses a different accepted runtime')
+        validate_online(freeze,decision,live)
         lines+=[f"Actual CUDA test: **{live['actual_gpu_test']}**; actual simulator: **{live['actual_simulator']}**.",
             f"Received {live['received_messages']} messages; scored {live['scored_frames']} frames; saved {live['clips']} event clips.",
             f"Observer vehicle commands: **{live['observer_emits_vehicle_commands']}**. Manual physical-wheel input test: `{live['physical_wheel_input_test']}`."]
