@@ -11,7 +11,7 @@ from sklearn.metrics import adjusted_rand_score
 
 from common.bridge import sha256_file
 from quality_estimation.compact_environment import (
-    VERSION, VIEWS, DESCRIPTOR_NAMES, raw_columns, descriptors, assignment, CompactSceneEnvironment)
+    VERSION, VIEWS, descriptor_names, raw_columns, descriptors, assignment, CompactSceneEnvironment)
 from quality_estimation.fit_population import require_fitting_population
 from quality_estimation.region_feature_views import feature_matrix
 
@@ -20,7 +20,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ['fit-pack', 'fit-index', 'schema', 'output']:
         p.add_argument('--'+name, type=Path, required=True)
-    p.add_argument('--views', nargs='+', choices=list(VIEWS), default=list(VIEWS))
+    p.add_argument('--views', nargs='+', choices=list(VIEWS),
+                   default=['illumination4', 'photometric6', 'photometric8'])
     p.add_argument('--clusters', type=int, nargs='+', default=[3, 4, 5])
     p.add_argument('--seeds', type=int, nargs='+', default=[301201, 301202, 301203])
     a = p.parse_args()
@@ -64,7 +65,7 @@ def main():
                                     centers=centers, distance_limits=limits)
                 spec = dict(version=VERSION, representation=view, method='official_e_means_ep20',
                     seed=seed, k=k, profile=schema['profile'], regions_sha256=schema['regions_sha256'],
-                    ordered_features=columns, descriptor_names=list(DESCRIPTOR_NAMES[:VIEWS[view]]),
+                    ordered_features=columns, descriptor_names=descriptor_names(view),
                     scale_floor=.03, standardized_clip=[-4., 4.],
                     coarse_brightness_edges=edges.tolist(),
                     appearance_labels=['appearance_'+str(g)+'_of_'+str(k) for g in range(k)],

@@ -24,12 +24,28 @@ DESCRIPTOR_NAMES = (
     'hood_brightness', 'upper_brightness', 'hood_dark_fraction', 'upper_dark_fraction',
     'hood_contrast', 'upper_contrast', 'hood_blue_red', 'upper_saturation',
 )
-VIEWS = {'illumination4': 4, 'photometric6': 6, 'photometric8': 8}
+VIEWS = {'illumination4': 4, 'photometric6': 6, 'photometric8': 8,
+         'road_illumination6': 6}
+ROAD_COLUMNS = RAW_COLUMNS[:6] + (
+    'far_left.intensity', 'far_right.intensity',
+    'near_left.intensity', 'near_right.intensity',
+)
+
+
+def descriptor_names(view):
+    if view == 'road_illumination6':
+        return list(DESCRIPTOR_NAMES[:4]) + ['far_road_brightness',
+                                           'near_minus_far_road_brightness']
+    if view not in VIEWS:
+        raise ValueError('unknown compact RGB descriptor view')
+    return list(DESCRIPTOR_NAMES[:VIEWS[view]])
 
 
 def raw_columns(view):
     if view not in VIEWS:
         raise ValueError('unknown compact RGB descriptor view')
+    if view == 'road_illumination6':
+        return list(ROAD_COLUMNS)
     return list(RAW_COLUMNS[:{'illumination4': 6, 'photometric6': 9, 'photometric8': 12}[view]])
 
 
@@ -45,6 +61,10 @@ def descriptors(raw, columns, view='illumination4'):
         raise ValueError('finite named RGB columns required for compact appearance')
     x = x[:, [columns.index(n) for n in needed]]
     values = [x[:, 0], .5*(x[:, 1]+x[:, 2]), x[:, 3], .5*(x[:, 4]+x[:, 5])]
+    if view == 'road_illumination6':
+        far = .5*(x[:, 6]+x[:, 7])
+        near = .5*(x[:, 8]+x[:, 9])
+        return np.column_stack(values + [far, near-far])
     if VIEWS[view] >= 6:
         values += [x[:, 6], .5*(x[:, 7]+x[:, 8])]
     if VIEWS[view] >= 8:
@@ -87,7 +107,7 @@ class CompactSceneEnvironment:
             self.mean, self.scale, self.centers, self.limits = [
                 z[key] for key in ['mean', 'scale', 'centers', 'distance_limits']]
         d = VIEWS[self.representation]
-        if self.spec['descriptor_names'] != list(DESCRIPTOR_NAMES[:d]):
+        if self.spec['descriptor_names'] != descriptor_names(self.representation):
             raise ValueError('compact descriptor meaning/order differs')
         assignment(np.zeros((1, d)), self.mean, self.scale, self.centers)
         if (self.limits.shape != (len(self.centers),) or not np.isfinite(self.limits).all()

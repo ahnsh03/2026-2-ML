@@ -305,7 +305,9 @@ def main():
                         evaluate(name,gate,context)
     # A compact continuous alternative tests whether a few weighted descriptors
     # explain the normal-quality floor better than categorizing the same RGB.
-    for view in ['illumination4','photometric6']:
+    for view in ['illumination4','photometric6','road_illumination6']:
+        if not any(r['view']==view and r['k']==3 for r in contexts):
+            continue
         context=next(r['name']for r in contexts if r['view']==view and r['k']==3)
         env=CompactSceneEnvironment(context_reports[context]['root'])
         cal_env=envs[context]['calibration'];x=cal_env['compact_descriptors']
