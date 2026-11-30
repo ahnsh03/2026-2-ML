@@ -6,6 +6,8 @@
 기계학습 팀원은 안승현·손재호·장원태, 캡스톤 팀원은 안승현·장원태다.
 이 저장소는 공통 코드·개발 환경·설계·입출력 규약·베이스라인을 관리한다.
 
+[영어 프로젝트 페이지 · Lanes in Focus](https://lanes-in-focus-inha.minicargo4.chatgpt.site) · [사이트 소스](sites/lanes-in-focus/README.md)
+
 ## 목표와 현재 상태
 
 **11월30일 갱신: 인지 `m-v6-r3-20261130`, 품질 GP49·검수 GP69,9영역을 기본으로 채택했다.** 최근 Dev1,152장에서 후보·특징·정책을 정한 뒤 새576장 확인 전에 동결했다. [결과와 한계](docs/experiments/GP_기본검수와_이벤트로깅_20261130.md) · [수치·그림·GT 사례](docs/baselines/gp_event_20261130/START_HERE.md) · [실행 안내](docs/guides/온라인_녹화_실행.md)
