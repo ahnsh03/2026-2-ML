@@ -205,13 +205,19 @@ class SupportAwareReview:
                        contextual_near_override=np.full(len(x),self.conditioning['near_override'],bool),
                        contextual_near_cutoff=np.full(len(x),self.conditioning['near_override_cutoff']or 0.,float))
         if self.iou_conditioning is not None:
-            from .compact_iou_policy import apply_iou_policy
+            from .compact_iou_policy import apply_iou_policy,context_ids
             near_pixels=(sum(x[:,i]*area for i,area in self._near_support_columns)if self._near_support_columns else None)
             adjusted=apply_iou_policy(mean,utility,x[:,self.columns.index('global.lane_fraction')],env,self.iou_conditioning,error_scores=error,predicted_near_pixels=near_pixels)
             score=adjusted['review_rank_score'];threshold=adjusted['effective_predicted_IoU_cutoff']
+            # A coarse appearance reference need not use the e-means group ID.
+            # Report the actual threshold group, including the common fallback.
+            groups=context_ids(env,self.iou_conditioning['grouping']).copy()
+            if self.iou_conditioning['grouping']!='global':groups[env['environment_ood']]=-1
             extra=dict(conditional_iou_enabled=np.ones(len(x),bool),raw_error_task_mean=error,
                 effective_predicted_IoU_cutoff=threshold,
                 IoU_reference_kind=np.full(len(x),self.iou_conditioning['kind']),
+                IoU_reference_grouping=np.full(len(x),self.iou_conditioning['grouping']),
+                IoU_reference_group=np.where(adjusted['used_group_reference'],groups,-1),
                 IoU_reference_used=adjusted['used_group_reference'],
                 quality_gate_supported=adjusted['quality_gate_supported'],
                 quality_gate_request=adjusted['quality_gate_request'],

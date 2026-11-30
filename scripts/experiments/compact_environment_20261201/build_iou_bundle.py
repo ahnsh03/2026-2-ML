@@ -80,7 +80,7 @@ def main():
         calibration_normal_target_definition=definition,calibration_normal_target_definition_sha256=visibility_definition_sha256(definition),
         comparison_summary_sha256=sha256_file(a.comparison/'summary.json'),source_sha256=sha256_file(Path(__file__)))
     save(root/'conditional_iou.json',gate)
-    policy=dict(reference.policy,mode='conditional_iou',grouping='cluster',model_sha256=hashes,
+    policy=dict(reference.policy,mode='conditional_iou',grouping=gate['grouping'],model_sha256=hashes,
         beta=0.,information_fraction=0.,information_mode='pointwise',balanced_floor=0.,
         adopted=False,purpose='frozen_compact_IoU_confirmation_candidate',
         conditional_IoU_sha256=sha256_file(root/'conditional_iou.json'),

@@ -99,8 +99,10 @@ def render_hud(source,response,status,image_mode='paired_prediction'):
         conditional_iou=p.get('conditional_iou_enabled',False)
         text(('REVIEW ratio 'if contextual else'REVIEW score ')+format(p['review_score'],'.3f'),x,y,.55);y+=25
         if conditional_iou:
+            reference=('linear'if p.get('IoU_reference_kind')=='linear_reference'else
+                '%s %s'%(p.get('IoU_reference_grouping','group'),p.get('IoU_reference_group','?')))
             text('IoU reference %.3f [%s]'%(p['effective_predicted_IoU_cutoff'],
-                ('linear'if p.get('IoU_reference_kind')=='linear_reference'else'group')if p['IoU_reference_used']else'common'),x,y,.44);y+=23
+                reference if p['IoU_reference_used']else'common'),x,y,.44);y+=23
             if p.get('GP_corroboration_required'):
                 text('Qlow %s | evidence %s | hard %s'%(p['quality_below_cutoff'],p['GP_corroboration_request'],p['GP_guard_request']),x,y,.4);y+=23
             else:

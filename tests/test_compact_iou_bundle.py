@@ -85,3 +85,19 @@ def test_threshold_change_requires_a_new_artifact_hash(tmp_path):
     fixture(tmp_path);path=tmp_path/'conditional_iou.json';spec=json.loads(path.read_text())
     spec['groups']['0']['predicted_IoU_cutoff']=.9;path.write_text(json.dumps(spec))
     with pytest.raises(ValueError,match='artifact changed'):SupportAwareReview(tmp_path)
+
+
+def test_reported_threshold_group_is_coarse_reference_not_diagnostic_cluster(tmp_path):
+    x,e,_=fixture(tmp_path)
+    path=tmp_path/'environment/environment_manifest.json';spec=json.loads(path.read_text())
+    spec['coarse_brightness_edges']=[.1,.2];path.write_text(json.dumps(spec))
+    rebind(tmp_path,'environment/environment_manifest.json')
+    path=tmp_path/'conditional_iou.json';gate=json.loads(path.read_text())
+    gate.update(grouping='appearance',environment_manifest_sha256=sha256_file(tmp_path/'environment/environment_manifest.json'))
+    path.write_text(json.dumps(gate));rebind(tmp_path,'conditional_iou.json')
+    out=SupportAwareReview(tmp_path).predict(x,e)
+    assert (out['IoU_reference_grouping']=='appearance').all()
+    assert np.any(out['appearance_bin']!=out['environment_cluster'])
+    assert np.array_equal(out['review_group'],out['appearance_bin'])
+    assert np.array_equal(out['IoU_reference_group'],out['appearance_bin'])
+    np.testing.assert_array_equal(out['effective_predicted_IoU_cutoff'],.8)
