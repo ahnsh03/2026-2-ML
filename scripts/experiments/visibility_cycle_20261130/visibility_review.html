@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>차선 가시성 검수</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;color:#142a40;background:#f3f5f7;margin:24px auto;max-width:1380px;padding:0 18px}h1{font-size:24px}button,select,input,textarea{font:inherit;padding:7px;margin:4px}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}.images{display:grid;grid-template-columns:1fr 1fr;gap:16px}.view{position:relative;aspect-ratio:16/9;background:#071018}.view img,.view canvas{width:100%;height:100%;position:absolute;inset:0}canvas{touch-action:none}fieldset{border:1px solid #b8c6d1;border-radius:6px;margin:14px 0}label{display:inline-block;margin:4px 12px 4px 0}.note{font-size:14px;color:#445769}.error{color:#a01818}textarea{width:95%;min-height:48px}#stage2{background:#fff}#status{min-height:24px}a{color:#165dad}@media(max-width:850px){.images{grid-template-columns:1fr}}
+</style>
+<h1>차선 가시성·정합 검수</h1>
+<p>RGB와 GT를 먼저 보고 가시성을 기록한 뒤, 인지 결과를 열어 오류를 판단합니다. 어두운 장면이라는 이유로 오검출을 면제하지 않습니다. 판단이 어려우면 <b>불확실</b>로 남깁니다.</p>
+<p class="note">개발 자료의 절차적 블라인드 검수입니다. 기계적인 밝기 값이나 예측을 가시성 정답으로 삼지 않습니다. 파일을 직접 열면 인지 결과에 접근할 수 있어 적대적 블라인드를 보장하지 않습니다. 이 도구는 학습 데이터나 온라인 임계를 자동으로 바꾸지 않습니다.</p>
+<div><label>검수자 ID <input id="reviewer" placeholder="예: reviewer-A" autocomplete="off"></label>
+<label>검수 종류 <select id="kind"><option value="human">사람 검수</option><option value="assistant_proposal">자동 분석 제안</option></select></label>
+<button id="export">JSON 내보내기</button><button id="import">이전 JSON 불러오기</button><input type="file" id="importFile" accept="application/json" hidden></div>
+<nav><button id="prev">이전</button><select id="caseSelect"></select><button id="next">다음</button><span id="progress"></span></nav>
+<p id="status" aria-live="polite"></p>
+<div class="images"><div><b>RGB — 가시성 표시</b><div class="view"><img id="rgb" alt="검수 RGB"><canvas id="canvas" width="640" height="360"></canvas></div></div>
+<div><b id="comparisonTitle">RGB + 전체 GT</b><div class="view"><img id="comparison" alt="GT 비교"></div></div></div>
+<fieldset id="stage1"><legend>1. 가시성·정합 — 인지 결과를 보기 전</legend>
+<label>가까운 차선 가시성 <select id="visibility"><option value="uncertain">불확실</option><option value="visible">충분히 보임</option><option value="mixed">일부 보임</option><option value="not_visible">관측 어려움</option><option value="no_marking">표시 없음</option></select></label>
+<label>RGB·GT 대응 <select id="alignment"><option value="uncertain">불확실</option><option value="consistent">대체로 일치</option><option value="suspect">정합 의심</option></select></label>
+<div><label>다각형 종류 <select id="polygonKind"><option value="not_visible_polygons">보이지 않는 영역</option><option value="uncertain_polygons">애매한 영역</option></select></label><button id="finishPolygon">다각형 마침</button><button id="undo">마지막 다각형 지우기</button></div>
+<p class="note">RGB 위를 차례로 클릭하고 ‘다각형 마침’을 누릅니다. 빨강은 보이지 않는 영역, 노랑은 애매한 영역입니다. 가까운/먼 영역은 고정 영상 대역이며 실제 거리 단위가 아닙니다. 표시 없음은 차선의 물리적 존재 여부를 확신할 때만 선택합니다.</p>
+<textarea id="notes1" placeholder="어떤 GT가 보이는지, 정합이 의심되는 이유 등"></textarea>
+<button id="lock">1단계 기록 고정 후 인지 결과 보기</button></fieldset>
+<fieldset id="stage2" hidden><legend>2. 인지 결과 — 보이는 차선 오류와 원거리 저하 구분</legend>
+<label>비교 화면 <select id="compareMode"><option value="prediction">인지 결과</option><option value="GT">전체 GT</option></select></label><br>
+<label>관측 가능한 근거리 누락 <select id="nearFN"><option value="uncertain">불확실</option><option value="present">있음</option><option value="absent">관찰되지 않음</option></select></label>
+<label>근거리 오검출 <select id="nearFP"><option value="uncertain">불확실</option><option value="present">있음</option><option value="absent">관찰되지 않음</option></select></label>
+<label>원거리만 저하 <select id="farOnly"><option value="uncertain">불확실</option><option value="present">해당</option><option value="absent">해당 없음</option></select></label>
+<textarea id="notes2" placeholder="예측 오류인지, 가시성·경계 정합 때문에 판단이 어려운지"></textarea>
+<button id="save">이 항목 검수 저장</button><button id="restart">이 항목 다시 검수 (2단계 초기화)</button></fieldset>
+<p class="note">브라우저 저장은 편의용입니다. 작업을 마치기 전에 JSON으로 내보내세요. 검수자 종류는 자기 선언이며 시스템이 신원을 인증하지 않습니다. 같은 패킷을 서로 독립적으로 검수한 결과는 Python 검증 도구로 대조합니다.</p>
+<script>
+const PACKET=__PACKET__, PACKET_SHA=__PACKET_SHA__;
+const $=id=>document.getElementById(id), canvas=$('canvas'), ctx=canvas.getContext('2d');
+let position=0, annotations={}, draft=null, points=[];
+const labels={near_visibility:'visibility',GT_alignment:'alignment'};
+const defaults=()=>({near_visibility:'uncertain',GT_alignment:'uncertain',not_visible_polygons:[],uncertain_polygons:[],notes:''});
+const caseNow=()=>PACKET.cases[position];
+const canonical=v=>Array.isArray(v)?'['+v.map(canonical).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}':JSON.stringify(v);
+async function digest(value){if(!crypto.subtle)throw Error('이 브라우저에서는 SHA 검증을 사용할 수 없습니다. 최신 브라우저에서 로컬 파일을 열어주세요.');const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(canonical(value)));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');}
+function message(s,error=false){$('status').textContent=s;$('status').className=error?'error':'';}
+function storageKey(){return 'visibility-review:'+PACKET_SHA+':'+$('reviewer').value.trim();}
+function persist(){if(!$('reviewer').value.trim())return;try{localStorage.setItem(storageKey(),JSON.stringify({kind:$('kind').value,annotations}));}catch(e){message('브라우저 저장을 사용할 수 없습니다. JSON을 내보내서 보존하세요.',true);}}
+function loadStorage(){annotations={};try{const s=localStorage.getItem(storageKey());if(s){const d=JSON.parse(s);annotations=d.annotations||{};$('kind').value=d.kind||'human';}}catch(e){} render();}
+function refreshProgress(){$('progress').textContent=Object.values(annotations).filter(x=>x.stage2).length+' / '+PACKET.cases.length+' 저장';}
+function draw(){ctx.clearRect(0,0,640,360);if(!draft)return;for(const [kind,color]of[['not_visible_polygons','#ff5757'],['uncertain_polygons','#ffe165']])for(const poly of draft[kind]||[]){ctx.beginPath();poly.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fillStyle=color+'44';ctx.fill();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();}if(points.length){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();for(const p of points){ctx.fillStyle='#fff';ctx.fillRect(p[0]-2,p[1]-2,4,4);}}}
+function render(){const c=caseNow(),a=annotations[c.case_id];points=[];draft=JSON.parse(JSON.stringify(a?a.stage1:defaults()));$('caseSelect').value=String(position);$('rgb').src=c.RGB;$('comparison').src=a?c.prediction:c.GT;$('comparisonTitle').textContent=a?'RGB + 인지 결과':'RGB + 전체 GT';for(const[k,id]of Object.entries(labels))$(id).value=draft[k];$('notes1').value=draft.notes||'';$('stage1').disabled=!!a;$('stage2').hidden=!a;canvas.style.pointerEvents=a?'none':'auto';$('compareMode').value='prediction';const b=a&&a.stage2;$('nearFN').value=b?b.near_FN:'uncertain';$('nearFP').value=b?b.near_FP:'uncertain';$('farOnly').value=b?b.far_only_degradation:'uncertain';$('notes2').value=b?b.notes:'';$('prev').disabled=position===0;$('next').disabled=position===PACKET.cases.length-1;refreshProgress();draw();message(a?'1단계 기록 고정됨. 인지 결과를 확인하고2단계를 저장하세요.':'인지 결과를 보기 전 가시성·정합을 기록하세요.');}
+canvas.addEventListener('pointerdown',e=>{if(annotations[caseNow().case_id])return;const b=canvas.getBoundingClientRect();points.push([Math.max(0,Math.min(639,Math.round((e.clientX-b.left)/b.width*640))),Math.max(0,Math.min(359,Math.round((e.clientY-b.top)/b.height*360)))]);draw();});
+$('finishPolygon').onclick=()=>{if(points.length<3){message('점을3개 이상 찍으세요.',true);return;}draft[$('polygonKind').value].push(points);points=[];draw();};
+$('undo').onclick=()=>{if(points.length)points=[];else draft[$('polygonKind').value].pop();draw();};
+$('lock').onclick=async()=>{try{if(!$('reviewer').value.trim())throw Error('검수자 ID를 먼저 입력하세요.');if(points.length)throw Error('현재 다각형을 마치거나 지운 뒤 기록을 고정하세요.');for(const[k,id]of Object.entries(labels))draft[k]=$(id).value;draft.notes=$('notes1').value;draft.locked_utc=new Date().toISOString();const id=caseNow().case_id,sha=await digest({packet_sha256:PACKET_SHA,case_id:id,stage1:draft});annotations[id]={case_id:id,stage1:JSON.parse(JSON.stringify(draft)),stage1_sha256:sha};persist();render();}catch(e){message(e.message,true);}};
+$('save').onclick=()=>{const a=annotations[caseNow().case_id];if(!a)return;a.stage2={near_FN:$('nearFN').value,near_FP:$('nearFP').value,far_only_degradation:$('farOnly').value,notes:$('notes2').value,completed_utc:new Date().toISOString()};persist();refreshProgress();message('검수를 저장했습니다. 다음 항목으로 이동하거나 JSON을 내보내세요.');};
+$('restart').onclick=()=>{delete annotations[caseNow().case_id];persist();render();};
+$('compareMode').onchange=()=>{const p=$('compareMode').value==='prediction';$('comparison').src=caseNow()[p?'prediction':'GT'];$('comparisonTitle').textContent=p?'RGB + 인지 결과':'RGB + 전체 GT';};
+$('prev').onclick=()=>{if(position>0){position--;render();}};$('next').onclick=()=>{if(position<PACKET.cases.length-1){position++;render();}};
+PACKET.cases.forEach((c,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=c.case_id;$('caseSelect').appendChild(option);});$('caseSelect').onchange=()=>{position=Number($('caseSelect').value);render();};
+$('reviewer').onchange=loadStorage;$('kind').onchange=persist;
+$('export').onclick=()=>{if(!$('reviewer').value.trim()){message('검수자 ID를 입력하세요.',true);return;}const result={version:'visibility-review-annotations-1',packet_sha256:PACKET_SHA,reviewer_id:$('reviewer').value.trim(),reviewer_kind:$('kind').value,exported_utc:new Date().toISOString(),annotations:Object.values(annotations).filter(a=>a.stage2)};const blob=new Blob([JSON.stringify(result,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='visibility-review-'+$('reviewer').value.trim().replace(/[^a-zA-Z0-9_-]/g,'_')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('import').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(d.version!=='visibility-review-annotations-1'||d.packet_sha256!==PACKET_SHA)throw Error('다른 패킷 또는 형식입니다.');const seen=new Set(),next={};for(const a of d.annotations){if(!PACKET.cases.some(c=>c.case_id===a.case_id)||seen.has(a.case_id))throw Error('항목 ID가 잘못됐습니다.');if(a.stage1_sha256!==await digest({packet_sha256:PACKET_SHA,case_id:a.case_id,stage1:a.stage1}))throw Error('1단계 기록 해시가 다릅니다.');seen.add(a.case_id);next[a.case_id]=a;}$('reviewer').value=d.reviewer_id;$('kind').value=d.reviewer_kind;annotations=next;persist();render();message('이전 검수 JSON을 불러왔습니다. 최종 스키마 검사는 Python 도구에서 수행하세요.');}catch(e){message(e.message,true);}};
+render();
+</script></html>

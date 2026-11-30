@@ -1,0 +1,27 @@
+{
+  "utc": "2026-11-30T07:19:21.308731+00:00",
+  "case_id": "case_010",
+  "original_proposal_preserved": true,
+  "original_proposal_SHA": "aeba540f5bf33879a37b391ce22e60714baadbffc6f5a485ac6147f705f21d2c",
+  "initial_visual_hypothesis": "A patch near the visible hood looked like a hood FP in a downsized preview",
+  "semantic_correction": "Only6 NN-paint pixels overlap Semantic ego;376 crosswalk and408 stopline. The apparent hood-adjacent large patch belongs mainly to a stopline. Do not claim a supported hood-FP event from this case.",
+  "semantic_overlap": {
+    "ego_vehicle": 6,
+    "crosswalk": 376,
+    "stopline": 408,
+    "road_sign": 48,
+    "asphalt": 67
+  },
+  "declared_quality_target": "white/yellow only, crosswalk/stopline excluded",
+  "quality_GT_matches_declared_target": true,
+  "near_FP_proxy": true,
+  "near_FN_proxy": false,
+  "estimated_IoU": 0.7454719609972281,
+  "raw_IoU": 0.5816326530612245,
+  "GP_review": 1.0293575488670605,
+  "GP_entry": 0.6119999794683029,
+  "human_annotations": 0,
+  "physical_visibility_truth_certified": false,
+  "interpretation": "Environment alone should not excuse paint-class confusion. Example is outcome-selected opened-data diagnosis, not a quantitative generalization claim.",
+  "source_report_SHA": "b9a112a67995c54ab3e95f3a49e517d6c6a62b11e54e3a6dff89a5cc2565c8ec"
+}
