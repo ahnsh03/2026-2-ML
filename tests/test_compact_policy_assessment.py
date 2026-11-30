@@ -73,3 +73,12 @@ def test_road_macro_cannot_hide_lost_total_errors_under_a_fixed_budget():
     assert not out['accepted']
     assert out['checks']['matched_budget_macro_retention']
     assert not out['checks']['matched_budget_overall_retention']
+
+
+def test_explicit_common_only_question_does_not_claim_environment_benefit():
+    values=args();values[2]=deepcopy(values[0])
+    out=assess(*values,dict(GATES,require_conditional_advantage=False),
+               quality=dict(candidate_MAE=.04,legacy_MAE=.04))
+    assert out['accepted']
+    assert not out['conditional_benefit']
+    assert not out['conditional_advantage_required']

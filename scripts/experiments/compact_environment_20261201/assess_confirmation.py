@@ -116,6 +116,11 @@ def main():
         raise ValueError('conditional/common comparison changed guard, support or score units')
     if common.iou_conditioning['grouping']!='global'or common.iou_conditioning['groups']:
         raise ValueError('same-GP global comparator must have one constant reference')
+    if not f['confirmation_gates'].get('require_conditional_advantage',True):
+        gate=primary.iou_conditioning
+        if (gate['kind']!='group_reference' or gate['grouping']!='global' or gate['groups']
+                or gate['common_predicted_IoU_cutoff']!=common.iou_conditioning['common_predicted_IoU_cutoff']):
+            raise ValueError('a common-only assessment cannot silently adopt a conditional reference')
     model=models['primary'];pred=predictions['primary']
     fraction=feature_matrix(d,schema,['global.lane_fraction'])[:,0]
     near_areas=np.array([np.count_nonzero(model.profile.small==model.profile.region_names.index(n))for n in ['near_left','near_right']],float)

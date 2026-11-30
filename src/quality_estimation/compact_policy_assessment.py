@@ -60,9 +60,12 @@ def assess(candidate,legacy,common,fixed07,gates,*,quality):
         and cp['overall']['critical_recall']+eps>=gp['overall']['critical_recall']-gates['maximum_point_recall_drop']
         and cb['critical_road_macro_recall']+eps>=gb['critical_road_macro_recall']-gates['maximum_budget_macro_recall_drop'])
     checks['conditional_advantage_over_common']=better_retrieval or fewer_normal
-    failed=[name for name,value in checks.items()if not value]
+    require_conditional=gates.get('require_conditional_advantage',True)
+    failed=[name for name,value in checks.items()if not value
+            and (name!='conditional_advantage_over_common' or require_conditional)]
     return dict(accepted=not failed,failed_checks=failed,checks=checks,
         conditional_benefit=checks['conditional_advantage_over_common'],
+        conditional_advantage_required=require_conditional,
         conditional_paths=[name for name,ok in [('better_retrieval',better_retrieval),('fewer_dark_normal_requests',fewer_normal)]if ok],
         dark_normal_absolute_reduction_vs_07=reduction,dark_normal_relative_reduction_vs_07=relative,
         macro_budget_gain_over_common=budget_gain,dark_normal_absolute_gain_over_common=dark_gain,
