@@ -119,7 +119,7 @@ def render_hud(source,response,status,image_mode='paired_prediction'):
                 'context'if p['contextual_reference_used']else'global'),x,y,.44);y+=27
         else:
             text('Review gate %.3f'%status['recording_entry_score'],x,y,.48);y+=28
-        text('Raw GP review components',x,y,.47);y+=23
+        text('GP components (diagnostic)'if p.get('GP_guard_kind')=='none'else'Raw GP review components',x,y,.47);y+=23
         weights=status.get('review_utility_weights')or[1.,.25,.5]
         far_title='Far (diagnostic)'if weights[1]==0 or p.get('GP_guard_kind')=='separate_near_offroad'else'Far'
         for title,value in zip(['Near',far_title,'Off-road FP'],p.get('raw_error_task_mean',p['error_task_scores'])):

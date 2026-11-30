@@ -228,7 +228,7 @@ class SupportAwareReview:
                 GP_guard_kind=np.full(len(x),self.iou_conditioning.get('guard_kind','utility')))
             if self.iou_conditioning.get('guard_kind','utility')=='utility':
                 extra['GP_guard_cutoff']=np.full(len(x),self.iou_conditioning['guard_cutoff'])
-            else:
+            elif self.iou_conditioning.get('guard_kind')=='separate_near_offroad':
                 extra['GP_near_guard_cutoff']=np.full(len(x),self.iou_conditioning['near_guard_cutoff'])
                 extra['GP_offroad_guard_cutoff']=np.full(len(x),self.iou_conditioning['offroad_guard_cutoff'])
         return dict(estimated_iou=mean,quality_predictive_scale=scale,interval90_lower=np.clip(mean+lower*scale,0,1),

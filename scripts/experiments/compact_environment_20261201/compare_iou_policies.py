@@ -212,6 +212,8 @@ def main():
     def finish_gate(gate,support_kind):
         if support_kind=='near_pixels':
             gate.update(support_mode='near_pixels',minimum_predicted_near_pixels=12.5)
+        if spec.get('guard_kind')=='none':
+            gate.update(guard_kind='none',scope='Explicit quality-only ablation; GP error heads are diagnostic. Error retention must be measured independently.')
         if spec.get('guard_kind')=='separate_near_offroad':
             head_rate=float(spec['head_guard_normal_tail_rate'])
             gate.update(guard_kind='separate_near_offroad',
@@ -228,6 +230,7 @@ def main():
         return gate
 
     def guard_score(pr):
+        if spec.get('guard_kind')=='none':return np.full(len(pr['q']),-1e6)
         if spec.get('guard_kind')=='separate_near_offroad':
             head_rate=float(spec['head_guard_normal_tail_rate'])
             near_cut=max(.01,conservative_upper_cutoff(cp['error'][cn,0],head_rate))

@@ -24,6 +24,18 @@ def test_supported_dark_reference_is_lower_without_dropping_GP_guard():
     assert guarded['review_candidate'].all()
 
 
+def test_quality_only_ablation_cannot_trigger_from_a_diagnostic_error_head():
+    q,normal,gt,env,roads=case()
+    p=fit_iou_reference(q,normal,gt,env,roads,shrinkage=0)
+    p['guard_kind']='none'
+    good=apply_iou_policy(np.full(240,.99),np.full(240,999.),np.ones(240),env,p)
+    assert not good['review_candidate'].any()
+    assert not good['GP_guard_request'].any()
+    low=apply_iou_policy(np.zeros(240),np.full(240,-999.),np.ones(240),env,p)
+    assert low['quality_gate_request'].all()
+    assert low['review_candidate'].all()
+
+
 def test_low_support_and_unknown_frames_cannot_collapse_IoU_reference():
     q,normal,gt,env,roads=case()
     normal[:80]=False;gt[80:160]=0;q[:160]=0

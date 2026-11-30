@@ -3,6 +3,8 @@
 The floor is an empirical lower reference of predicted quality on offline
 Cal-normal, GT-supported scenes. It is not a guarantee of normality, a new IoU
 definition, or a probability. Online application receives no GT or clock tags.
+The explicit quality-only ablation disables the error guard; error retention
+then requires independent measurement rather than an OR-guard argument.
 """
 import math
 import numpy as np
@@ -121,7 +123,9 @@ def apply_iou_policy(quality,utility,predicted_lane_fraction,environment,spec,*,
     qmargin=np.where(active,(cut-quality)/qscale-eps,-1e6)
     below_quality_cut=active&(qmargin>=0)
     guard_kind=spec.get('guard_kind','utility')
-    if guard_kind=='utility':
+    if guard_kind=='none':
+        gmargin=np.full(len(quality),-1e6)
+    elif guard_kind=='utility':
         gmargin=(utility-guard)/gscale
     elif guard_kind=='separate_near_offroad':
         error=np.asarray(error_scores,float)

@@ -92,6 +92,9 @@ def main():
     if gate.get('require_GP_corroboration'):
         policy['score_units']='1 + max(min(conditional estimated-IoU deficit, moderate near/offroad GP excess), severe GP-head excess), scaled by0.1. Far-only output is diagnostic; not a probability.'
         save(root/'policy.json',policy)
+    if gate.get('guard_kind')=='none':
+        policy['score_units']='1 + conditional estimated-IoU deficit scaled by0.1 on supported frames. GP error means are diagnostic, not a trigger. Not a probability.'
+        save(root/'policy.json',policy)
     error_definition=inputs.get('error_target_definition',reference.spec['review_target_definition'])
     if 'error_target_definition'in inputs:validate_definition(error_definition)
     version='support-aware-review-bundle-2'if 'error_target_definition'in inputs else reference.spec['version']
