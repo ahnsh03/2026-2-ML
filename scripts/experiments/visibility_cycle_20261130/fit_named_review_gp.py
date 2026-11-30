@@ -104,7 +104,7 @@ def main():
             fitting_pack_sha256=sha256_file(a.fit_pack),role_index_sha256=role_sha,
             target_pack_sha256=sha256_file(a.target_pack),model_sha256=sha256_file(path),
             perception_identity=reference.identity,whole_IoU_target_changed=False,
-            current_Dev_or_Cal_used=False,
+            Dev_or_Cal_used=False,current_Dev_or_Cal_used=False,
             former_development_reopened=bool(receipt.get('former_Dev_reopened',False)),
             fitting_role_transition_protocol_sha256=receipt.get('transition_protocol_sha256'),
             implementation_sha256=implementation,source_sha256=sha256_file(Path(__file__)))
