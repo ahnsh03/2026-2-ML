@@ -1,0 +1,67 @@
+{
+  "version": "quality-location-geography-assessment-1",
+  "passed": true,
+  "failed_checks": [],
+  "planned": false,
+  "limits": {
+    "historical_XY_m": 18,
+    "prior_route_m": 40,
+    "between_new_routes_m": 40
+  },
+  "per_route": {
+    "paint30_junction_approach_confirmation_0": {
+      "rows": 120,
+      "nearest_historical_XY_m": 62.59020882067394,
+      "nearest_prior_route_m": 67.05285736904067
+    },
+    "paint30_junction_approach_confirmation_1": {
+      "rows": 120,
+      "nearest_historical_XY_m": 44.13909501562351,
+      "nearest_prior_route_m": 54.585359185147816
+    },
+    "paint30_junction_approach_confirmation_2": {
+      "rows": 120,
+      "nearest_historical_XY_m": 50.422897676433934,
+      "nearest_prior_route_m": 87.33614151645264
+    },
+    "paint30_junction_approach_confirmation_3": {
+      "rows": 120,
+      "nearest_historical_XY_m": 34.262048060235095,
+      "nearest_prior_route_m": 182.2253181889883
+    }
+  },
+  "pairwise_new_route_distance_m": {
+    "paint30_junction_approach_confirmation_0 / paint30_junction_approach_confirmation_1": 133.53533277300917,
+    "paint30_junction_approach_confirmation_0 / paint30_junction_approach_confirmation_2": 93.95997239615747,
+    "paint30_junction_approach_confirmation_0 / paint30_junction_approach_confirmation_3": 1120.6735349186051,
+    "paint30_junction_approach_confirmation_1 / paint30_junction_approach_confirmation_2": 254.10313854088056,
+    "paint30_junction_approach_confirmation_1 / paint30_junction_approach_confirmation_3": 1049.9052740545037,
+    "paint30_junction_approach_confirmation_2 / paint30_junction_approach_confirmation_3": 1138.952316990851
+  },
+  "historical_references": [
+    {
+      "asset_id": "quality_fit_original",
+      "sha256": "eab4461408e5ee336a76a666c54b08a4cbaa7a943a1cbe573520a855c6d6dcec",
+      "rows": 2500
+    },
+    {
+      "asset_id": "calibration_original",
+      "sha256": "4b7c66d5a69d4f989c5be5e78af8aefde84335ca83a75aebc4dfac4a28a66782",
+      "rows": 1219
+    },
+    {
+      "asset_id": "old_development",
+      "sha256": "e2ad6beb058a4a13f8f915475cf1674e0d401e850a5052aa7788f1cf3166d51e",
+      "rows": 1152
+    },
+    {
+      "asset_id": "opened_confirmation",
+      "sha256": "1b420d58fb9e906aabd6e38f4772f06d56c24c409c7fc47bd762974d8c33b0f3",
+      "rows": 576
+    }
+  ],
+  "unique_prior_routes": 25,
+  "source_specification_sha256": "8cdf88fe6b29f21e522e04a32335d4f89d35a09557cb17e7321574215815ba00",
+  "source_implementation_sha256": "c1583228b252c7090d782e70adfba05ded025c9ee90ad4773e104cf28578f0a5",
+  "scope": "Known quality-location XY separation on one simulator map. Correlated nearby views remain possible; NN-training geographic independence is not established."
+}

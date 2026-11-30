@@ -1,0 +1,57 @@
+{
+  "version": "public-raw-asset-integrity-1",
+  "cohorts": [
+    {
+      "cohort": "context_coverage_v1",
+      "rows": 576,
+      "accepted": 576,
+      "accepted_all10": 456,
+      "unaccepted": 0,
+      "all_file_bytes": 1364157296,
+      "ledger_sha256": "6aaab7df265180188ee094c862c4f96414937b75bb5d79f1cea5cc8819f0b503",
+      "accepted_front4_complete": 576,
+      "missing_exports_by_modality": {
+        "LIDAR_5/Intensity": 120,
+        "GPS_6": 120,
+        "IMU_7": 120
+      }
+    },
+    {
+      "cohort": "confirmation_v1",
+      "rows": 1675,
+      "accepted": 1675,
+      "accepted_all10": 1675,
+      "unaccepted": 0,
+      "all_file_bytes": 4198429924,
+      "ledger_sha256": "f89dbfad46edae5db7a03cdc42c6709f2d59aba9ad55998b1f1f98ea2dcc86b7",
+      "accepted_front4_complete": 1675,
+      "missing_exports_by_modality": {}
+    },
+    {
+      "cohort": "priority_confirmation_v1",
+      "rows": 576,
+      "accepted": 576,
+      "accepted_all10": 576,
+      "unaccepted": 0,
+      "all_file_bytes": 1399882491,
+      "ledger_sha256": "a795e017693935fcec7db04a1d25cc0da74f7f977a6d402dc734ec4c75639955",
+      "accepted_front4_complete": 576,
+      "missing_exports_by_modality": {}
+    },
+    {
+      "cohort": "geometry_confirmation_v1",
+      "rows": 576,
+      "accepted": 576,
+      "accepted_all10": 576,
+      "unaccepted": 0,
+      "all_file_bytes": 1410870769,
+      "ledger_sha256": "d1219c575eae764daf0d2f5dafd454fd05830626f265b2f7374b9184aa5858c5",
+      "accepted_front4_complete": 576,
+      "missing_exports_by_modality": {}
+    }
+  ],
+  "source_private_audit_sha256": "4e4ef106e37243daba8bee6e4655395a7ad2399b5fe3dc9504417a8ea76fd8d4",
+  "raw_files_copied": false,
+  "exposure_synchronization_proven": false,
+  "scope": "Four enumerated collection roots only. Earlier context phases are referenced in the private role index. The older context root lacks120 each of LiDAR/GPS/IMU exports; its576 front four-channel sets remain complete. Final three cohorts have all10 exports for every listed frame."
+}

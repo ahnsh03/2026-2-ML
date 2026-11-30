@@ -1,0 +1,37 @@
+{
+  "version": "offline-priority-CPU-latency-1",
+  "utc": "2026-11-30T05:19:42.056185+00:00",
+  "samples": 64,
+  "seed": 301139,
+  "batch_size": 1,
+  "thread_limit": 1,
+  "component_count": {
+    "min": 3,
+    "median": 6.0,
+    "max": 14
+  },
+  "base_GP_pair_and_its_environment": {
+    "median_seconds": 0.005075091001344845,
+    "p95_seconds": 0.007157646305859088,
+    "max_seconds": 0.008555007982067764
+  },
+  "candidate": {
+    "same_GP_global": {
+      "median_seconds": 0.007760006992612034,
+      "p95_seconds": 0.010750939956051296,
+      "max_seconds": 0.011393133027013391
+    },
+    "primary": {
+      "median_seconds": 0.007873272465076298,
+      "p95_seconds": 0.009942942872294224,
+      "max_seconds": 0.010052060999441892
+    }
+  },
+  "process_max_RSS_KiB": 358052,
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "source_sha256": "2b9cf85a9da65ab8f6105aca95e38641caa2c0a0db4d5b18df84f3cafb36b262",
+  "uses_GT": false,
+  "includes_NN_RGB_decoding_or_histogram": false,
+  "simultaneous_capture_active": true,
+  "scope": "CPU policy-stage feasibility on64 already opened images only. Does not establish end-to-end online rate, science adoption or native event accuracy."
+}

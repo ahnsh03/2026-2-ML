@@ -1,0 +1,27 @@
+feature,group,definition,intended_signal,individual_necessity_established
+log_area,geometry,log1p(area) / log1p(all near-ROI pixels),component size,False
+bbox_width,geometry,bounding-box width /640,wide horizontal hallucinations,False
+bbox_height,geometry,bounding-box height /360,longitudinal extent,False
+centroid_x,geometry,mean x /639,image-side context,False
+centroid_y,geometry,mean y /359,image distance-band context,False
+bbox_fill,geometry,area / bounding-box area,compactness,False
+boundary_fraction,geometry,3x3-eroded boundary pixels /area,thin and fragmented shapes,False
+horizontalness,geometry,(var(x)-var(y)) / (var(x)+var(y)+epsilon),horizontal marking confusion,False
+anisotropy,geometry,"sqrt((var(x)-var(y))^2+4*cov(x,y)^2) / total variance",elongation independent of axis,False
+radius_mean,geometry,"clip(mean full-near-paint distance-transform radius /16,0,1)",predicted paint thickness,False
+radius_p90,geometry,"clip(P90 full-near-paint distance-transform radius /16,0,1)",thick portions,False
+lane_probability_mean,confidence,mean clipped(p_white+p_yellow),predicted lane confidence,False
+stopline_probability_mean,confidence,mean p_stopline,stopline versus lane confusion,False
+binary_entropy_mean,confidence,mean binary lane entropy /log(2),lane/background ambiguity,False
+binary_entropy_boundary,confidence,mean binary lane entropy on component boundary,boundary ambiguity,False
+four_class_entropy_mean,confidence,mean four-class entropy /log(4),class ambiguity,False
+margin_mean,confidence,mean top1-top2 softmax margin,class separation,False
+gray_mean,RGB,mean luminance /255,paint appearance,False
+gray_std,RGB,standard deviation of normalized luminance,component texture,False
+local_contrast_mean,RGB,"mean((gray-median31) / max(gray+median31,1/255))",paint against local road,False
+bright_paint_fraction,RGB,fraction with gray-median31>.02 and contrast>.1 and (saturation<.35 or hue15..35),RGB paint agreement,False
+saturation_mean,RGB,mean HSV saturation /255,paint and surface color,False
+blue_minus_red_mean,RGB,mean (blue-red)/255,illumination/color shift,False
+ambient_illumination,RGB,.5*hood gray mean + .25*upper-top-left gray mean + .25*upper-top-right gray mean,scene illumination context,False
+frame_near_prediction_fraction,geometry,all predicted near-lane pixels /all near-ROI pixels,overall prediction coverage,False
+tiny_or_overflow_bucket,geometry,1 for pooled tiny or over-capacity components; otherwise0,pooled-component provenance,False

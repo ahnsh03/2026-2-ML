@@ -1,0 +1,25 @@
+{
+  "version": "published-visibility-figures-1",
+  "utc": "2026-11-30T06:46:14.147876+00:00",
+  "source_sha256": "397ec3975a3065fcefeeefc9e388a404dfbc5a8ea8f26812632c5efc3005f487",
+  "inputs": {
+    "evidence.json": "9f7a550fa8bfdd861b8c6ea92f0a2d7514712568cb5f9509add1acd06e878d84",
+    "final_geography_assessment.json": "87451c38b73253ac88fb1aa5de25421ed35dc239e4ea26d205d80c5584a0e7cb",
+    "final_environment_audit.json": "4678470990c5e01bcfecdfdc95cc76428ad024a16f4a7a05c79b25d0e448e8c6",
+    "target_sensitivity.json": "7e367b11145608a565a57c4cf0aff5ee830dde1aafbef9dff15a559a8b3453ed"
+  },
+  "outputs": {
+    "01_fixed_budget_decision.png": "d6242eee17f99d3e7e9c70cbca710fdc4f58b48f4bd076d1aac2faa9b6115013",
+    "01_fixed_budget_decision.svg": "f919505705cd7f3e8ac465eb26e173735069e23001b08798fcce311118f05136",
+    "02_pointwise_tradeoff.png": "e418e53f04dca28b20736f0d34a0d40497a2b850f6b125e7fbd4e32961f294a8",
+    "02_pointwise_tradeoff.svg": "4f16e7122b66c291568206ccb49f67c7f9f36300edea372d1ff76d19f352aa71",
+    "03_environment_references.png": "e284689f5a5d84a75b8a05a5ab431f174ab13d06209301b3cd6d87078238e99c",
+    "03_environment_references.svg": "aa2c835ba216a3d947fe229838ef1c98fa90a2919fca4069a648ffee51a6f97a",
+    "04_target_sensitivity.png": "dfcfae35d61f33f9425f30a1427d12f84af8fe7f6da5f3657df049e4c1ab5530",
+    "04_target_sensitivity.svg": "07030ad3330b85f8af3f6031ced864056bab6d2b962860117fd707432966190c",
+    "05_context_target_coverage.png": "51c2629f662c4596ac194a3ae4345152b1e2dba3c836159c084f084bf853c208",
+    "05_context_target_coverage.svg": "9d12a14de162443415f8d9b5bb72e7a330efb5f6c02ff8ba440882dfeae14484"
+  },
+  "raw_data_or_models_loaded": false,
+  "adoption_changed": false
+}

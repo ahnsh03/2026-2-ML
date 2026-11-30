@@ -1,0 +1,45 @@
+{
+  "version": "opened-proxy-positive-image-diagnosis-1",
+  "utc": "2026-11-30T06:07:25.921782+00:00",
+  "sample_id": "geometry30c1003_paint30_junction_approach_confirmation_0_w1_h21_f0000",
+  "case_scope": "Illustration selected after outcomes; not independent human visibility truth",
+  "radius_diagnostics": [
+    {
+      "radius": 0,
+      "retained_near_GT": 2454,
+      "unmatched_near_GT": 847,
+      "recall": 0.6548492257538713,
+      "FN_at_08": true,
+      "unmatched_GT_gray_median": 0.03529411764705882,
+      "unmatched_GT_gray_below005_fraction": 0.9846517119244392,
+      "unmatched_GT_gray_below010_fraction": 0.9846517119244392
+    },
+    {
+      "radius": 1,
+      "retained_near_GT": 2454,
+      "unmatched_near_GT": 550,
+      "recall": 0.7758761206193969,
+      "FN_at_08": true,
+      "unmatched_GT_gray_median": 0.03529411764705882,
+      "unmatched_GT_gray_below005_fraction": 1.0,
+      "unmatched_GT_gray_below010_fraction": 1.0
+    },
+    {
+      "radius": 2,
+      "retained_near_GT": 2454,
+      "unmatched_near_GT": 461,
+      "recall": 0.8121434392828036,
+      "FN_at_08": false,
+      "unmatched_GT_gray_median": 0.03529411764705882,
+      "unmatched_GT_gray_below005_fraction": 1.0,
+      "unmatched_GT_gray_below010_fraction": 1.0
+    }
+  ],
+  "raw_IoU": 0.6030323914541695,
+  "GP_review_entry_ratio": 0.7988016717357287,
+  "source_case_manifest_sha256": "3d3cd05a7793a3feca863b70795f36f0b6cdbbb51dd1a30b4d027e99af9e5350",
+  "source_sha256": "d592119eaa17b6a9a911272b94b32c6165799c375bea7a06589b233e053641ad",
+  "model_target_or_adoption_changed": false,
+  "physical_visibility_labels_available": false,
+  "interpretation": "Dark-pixel counts and tolerance sensitivity are descriptive. They do not identify whether missing paint was physically observable or whether RGB/GT shared an exposure."
+}

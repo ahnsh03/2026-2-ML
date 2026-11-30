@@ -1,0 +1,28 @@
+{
+  "version": "visibility-review-operating-decision-1",
+  "utc": "2026-11-30T06:18:01.107188+00:00",
+  "new_policy_adopted": false,
+  "online_runtime_changed": false,
+  "NN_retrained": false,
+  "quality_threshold07_is_recording_gate": false,
+  "runtime_pointer_sha256": "5bc91dd9f4d1c69251926d87a59965c00acf5045d8c88fc8fe9c4d5c60d25f6f",
+  "event_policy_sha256": "9e171a0467195908e18ba96d1e2bcac6b7e3901194fdb9fb88c79c00c2ac3a58",
+  "entry_score": 0.6119999794683029,
+  "exit_score": 0.5507999815214726,
+  "enter_consecutive": 2,
+  "exit_consecutive": 3,
+  "score_units": "supported-error weighted review utility, not a probability or IoU",
+  "GT_audit_recording_default": false,
+  "experimental_environment_different_from_deployed": true,
+  "new_offline_bundle_published": false,
+  "failure_truth_established": false,
+  "physical_visibility_annotation_available": false,
+  "remaining": [
+    "Blind visibility/alignment QA before treating dark retained-GT FN as physical failures",
+    "Broader geometry-based near-FP coverage; current final cohort has3 examples versus20 required",
+    "Supported normal Cal populations and a new frozen confirmation before any conditional operating point",
+    "Temporal validation with GT/visibility review before replacing native event recording"
+  ],
+  "no_darkness_only_FN_exemption_adopted": true,
+  "no_after_outcome_threshold_tuning": true
+}

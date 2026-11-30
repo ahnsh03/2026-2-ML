@@ -1,0 +1,17 @@
+{
+  "version": "visibility-delivery-audit-1",
+  "utc": "2026-11-30T06:47:34.799208+00:00",
+  "passed": true,
+  "component_feature_names": 26,
+  "new_missing_links": 0,
+  "production_pointer_and_catalog_unchanged": true,
+  "NN_checkpoint_unchanged": true,
+  "all_frozen_source_and_model_hashes_verified": true,
+  "aggregate_and_case_figure_hashes_verified": true,
+  "native_archive_and_replay_verified": true,
+  "original_simulator_state_verified": true,
+  "full_frozen_source_tests_passed": 602,
+  "added_plot_CLI_validated_on_published_data": true,
+  "scope": "Delivery checks plus the previously completed602-source-test suite. Actual40GPU and human-wheel validation remain outside this unit.",
+  "source_delivery_audit_sha256": "f8eeb65b13fa59a20ec96488b15fc771a61464522664b749eb517c00765431df"
+}

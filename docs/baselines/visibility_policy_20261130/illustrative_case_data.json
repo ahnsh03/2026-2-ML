@@ -1,0 +1,54 @@
+{
+  "version": "qualified-outcome-illustrations-1",
+  "cases": [
+    {
+      "case": "A_night_proxy_negative",
+      "sample_id": "geometry30c1005_paint30_junction_approach_confirmation_1_w4_h21_f0005",
+      "raw_IoU": 0.5949470252648736,
+      "GP_normalized_review": 0.7531413599329052,
+      "near_FN": false,
+      "near_FP": false,
+      "critical": false,
+      "proxy_normal": true,
+      "RGB_source_sha256": "3a5aacc17f72833d05aa3eabc5d36f703436aa9b3d6d6684a78467315ad6ebde",
+      "source_GT_bits_sha256": "304866a82712e74ef321291d14fabb2693616e4c6430ad55ef7391423540a6dc",
+      "illustration_selection": "lowest_IoU"
+    },
+    {
+      "case": "B_near_error_retrieved",
+      "sample_id": "geometry30c1015_paint30_junction_approach_confirmation_3_w5_h05_f0005",
+      "raw_IoU": 0.04942303505334204,
+      "GP_normalized_review": 2.648865259742142,
+      "near_FN": true,
+      "near_FP": true,
+      "critical": true,
+      "proxy_normal": false,
+      "RGB_source_sha256": "b222af7817d1e8860c99e38e471a7007adf07628a821408a3356b3f0b7340c1a",
+      "source_GT_bits_sha256": "93015be232816c155dfc9fea106c334f26523a24950eaede91f10d0e14d3731b",
+      "illustration_selection": "highest_score"
+    },
+    {
+      "case": "C_missed_near_error",
+      "sample_id": "geometry30c1003_paint30_junction_approach_confirmation_0_w1_h21_f0000",
+      "raw_IoU": 0.6030323914541695,
+      "GP_normalized_review": 0.7988016717357287,
+      "near_FN": true,
+      "near_FP": false,
+      "critical": true,
+      "proxy_normal": false,
+      "RGB_source_sha256": "35faffbd5393916c3e20813c287eb8fa78ac4deca15395e6935db2fae923312f",
+      "source_GT_bits_sha256": "1f1335bf26d760c9ae5a2673f845e34d3abaa49bf63f25eddcca0da8fbee00b1",
+      "illustration_selection": "lowest_score"
+    }
+  ],
+  "published_files": {
+    "A_night_proxy_negative.png": "800eea03e802153885700370d7db05ba799664e4727c3a85196e05a49cacf1c1",
+    "B_proxy_positive_retrieved.png": "205c7ea10331771729aaed4a95745825074155780813f1ddb33bd8c8f8f397e5",
+    "C_ambiguous_proxy_positive.png": "f0bf220a6a300a97d9c789555cc42a95afdef7c88cc8f657cd029b7b70aa78c2"
+  },
+  "source_original_case_manifest_sha256": "3d3cd05a7793a3feca863b70795f36f0b6cdbbb51dd1a30b4d027e99af9e5350",
+  "source_qualified_figure_manifest_sha256": "ce9bda628a894ca11edb4f8c96f78b6a2b55704ddcaaa3eced2a8af44e44acae",
+  "selection_was_outcome_defined": true,
+  "human_visibility_GT": false,
+  "scope": "Illustrations only. C is positive under the engineering target and below the GP entry; actual physical failure has not been established."
+}

@@ -1,0 +1,344 @@
+{
+  "version": "visibility-policy-final-evidence-1",
+  "updated_utc": "2026-11-30T06:09:52.967594+00:00",
+  "decision": "No new component or conditional failure policy adopted; keep unchanged r3/Q49/review69/op2 as provisional review-request logger.",
+  "failure_truth_established": false,
+  "human_visibility_GT_available": false,
+  "perception": "m-v6-r3-20261130",
+  "perception_checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+  "deployed_quality_columns": 49,
+  "deployed_review_columns": 69,
+  "deployed_review_contains_quality_subset": true,
+  "ROI_regions": 9,
+  "new_NN_training": false,
+  "source_frozen_git": "ad532b3d1b44e57b08f4f2ce4573f26bf2123869",
+  "source_final_freeze_sha256": "867d79c780d77c837d17897ea15eeac464ea269714ad65f1df3552f82089e329",
+  "target_recipe": "coherent_contrast02_band16_r1",
+  "cohorts": [
+    {
+      "cohort": "confirmation_v1",
+      "candidate": "FN75 + componentFP26",
+      "scope": "Original confirmation rejected; subsequently opened explicitly for later development",
+      "rows": 480,
+      "source_assessment_sha256": "776a377eb0da4eb19d279789b46fa1b916f02e47d0c9973476195d84fa1cf852",
+      "fixed_budget": {
+        "primary": {
+          "rows": 480,
+          "selected": 48,
+          "critical_errors": 218,
+          "review_normals": 262,
+          "review_unknowns": 0,
+          "selected_unknowns": 0,
+          "unknown_request_rate": null,
+          "critical_recall": 0.1926605504587156,
+          "critical_precision": 0.875,
+          "normal_false_request_rate": 0.022900763358778626,
+          "near_fn_recall": 0.1656441717791411,
+          "near_fp_recall": 0.3368421052631579
+        },
+        "same_GP_global": {
+          "rows": 480,
+          "selected": 48,
+          "critical_errors": 218,
+          "review_normals": 262,
+          "review_unknowns": 0,
+          "selected_unknowns": 0,
+          "unknown_request_rate": null,
+          "critical_recall": 0.2018348623853211,
+          "critical_precision": 0.9166666666666666,
+          "normal_false_request_rate": 0.015267175572519083,
+          "near_fn_recall": 0.17791411042944785,
+          "near_fp_recall": 0.3473684210526316
+        },
+        "legacy": {
+          "rows": 480,
+          "selected": 48,
+          "critical_errors": 218,
+          "review_normals": 262,
+          "review_unknowns": 0,
+          "selected_unknowns": 0,
+          "unknown_request_rate": null,
+          "critical_recall": 0.1926605504587156,
+          "critical_precision": 0.875,
+          "normal_false_request_rate": 0.022900763358778626,
+          "near_fn_recall": 0.2147239263803681,
+          "near_fp_recall": 0.2
+        },
+        "uniform_predicted_IoU_07_control": {
+          "rows": 480,
+          "selected": 48,
+          "critical_errors": 218,
+          "review_normals": 262,
+          "review_unknowns": 0,
+          "selected_unknowns": 0,
+          "unknown_request_rate": null,
+          "critical_recall": 0.1834862385321101,
+          "critical_precision": 0.8333333333333334,
+          "normal_false_request_rate": 0.030534351145038167,
+          "near_fn_recall": 0.17177914110429449,
+          "near_fp_recall": 0.21052631578947367
+        }
+      },
+      "low_raw_IoU_normal": {
+        "night": {
+          "defined_review_normals": 99,
+          "raw_IoU_below07": 22,
+          "fraction_raw_IoU_below07": 0.2222222222222222
+        },
+        "day": {
+          "defined_review_normals": 87,
+          "raw_IoU_below07": 26,
+          "fraction_raw_IoU_below07": 0.2988505747126437
+        },
+        "junction": {
+          "defined_review_normals": 49,
+          "raw_IoU_below07": 28,
+          "fraction_raw_IoU_below07": 0.5714285714285714
+        }
+      },
+      "accepted_new_candidate": null
+    },
+    {
+      "cohort": "priority_confirmation_v1",
+      "candidate": "Fixed GP69 + componentFP26",
+      "scope": "Fresh capture diagnostic; two locations later found close to opened evaluation coordinates",
+      "rows": 480,
+      "source_assessment_sha256": "f10a8c16741181816632a913c7b0a9e25d738b028e69410db5123d59e03d85bb",
+      "fixed_budget": {
+        "primary": {
+          "rows": 480,
+          "selected": 48,
+          "critical_errors": 41,
+          "review_normals": 439,
+          "review_unknowns": 0,
+          "selected_unknowns": 0,
+          "unknown_request_rate": null,
+          "critical_recall": 0.6829268292682927,
+          "critical_precision": 0.5833333333333334,
+          "normal_false_request_rate": 0.04555808656036447,
+          "near_fn_recall": 0.717948717948718,
+          "near_fp_recall": 1.0
+        },
+        "same_GP_global": {
+          "rows": 480,
+          "selected": 48,
+          "critical_errors": 41,
+          "review_normals": 439,
+          "review_unknowns": 0,
+          "selected_unknowns": 0,
+          "unknown_request_rate": null,
+          "critical_recall": 0.6829268292682927,
+          "critical_precision": 0.5833333333333334,
+          "normal_false_request_rate": 0.04555808656036447,
+          "near_fn_recall": 0.717948717948718,
+          "near_fp_recall": 1.0
+        },
+        "legacy": {
+          "rows": 480,
+          "selected": 48,
+          "critical_errors": 41,
+          "review_normals": 439,
+          "review_unknowns": 0,
+          "selected_unknowns": 0,
+          "unknown_request_rate": null,
+          "critical_recall": 0.6829268292682927,
+          "critical_precision": 0.5833333333333334,
+          "normal_false_request_rate": 0.04555808656036447,
+          "near_fn_recall": 0.717948717948718,
+          "near_fp_recall": 1.0
+        },
+        "uniform_predicted_IoU_07_control": {
+          "rows": 480,
+          "selected": 48,
+          "critical_errors": 41,
+          "review_normals": 439,
+          "review_unknowns": 0,
+          "selected_unknowns": 0,
+          "unknown_request_rate": null,
+          "critical_recall": 0.6585365853658537,
+          "critical_precision": 0.5625,
+          "normal_false_request_rate": 0.04783599088838269,
+          "near_fn_recall": 0.6923076923076923,
+          "near_fp_recall": 1.0
+        }
+      },
+      "low_raw_IoU_normal": {
+        "night": {
+          "defined_review_normals": 199,
+          "raw_IoU_below07": 25,
+          "fraction_raw_IoU_below07": 0.12562814070351758
+        },
+        "day": {
+          "defined_review_normals": 120,
+          "raw_IoU_below07": 0,
+          "fraction_raw_IoU_below07": 0.0
+        },
+        "junction": {
+          "defined_review_normals": 221,
+          "raw_IoU_below07": 18,
+          "fraction_raw_IoU_below07": 0.08144796380090498
+        }
+      },
+      "accepted_new_candidate": null
+    },
+    {
+      "cohort": "geometry_confirmation_v1",
+      "candidate": "Same fixed GP69 + componentFP26",
+      "scope": "Final same-map four-stop-line-approach quality-location confirmation; actual-position separation passed",
+      "rows": 480,
+      "source_assessment_sha256": "87451c38b73253ac88fb1aa5de25421ed35dc239e4ea26d205d80c5584a0e7cb",
+      "fixed_budget": {
+        "primary": {
+          "rows": 480,
+          "selected": 48,
+          "critical_errors": 28,
+          "review_normals": 452,
+          "review_unknowns": 0,
+          "selected_unknowns": 0,
+          "unknown_request_rate": null,
+          "critical_recall": 0.8928571428571429,
+          "critical_precision": 0.5208333333333334,
+          "normal_false_request_rate": 0.05088495575221239,
+          "near_fn_recall": 0.8928571428571429,
+          "near_fp_recall": 1.0
+        },
+        "same_GP_global": {
+          "rows": 480,
+          "selected": 48,
+          "critical_errors": 28,
+          "review_normals": 452,
+          "review_unknowns": 0,
+          "selected_unknowns": 0,
+          "unknown_request_rate": null,
+          "critical_recall": 0.8928571428571429,
+          "critical_precision": 0.5208333333333334,
+          "normal_false_request_rate": 0.05088495575221239,
+          "near_fn_recall": 0.8928571428571429,
+          "near_fp_recall": 1.0
+        },
+        "legacy": {
+          "rows": 480,
+          "selected": 48,
+          "critical_errors": 28,
+          "review_normals": 452,
+          "review_unknowns": 0,
+          "selected_unknowns": 0,
+          "unknown_request_rate": null,
+          "critical_recall": 0.8928571428571429,
+          "critical_precision": 0.5208333333333334,
+          "normal_false_request_rate": 0.05088495575221239,
+          "near_fn_recall": 0.8928571428571429,
+          "near_fp_recall": 1.0
+        },
+        "uniform_predicted_IoU_07_control": {
+          "rows": 480,
+          "selected": 48,
+          "critical_errors": 28,
+          "review_normals": 452,
+          "review_unknowns": 0,
+          "selected_unknowns": 0,
+          "unknown_request_rate": null,
+          "critical_recall": 0.8571428571428571,
+          "critical_precision": 0.5,
+          "normal_false_request_rate": 0.05309734513274336,
+          "near_fn_recall": 0.8571428571428571,
+          "near_fp_recall": 1.0
+        }
+      },
+      "low_raw_IoU_normal": {
+        "night": {
+          "defined_review_normals": 212,
+          "raw_IoU_below07": 42,
+          "fraction_raw_IoU_below07": 0.19811320754716982
+        },
+        "day": {
+          "defined_review_normals": 120,
+          "raw_IoU_below07": 0,
+          "fraction_raw_IoU_below07": 0.0
+        },
+        "junction": {
+          "defined_review_normals": 452,
+          "raw_IoU_below07": 43,
+          "fraction_raw_IoU_below07": 0.09513274336283185
+        }
+      },
+      "accepted_new_candidate": null
+    }
+  ],
+  "final_selected_offline_candidate": null,
+  "final_decisions": {
+    "primary": {
+      "accepted": false,
+      "failed_gates": [
+        "error_type_support",
+        "registered_gain_has_oracle_headroom",
+        "macro_FN_FP_gain"
+      ],
+      "macro_recall": 0.9464285714285714,
+      "baseline_macro": 0.9464285714285714,
+      "macro_gain": 0.0,
+      "oracle_macro_ceiling": 0.9642857142857142,
+      "remaining_oracle_headroom": 0.017857142857142794,
+      "required_macro_gain": 0.03,
+      "type_counts": {
+        "false_negative": 28,
+        "false_positive": 3
+      },
+      "oracle_ignores_audit_cost": true,
+      "online_eligibility_assessed": false
+    },
+    "same_GP_global": {
+      "accepted": false,
+      "failed_gates": [
+        "error_type_support",
+        "registered_gain_has_oracle_headroom",
+        "macro_FN_FP_gain"
+      ],
+      "macro_recall": 0.9464285714285714,
+      "baseline_macro": 0.9464285714285714,
+      "macro_gain": 0.0,
+      "oracle_macro_ceiling": 0.9642857142857142,
+      "remaining_oracle_headroom": 0.017857142857142794,
+      "required_macro_gain": 0.03,
+      "type_counts": {
+        "false_negative": 28,
+        "false_positive": 3
+      },
+      "oracle_ignores_audit_cost": true,
+      "online_eligibility_assessed": false
+    }
+  },
+  "experimental_environment": {
+    "representation": "photometric_pca8",
+    "k": 16,
+    "seed": 301131,
+    "input_features": 408,
+    "manifest_sha256": "2b88d878fc718d4f42d427c61f1481b8f124ae0e99c28363a39c1ede9de42080"
+  },
+  "deployed_environment": {
+    "representation": "photo12",
+    "k": 16,
+    "seed": 281128,
+    "different_cluster_ID_space": true
+  },
+  "component_GP": {
+    "available_fitting_images": 2500,
+    "available_components": 16064,
+    "actual_fit_components": 1000,
+    "actual_fit_images": 1000,
+    "input_features_per_component": 26,
+    "per_frame_maximum_components": 64,
+    "weighted_full_posterior_covariance": true,
+    "selection_uncertainty_beta": 0,
+    "individual_feature_necessity_established": false
+  },
+  "validation": {
+    "full_tests_passed": 602,
+    "raw_RGB_replay_images": 480,
+    "all_final_queue_decisions_reproduced": true,
+    "matched_CPU_context_image": true,
+    "native_recording_verified": true,
+    "observer_left_stopped": true
+  },
+  "scope": "Known quality-location separation on one MORAI26R1 map, repeated weather/time captures and engineering visibility proxies. Not NN-training geographic independence, physical-visibility validation or evidence of new-policy superiority."
+}

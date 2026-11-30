@@ -1,0 +1,4145 @@
+{
+  "version": "descriptive-target-sensitivity-1",
+  "utc": "2026-11-30T05:54:39.901704+00:00",
+  "cohorts": [
+    {
+      "cohort": "confirmation_v1",
+      "scope": "First rejected confirmation; later explicitly opened for priority development",
+      "rows": 480,
+      "variants": [
+        {
+          "recipe": "coherent16_r1",
+          "support_pixels": 50,
+          "correct_fraction": 0.8,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 218,
+              "near_FN": 163,
+              "near_FP": 95,
+              "normal": 262,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 70,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 42,
+                  "critical_recall": 0.1926605504587156,
+                  "FN_recall": 0.2147239263803681,
+                  "FP_recall": 0.2,
+                  "macro_recall": 0.20736196319018407,
+                  "normal_selected": 6,
+                  "normal_selection_rate": 0.022900763358778626
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 44,
+                  "critical_recall": 0.2018348623853211,
+                  "FN_recall": 0.17791411042944785,
+                  "FP_recall": 0.3473684210526316,
+                  "macro_recall": 0.26264126574103974,
+                  "normal_selected": 4,
+                  "normal_selection_rate": 0.015267175572519083
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 42,
+                  "critical_recall": 0.1926605504587156,
+                  "FN_recall": 0.1656441717791411,
+                  "FP_recall": 0.3368421052631579,
+                  "macro_recall": 0.2512431385211495,
+                  "normal_selected": 6,
+                  "normal_selection_rate": 0.022900763358778626
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 141,
+              "near_FN": 104,
+              "near_FP": 59,
+              "normal": 99,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 22,
+              "policies": {
+                "legacy": {
+                  "selected": 35,
+                  "critical_recovered": 30,
+                  "critical_recall": 0.2127659574468085,
+                  "FN_recall": 0.23076923076923078,
+                  "FP_recall": 0.22033898305084745,
+                  "macro_recall": 0.22555410691003913,
+                  "normal_selected": 5,
+                  "normal_selection_rate": 0.050505050505050504
+                },
+                "same_GP_global": {
+                  "selected": 32,
+                  "critical_recovered": 29,
+                  "critical_recall": 0.20567375886524822,
+                  "FN_recall": 0.19230769230769232,
+                  "FP_recall": 0.3728813559322034,
+                  "macro_recall": 0.28259452411994784,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.030303030303030304
+                },
+                "primary": {
+                  "selected": 32,
+                  "critical_recovered": 29,
+                  "critical_recall": 0.20567375886524822,
+                  "FN_recall": 0.19230769230769232,
+                  "FP_recall": 0.3728813559322034,
+                  "macro_recall": 0.28259452411994784,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.030303030303030304
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 33,
+              "near_FN": 26,
+              "near_FP": 16,
+              "normal": 87,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 26,
+              "policies": {
+                "legacy": {
+                  "selected": 4,
+                  "critical_recovered": 4,
+                  "critical_recall": 0.12121212121212122,
+                  "FN_recall": 0.15384615384615385,
+                  "FP_recall": 0.125,
+                  "macro_recall": 0.13942307692307693,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "same_GP_global": {
+                  "selected": 6,
+                  "critical_recovered": 6,
+                  "critical_recall": 0.18181818181818182,
+                  "FN_recall": 0.15384615384615385,
+                  "FP_recall": 0.3125,
+                  "macro_recall": 0.23317307692307693,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 8,
+                  "critical_recovered": 6,
+                  "critical_recall": 0.18181818181818182,
+                  "FN_recall": 0.15384615384615385,
+                  "FP_recall": 0.3125,
+                  "macro_recall": 0.23317307692307693,
+                  "normal_selected": 2,
+                  "normal_selection_rate": 0.022988505747126436
+                }
+              }
+            },
+            "junction": {
+              "rows": 120,
+              "critical": 71,
+              "near_FN": 27,
+              "near_FP": 64,
+              "normal": 49,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 28,
+              "policies": {
+                "legacy": {
+                  "selected": 10,
+                  "critical_recovered": 9,
+                  "critical_recall": 0.1267605633802817,
+                  "FN_recall": 0.14814814814814814,
+                  "FP_recall": 0.109375,
+                  "macro_recall": 0.12876157407407407,
+                  "normal_selected": 1,
+                  "normal_selection_rate": 0.02040816326530612
+                },
+                "same_GP_global": {
+                  "selected": 18,
+                  "critical_recovered": 18,
+                  "critical_recall": 0.2535211267605634,
+                  "FN_recall": 0.18518518518518517,
+                  "FP_recall": 0.265625,
+                  "macro_recall": 0.2254050925925926,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 18,
+                  "critical_recovered": 18,
+                  "critical_recall": 0.2535211267605634,
+                  "FN_recall": 0.18518518518518517,
+                  "FP_recall": 0.265625,
+                  "macro_recall": 0.2254050925925926,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "recipe": "coherent16_r1",
+          "support_pixels": 50,
+          "correct_fraction": 0.7,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 186,
+              "near_FN": 135,
+              "near_FP": 76,
+              "normal": 294,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 100,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 37,
+                  "critical_recall": 0.1989247311827957,
+                  "FN_recall": 0.2,
+                  "FP_recall": 0.21052631578947367,
+                  "macro_recall": 0.20526315789473684,
+                  "normal_selected": 11,
+                  "normal_selection_rate": 0.03741496598639456
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 42,
+                  "critical_recall": 0.22580645161290322,
+                  "FN_recall": 0.1925925925925926,
+                  "FP_recall": 0.34210526315789475,
+                  "macro_recall": 0.26734892787524367,
+                  "normal_selected": 6,
+                  "normal_selection_rate": 0.02040816326530612
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 40,
+                  "critical_recall": 0.21505376344086022,
+                  "FN_recall": 0.17777777777777778,
+                  "FP_recall": 0.34210526315789475,
+                  "macro_recall": 0.25994152046783625,
+                  "normal_selected": 8,
+                  "normal_selection_rate": 0.027210884353741496
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 124,
+              "near_FN": 92,
+              "near_FP": 49,
+              "normal": 116,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 37,
+              "policies": {
+                "legacy": {
+                  "selected": 35,
+                  "critical_recovered": 28,
+                  "critical_recall": 0.22580645161290322,
+                  "FN_recall": 0.22826086956521738,
+                  "FP_recall": 0.22448979591836735,
+                  "macro_recall": 0.22637533274179236,
+                  "normal_selected": 7,
+                  "normal_selection_rate": 0.0603448275862069
+                },
+                "same_GP_global": {
+                  "selected": 32,
+                  "critical_recovered": 28,
+                  "critical_recall": 0.22580645161290322,
+                  "FN_recall": 0.20652173913043478,
+                  "FP_recall": 0.3673469387755102,
+                  "macro_recall": 0.2869343389529725,
+                  "normal_selected": 4,
+                  "normal_selection_rate": 0.034482758620689655
+                },
+                "primary": {
+                  "selected": 32,
+                  "critical_recovered": 28,
+                  "critical_recall": 0.22580645161290322,
+                  "FN_recall": 0.20652173913043478,
+                  "FP_recall": 0.3673469387755102,
+                  "macro_recall": 0.2869343389529725,
+                  "normal_selected": 4,
+                  "normal_selection_rate": 0.034482758620689655
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 21,
+              "near_FN": 13,
+              "near_FP": 11,
+              "normal": 99,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 38,
+              "policies": {
+                "legacy": {
+                  "selected": 4,
+                  "critical_recovered": 3,
+                  "critical_recall": 0.14285714285714285,
+                  "FN_recall": 0.07692307692307693,
+                  "FP_recall": 0.18181818181818182,
+                  "macro_recall": 0.12937062937062938,
+                  "normal_selected": 1,
+                  "normal_selection_rate": 0.010101010101010102
+                },
+                "same_GP_global": {
+                  "selected": 6,
+                  "critical_recovered": 6,
+                  "critical_recall": 0.2857142857142857,
+                  "FN_recall": 0.23076923076923078,
+                  "FP_recall": 0.36363636363636365,
+                  "macro_recall": 0.2972027972027972,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 8,
+                  "critical_recovered": 6,
+                  "critical_recall": 0.2857142857142857,
+                  "FN_recall": 0.23076923076923078,
+                  "FP_recall": 0.36363636363636365,
+                  "macro_recall": 0.2972027972027972,
+                  "normal_selected": 2,
+                  "normal_selection_rate": 0.020202020202020204
+                }
+              }
+            },
+            "junction": {
+              "rows": 120,
+              "critical": 63,
+              "near_FN": 20,
+              "near_FP": 57,
+              "normal": 57,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 36,
+              "policies": {
+                "legacy": {
+                  "selected": 10,
+                  "critical_recovered": 8,
+                  "critical_recall": 0.12698412698412698,
+                  "FN_recall": 0.15,
+                  "FP_recall": 0.12280701754385964,
+                  "macro_recall": 0.1364035087719298,
+                  "normal_selected": 2,
+                  "normal_selection_rate": 0.03508771929824561
+                },
+                "same_GP_global": {
+                  "selected": 18,
+                  "critical_recovered": 18,
+                  "critical_recall": 0.2857142857142857,
+                  "FN_recall": 0.25,
+                  "FP_recall": 0.2807017543859649,
+                  "macro_recall": 0.26535087719298245,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 18,
+                  "critical_recovered": 18,
+                  "critical_recall": 0.2857142857142857,
+                  "FN_recall": 0.25,
+                  "FP_recall": 0.2807017543859649,
+                  "macro_recall": 0.26535087719298245,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "recipe": "coherent16_r1",
+          "support_pixels": 50,
+          "correct_fraction": 0.9,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 260,
+              "near_FN": 206,
+              "near_FP": 117,
+              "normal": 220,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 33,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 47,
+                  "critical_recall": 0.18076923076923077,
+                  "FN_recall": 0.19902912621359223,
+                  "FP_recall": 0.23931623931623933,
+                  "macro_recall": 0.21917268276491578,
+                  "normal_selected": 1,
+                  "normal_selection_rate": 0.004545454545454545
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 47,
+                  "critical_recall": 0.18076923076923077,
+                  "FN_recall": 0.1650485436893204,
+                  "FP_recall": 0.3076923076923077,
+                  "macro_recall": 0.23637042569081407,
+                  "normal_selected": 1,
+                  "normal_selection_rate": 0.004545454545454545
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 46,
+                  "critical_recall": 0.17692307692307693,
+                  "FN_recall": 0.16019417475728157,
+                  "FP_recall": 0.3076923076923077,
+                  "macro_recall": 0.23394324122479465,
+                  "normal_selected": 2,
+                  "normal_selection_rate": 0.00909090909090909
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 156,
+              "near_FN": 120,
+              "near_FP": 73,
+              "normal": 84,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 10,
+              "policies": {
+                "legacy": {
+                  "selected": 35,
+                  "critical_recovered": 34,
+                  "critical_recall": 0.21794871794871795,
+                  "FN_recall": 0.24166666666666667,
+                  "FP_recall": 0.273972602739726,
+                  "macro_recall": 0.25781963470319635,
+                  "normal_selected": 1,
+                  "normal_selection_rate": 0.011904761904761904
+                },
+                "same_GP_global": {
+                  "selected": 32,
+                  "critical_recovered": 31,
+                  "critical_recall": 0.1987179487179487,
+                  "FN_recall": 0.2,
+                  "FP_recall": 0.3287671232876712,
+                  "macro_recall": 0.2643835616438356,
+                  "normal_selected": 1,
+                  "normal_selection_rate": 0.011904761904761904
+                },
+                "primary": {
+                  "selected": 32,
+                  "critical_recovered": 31,
+                  "critical_recall": 0.1987179487179487,
+                  "FN_recall": 0.2,
+                  "FP_recall": 0.3287671232876712,
+                  "macro_recall": 0.2643835616438356,
+                  "normal_selected": 1,
+                  "normal_selection_rate": 0.011904761904761904
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 46,
+              "near_FN": 39,
+              "near_FP": 19,
+              "normal": 74,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 14,
+              "policies": {
+                "legacy": {
+                  "selected": 4,
+                  "critical_recovered": 4,
+                  "critical_recall": 0.08695652173913043,
+                  "FN_recall": 0.10256410256410256,
+                  "FP_recall": 0.10526315789473684,
+                  "macro_recall": 0.1039136302294197,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "same_GP_global": {
+                  "selected": 6,
+                  "critical_recovered": 6,
+                  "critical_recall": 0.13043478260869565,
+                  "FN_recall": 0.10256410256410256,
+                  "FP_recall": 0.2631578947368421,
+                  "macro_recall": 0.18286099865047234,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 8,
+                  "critical_recovered": 7,
+                  "critical_recall": 0.15217391304347827,
+                  "FN_recall": 0.1282051282051282,
+                  "FP_recall": 0.3157894736842105,
+                  "macro_recall": 0.22199730094466935,
+                  "normal_selected": 1,
+                  "normal_selection_rate": 0.013513513513513514
+                }
+              }
+            },
+            "junction": {
+              "rows": 120,
+              "critical": 77,
+              "near_FN": 33,
+              "near_FP": 70,
+              "normal": 43,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 23,
+              "policies": {
+                "legacy": {
+                  "selected": 10,
+                  "critical_recovered": 10,
+                  "critical_recall": 0.12987012987012986,
+                  "FN_recall": 0.12121212121212122,
+                  "FP_recall": 0.12857142857142856,
+                  "macro_recall": 0.12489177489177489,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "same_GP_global": {
+                  "selected": 18,
+                  "critical_recovered": 18,
+                  "critical_recall": 0.23376623376623376,
+                  "FN_recall": 0.15151515151515152,
+                  "FP_recall": 0.2571428571428571,
+                  "macro_recall": 0.2043290043290043,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 18,
+                  "critical_recovered": 18,
+                  "critical_recall": 0.23376623376623376,
+                  "FN_recall": 0.15151515151515152,
+                  "FP_recall": 0.2571428571428571,
+                  "macro_recall": 0.2043290043290043,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "recipe": "coherent16_r1",
+          "support_pixels": 25,
+          "correct_fraction": 0.8,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 225,
+              "near_FN": 169,
+              "near_FP": 103,
+              "normal": 255,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 63,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 42,
+                  "critical_recall": 0.18666666666666668,
+                  "FN_recall": 0.21301775147928995,
+                  "FP_recall": 0.18446601941747573,
+                  "macro_recall": 0.19874188544838284,
+                  "normal_selected": 6,
+                  "normal_selection_rate": 0.023529411764705882
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 44,
+                  "critical_recall": 0.19555555555555557,
+                  "FN_recall": 0.17751479289940827,
+                  "FP_recall": 0.32038834951456313,
+                  "macro_recall": 0.2489515712069857,
+                  "normal_selected": 4,
+                  "normal_selection_rate": 0.01568627450980392
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 42,
+                  "critical_recall": 0.18666666666666668,
+                  "FN_recall": 0.16568047337278108,
+                  "FP_recall": 0.3106796116504854,
+                  "macro_recall": 0.23818004251163324,
+                  "normal_selected": 6,
+                  "normal_selection_rate": 0.023529411764705882
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 143,
+              "near_FN": 107,
+              "near_FP": 62,
+              "normal": 97,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 20,
+              "policies": {
+                "legacy": {
+                  "selected": 35,
+                  "critical_recovered": 30,
+                  "critical_recall": 0.2097902097902098,
+                  "FN_recall": 0.2336448598130841,
+                  "FP_recall": 0.20967741935483872,
+                  "macro_recall": 0.22166113958396141,
+                  "normal_selected": 5,
+                  "normal_selection_rate": 0.05154639175257732
+                },
+                "same_GP_global": {
+                  "selected": 32,
+                  "critical_recovered": 29,
+                  "critical_recall": 0.20279720279720279,
+                  "FN_recall": 0.18691588785046728,
+                  "FP_recall": 0.3548387096774194,
+                  "macro_recall": 0.27087729876394334,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.030927835051546393
+                },
+                "primary": {
+                  "selected": 32,
+                  "critical_recovered": 29,
+                  "critical_recall": 0.20279720279720279,
+                  "FN_recall": 0.18691588785046728,
+                  "FP_recall": 0.3548387096774194,
+                  "macro_recall": 0.27087729876394334,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.030927835051546393
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 36,
+              "near_FN": 28,
+              "near_FP": 19,
+              "normal": 84,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 23,
+              "policies": {
+                "legacy": {
+                  "selected": 4,
+                  "critical_recovered": 4,
+                  "critical_recall": 0.1111111111111111,
+                  "FN_recall": 0.14285714285714285,
+                  "FP_recall": 0.10526315789473684,
+                  "macro_recall": 0.12406015037593984,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "same_GP_global": {
+                  "selected": 6,
+                  "critical_recovered": 6,
+                  "critical_recall": 0.16666666666666666,
+                  "FN_recall": 0.17857142857142858,
+                  "FP_recall": 0.2631578947368421,
+                  "macro_recall": 0.22086466165413532,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 8,
+                  "critical_recovered": 6,
+                  "critical_recall": 0.16666666666666666,
+                  "FN_recall": 0.17857142857142858,
+                  "FP_recall": 0.2631578947368421,
+                  "macro_recall": 0.22086466165413532,
+                  "normal_selected": 2,
+                  "normal_selection_rate": 0.023809523809523808
+                }
+              }
+            },
+            "junction": {
+              "rows": 120,
+              "critical": 78,
+              "near_FN": 33,
+              "near_FP": 71,
+              "normal": 42,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 21,
+              "policies": {
+                "legacy": {
+                  "selected": 10,
+                  "critical_recovered": 9,
+                  "critical_recall": 0.11538461538461539,
+                  "FN_recall": 0.15151515151515152,
+                  "FP_recall": 0.09859154929577464,
+                  "macro_recall": 0.1250533504054631,
+                  "normal_selected": 1,
+                  "normal_selection_rate": 0.023809523809523808
+                },
+                "same_GP_global": {
+                  "selected": 18,
+                  "critical_recovered": 18,
+                  "critical_recall": 0.23076923076923078,
+                  "FN_recall": 0.18181818181818182,
+                  "FP_recall": 0.23943661971830985,
+                  "macro_recall": 0.21062740076824582,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 18,
+                  "critical_recovered": 18,
+                  "critical_recall": 0.23076923076923078,
+                  "FN_recall": 0.18181818181818182,
+                  "FP_recall": 0.23943661971830985,
+                  "macro_recall": 0.21062740076824582,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "recipe": "coherent16_r1",
+          "support_pixels": 100,
+          "correct_fraction": 0.8,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 194,
+              "near_FN": 155,
+              "near_FP": 70,
+              "normal": 286,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 90,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 42,
+                  "critical_recall": 0.21649484536082475,
+                  "FN_recall": 0.2129032258064516,
+                  "FP_recall": 0.2714285714285714,
+                  "macro_recall": 0.2421658986175115,
+                  "normal_selected": 6,
+                  "normal_selection_rate": 0.02097902097902098
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 36,
+                  "critical_recall": 0.18556701030927836,
+                  "FN_recall": 0.1870967741935484,
+                  "FP_recall": 0.3,
+                  "macro_recall": 0.24354838709677418,
+                  "normal_selected": 12,
+                  "normal_selection_rate": 0.04195804195804196
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 34,
+                  "critical_recall": 0.17525773195876287,
+                  "FN_recall": 0.17419354838709677,
+                  "FP_recall": 0.2857142857142857,
+                  "macro_recall": 0.22995391705069124,
+                  "normal_selected": 14,
+                  "normal_selection_rate": 0.04895104895104895
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 128,
+              "near_FN": 99,
+              "near_FP": 47,
+              "normal": 112,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 31,
+              "policies": {
+                "legacy": {
+                  "selected": 35,
+                  "critical_recovered": 30,
+                  "critical_recall": 0.234375,
+                  "FN_recall": 0.23232323232323232,
+                  "FP_recall": 0.2765957446808511,
+                  "macro_recall": 0.2544594885020417,
+                  "normal_selected": 5,
+                  "normal_selection_rate": 0.044642857142857144
+                },
+                "same_GP_global": {
+                  "selected": 32,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.1953125,
+                  "FN_recall": 0.20202020202020202,
+                  "FP_recall": 0.3191489361702128,
+                  "macro_recall": 0.2605845690952074,
+                  "normal_selected": 7,
+                  "normal_selection_rate": 0.0625
+                },
+                "primary": {
+                  "selected": 32,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.1953125,
+                  "FN_recall": 0.20202020202020202,
+                  "FP_recall": 0.3191489361702128,
+                  "macro_recall": 0.2605845690952074,
+                  "normal_selected": 7,
+                  "normal_selection_rate": 0.0625
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 28,
+              "near_FN": 25,
+              "near_FP": 9,
+              "normal": 92,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 31,
+              "policies": {
+                "legacy": {
+                  "selected": 4,
+                  "critical_recovered": 4,
+                  "critical_recall": 0.14285714285714285,
+                  "FN_recall": 0.16,
+                  "FP_recall": 0.2222222222222222,
+                  "macro_recall": 0.19111111111111112,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "same_GP_global": {
+                  "selected": 6,
+                  "critical_recovered": 5,
+                  "critical_recall": 0.17857142857142858,
+                  "FN_recall": 0.16,
+                  "FP_recall": 0.3333333333333333,
+                  "macro_recall": 0.24666666666666665,
+                  "normal_selected": 1,
+                  "normal_selection_rate": 0.010869565217391304
+                },
+                "primary": {
+                  "selected": 8,
+                  "critical_recovered": 5,
+                  "critical_recall": 0.17857142857142858,
+                  "FN_recall": 0.16,
+                  "FP_recall": 0.3333333333333333,
+                  "macro_recall": 0.24666666666666665,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.03260869565217391
+                }
+              }
+            },
+            "junction": {
+              "rows": 120,
+              "critical": 51,
+              "near_FN": 19,
+              "near_FP": 40,
+              "normal": 69,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 48,
+              "policies": {
+                "legacy": {
+                  "selected": 10,
+                  "critical_recovered": 9,
+                  "critical_recall": 0.17647058823529413,
+                  "FN_recall": 0.10526315789473684,
+                  "FP_recall": 0.175,
+                  "macro_recall": 0.1401315789473684,
+                  "normal_selected": 1,
+                  "normal_selection_rate": 0.014492753623188406
+                },
+                "same_GP_global": {
+                  "selected": 18,
+                  "critical_recovered": 10,
+                  "critical_recall": 0.19607843137254902,
+                  "FN_recall": 0.2631578947368421,
+                  "FP_recall": 0.15,
+                  "macro_recall": 0.20657894736842103,
+                  "normal_selected": 8,
+                  "normal_selection_rate": 0.11594202898550725
+                },
+                "primary": {
+                  "selected": 18,
+                  "critical_recovered": 10,
+                  "critical_recall": 0.19607843137254902,
+                  "FN_recall": 0.2631578947368421,
+                  "FP_recall": 0.15,
+                  "macro_recall": 0.20657894736842103,
+                  "normal_selected": 8,
+                  "normal_selection_rate": 0.11594202898550725
+                }
+              }
+            }
+          }
+        },
+        {
+          "recipe": "fullGT_r0",
+          "support_pixels": 50,
+          "correct_fraction": 0.8,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 257,
+              "near_FN": 210,
+              "near_FP": 105,
+              "normal": 223,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 35,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 46,
+                  "critical_recall": 0.17898832684824903,
+                  "FN_recall": 0.19523809523809524,
+                  "FP_recall": 0.19047619047619047,
+                  "macro_recall": 0.19285714285714284,
+                  "normal_selected": 2,
+                  "normal_selection_rate": 0.008968609865470852
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 47,
+                  "critical_recall": 0.1828793774319066,
+                  "FN_recall": 0.1619047619047619,
+                  "FP_recall": 0.3238095238095238,
+                  "macro_recall": 0.24285714285714288,
+                  "normal_selected": 1,
+                  "normal_selection_rate": 0.004484304932735426
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 46,
+                  "critical_recall": 0.17898832684824903,
+                  "FN_recall": 0.15714285714285714,
+                  "FP_recall": 0.3238095238095238,
+                  "macro_recall": 0.24047619047619048,
+                  "normal_selected": 2,
+                  "normal_selection_rate": 0.008968609865470852
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 156,
+              "near_FN": 124,
+              "near_FP": 66,
+              "normal": 84,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 11,
+              "policies": {
+                "legacy": {
+                  "selected": 35,
+                  "critical_recovered": 34,
+                  "critical_recall": 0.21794871794871795,
+                  "FN_recall": 0.24193548387096775,
+                  "FP_recall": 0.21212121212121213,
+                  "macro_recall": 0.22702834799608995,
+                  "normal_selected": 1,
+                  "normal_selection_rate": 0.011904761904761904
+                },
+                "same_GP_global": {
+                  "selected": 32,
+                  "critical_recovered": 31,
+                  "critical_recall": 0.1987179487179487,
+                  "FN_recall": 0.1935483870967742,
+                  "FP_recall": 0.3484848484848485,
+                  "macro_recall": 0.2710166177908113,
+                  "normal_selected": 1,
+                  "normal_selection_rate": 0.011904761904761904
+                },
+                "primary": {
+                  "selected": 32,
+                  "critical_recovered": 31,
+                  "critical_recall": 0.1987179487179487,
+                  "FN_recall": 0.1935483870967742,
+                  "FP_recall": 0.3484848484848485,
+                  "macro_recall": 0.2710166177908113,
+                  "normal_selected": 1,
+                  "normal_selection_rate": 0.011904761904761904
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 43,
+              "near_FN": 38,
+              "near_FP": 18,
+              "normal": 77,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 16,
+              "policies": {
+                "legacy": {
+                  "selected": 4,
+                  "critical_recovered": 4,
+                  "critical_recall": 0.09302325581395349,
+                  "FN_recall": 0.10526315789473684,
+                  "FP_recall": 0.1111111111111111,
+                  "macro_recall": 0.10818713450292397,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "same_GP_global": {
+                  "selected": 6,
+                  "critical_recovered": 6,
+                  "critical_recall": 0.13953488372093023,
+                  "FN_recall": 0.10526315789473684,
+                  "FP_recall": 0.2777777777777778,
+                  "macro_recall": 0.1915204678362573,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 8,
+                  "critical_recovered": 7,
+                  "critical_recall": 0.16279069767441862,
+                  "FN_recall": 0.13157894736842105,
+                  "FP_recall": 0.3333333333333333,
+                  "macro_recall": 0.2324561403508772,
+                  "normal_selected": 1,
+                  "normal_selection_rate": 0.012987012987012988
+                }
+              }
+            },
+            "junction": {
+              "rows": 120,
+              "critical": 77,
+              "near_FN": 38,
+              "near_FP": 64,
+              "normal": 43,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 22,
+              "policies": {
+                "legacy": {
+                  "selected": 10,
+                  "critical_recovered": 10,
+                  "critical_recall": 0.12987012987012986,
+                  "FN_recall": 0.13157894736842105,
+                  "FP_recall": 0.109375,
+                  "macro_recall": 0.12047697368421052,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "same_GP_global": {
+                  "selected": 18,
+                  "critical_recovered": 18,
+                  "critical_recall": 0.23376623376623376,
+                  "FN_recall": 0.13157894736842105,
+                  "FP_recall": 0.265625,
+                  "macro_recall": 0.1986019736842105,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 18,
+                  "critical_recovered": 18,
+                  "critical_recall": 0.23376623376623376,
+                  "FN_recall": 0.13157894736842105,
+                  "FP_recall": 0.265625,
+                  "macro_recall": 0.1986019736842105,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "recipe": "fullGT_r1",
+          "support_pixels": 50,
+          "correct_fraction": 0.8,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 223,
+              "near_FN": 171,
+              "near_FP": 95,
+              "normal": 257,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 65,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 44,
+                  "critical_recall": 0.19730941704035873,
+                  "FN_recall": 0.2222222222222222,
+                  "FP_recall": 0.2,
+                  "macro_recall": 0.2111111111111111,
+                  "normal_selected": 4,
+                  "normal_selection_rate": 0.01556420233463035
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 45,
+                  "critical_recall": 0.20179372197309417,
+                  "FN_recall": 0.18128654970760233,
+                  "FP_recall": 0.3473684210526316,
+                  "macro_recall": 0.26432748538011697,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.011673151750972763
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 43,
+                  "critical_recall": 0.19282511210762332,
+                  "FN_recall": 0.1695906432748538,
+                  "FP_recall": 0.3368421052631579,
+                  "macro_recall": 0.25321637426900584,
+                  "normal_selected": 5,
+                  "normal_selection_rate": 0.019455252918287938
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 146,
+              "near_FN": 112,
+              "near_FP": 59,
+              "normal": 94,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 17,
+              "policies": {
+                "legacy": {
+                  "selected": 35,
+                  "critical_recovered": 32,
+                  "critical_recall": 0.2191780821917808,
+                  "FN_recall": 0.24107142857142858,
+                  "FP_recall": 0.22033898305084745,
+                  "macro_recall": 0.23070520581113801,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.031914893617021274
+                },
+                "same_GP_global": {
+                  "selected": 32,
+                  "critical_recovered": 30,
+                  "critical_recall": 0.2054794520547945,
+                  "FN_recall": 0.19642857142857142,
+                  "FP_recall": 0.3728813559322034,
+                  "macro_recall": 0.2846549636803874,
+                  "normal_selected": 2,
+                  "normal_selection_rate": 0.02127659574468085
+                },
+                "primary": {
+                  "selected": 32,
+                  "critical_recovered": 30,
+                  "critical_recall": 0.2054794520547945,
+                  "FN_recall": 0.19642857142857142,
+                  "FP_recall": 0.3728813559322034,
+                  "macro_recall": 0.2846549636803874,
+                  "normal_selected": 2,
+                  "normal_selection_rate": 0.02127659574468085
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 33,
+              "near_FN": 26,
+              "near_FP": 16,
+              "normal": 87,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 26,
+              "policies": {
+                "legacy": {
+                  "selected": 4,
+                  "critical_recovered": 4,
+                  "critical_recall": 0.12121212121212122,
+                  "FN_recall": 0.15384615384615385,
+                  "FP_recall": 0.125,
+                  "macro_recall": 0.13942307692307693,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "same_GP_global": {
+                  "selected": 6,
+                  "critical_recovered": 6,
+                  "critical_recall": 0.18181818181818182,
+                  "FN_recall": 0.15384615384615385,
+                  "FP_recall": 0.3125,
+                  "macro_recall": 0.23317307692307693,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 8,
+                  "critical_recovered": 6,
+                  "critical_recall": 0.18181818181818182,
+                  "FN_recall": 0.15384615384615385,
+                  "FP_recall": 0.3125,
+                  "macro_recall": 0.23317307692307693,
+                  "normal_selected": 2,
+                  "normal_selection_rate": 0.022988505747126436
+                }
+              }
+            },
+            "junction": {
+              "rows": 120,
+              "critical": 72,
+              "near_FN": 30,
+              "near_FP": 64,
+              "normal": 48,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 27,
+              "policies": {
+                "legacy": {
+                  "selected": 10,
+                  "critical_recovered": 10,
+                  "critical_recall": 0.1388888888888889,
+                  "FN_recall": 0.16666666666666666,
+                  "FP_recall": 0.109375,
+                  "macro_recall": 0.13802083333333331,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "same_GP_global": {
+                  "selected": 18,
+                  "critical_recovered": 18,
+                  "critical_recall": 0.25,
+                  "FN_recall": 0.16666666666666666,
+                  "FP_recall": 0.265625,
+                  "macro_recall": 0.21614583333333331,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 18,
+                  "critical_recovered": 18,
+                  "critical_recall": 0.25,
+                  "FN_recall": 0.16666666666666666,
+                  "FP_recall": 0.265625,
+                  "macro_recall": 0.21614583333333331,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "recipe": "fullGT_r2",
+          "support_pixels": 50,
+          "correct_fraction": 0.8,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 213,
+              "near_FN": 164,
+              "near_FP": 93,
+              "normal": 267,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 70,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 44,
+                  "critical_recall": 0.20657276995305165,
+                  "FN_recall": 0.23170731707317074,
+                  "FP_recall": 0.1935483870967742,
+                  "macro_recall": 0.21262785208497248,
+                  "normal_selected": 4,
+                  "normal_selection_rate": 0.0149812734082397
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 45,
+                  "critical_recall": 0.2112676056338028,
+                  "FN_recall": 0.18902439024390244,
+                  "FP_recall": 0.34408602150537637,
+                  "macro_recall": 0.26655520587463943,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.011235955056179775
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 43,
+                  "critical_recall": 0.20187793427230047,
+                  "FN_recall": 0.17682926829268292,
+                  "FP_recall": 0.3333333333333333,
+                  "macro_recall": 0.2550813008130081,
+                  "normal_selected": 5,
+                  "normal_selection_rate": 0.018726591760299626
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 141,
+              "near_FN": 111,
+              "near_FP": 57,
+              "normal": 99,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 17,
+              "policies": {
+                "legacy": {
+                  "selected": 35,
+                  "critical_recovered": 32,
+                  "critical_recall": 0.22695035460992907,
+                  "FN_recall": 0.24324324324324326,
+                  "FP_recall": 0.21052631578947367,
+                  "macro_recall": 0.22688477951635846,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.030303030303030304
+                },
+                "same_GP_global": {
+                  "selected": 32,
+                  "critical_recovered": 30,
+                  "critical_recall": 0.2127659574468085,
+                  "FN_recall": 0.1981981981981982,
+                  "FP_recall": 0.3684210526315789,
+                  "macro_recall": 0.2833096254148886,
+                  "normal_selected": 2,
+                  "normal_selection_rate": 0.020202020202020204
+                },
+                "primary": {
+                  "selected": 32,
+                  "critical_recovered": 30,
+                  "critical_recall": 0.2127659574468085,
+                  "FN_recall": 0.1981981981981982,
+                  "FP_recall": 0.3684210526315789,
+                  "macro_recall": 0.2833096254148886,
+                  "normal_selected": 2,
+                  "normal_selection_rate": 0.020202020202020204
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 29,
+              "near_FN": 21,
+              "near_FP": 16,
+              "normal": 91,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 30,
+              "policies": {
+                "legacy": {
+                  "selected": 4,
+                  "critical_recovered": 4,
+                  "critical_recall": 0.13793103448275862,
+                  "FN_recall": 0.19047619047619047,
+                  "FP_recall": 0.125,
+                  "macro_recall": 0.15773809523809523,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "same_GP_global": {
+                  "selected": 6,
+                  "critical_recovered": 6,
+                  "critical_recall": 0.20689655172413793,
+                  "FN_recall": 0.19047619047619047,
+                  "FP_recall": 0.3125,
+                  "macro_recall": 0.25148809523809523,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 8,
+                  "critical_recovered": 6,
+                  "critical_recall": 0.20689655172413793,
+                  "FN_recall": 0.19047619047619047,
+                  "FP_recall": 0.3125,
+                  "macro_recall": 0.25148809523809523,
+                  "normal_selected": 2,
+                  "normal_selection_rate": 0.02197802197802198
+                }
+              }
+            },
+            "junction": {
+              "rows": 120,
+              "critical": 72,
+              "near_FN": 28,
+              "near_FP": 64,
+              "normal": 48,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 27,
+              "policies": {
+                "legacy": {
+                  "selected": 10,
+                  "critical_recovered": 10,
+                  "critical_recall": 0.1388888888888889,
+                  "FN_recall": 0.17857142857142858,
+                  "FP_recall": 0.109375,
+                  "macro_recall": 0.1439732142857143,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "same_GP_global": {
+                  "selected": 18,
+                  "critical_recovered": 18,
+                  "critical_recall": 0.25,
+                  "FN_recall": 0.17857142857142858,
+                  "FP_recall": 0.265625,
+                  "macro_recall": 0.2220982142857143,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 18,
+                  "critical_recovered": 18,
+                  "critical_recall": 0.25,
+                  "FN_recall": 0.17857142857142858,
+                  "FP_recall": 0.265625,
+                  "macro_recall": 0.2220982142857143,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                }
+              }
+            }
+          }
+        }
+      ],
+      "source_target_sha256": "9d2800123179e6bba3e93868265cee38ad78d32f665b66d71f7b9120845ade43",
+      "source_assessment_sha256": "776a377eb0da4eb19d279789b46fa1b916f02e47d0c9973476195d84fa1cf852",
+      "frozen_selection_reused": true
+    },
+    {
+      "cohort": "priority_confirmation_v1",
+      "scope": "Second fresh capture diagnostic: two locations geographically close to opened evaluations",
+      "rows": 480,
+      "variants": [
+        {
+          "recipe": "coherent16_r1",
+          "support_pixels": 50,
+          "correct_fraction": 0.8,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 41,
+              "near_FN": 39,
+              "near_FP": 1,
+              "normal": 439,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 25,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 28,
+                  "critical_recall": 0.6829268292682927,
+                  "FN_recall": 0.717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.858974358974359,
+                  "normal_selected": 20,
+                  "normal_selection_rate": 0.04555808656036447
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 28,
+                  "critical_recall": 0.6829268292682927,
+                  "FN_recall": 0.717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.858974358974359,
+                  "normal_selected": 20,
+                  "normal_selection_rate": 0.04555808656036447
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 28,
+                  "critical_recall": 0.6829268292682927,
+                  "FN_recall": 0.717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.858974358974359,
+                  "normal_selected": 20,
+                  "normal_selection_rate": 0.04555808656036447
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 41,
+              "near_FN": 39,
+              "near_FP": 1,
+              "normal": 199,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 25,
+              "policies": {
+                "legacy": {
+                  "selected": 44,
+                  "critical_recovered": 28,
+                  "critical_recall": 0.6829268292682927,
+                  "FN_recall": 0.717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.858974358974359,
+                  "normal_selected": 16,
+                  "normal_selection_rate": 0.08040201005025126
+                },
+                "same_GP_global": {
+                  "selected": 44,
+                  "critical_recovered": 28,
+                  "critical_recall": 0.6829268292682927,
+                  "FN_recall": 0.717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.858974358974359,
+                  "normal_selected": 16,
+                  "normal_selection_rate": 0.08040201005025126
+                },
+                "primary": {
+                  "selected": 44,
+                  "critical_recovered": 28,
+                  "critical_recall": 0.6829268292682927,
+                  "FN_recall": 0.717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.858974358974359,
+                  "normal_selected": 16,
+                  "normal_selection_rate": 0.08040201005025126
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 0,
+              "near_FN": 0,
+              "near_FP": 0,
+              "normal": 120,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 0,
+              "policies": {
+                "legacy": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "same_GP_global": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                }
+              }
+            },
+            "junction": {
+              "rows": 240,
+              "critical": 19,
+              "near_FN": 19,
+              "near_FP": 1,
+              "normal": 221,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 18,
+              "policies": {
+                "legacy": {
+                  "selected": 25,
+                  "critical_recovered": 14,
+                  "critical_recall": 0.7368421052631579,
+                  "FN_recall": 0.7368421052631579,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.868421052631579,
+                  "normal_selected": 11,
+                  "normal_selection_rate": 0.049773755656108594
+                },
+                "same_GP_global": {
+                  "selected": 25,
+                  "critical_recovered": 14,
+                  "critical_recall": 0.7368421052631579,
+                  "FN_recall": 0.7368421052631579,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.868421052631579,
+                  "normal_selected": 11,
+                  "normal_selection_rate": 0.049773755656108594
+                },
+                "primary": {
+                  "selected": 25,
+                  "critical_recovered": 14,
+                  "critical_recall": 0.7368421052631579,
+                  "FN_recall": 0.7368421052631579,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.868421052631579,
+                  "normal_selected": 11,
+                  "normal_selection_rate": 0.049773755656108594
+                }
+              }
+            }
+          }
+        },
+        {
+          "recipe": "coherent16_r1",
+          "support_pixels": 50,
+          "correct_fraction": 0.7,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 26,
+              "near_FN": 24,
+              "near_FP": 0,
+              "normal": 454,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 40,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 19,
+                  "critical_recall": 0.7307692307692307,
+                  "FN_recall": 0.7916666666666666,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 29,
+                  "normal_selection_rate": 0.06387665198237885
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 19,
+                  "critical_recall": 0.7307692307692307,
+                  "FN_recall": 0.7916666666666666,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 29,
+                  "normal_selection_rate": 0.06387665198237885
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 19,
+                  "critical_recall": 0.7307692307692307,
+                  "FN_recall": 0.7916666666666666,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 29,
+                  "normal_selection_rate": 0.06387665198237885
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 26,
+              "near_FN": 24,
+              "near_FP": 0,
+              "normal": 214,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 40,
+              "policies": {
+                "legacy": {
+                  "selected": 44,
+                  "critical_recovered": 19,
+                  "critical_recall": 0.7307692307692307,
+                  "FN_recall": 0.7916666666666666,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 25,
+                  "normal_selection_rate": 0.11682242990654206
+                },
+                "same_GP_global": {
+                  "selected": 44,
+                  "critical_recovered": 19,
+                  "critical_recall": 0.7307692307692307,
+                  "FN_recall": 0.7916666666666666,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 25,
+                  "normal_selection_rate": 0.11682242990654206
+                },
+                "primary": {
+                  "selected": 44,
+                  "critical_recovered": 19,
+                  "critical_recall": 0.7307692307692307,
+                  "FN_recall": 0.7916666666666666,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 25,
+                  "normal_selection_rate": 0.11682242990654206
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 0,
+              "near_FN": 0,
+              "near_FP": 0,
+              "normal": 120,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 0,
+              "policies": {
+                "legacy": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "same_GP_global": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                }
+              }
+            },
+            "junction": {
+              "rows": 240,
+              "critical": 11,
+              "near_FN": 11,
+              "near_FP": 0,
+              "normal": 229,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 26,
+              "policies": {
+                "legacy": {
+                  "selected": 25,
+                  "critical_recovered": 9,
+                  "critical_recall": 0.8181818181818182,
+                  "FN_recall": 0.8181818181818182,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 16,
+                  "normal_selection_rate": 0.06986899563318777
+                },
+                "same_GP_global": {
+                  "selected": 25,
+                  "critical_recovered": 9,
+                  "critical_recall": 0.8181818181818182,
+                  "FN_recall": 0.8181818181818182,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 16,
+                  "normal_selection_rate": 0.06986899563318777
+                },
+                "primary": {
+                  "selected": 25,
+                  "critical_recovered": 9,
+                  "critical_recall": 0.8181818181818182,
+                  "FN_recall": 0.8181818181818182,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 16,
+                  "normal_selection_rate": 0.06986899563318777
+                }
+              }
+            }
+          }
+        },
+        {
+          "recipe": "coherent16_r1",
+          "support_pixels": 50,
+          "correct_fraction": 0.9,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 69,
+              "near_FN": 67,
+              "near_FP": 4,
+              "normal": 411,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 3,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 34,
+                  "critical_recall": 0.4927536231884058,
+                  "FN_recall": 0.5074626865671642,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.7537313432835822,
+                  "normal_selected": 14,
+                  "normal_selection_rate": 0.0340632603406326
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 34,
+                  "critical_recall": 0.4927536231884058,
+                  "FN_recall": 0.5074626865671642,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.7537313432835822,
+                  "normal_selected": 14,
+                  "normal_selection_rate": 0.0340632603406326
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 34,
+                  "critical_recall": 0.4927536231884058,
+                  "FN_recall": 0.5074626865671642,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.7537313432835822,
+                  "normal_selected": 14,
+                  "normal_selection_rate": 0.0340632603406326
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 69,
+              "near_FN": 67,
+              "near_FP": 4,
+              "normal": 171,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 3,
+              "policies": {
+                "legacy": {
+                  "selected": 44,
+                  "critical_recovered": 34,
+                  "critical_recall": 0.4927536231884058,
+                  "FN_recall": 0.5074626865671642,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.7537313432835822,
+                  "normal_selected": 10,
+                  "normal_selection_rate": 0.05847953216374269
+                },
+                "same_GP_global": {
+                  "selected": 44,
+                  "critical_recovered": 34,
+                  "critical_recall": 0.4927536231884058,
+                  "FN_recall": 0.5074626865671642,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.7537313432835822,
+                  "normal_selected": 10,
+                  "normal_selection_rate": 0.05847953216374269
+                },
+                "primary": {
+                  "selected": 44,
+                  "critical_recovered": 34,
+                  "critical_recall": 0.4927536231884058,
+                  "FN_recall": 0.5074626865671642,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.7537313432835822,
+                  "normal_selected": 10,
+                  "normal_selection_rate": 0.05847953216374269
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 0,
+              "near_FN": 0,
+              "near_FP": 0,
+              "normal": 120,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 0,
+              "policies": {
+                "legacy": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "same_GP_global": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                }
+              }
+            },
+            "junction": {
+              "rows": 240,
+              "critical": 39,
+              "near_FN": 39,
+              "near_FP": 3,
+              "normal": 201,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 3,
+              "policies": {
+                "legacy": {
+                  "selected": 25,
+                  "critical_recovered": 18,
+                  "critical_recall": 0.46153846153846156,
+                  "FN_recall": 0.46153846153846156,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.7307692307692308,
+                  "normal_selected": 7,
+                  "normal_selection_rate": 0.03482587064676617
+                },
+                "same_GP_global": {
+                  "selected": 25,
+                  "critical_recovered": 18,
+                  "critical_recall": 0.46153846153846156,
+                  "FN_recall": 0.46153846153846156,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.7307692307692308,
+                  "normal_selected": 7,
+                  "normal_selection_rate": 0.03482587064676617
+                },
+                "primary": {
+                  "selected": 25,
+                  "critical_recovered": 18,
+                  "critical_recall": 0.46153846153846156,
+                  "FN_recall": 0.46153846153846156,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.7307692307692308,
+                  "normal_selected": 7,
+                  "normal_selection_rate": 0.03482587064676617
+                }
+              }
+            }
+          }
+        },
+        {
+          "recipe": "coherent16_r1",
+          "support_pixels": 25,
+          "correct_fraction": 0.8,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 43,
+              "near_FN": 39,
+              "near_FP": 1,
+              "normal": 437,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 24,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 28,
+                  "critical_recall": 0.6511627906976745,
+                  "FN_recall": 0.717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.858974358974359,
+                  "normal_selected": 20,
+                  "normal_selection_rate": 0.04576659038901602
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 28,
+                  "critical_recall": 0.6511627906976745,
+                  "FN_recall": 0.717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.858974358974359,
+                  "normal_selected": 20,
+                  "normal_selection_rate": 0.04576659038901602
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 28,
+                  "critical_recall": 0.6511627906976745,
+                  "FN_recall": 0.717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.858974358974359,
+                  "normal_selected": 20,
+                  "normal_selection_rate": 0.04576659038901602
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 42,
+              "near_FN": 39,
+              "near_FP": 1,
+              "normal": 198,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 24,
+              "policies": {
+                "legacy": {
+                  "selected": 44,
+                  "critical_recovered": 28,
+                  "critical_recall": 0.6666666666666666,
+                  "FN_recall": 0.717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.858974358974359,
+                  "normal_selected": 16,
+                  "normal_selection_rate": 0.08080808080808081
+                },
+                "same_GP_global": {
+                  "selected": 44,
+                  "critical_recovered": 28,
+                  "critical_recall": 0.6666666666666666,
+                  "FN_recall": 0.717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.858974358974359,
+                  "normal_selected": 16,
+                  "normal_selection_rate": 0.08080808080808081
+                },
+                "primary": {
+                  "selected": 44,
+                  "critical_recovered": 28,
+                  "critical_recall": 0.6666666666666666,
+                  "FN_recall": 0.717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.858974358974359,
+                  "normal_selected": 16,
+                  "normal_selection_rate": 0.08080808080808081
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 1,
+              "near_FN": 0,
+              "near_FP": 0,
+              "normal": 119,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 0,
+              "policies": {
+                "legacy": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": 0.0,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "same_GP_global": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": 0.0,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": 0.0,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                }
+              }
+            },
+            "junction": {
+              "rows": 240,
+              "critical": 20,
+              "near_FN": 19,
+              "near_FP": 1,
+              "normal": 220,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 17,
+              "policies": {
+                "legacy": {
+                  "selected": 25,
+                  "critical_recovered": 14,
+                  "critical_recall": 0.7,
+                  "FN_recall": 0.7368421052631579,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.868421052631579,
+                  "normal_selected": 11,
+                  "normal_selection_rate": 0.05
+                },
+                "same_GP_global": {
+                  "selected": 25,
+                  "critical_recovered": 14,
+                  "critical_recall": 0.7,
+                  "FN_recall": 0.7368421052631579,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.868421052631579,
+                  "normal_selected": 11,
+                  "normal_selection_rate": 0.05
+                },
+                "primary": {
+                  "selected": 25,
+                  "critical_recovered": 14,
+                  "critical_recall": 0.7,
+                  "FN_recall": 0.7368421052631579,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.868421052631579,
+                  "normal_selected": 11,
+                  "normal_selection_rate": 0.05
+                }
+              }
+            }
+          }
+        },
+        {
+          "recipe": "coherent16_r1",
+          "support_pixels": 100,
+          "correct_fraction": 0.8,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 39,
+              "near_FN": 39,
+              "near_FP": 1,
+              "normal": 441,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 25,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 28,
+                  "critical_recall": 0.717948717948718,
+                  "FN_recall": 0.717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.858974358974359,
+                  "normal_selected": 20,
+                  "normal_selection_rate": 0.045351473922902494
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 28,
+                  "critical_recall": 0.717948717948718,
+                  "FN_recall": 0.717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.858974358974359,
+                  "normal_selected": 20,
+                  "normal_selection_rate": 0.045351473922902494
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 28,
+                  "critical_recall": 0.717948717948718,
+                  "FN_recall": 0.717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.858974358974359,
+                  "normal_selected": 20,
+                  "normal_selection_rate": 0.045351473922902494
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 39,
+              "near_FN": 39,
+              "near_FP": 1,
+              "normal": 201,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 25,
+              "policies": {
+                "legacy": {
+                  "selected": 44,
+                  "critical_recovered": 28,
+                  "critical_recall": 0.717948717948718,
+                  "FN_recall": 0.717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.858974358974359,
+                  "normal_selected": 16,
+                  "normal_selection_rate": 0.07960199004975124
+                },
+                "same_GP_global": {
+                  "selected": 44,
+                  "critical_recovered": 28,
+                  "critical_recall": 0.717948717948718,
+                  "FN_recall": 0.717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.858974358974359,
+                  "normal_selected": 16,
+                  "normal_selection_rate": 0.07960199004975124
+                },
+                "primary": {
+                  "selected": 44,
+                  "critical_recovered": 28,
+                  "critical_recall": 0.717948717948718,
+                  "FN_recall": 0.717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.858974358974359,
+                  "normal_selected": 16,
+                  "normal_selection_rate": 0.07960199004975124
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 0,
+              "near_FN": 0,
+              "near_FP": 0,
+              "normal": 120,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 0,
+              "policies": {
+                "legacy": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "same_GP_global": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                }
+              }
+            },
+            "junction": {
+              "rows": 240,
+              "critical": 19,
+              "near_FN": 19,
+              "near_FP": 1,
+              "normal": 221,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 18,
+              "policies": {
+                "legacy": {
+                  "selected": 25,
+                  "critical_recovered": 14,
+                  "critical_recall": 0.7368421052631579,
+                  "FN_recall": 0.7368421052631579,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.868421052631579,
+                  "normal_selected": 11,
+                  "normal_selection_rate": 0.049773755656108594
+                },
+                "same_GP_global": {
+                  "selected": 25,
+                  "critical_recovered": 14,
+                  "critical_recall": 0.7368421052631579,
+                  "FN_recall": 0.7368421052631579,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.868421052631579,
+                  "normal_selected": 11,
+                  "normal_selection_rate": 0.049773755656108594
+                },
+                "primary": {
+                  "selected": 25,
+                  "critical_recovered": 14,
+                  "critical_recall": 0.7368421052631579,
+                  "FN_recall": 0.7368421052631579,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.868421052631579,
+                  "normal_selected": 11,
+                  "normal_selection_rate": 0.049773755656108594
+                }
+              }
+            }
+          }
+        },
+        {
+          "recipe": "fullGT_r0",
+          "support_pixels": 50,
+          "correct_fraction": 0.8,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 74,
+              "near_FN": 71,
+              "near_FP": 2,
+              "normal": 406,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 0,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 37,
+                  "critical_recall": 0.5,
+                  "FN_recall": 0.5211267605633803,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.7605633802816901,
+                  "normal_selected": 11,
+                  "normal_selection_rate": 0.027093596059113302
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 37,
+                  "critical_recall": 0.5,
+                  "FN_recall": 0.5211267605633803,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.7605633802816901,
+                  "normal_selected": 11,
+                  "normal_selection_rate": 0.027093596059113302
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 37,
+                  "critical_recall": 0.5,
+                  "FN_recall": 0.5211267605633803,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.7605633802816901,
+                  "normal_selected": 11,
+                  "normal_selection_rate": 0.027093596059113302
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 73,
+              "near_FN": 71,
+              "near_FP": 2,
+              "normal": 167,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 0,
+              "policies": {
+                "legacy": {
+                  "selected": 44,
+                  "critical_recovered": 37,
+                  "critical_recall": 0.5068493150684932,
+                  "FN_recall": 0.5211267605633803,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.7605633802816901,
+                  "normal_selected": 7,
+                  "normal_selection_rate": 0.041916167664670656
+                },
+                "same_GP_global": {
+                  "selected": 44,
+                  "critical_recovered": 37,
+                  "critical_recall": 0.5068493150684932,
+                  "FN_recall": 0.5211267605633803,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.7605633802816901,
+                  "normal_selected": 7,
+                  "normal_selection_rate": 0.041916167664670656
+                },
+                "primary": {
+                  "selected": 44,
+                  "critical_recovered": 37,
+                  "critical_recall": 0.5068493150684932,
+                  "FN_recall": 0.5211267605633803,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.7605633802816901,
+                  "normal_selected": 7,
+                  "normal_selection_rate": 0.041916167664670656
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 0,
+              "near_FN": 0,
+              "near_FP": 0,
+              "normal": 120,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 0,
+              "policies": {
+                "legacy": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "same_GP_global": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                }
+              }
+            },
+            "junction": {
+              "rows": 240,
+              "critical": 44,
+              "near_FN": 44,
+              "near_FP": 2,
+              "normal": 196,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 0,
+              "policies": {
+                "legacy": {
+                  "selected": 25,
+                  "critical_recovered": 21,
+                  "critical_recall": 0.4772727272727273,
+                  "FN_recall": 0.4772727272727273,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.7386363636363636,
+                  "normal_selected": 4,
+                  "normal_selection_rate": 0.02040816326530612
+                },
+                "same_GP_global": {
+                  "selected": 25,
+                  "critical_recovered": 21,
+                  "critical_recall": 0.4772727272727273,
+                  "FN_recall": 0.4772727272727273,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.7386363636363636,
+                  "normal_selected": 4,
+                  "normal_selection_rate": 0.02040816326530612
+                },
+                "primary": {
+                  "selected": 25,
+                  "critical_recovered": 21,
+                  "critical_recall": 0.4772727272727273,
+                  "FN_recall": 0.4772727272727273,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.7386363636363636,
+                  "normal_selected": 4,
+                  "normal_selection_rate": 0.02040816326530612
+                }
+              }
+            }
+          }
+        },
+        {
+          "recipe": "fullGT_r1",
+          "support_pixels": 50,
+          "correct_fraction": 0.8,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 45,
+              "near_FN": 43,
+              "near_FP": 1,
+              "normal": 435,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 21,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 31,
+                  "critical_recall": 0.6888888888888889,
+                  "FN_recall": 0.7209302325581395,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8604651162790697,
+                  "normal_selected": 17,
+                  "normal_selection_rate": 0.03908045977011494
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 31,
+                  "critical_recall": 0.6888888888888889,
+                  "FN_recall": 0.7209302325581395,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8604651162790697,
+                  "normal_selected": 17,
+                  "normal_selection_rate": 0.03908045977011494
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 31,
+                  "critical_recall": 0.6888888888888889,
+                  "FN_recall": 0.7209302325581395,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8604651162790697,
+                  "normal_selected": 17,
+                  "normal_selection_rate": 0.03908045977011494
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 45,
+              "near_FN": 43,
+              "near_FP": 1,
+              "normal": 195,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 21,
+              "policies": {
+                "legacy": {
+                  "selected": 44,
+                  "critical_recovered": 31,
+                  "critical_recall": 0.6888888888888889,
+                  "FN_recall": 0.7209302325581395,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8604651162790697,
+                  "normal_selected": 13,
+                  "normal_selection_rate": 0.06666666666666667
+                },
+                "same_GP_global": {
+                  "selected": 44,
+                  "critical_recovered": 31,
+                  "critical_recall": 0.6888888888888889,
+                  "FN_recall": 0.7209302325581395,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8604651162790697,
+                  "normal_selected": 13,
+                  "normal_selection_rate": 0.06666666666666667
+                },
+                "primary": {
+                  "selected": 44,
+                  "critical_recovered": 31,
+                  "critical_recall": 0.6888888888888889,
+                  "FN_recall": 0.7209302325581395,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8604651162790697,
+                  "normal_selected": 13,
+                  "normal_selection_rate": 0.06666666666666667
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 0,
+              "near_FN": 0,
+              "near_FP": 0,
+              "normal": 120,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 0,
+              "policies": {
+                "legacy": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "same_GP_global": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                }
+              }
+            },
+            "junction": {
+              "rows": 240,
+              "critical": 22,
+              "near_FN": 22,
+              "near_FP": 1,
+              "normal": 218,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 15,
+              "policies": {
+                "legacy": {
+                  "selected": 25,
+                  "critical_recovered": 17,
+                  "critical_recall": 0.7727272727272727,
+                  "FN_recall": 0.7727272727272727,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8863636363636364,
+                  "normal_selected": 8,
+                  "normal_selection_rate": 0.03669724770642202
+                },
+                "same_GP_global": {
+                  "selected": 25,
+                  "critical_recovered": 17,
+                  "critical_recall": 0.7727272727272727,
+                  "FN_recall": 0.7727272727272727,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8863636363636364,
+                  "normal_selected": 8,
+                  "normal_selection_rate": 0.03669724770642202
+                },
+                "primary": {
+                  "selected": 25,
+                  "critical_recovered": 17,
+                  "critical_recall": 0.7727272727272727,
+                  "FN_recall": 0.7727272727272727,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8863636363636364,
+                  "normal_selected": 8,
+                  "normal_selection_rate": 0.03669724770642202
+                }
+              }
+            }
+          }
+        },
+        {
+          "recipe": "fullGT_r2",
+          "support_pixels": 50,
+          "correct_fraction": 0.8,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 41,
+              "near_FN": 41,
+              "near_FP": 1,
+              "normal": 439,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 23,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 29,
+                  "critical_recall": 0.7073170731707317,
+                  "FN_recall": 0.7073170731707317,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8536585365853658,
+                  "normal_selected": 19,
+                  "normal_selection_rate": 0.04328018223234624
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 29,
+                  "critical_recall": 0.7073170731707317,
+                  "FN_recall": 0.7073170731707317,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8536585365853658,
+                  "normal_selected": 19,
+                  "normal_selection_rate": 0.04328018223234624
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 29,
+                  "critical_recall": 0.7073170731707317,
+                  "FN_recall": 0.7073170731707317,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8536585365853658,
+                  "normal_selected": 19,
+                  "normal_selection_rate": 0.04328018223234624
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 41,
+              "near_FN": 41,
+              "near_FP": 1,
+              "normal": 199,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 23,
+              "policies": {
+                "legacy": {
+                  "selected": 44,
+                  "critical_recovered": 29,
+                  "critical_recall": 0.7073170731707317,
+                  "FN_recall": 0.7073170731707317,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8536585365853658,
+                  "normal_selected": 15,
+                  "normal_selection_rate": 0.07537688442211055
+                },
+                "same_GP_global": {
+                  "selected": 44,
+                  "critical_recovered": 29,
+                  "critical_recall": 0.7073170731707317,
+                  "FN_recall": 0.7073170731707317,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8536585365853658,
+                  "normal_selected": 15,
+                  "normal_selection_rate": 0.07537688442211055
+                },
+                "primary": {
+                  "selected": 44,
+                  "critical_recovered": 29,
+                  "critical_recall": 0.7073170731707317,
+                  "FN_recall": 0.7073170731707317,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8536585365853658,
+                  "normal_selected": 15,
+                  "normal_selection_rate": 0.07537688442211055
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 0,
+              "near_FN": 0,
+              "near_FP": 0,
+              "normal": 120,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 0,
+              "policies": {
+                "legacy": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "same_GP_global": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                },
+                "primary": {
+                  "selected": 0,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 0,
+                  "normal_selection_rate": 0.0
+                }
+              }
+            },
+            "junction": {
+              "rows": 240,
+              "critical": 21,
+              "near_FN": 21,
+              "near_FP": 1,
+              "normal": 219,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 16,
+              "policies": {
+                "legacy": {
+                  "selected": 25,
+                  "critical_recovered": 16,
+                  "critical_recall": 0.7619047619047619,
+                  "FN_recall": 0.7619047619047619,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8809523809523809,
+                  "normal_selected": 9,
+                  "normal_selection_rate": 0.0410958904109589
+                },
+                "same_GP_global": {
+                  "selected": 25,
+                  "critical_recovered": 16,
+                  "critical_recall": 0.7619047619047619,
+                  "FN_recall": 0.7619047619047619,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8809523809523809,
+                  "normal_selected": 9,
+                  "normal_selection_rate": 0.0410958904109589
+                },
+                "primary": {
+                  "selected": 25,
+                  "critical_recovered": 16,
+                  "critical_recall": 0.7619047619047619,
+                  "FN_recall": 0.7619047619047619,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8809523809523809,
+                  "normal_selected": 9,
+                  "normal_selection_rate": 0.0410958904109589
+                }
+              }
+            }
+          }
+        }
+      ],
+      "source_target_sha256": "e5d1a8b6ee70052bdec5c8e40bddb4c34ed055389f2ab92565ddc1d3705afd93",
+      "source_assessment_sha256": "f10a8c16741181816632a913c7b0a9e25d738b028e69410db5123d59e03d85bb",
+      "frozen_selection_reused": true
+    },
+    {
+      "cohort": "geometry_confirmation_v1",
+      "scope": "Final same-map stop-line-approach confirmation with actual-position separation certificate",
+      "rows": 480,
+      "variants": [
+        {
+          "recipe": "coherent16_r1",
+          "support_pixels": 50,
+          "correct_fraction": 0.8,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 28,
+              "near_FN": 28,
+              "near_FP": 3,
+              "normal": 452,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 43,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.8928571428571429,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 23,
+                  "normal_selection_rate": 0.05088495575221239
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.8928571428571429,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 23,
+                  "normal_selection_rate": 0.05088495575221239
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.8928571428571429,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 23,
+                  "normal_selection_rate": 0.05088495575221239
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 28,
+              "near_FN": 28,
+              "near_FP": 3,
+              "normal": 212,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 42,
+              "policies": {
+                "legacy": {
+                  "selected": 41,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.8928571428571429,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 16,
+                  "normal_selection_rate": 0.07547169811320754
+                },
+                "same_GP_global": {
+                  "selected": 41,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.8928571428571429,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 16,
+                  "normal_selection_rate": 0.07547169811320754
+                },
+                "primary": {
+                  "selected": 41,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.8928571428571429,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 16,
+                  "normal_selection_rate": 0.07547169811320754
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 0,
+              "near_FN": 0,
+              "near_FP": 0,
+              "normal": 120,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 0,
+              "policies": {
+                "legacy": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                },
+                "same_GP_global": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                },
+                "primary": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                }
+              }
+            },
+            "junction": {
+              "rows": 480,
+              "critical": 28,
+              "near_FN": 28,
+              "near_FP": 3,
+              "normal": 452,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 43,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.8928571428571429,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 23,
+                  "normal_selection_rate": 0.05088495575221239
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.8928571428571429,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 23,
+                  "normal_selection_rate": 0.05088495575221239
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.8928571428571429,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 23,
+                  "normal_selection_rate": 0.05088495575221239
+                }
+              }
+            }
+          }
+        },
+        {
+          "recipe": "coherent16_r1",
+          "support_pixels": 50,
+          "correct_fraction": 0.7,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 16,
+              "near_FN": 16,
+              "near_FP": 2,
+              "normal": 464,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 55,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 14,
+                  "critical_recall": 0.875,
+                  "FN_recall": 0.875,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9375,
+                  "normal_selected": 34,
+                  "normal_selection_rate": 0.07327586206896551
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 14,
+                  "critical_recall": 0.875,
+                  "FN_recall": 0.875,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9375,
+                  "normal_selected": 34,
+                  "normal_selection_rate": 0.07327586206896551
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 14,
+                  "critical_recall": 0.875,
+                  "FN_recall": 0.875,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9375,
+                  "normal_selected": 34,
+                  "normal_selection_rate": 0.07327586206896551
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 16,
+              "near_FN": 16,
+              "near_FP": 2,
+              "normal": 224,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 54,
+              "policies": {
+                "legacy": {
+                  "selected": 41,
+                  "critical_recovered": 14,
+                  "critical_recall": 0.875,
+                  "FN_recall": 0.875,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9375,
+                  "normal_selected": 27,
+                  "normal_selection_rate": 0.12053571428571429
+                },
+                "same_GP_global": {
+                  "selected": 41,
+                  "critical_recovered": 14,
+                  "critical_recall": 0.875,
+                  "FN_recall": 0.875,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9375,
+                  "normal_selected": 27,
+                  "normal_selection_rate": 0.12053571428571429
+                },
+                "primary": {
+                  "selected": 41,
+                  "critical_recovered": 14,
+                  "critical_recall": 0.875,
+                  "FN_recall": 0.875,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9375,
+                  "normal_selected": 27,
+                  "normal_selection_rate": 0.12053571428571429
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 0,
+              "near_FN": 0,
+              "near_FP": 0,
+              "normal": 120,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 0,
+              "policies": {
+                "legacy": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                },
+                "same_GP_global": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                },
+                "primary": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                }
+              }
+            },
+            "junction": {
+              "rows": 480,
+              "critical": 16,
+              "near_FN": 16,
+              "near_FP": 2,
+              "normal": 464,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 55,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 14,
+                  "critical_recall": 0.875,
+                  "FN_recall": 0.875,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9375,
+                  "normal_selected": 34,
+                  "normal_selection_rate": 0.07327586206896551
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 14,
+                  "critical_recall": 0.875,
+                  "FN_recall": 0.875,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9375,
+                  "normal_selected": 34,
+                  "normal_selection_rate": 0.07327586206896551
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 14,
+                  "critical_recall": 0.875,
+                  "FN_recall": 0.875,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9375,
+                  "normal_selected": 34,
+                  "normal_selection_rate": 0.07327586206896551
+                }
+              }
+            }
+          }
+        },
+        {
+          "recipe": "coherent16_r1",
+          "support_pixels": 50,
+          "correct_fraction": 0.9,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 55,
+              "near_FN": 54,
+              "near_FP": 7,
+              "normal": 425,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 22,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 35,
+                  "critical_recall": 0.6363636363636364,
+                  "FN_recall": 0.6481481481481481,
+                  "FP_recall": 0.7142857142857143,
+                  "macro_recall": 0.6812169312169312,
+                  "normal_selected": 13,
+                  "normal_selection_rate": 0.03058823529411765
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 35,
+                  "critical_recall": 0.6363636363636364,
+                  "FN_recall": 0.6481481481481481,
+                  "FP_recall": 0.7142857142857143,
+                  "macro_recall": 0.6812169312169312,
+                  "normal_selected": 13,
+                  "normal_selection_rate": 0.03058823529411765
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 35,
+                  "critical_recall": 0.6363636363636364,
+                  "FN_recall": 0.6481481481481481,
+                  "FP_recall": 0.7142857142857143,
+                  "macro_recall": 0.6812169312169312,
+                  "normal_selected": 13,
+                  "normal_selection_rate": 0.03058823529411765
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 54,
+              "near_FN": 53,
+              "near_FP": 7,
+              "normal": 186,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 22,
+              "policies": {
+                "legacy": {
+                  "selected": 41,
+                  "critical_recovered": 35,
+                  "critical_recall": 0.6481481481481481,
+                  "FN_recall": 0.660377358490566,
+                  "FP_recall": 0.7142857142857143,
+                  "macro_recall": 0.6873315363881402,
+                  "normal_selected": 6,
+                  "normal_selection_rate": 0.03225806451612903
+                },
+                "same_GP_global": {
+                  "selected": 41,
+                  "critical_recovered": 35,
+                  "critical_recall": 0.6481481481481481,
+                  "FN_recall": 0.660377358490566,
+                  "FP_recall": 0.7142857142857143,
+                  "macro_recall": 0.6873315363881402,
+                  "normal_selected": 6,
+                  "normal_selection_rate": 0.03225806451612903
+                },
+                "primary": {
+                  "selected": 41,
+                  "critical_recovered": 35,
+                  "critical_recall": 0.6481481481481481,
+                  "FN_recall": 0.660377358490566,
+                  "FP_recall": 0.7142857142857143,
+                  "macro_recall": 0.6873315363881402,
+                  "normal_selected": 6,
+                  "normal_selection_rate": 0.03225806451612903
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 0,
+              "near_FN": 0,
+              "near_FP": 0,
+              "normal": 120,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 0,
+              "policies": {
+                "legacy": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                },
+                "same_GP_global": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                },
+                "primary": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                }
+              }
+            },
+            "junction": {
+              "rows": 480,
+              "critical": 55,
+              "near_FN": 54,
+              "near_FP": 7,
+              "normal": 425,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 22,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 35,
+                  "critical_recall": 0.6363636363636364,
+                  "FN_recall": 0.6481481481481481,
+                  "FP_recall": 0.7142857142857143,
+                  "macro_recall": 0.6812169312169312,
+                  "normal_selected": 13,
+                  "normal_selection_rate": 0.03058823529411765
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 35,
+                  "critical_recall": 0.6363636363636364,
+                  "FN_recall": 0.6481481481481481,
+                  "FP_recall": 0.7142857142857143,
+                  "macro_recall": 0.6812169312169312,
+                  "normal_selected": 13,
+                  "normal_selection_rate": 0.03058823529411765
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 35,
+                  "critical_recall": 0.6363636363636364,
+                  "FN_recall": 0.6481481481481481,
+                  "FP_recall": 0.7142857142857143,
+                  "macro_recall": 0.6812169312169312,
+                  "normal_selected": 13,
+                  "normal_selection_rate": 0.03058823529411765
+                }
+              }
+            }
+          }
+        },
+        {
+          "recipe": "coherent16_r1",
+          "support_pixels": 25,
+          "correct_fraction": 0.8,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 34,
+              "near_FN": 28,
+              "near_FP": 3,
+              "normal": 446,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 41,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.7352941176470589,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 23,
+                  "normal_selection_rate": 0.0515695067264574
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.7352941176470589,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 23,
+                  "normal_selection_rate": 0.0515695067264574
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.7352941176470589,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 23,
+                  "normal_selection_rate": 0.0515695067264574
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 34,
+              "near_FN": 28,
+              "near_FP": 3,
+              "normal": 206,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 40,
+              "policies": {
+                "legacy": {
+                  "selected": 41,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.7352941176470589,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 16,
+                  "normal_selection_rate": 0.07766990291262135
+                },
+                "same_GP_global": {
+                  "selected": 41,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.7352941176470589,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 16,
+                  "normal_selection_rate": 0.07766990291262135
+                },
+                "primary": {
+                  "selected": 41,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.7352941176470589,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 16,
+                  "normal_selection_rate": 0.07766990291262135
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 0,
+              "near_FN": 0,
+              "near_FP": 0,
+              "normal": 120,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 0,
+              "policies": {
+                "legacy": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                },
+                "same_GP_global": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                },
+                "primary": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                }
+              }
+            },
+            "junction": {
+              "rows": 480,
+              "critical": 34,
+              "near_FN": 28,
+              "near_FP": 3,
+              "normal": 446,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 41,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.7352941176470589,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 23,
+                  "normal_selection_rate": 0.0515695067264574
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.7352941176470589,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 23,
+                  "normal_selection_rate": 0.0515695067264574
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.7352941176470589,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 23,
+                  "normal_selection_rate": 0.0515695067264574
+                }
+              }
+            }
+          }
+        },
+        {
+          "recipe": "coherent16_r1",
+          "support_pixels": 100,
+          "correct_fraction": 0.8,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 28,
+              "near_FN": 28,
+              "near_FP": 3,
+              "normal": 452,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 43,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.8928571428571429,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 23,
+                  "normal_selection_rate": 0.05088495575221239
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.8928571428571429,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 23,
+                  "normal_selection_rate": 0.05088495575221239
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.8928571428571429,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 23,
+                  "normal_selection_rate": 0.05088495575221239
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 28,
+              "near_FN": 28,
+              "near_FP": 3,
+              "normal": 212,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 42,
+              "policies": {
+                "legacy": {
+                  "selected": 41,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.8928571428571429,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 16,
+                  "normal_selection_rate": 0.07547169811320754
+                },
+                "same_GP_global": {
+                  "selected": 41,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.8928571428571429,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 16,
+                  "normal_selection_rate": 0.07547169811320754
+                },
+                "primary": {
+                  "selected": 41,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.8928571428571429,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 16,
+                  "normal_selection_rate": 0.07547169811320754
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 0,
+              "near_FN": 0,
+              "near_FP": 0,
+              "normal": 120,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 0,
+              "policies": {
+                "legacy": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                },
+                "same_GP_global": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                },
+                "primary": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                }
+              }
+            },
+            "junction": {
+              "rows": 480,
+              "critical": 28,
+              "near_FN": 28,
+              "near_FP": 3,
+              "normal": 452,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 43,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.8928571428571429,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 23,
+                  "normal_selection_rate": 0.05088495575221239
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.8928571428571429,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 23,
+                  "normal_selection_rate": 0.05088495575221239
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 25,
+                  "critical_recall": 0.8928571428571429,
+                  "FN_recall": 0.8928571428571429,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9464285714285714,
+                  "normal_selected": 23,
+                  "normal_selection_rate": 0.05088495575221239
+                }
+              }
+            }
+          }
+        },
+        {
+          "recipe": "fullGT_r0",
+          "support_pixels": 50,
+          "correct_fraction": 0.8,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 58,
+              "near_FN": 58,
+              "near_FP": 3,
+              "normal": 422,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 20,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 38,
+                  "critical_recall": 0.6551724137931034,
+                  "FN_recall": 0.6551724137931034,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8275862068965517,
+                  "normal_selected": 10,
+                  "normal_selection_rate": 0.023696682464454975
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 38,
+                  "critical_recall": 0.6551724137931034,
+                  "FN_recall": 0.6551724137931034,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8275862068965517,
+                  "normal_selected": 10,
+                  "normal_selection_rate": 0.023696682464454975
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 38,
+                  "critical_recall": 0.6551724137931034,
+                  "FN_recall": 0.6551724137931034,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8275862068965517,
+                  "normal_selected": 10,
+                  "normal_selection_rate": 0.023696682464454975
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 57,
+              "near_FN": 57,
+              "near_FP": 3,
+              "normal": 183,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 20,
+              "policies": {
+                "legacy": {
+                  "selected": 41,
+                  "critical_recovered": 38,
+                  "critical_recall": 0.6666666666666666,
+                  "FN_recall": 0.6666666666666666,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8333333333333333,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.01639344262295082
+                },
+                "same_GP_global": {
+                  "selected": 41,
+                  "critical_recovered": 38,
+                  "critical_recall": 0.6666666666666666,
+                  "FN_recall": 0.6666666666666666,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8333333333333333,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.01639344262295082
+                },
+                "primary": {
+                  "selected": 41,
+                  "critical_recovered": 38,
+                  "critical_recall": 0.6666666666666666,
+                  "FN_recall": 0.6666666666666666,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8333333333333333,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.01639344262295082
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 0,
+              "near_FN": 0,
+              "near_FP": 0,
+              "normal": 120,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 0,
+              "policies": {
+                "legacy": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                },
+                "same_GP_global": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                },
+                "primary": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                }
+              }
+            },
+            "junction": {
+              "rows": 480,
+              "critical": 58,
+              "near_FN": 58,
+              "near_FP": 3,
+              "normal": 422,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 20,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 38,
+                  "critical_recall": 0.6551724137931034,
+                  "FN_recall": 0.6551724137931034,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8275862068965517,
+                  "normal_selected": 10,
+                  "normal_selection_rate": 0.023696682464454975
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 38,
+                  "critical_recall": 0.6551724137931034,
+                  "FN_recall": 0.6551724137931034,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8275862068965517,
+                  "normal_selected": 10,
+                  "normal_selection_rate": 0.023696682464454975
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 38,
+                  "critical_recall": 0.6551724137931034,
+                  "FN_recall": 0.6551724137931034,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.8275862068965517,
+                  "normal_selected": 10,
+                  "normal_selection_rate": 0.023696682464454975
+                }
+              }
+            }
+          }
+        },
+        {
+          "recipe": "fullGT_r1",
+          "support_pixels": 50,
+          "correct_fraction": 0.8,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 39,
+              "near_FN": 39,
+              "near_FP": 3,
+              "normal": 441,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 32,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 34,
+                  "critical_recall": 0.8717948717948718,
+                  "FN_recall": 0.8717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9358974358974359,
+                  "normal_selected": 14,
+                  "normal_selection_rate": 0.031746031746031744
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 34,
+                  "critical_recall": 0.8717948717948718,
+                  "FN_recall": 0.8717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9358974358974359,
+                  "normal_selected": 14,
+                  "normal_selection_rate": 0.031746031746031744
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 34,
+                  "critical_recall": 0.8717948717948718,
+                  "FN_recall": 0.8717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9358974358974359,
+                  "normal_selected": 14,
+                  "normal_selection_rate": 0.031746031746031744
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 39,
+              "near_FN": 39,
+              "near_FP": 3,
+              "normal": 201,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 31,
+              "policies": {
+                "legacy": {
+                  "selected": 41,
+                  "critical_recovered": 34,
+                  "critical_recall": 0.8717948717948718,
+                  "FN_recall": 0.8717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9358974358974359,
+                  "normal_selected": 7,
+                  "normal_selection_rate": 0.03482587064676617
+                },
+                "same_GP_global": {
+                  "selected": 41,
+                  "critical_recovered": 34,
+                  "critical_recall": 0.8717948717948718,
+                  "FN_recall": 0.8717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9358974358974359,
+                  "normal_selected": 7,
+                  "normal_selection_rate": 0.03482587064676617
+                },
+                "primary": {
+                  "selected": 41,
+                  "critical_recovered": 34,
+                  "critical_recall": 0.8717948717948718,
+                  "FN_recall": 0.8717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9358974358974359,
+                  "normal_selected": 7,
+                  "normal_selection_rate": 0.03482587064676617
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 0,
+              "near_FN": 0,
+              "near_FP": 0,
+              "normal": 120,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 0,
+              "policies": {
+                "legacy": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                },
+                "same_GP_global": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                },
+                "primary": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                }
+              }
+            },
+            "junction": {
+              "rows": 480,
+              "critical": 39,
+              "near_FN": 39,
+              "near_FP": 3,
+              "normal": 441,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 32,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 34,
+                  "critical_recall": 0.8717948717948718,
+                  "FN_recall": 0.8717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9358974358974359,
+                  "normal_selected": 14,
+                  "normal_selection_rate": 0.031746031746031744
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 34,
+                  "critical_recall": 0.8717948717948718,
+                  "FN_recall": 0.8717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9358974358974359,
+                  "normal_selected": 14,
+                  "normal_selection_rate": 0.031746031746031744
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 34,
+                  "critical_recall": 0.8717948717948718,
+                  "FN_recall": 0.8717948717948718,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9358974358974359,
+                  "normal_selected": 14,
+                  "normal_selection_rate": 0.031746031746031744
+                }
+              }
+            }
+          }
+        },
+        {
+          "recipe": "fullGT_r2",
+          "support_pixels": 50,
+          "correct_fraction": 0.8,
+          "groups": {
+            "overall": {
+              "rows": 480,
+              "critical": 35,
+              "near_FN": 35,
+              "near_FP": 3,
+              "normal": 445,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 36,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 31,
+                  "critical_recall": 0.8857142857142857,
+                  "FN_recall": 0.8857142857142857,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9428571428571428,
+                  "normal_selected": 17,
+                  "normal_selection_rate": 0.038202247191011236
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 31,
+                  "critical_recall": 0.8857142857142857,
+                  "FN_recall": 0.8857142857142857,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9428571428571428,
+                  "normal_selected": 17,
+                  "normal_selection_rate": 0.038202247191011236
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 31,
+                  "critical_recall": 0.8857142857142857,
+                  "FN_recall": 0.8857142857142857,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9428571428571428,
+                  "normal_selected": 17,
+                  "normal_selection_rate": 0.038202247191011236
+                }
+              }
+            },
+            "night": {
+              "rows": 240,
+              "critical": 35,
+              "near_FN": 35,
+              "near_FP": 3,
+              "normal": 205,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 35,
+              "policies": {
+                "legacy": {
+                  "selected": 41,
+                  "critical_recovered": 31,
+                  "critical_recall": 0.8857142857142857,
+                  "FN_recall": 0.8857142857142857,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9428571428571428,
+                  "normal_selected": 10,
+                  "normal_selection_rate": 0.04878048780487805
+                },
+                "same_GP_global": {
+                  "selected": 41,
+                  "critical_recovered": 31,
+                  "critical_recall": 0.8857142857142857,
+                  "FN_recall": 0.8857142857142857,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9428571428571428,
+                  "normal_selected": 10,
+                  "normal_selection_rate": 0.04878048780487805
+                },
+                "primary": {
+                  "selected": 41,
+                  "critical_recovered": 31,
+                  "critical_recall": 0.8857142857142857,
+                  "FN_recall": 0.8857142857142857,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9428571428571428,
+                  "normal_selected": 10,
+                  "normal_selection_rate": 0.04878048780487805
+                }
+              }
+            },
+            "day": {
+              "rows": 120,
+              "critical": 0,
+              "near_FN": 0,
+              "near_FP": 0,
+              "normal": 120,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 0,
+              "policies": {
+                "legacy": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                },
+                "same_GP_global": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                },
+                "primary": {
+                  "selected": 3,
+                  "critical_recovered": 0,
+                  "critical_recall": null,
+                  "FN_recall": null,
+                  "FP_recall": null,
+                  "macro_recall": null,
+                  "normal_selected": 3,
+                  "normal_selection_rate": 0.025
+                }
+              }
+            },
+            "junction": {
+              "rows": 480,
+              "critical": 35,
+              "near_FN": 35,
+              "near_FP": 3,
+              "normal": 445,
+              "unknown": 0,
+              "normal_raw_IoU_below07": 36,
+              "policies": {
+                "legacy": {
+                  "selected": 48,
+                  "critical_recovered": 31,
+                  "critical_recall": 0.8857142857142857,
+                  "FN_recall": 0.8857142857142857,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9428571428571428,
+                  "normal_selected": 17,
+                  "normal_selection_rate": 0.038202247191011236
+                },
+                "same_GP_global": {
+                  "selected": 48,
+                  "critical_recovered": 31,
+                  "critical_recall": 0.8857142857142857,
+                  "FN_recall": 0.8857142857142857,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9428571428571428,
+                  "normal_selected": 17,
+                  "normal_selection_rate": 0.038202247191011236
+                },
+                "primary": {
+                  "selected": 48,
+                  "critical_recovered": 31,
+                  "critical_recall": 0.8857142857142857,
+                  "FN_recall": 0.8857142857142857,
+                  "FP_recall": 1.0,
+                  "macro_recall": 0.9428571428571428,
+                  "normal_selected": 17,
+                  "normal_selection_rate": 0.038202247191011236
+                }
+              }
+            }
+          }
+        }
+      ],
+      "source_target_sha256": "ac63b468a2bcadada03e0409a27eb469b0a482844d8c0fab0aff01c5ed458bc9",
+      "source_assessment_sha256": "87451c38b73253ac88fb1aa5de25421ed35dc239e4ea26d205d80c5584a0e7cb",
+      "frozen_selection_reused": true
+    }
+  ],
+  "source_protocol_sha256": "07e62e7006938cec80ee873f692605f2a40ed15095fdd9b31752ed087d3c7406",
+  "source_sha256": "f53a0340c565d6f5c74c10414bdc7a70c690f8a2ad7b95db4f0798f3f7228546",
+  "model_threshold_ranking_or_adoption_changed": false,
+  "no_winning_target_selected": true,
+  "physical_visibility_annotation": false
+}

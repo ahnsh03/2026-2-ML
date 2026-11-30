@@ -1,0 +1,89 @@
+{
+  "version": "public-native-G-functional-1",
+  "verified": true,
+  "session_name": "20261130T055722-1d66232c",
+  "storage_volume": "G",
+  "new_failure_policy_applied": false,
+  "observer_publications": [
+    "/ml_quality/debug/compressed",
+    "/ml_quality/status",
+    "/rosout"
+  ],
+  "observed_recording_state": true,
+  "observed_recovered_idle": true,
+  "observer_stopped": true,
+  "source_final_status_sha256": "3287906a604e4da409e01fb269a561795f2c5d2aad2a03eb5975d4bf48c3b003",
+  "source_QA_sha256": "f7e506a5e274d5ef9eeb7b29f67c26ab62dd43f1a3ccae8febf8d7a59105565a",
+  "metrics": {
+    "scored_frames": 336,
+    "realized_inference_hz": 1.9902293953558332,
+    "source_to_prediction_latency_seconds": {
+      "samples": 336,
+      "maximum_retained_samples": 2000,
+      "scope": "Last accepted predictions; receiver arrival to result acceptance, excludes camera exposure and rejected/stale requests.",
+      "percentile_estimator": "lower order statistic at floor((n-1)*q)",
+      "p50": 0.16954253299627453,
+      "p95": 0.22952104796422645,
+      "maximum": 0.45351536700036377
+    },
+    "episodes": 4,
+    "failure_review_requests": 1,
+    "idle_RGB_files_written": 0,
+    "last_error": null,
+    "recording_blocked_reason": null
+  },
+  "archive": {
+    "version": "event-RGB-corpus-1",
+    "unique_source_frames": 820,
+    "overlapping_clip_duplicate_files": 118,
+    "physical_JPEG_bytes_verified": 60945765,
+    "RGB_bytes_copied": 0,
+    "GT_available": false,
+    "automatic_training_admission": false,
+    "dataset_image_files_verified": 938,
+    "unexpected_idle_image_files": 0,
+    "every_RGB_file_belongs_to_a_model_bound_triggered_clip": true,
+    "source_context_sha256": "f04eb5e07f2d606b5d5f22c668361cd7506b12b9bad5c2d95bc97d70b99922e5",
+    "source_final_status_sha256": "3287906a604e4da409e01fb269a561795f2c5d2aad2a03eb5975d4bf48c3b003",
+    "manifest_sha256": "e904875432a862dd50dccae25286a1ecbf1635b025f4f5481ebffb6d349eb91c",
+    "source_sha256": "db0916b0455a377d2d72a4bdf4621bfe0396598869aabc3e079852f217c9e4dc",
+    "scope": "Original received JPEGs are referenced once without copies or reencoding. GT is still required; exact simulator GT cannot be reconstructed from image headers alone. SDK weather/time are not fabricated from inferred tags."
+  },
+  "exact_anchor_replay": {
+    "version": "event-anchor-exact-replay-1",
+    "verified": true,
+    "anchors": 4,
+    "unique_scored_anchors": 4,
+    "acquisition_acknowledgments": 4,
+    "maximum_absolute_differences": {
+      "features": 0.0,
+      "predictions": 0.0,
+      "acquisition": 0.0
+    },
+    "absolute_tolerance": 1e-10,
+    "archived_unique_original_frames": 820,
+    "original_JPEG_bytes_verified": 60945765,
+    "context_sha256": "f04eb5e07f2d606b5d5f22c668361cd7506b12b9bad5c2d95bc97d70b99922e5",
+    "predictions_sha256": "5c0c899c58fb8643e849864516a0d806c91b82652b553e1ec52fd3792285a6d3",
+    "commits_sha256": "c969da44beb25dd24becdbda083ab8f7a59310954ce6076a3a6408d9163a1a1f",
+    "source_sha256": "34931eab2e103b81cb8c8f7aa223c4c1eb079fffcdd478219043d720829fb8c6",
+    "GT_used": false,
+    "predictive_mean_updated": false,
+    "all_idle_frames_replayed": false,
+    "scope": "Exact inference and planned-label covariance replay of retained event anchors on the same numerical environment. Idle RGB was never written; no all-frame or operational accuracy claim."
+  },
+  "online_GT_used": false,
+  "actual_human_wheel_test": false,
+  "actual_GPU40_test": false,
+  "scope": "Parked scene changes for native ROS/G-volume event recording and recovery only, using unchanged r3/GP/op2. Four archive segments came from one continuous review request, not four independent failure cases. This is not conditional-policy accuracy.",
+  "handoff": {
+    "original_pose_restored": true,
+    "xy_error_m": 0.003084540714964179,
+    "yaw_error_deg": -0.0030670166015625,
+    "speed_mps": 1.4341958402613157e-05,
+    "sensor_count": 7,
+    "original_Keyboard_Park_Sunny13": true,
+    "research_SDK_container_stopped": true,
+    "source_state_readback_sha256": "865440a18ee56a741305505f5dca7cbb71751cbe6c04f812bd61268ab4e74070"
+  }
+}

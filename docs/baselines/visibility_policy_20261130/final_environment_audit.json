@@ -1,0 +1,788 @@
+{
+  "version": "priority-descriptive-postanalysis-1",
+  "utc": "2026-11-30T05:54:41.862434+00:00",
+  "rows": 480,
+  "roads": 4,
+  "paired_whole_road_bootstrap": {
+    "same_GP_global": {
+      "valid_replicates": 4705,
+      "macro_gain_central95": [
+        0.0,
+        0.0
+      ],
+      "union_gain_central95": [
+        0.0,
+        0.0
+      ],
+      "per_road_macro_and_union_gains": {
+        "paint30_junction_approach_confirmation_0": [
+          null,
+          0.0
+        ],
+        "paint30_junction_approach_confirmation_1": [
+          null,
+          0.0
+        ],
+        "paint30_junction_approach_confirmation_2": [
+          0.0,
+          0.0
+        ],
+        "paint30_junction_approach_confirmation_3": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "primary": {
+      "valid_replicates": 4705,
+      "macro_gain_central95": [
+        0.0,
+        0.0
+      ],
+      "union_gain_central95": [
+        0.0,
+        0.0
+      ],
+      "per_road_macro_and_union_gains": {
+        "paint30_junction_approach_confirmation_0": [
+          null,
+          0.0
+        ],
+        "paint30_junction_approach_confirmation_1": [
+          null,
+          0.0
+        ],
+        "paint30_junction_approach_confirmation_2": [
+          0.0,
+          0.0
+        ],
+        "paint30_junction_approach_confirmation_3": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "bootstrap_repetitions": 5000,
+  "bootstrap_caveat": "Only4 same-map roads, correlated frames and no NN-training geographic independence. Descriptive, not a replacement acceptance gate.",
+  "environment": {
+    "representation": "photometric_pca8",
+    "K": 16,
+    "seed": 301131,
+    "weather_AMI": 0.5855008668126268,
+    "lighting_AMI": 0.47598583590570437,
+    "OOD_rate": 0.004166666666666667,
+    "occupied_clusters": 15,
+    "clusters": [
+      {
+        "cluster": 0,
+        "rows": 31,
+        "normal": 31,
+        "critical": 0,
+        "OOD": 0,
+        "weather_counts": {
+          "0": 15,
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 15,
+          "5": 0
+        },
+        "hour_counts": {
+          "5": 0,
+          "7": 31,
+          "13": 0,
+          "21": 0
+        },
+        "frozen_FP_reference": {
+          "normal_rows": 69,
+          "roads": 8,
+          "eligible": true,
+          "local_cutoff": 0.13771490858891422,
+          "shrinkage_weight": 0.5348837209302325,
+          "entry_score": 0.2
+        },
+        "legacy": {
+          "selected": 0,
+          "critical_recovered": 0,
+          "normal_selected": 0
+        },
+        "same_GP_global": {
+          "selected": 0,
+          "critical_recovered": 0,
+          "normal_selected": 0
+        },
+        "primary": {
+          "selected": 0,
+          "critical_recovered": 0,
+          "normal_selected": 0
+        }
+      },
+      {
+        "cluster": 1,
+        "rows": 23,
+        "normal": 23,
+        "critical": 0,
+        "OOD": 1,
+        "weather_counts": {
+          "0": 0,
+          "1": 23,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "hour_counts": {
+          "5": 0,
+          "7": 5,
+          "13": 18,
+          "21": 0
+        },
+        "frozen_FP_reference": {
+          "normal_rows": 48,
+          "roads": 8,
+          "eligible": true,
+          "local_cutoff": 0.20320095143725153,
+          "shrinkage_weight": 0.4444444444444444,
+          "entry_score": 0.2
+        },
+        "legacy": {
+          "selected": 0,
+          "critical_recovered": 0,
+          "normal_selected": 0
+        },
+        "same_GP_global": {
+          "selected": 0,
+          "critical_recovered": 0,
+          "normal_selected": 0
+        },
+        "primary": {
+          "selected": 0,
+          "critical_recovered": 0,
+          "normal_selected": 0
+        }
+      },
+      {
+        "cluster": 2,
+        "rows": 62,
+        "normal": 62,
+        "critical": 0,
+        "OOD": 1,
+        "weather_counts": {
+          "0": 0,
+          "1": 0,
+          "2": 40,
+          "3": 2,
+          "4": 0,
+          "5": 20
+        },
+        "hour_counts": {
+          "5": 1,
+          "7": 41,
+          "13": 20,
+          "21": 0
+        },
+        "frozen_FP_reference": {
+          "normal_rows": 129,
+          "roads": 8,
+          "eligible": true,
+          "local_cutoff": 0.266545438287469,
+          "shrinkage_weight": 0.6825396825396826,
+          "entry_score": 0.22564685743078494
+        },
+        "legacy": {
+          "selected": 2,
+          "critical_recovered": 0,
+          "normal_selected": 2
+        },
+        "same_GP_global": {
+          "selected": 2,
+          "critical_recovered": 0,
+          "normal_selected": 2
+        },
+        "primary": {
+          "selected": 2,
+          "critical_recovered": 0,
+          "normal_selected": 2
+        }
+      },
+      {
+        "cluster": 3,
+        "rows": 20,
+        "normal": 20,
+        "critical": 0,
+        "OOD": 0,
+        "weather_counts": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 20
+        },
+        "hour_counts": {
+          "5": 0,
+          "7": 0,
+          "13": 20,
+          "21": 0
+        },
+        "frozen_FP_reference": {
+          "normal_rows": 47,
+          "roads": 8,
+          "eligible": true,
+          "local_cutoff": 0.21998597281246224,
+          "shrinkage_weight": 0.4392523364485981,
+          "entry_score": 0.2
+        },
+        "legacy": {
+          "selected": 0,
+          "critical_recovered": 0,
+          "normal_selected": 0
+        },
+        "same_GP_global": {
+          "selected": 0,
+          "critical_recovered": 0,
+          "normal_selected": 0
+        },
+        "primary": {
+          "selected": 0,
+          "critical_recovered": 0,
+          "normal_selected": 0
+        }
+      },
+      {
+        "cluster": 4,
+        "rows": 40,
+        "normal": 14,
+        "critical": 26,
+        "OOD": 0,
+        "weather_counts": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 40
+        },
+        "hour_counts": {
+          "5": 20,
+          "7": 0,
+          "13": 0,
+          "21": 20
+        },
+        "frozen_FP_reference": {
+          "normal_rows": 21,
+          "roads": 6,
+          "eligible": false,
+          "local_cutoff": null,
+          "shrinkage_weight": 0.0,
+          "entry_score": 0.2
+        },
+        "legacy": {
+          "selected": 35,
+          "critical_recovered": 24,
+          "normal_selected": 11
+        },
+        "same_GP_global": {
+          "selected": 35,
+          "critical_recovered": 24,
+          "normal_selected": 11
+        },
+        "primary": {
+          "selected": 35,
+          "critical_recovered": 24,
+          "normal_selected": 11
+        }
+      },
+      {
+        "cluster": 5,
+        "rows": 0,
+        "normal": 0,
+        "critical": 0,
+        "OOD": 0,
+        "weather_counts": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "hour_counts": {
+          "5": 0,
+          "7": 0,
+          "13": 0,
+          "21": 0
+        },
+        "frozen_FP_reference": {
+          "eligible": false,
+          "entry_score": 0.2
+        },
+        "legacy": {
+          "selected": 0,
+          "critical_recovered": 0,
+          "normal_selected": 0
+        },
+        "same_GP_global": {
+          "selected": 0,
+          "critical_recovered": 0,
+          "normal_selected": 0
+        },
+        "primary": {
+          "selected": 0,
+          "critical_recovered": 0,
+          "normal_selected": 0
+        }
+      },
+      {
+        "cluster": 6,
+        "rows": 60,
+        "normal": 59,
+        "critical": 1,
+        "OOD": 0,
+        "weather_counts": {
+          "0": 20,
+          "1": 20,
+          "2": 0,
+          "3": 20,
+          "4": 0,
+          "5": 0
+        },
+        "hour_counts": {
+          "5": 3,
+          "7": 0,
+          "13": 0,
+          "21": 57
+        },
+        "frozen_FP_reference": {
+          "normal_rows": 113,
+          "roads": 7,
+          "eligible": true,
+          "local_cutoff": 0.11234453183628719,
+          "shrinkage_weight": 0.653179190751445,
+          "entry_score": 0.2
+        },
+        "legacy": {
+          "selected": 0,
+          "critical_recovered": 0,
+          "normal_selected": 0
+        },
+        "same_GP_global": {
+          "selected": 0,
+          "critical_recovered": 0,
+          "normal_selected": 0
+        },
+        "primary": {
+          "selected": 0,
+          "critical_recovered": 0,
+          "normal_selected": 0
+        }
+      },
+      {
+        "cluster": 7,
+        "rows": 20,
+        "normal": 20,
+        "critical": 0,
+        "OOD": 0,
+        "weather_counts": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 20,
+          "4": 0,
+          "5": 0
+        },
+        "hour_counts": {
+          "5": 0,
+          "7": 0,
+          "13": 20,
+          "21": 0
+        },
+        "frozen_FP_reference": {
+          "normal_rows": 42,
+          "roads": 8,
+          "eligible": true,
+          "local_cutoff": 0.11818611103092545,
+          "shrinkage_weight": 0.4117647058823529,
+          "entry_score": 0.2
+        },
+        "legacy": {
+          "selected": 0,
+          "critical_recovered": 0,
+          "normal_selected": 0
+        },
+        "same_GP_global": {
+          "selected": 0,
+          "critical_recovered": 0,
+          "normal_selected": 0
+        },
+        "primary": {
+          "selected": 0,
+          "critical_recovered": 0,
+          "normal_selected": 0
+        }
+      },
+      {
+        "cluster": 8,
+        "rows": 25,
+        "normal": 25,
+        "critical": 0,
+        "OOD": 0,
+        "weather_counts": {
+          "0": 0,
+          "1": 0,
+          "2": 5,
+          "3": 0,
+          "4": 20,
+          "5": 0
+        },
+        "hour_counts": {
+          "5": 5,
+          "7": 0,
+          "13": 20,
+          "21": 0
+        },
+        "frozen_FP_reference": {
+          "normal_rows": 51,
+          "roads": 8,
+          "eligible": true,
+          "local_cutoff": 0.19981421652842457,
+          "shrinkage_weight": 0.4594594594594595,
+          "entry_score": 0.2
+        },
+        "legacy": {
+          "selected": 1,
+          "critical_recovered": 0,
+          "normal_selected": 1
+        },
+        "same_GP_global": {
+          "selected": 1,
+          "critical_recovered": 0,
+          "normal_selected": 1
+        },
+        "primary": {
+          "selected": 1,
+          "critical_recovered": 0,
+          "normal_selected": 1
+        }
+      },
+      {
+        "cluster": 9,
+        "rows": 14,
+        "normal": 14,
+        "critical": 0,
+        "OOD": 0,
+        "weather_counts": {
+          "0": 0,
+          "1": 14,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "hour_counts": {
+          "5": 0,
+          "7": 14,
+          "13": 0,
+          "21": 0
+        },
+        "frozen_FP_reference": {
+          "normal_rows": 38,
+          "roads": 7,
+          "eligible": true,
+          "local_cutoff": 0.10183573938805615,
+          "shrinkage_weight": 0.3877551020408163,
+          "entry_score": 0.2
+        },
+        "legacy": {
+          "selected": 1,
+          "critical_recovered": 0,
+          "normal_selected": 1
+        },
+        "same_GP_global": {
+          "selected": 1,
+          "critical_recovered": 0,
+          "normal_selected": 1
+        },
+        "primary": {
+          "selected": 1,
+          "critical_recovered": 0,
+          "normal_selected": 1
+        }
+      },
+      {
+        "cluster": 10,
+        "rows": 59,
+        "normal": 59,
+        "critical": 0,
+        "OOD": 0,
+        "weather_counts": {
+          "0": 20,
+          "1": 20,
+          "2": 0,
+          "3": 19,
+          "4": 0,
+          "5": 0
+        },
+        "hour_counts": {
+          "5": 56,
+          "7": 0,
+          "13": 0,
+          "21": 3
+        },
+        "frozen_FP_reference": {
+          "normal_rows": 115,
+          "roads": 8,
+          "eligible": true,
+          "local_cutoff": 0.10661359594566876,
+          "shrinkage_weight": 0.6571428571428571,
+          "entry_score": 0.2
+        },
+        "legacy": {
+          "selected": 2,
+          "critical_recovered": 0,
+          "normal_selected": 2
+        },
+        "same_GP_global": {
+          "selected": 2,
+          "critical_recovered": 0,
+          "normal_selected": 2
+        },
+        "primary": {
+          "selected": 2,
+          "critical_recovered": 0,
+          "normal_selected": 2
+        }
+      },
+      {
+        "cluster": 11,
+        "rows": 35,
+        "normal": 35,
+        "critical": 0,
+        "OOD": 0,
+        "weather_counts": {
+          "0": 0,
+          "1": 0,
+          "2": 35,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "hour_counts": {
+          "5": 15,
+          "7": 0,
+          "13": 0,
+          "21": 20
+        },
+        "frozen_FP_reference": {
+          "normal_rows": 64,
+          "roads": 8,
+          "eligible": true,
+          "local_cutoff": 0.21752672323987302,
+          "shrinkage_weight": 0.5161290322580645,
+          "entry_score": 0.2
+        },
+        "legacy": {
+          "selected": 2,
+          "critical_recovered": 0,
+          "normal_selected": 2
+        },
+        "same_GP_global": {
+          "selected": 2,
+          "critical_recovered": 0,
+          "normal_selected": 2
+        },
+        "primary": {
+          "selected": 2,
+          "critical_recovered": 0,
+          "normal_selected": 2
+        }
+      },
+      {
+        "cluster": 12,
+        "rows": 1,
+        "normal": 1,
+        "critical": 0,
+        "OOD": 0,
+        "weather_counts": {
+          "0": 0,
+          "1": 1,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "hour_counts": {
+          "5": 0,
+          "7": 1,
+          "13": 0,
+          "21": 0
+        },
+        "frozen_FP_reference": {
+          "normal_rows": 2,
+          "roads": 1,
+          "eligible": false,
+          "local_cutoff": null,
+          "shrinkage_weight": 0.0,
+          "entry_score": 0.2
+        },
+        "legacy": {
+          "selected": 0,
+          "critical_recovered": 0,
+          "normal_selected": 0
+        },
+        "same_GP_global": {
+          "selected": 0,
+          "critical_recovered": 0,
+          "normal_selected": 0
+        },
+        "primary": {
+          "selected": 0,
+          "critical_recovered": 0,
+          "normal_selected": 0
+        }
+      },
+      {
+        "cluster": 13,
+        "rows": 27,
+        "normal": 27,
+        "critical": 0,
+        "OOD": 0,
+        "weather_counts": {
+          "0": 25,
+          "1": 2,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "hour_counts": {
+          "5": 0,
+          "7": 5,
+          "13": 22,
+          "21": 0
+        },
+        "frozen_FP_reference": {
+          "normal_rows": 72,
+          "roads": 8,
+          "eligible": true,
+          "local_cutoff": 0.19331339464589845,
+          "shrinkage_weight": 0.5454545454545454,
+          "entry_score": 0.2
+        },
+        "legacy": {
+          "selected": 1,
+          "critical_recovered": 0,
+          "normal_selected": 1
+        },
+        "same_GP_global": {
+          "selected": 1,
+          "critical_recovered": 0,
+          "normal_selected": 1
+        },
+        "primary": {
+          "selected": 1,
+          "critical_recovered": 0,
+          "normal_selected": 1
+        }
+      },
+      {
+        "cluster": 14,
+        "rows": 23,
+        "normal": 23,
+        "critical": 0,
+        "OOD": 0,
+        "weather_counts": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 18,
+          "4": 5,
+          "5": 0
+        },
+        "hour_counts": {
+          "5": 0,
+          "7": 23,
+          "13": 0,
+          "21": 0
+        },
+        "frozen_FP_reference": {
+          "normal_rows": 33,
+          "roads": 6,
+          "eligible": true,
+          "local_cutoff": 0.0986207054336758,
+          "shrinkage_weight": 0.3548387096774194,
+          "entry_score": 0.2
+        },
+        "legacy": {
+          "selected": 3,
+          "critical_recovered": 0,
+          "normal_selected": 3
+        },
+        "same_GP_global": {
+          "selected": 3,
+          "critical_recovered": 0,
+          "normal_selected": 3
+        },
+        "primary": {
+          "selected": 3,
+          "critical_recovered": 0,
+          "normal_selected": 3
+        }
+      },
+      {
+        "cluster": 15,
+        "rows": 40,
+        "normal": 39,
+        "critical": 1,
+        "OOD": 0,
+        "weather_counts": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 40,
+          "5": 0
+        },
+        "hour_counts": {
+          "5": 20,
+          "7": 0,
+          "13": 0,
+          "21": 20
+        },
+        "frozen_FP_reference": {
+          "normal_rows": 82,
+          "roads": 8,
+          "eligible": true,
+          "local_cutoff": 0.12042264041117216,
+          "shrinkage_weight": 0.5774647887323944,
+          "entry_score": 0.2
+        },
+        "legacy": {
+          "selected": 1,
+          "critical_recovered": 1,
+          "normal_selected": 0
+        },
+        "same_GP_global": {
+          "selected": 1,
+          "critical_recovered": 1,
+          "normal_selected": 0
+        },
+        "primary": {
+          "selected": 1,
+          "critical_recovered": 1,
+          "normal_selected": 0
+        }
+      }
+    ],
+    "common_FP_reference": 0.2,
+    "SDK_weather_time_used_for_inference": false,
+    "cluster_ID_is_not_weather_class": true
+  },
+  "offline_selection": null,
+  "online_eligible": false,
+  "assessment_sha256": "87451c38b73253ac88fb1aa5de25421ed35dc239e4ea26d205d80c5584a0e7cb",
+  "freeze_sha256": "867d79c780d77c837d17897ea15eeac464ea269714ad65f1df3552f82089e329",
+  "source_sha256": "80b70d1486a89c8462c718a58c7b33604dc6015fe2eb4825c42ce56900145a89",
+  "adoption_criteria_unchanged": true
+}

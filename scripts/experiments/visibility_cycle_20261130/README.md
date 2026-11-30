@@ -67,3 +67,7 @@ Numerical replay on opened development images is an inference-parity check. It i
 ## Publish a confirmed offline bundle
 
 `publish_offline_priority.py` requires the prospective freeze, completed assessment, passed gates and full raw-RGB decision parity. It copies only the selected bundle's immutable artifacts into a **new** directory under `models/review`, writes `offline_acceptance.json`, and leaves the online catalog/current pointer unchanged. An inconclusive or rejected candidate cannot be published by this command. Reusing the existing quality/review GP pair avoids duplicating its weights.
+
+The final480-image geographic confirmation produced no accepted candidate: all three GP policies selected the same48 IDs and recovered25/28 proxy-positive images, with only3 near-FP cases. No new bundle was released. The existing deployed operating point remains a provisional review-request policy; physical visibility truth was not established.
+
+`render_published_evidence.py --evidence docs/baselines/visibility_policy_20261130 --output /path/to/new_figures` reconstructs five aggregate figures from the published JSON files. It requires NumPy/Matplotlib in the research Python environment, reads no raw images or model weights, validates the assessment binding, and preserves previous outputs. Qualified RGB/GT illustrations and their original hashes are listed separately in the published evidence directory.

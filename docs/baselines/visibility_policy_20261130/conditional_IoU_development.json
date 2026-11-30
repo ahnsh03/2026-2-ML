@@ -1,0 +1,955 @@
+{
+  "version": "conditional-IoU-opened-development-summary-1",
+  "source_utc": "2026-11-30T04:23:15.650481+00:00",
+  "source_report_sha256": "5368d073e279490bf8974aa6993270754b7135f2a622de114fe5912a1e18e6b3",
+  "source_implementation_sha256": "8e273f9479b2e972ddf55e5c240e6a75d72ad8f2e7749ff1e31d86a93a661683",
+  "normal_reference": "Cal-normal predicted-IoU lower5% quantile; empirical shrinkage, not physical minimum acceptable IoU",
+  "Cal_normal_rows": 928,
+  "grouping": [
+    "global",
+    "RGB_e_means_cluster",
+    "RGB_appearance_bin"
+  ],
+  "GP_scale_weights": [
+    0,
+    1.645
+  ],
+  "component_FP_weights": [
+    0.5,
+    0.75,
+    1
+  ],
+  "variants": 18,
+  "passed_both_opened_Dev_sets": 0,
+  "earlier_role": "Opened development480,129 proxy positives /346 negatives /5unknowns",
+  "later_role": "First480 confirmation explicitly opened as development,218 proxy positives /262 negatives",
+  "second_and_final_prospective_cohorts_used_for_tuning": false,
+  "references": {
+    "global": {
+      "common": {
+        "cutoff": 0.22986832468089002,
+        "scale": 0.09911347816818572,
+        "rows": 928
+      },
+      "groups": {}
+    },
+    "cluster": {
+      "common": {
+        "cutoff": 0.22986832468089002,
+        "scale": 0.09911347816818572,
+        "rows": 928
+      },
+      "groups": {
+        "0": {
+          "cutoff": 0.18329815581598427,
+          "scale": 0.08800669451105883,
+          "normal_rows": 69,
+          "roads": 8
+        },
+        "1": {
+          "cutoff": 0.2415807133956736,
+          "scale": 0.1103168743859517,
+          "normal_rows": 48,
+          "roads": 8
+        },
+        "2": {
+          "cutoff": 0.23022312310277537,
+          "scale": 0.09527933360871466,
+          "normal_rows": 129,
+          "roads": 8
+        },
+        "3": {
+          "cutoff": 0.20100636646703213,
+          "scale": 0.0934920440048129,
+          "normal_rows": 47,
+          "roads": 8
+        },
+        "6": {
+          "cutoff": 0.5077693614077187,
+          "scale": 0.0828029167507568,
+          "normal_rows": 113,
+          "roads": 7
+        },
+        "7": {
+          "cutoff": 0.20767127542921185,
+          "scale": 0.08975899769122056,
+          "normal_rows": 42,
+          "roads": 8
+        },
+        "8": {
+          "cutoff": 0.20865907515453236,
+          "scale": 0.08203751497048833,
+          "normal_rows": 51,
+          "roads": 8
+        },
+        "9": {
+          "cutoff": 0.20512684248993812,
+          "scale": 0.10062233870689732,
+          "normal_rows": 38,
+          "roads": 7
+        },
+        "10": {
+          "cutoff": 0.24571621386642484,
+          "scale": 0.0706572776567311,
+          "normal_rows": 115,
+          "roads": 8
+        },
+        "11": {
+          "cutoff": 0.4334938681086074,
+          "scale": 0.09726893484273846,
+          "normal_rows": 64,
+          "roads": 8
+        },
+        "13": {
+          "cutoff": 0.24842975331815292,
+          "scale": 0.09410822164731872,
+          "normal_rows": 72,
+          "roads": 8
+        },
+        "14": {
+          "cutoff": 0.3986538994592088,
+          "scale": 0.0816861149472166,
+          "normal_rows": 33,
+          "roads": 6
+        },
+        "15": {
+          "cutoff": 0.255730633041316,
+          "scale": 0.10638193440404356,
+          "normal_rows": 82,
+          "roads": 8
+        }
+      }
+    },
+    "appearance": {
+      "common": {
+        "cutoff": 0.22986832468089002,
+        "scale": 0.09911347816818572,
+        "rows": 928
+      },
+      "groups": {
+        "0": {
+          "cutoff": 0.5421639867686586,
+          "scale": 0.09755090416267795,
+          "normal_rows": 313,
+          "roads": 8
+        },
+        "1": {
+          "cutoff": 0.18574921097267882,
+          "scale": 0.09895342718504167,
+          "normal_rows": 212,
+          "roads": 8
+        },
+        "2": {
+          "cutoff": 0.2284298298134194,
+          "scale": 0.09003170351013609,
+          "normal_rows": 401,
+          "roads": 8
+        }
+      }
+    }
+  },
+  "trials": [
+    {
+      "grouping": "global",
+      "GP_scale_weight": 0.0,
+      "FP_weight": 0.5,
+      "accepted": false,
+      "decisions": {
+        "earlier": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain",
+            "raw_FP_retention"
+          ],
+          "macro_recall": 0.23535745047372952,
+          "baseline_macro": 0.276916451335056,
+          "macro_gain": -0.04155900086132647,
+          "oracle_macro_ceiling": 0.35680447889750216,
+          "remaining_oracle_headroom": 0.07988802756244617,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 86,
+            "false_positive": 54
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        },
+        "later": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain",
+            "visible_FN_retention",
+            "junction_normal_selection"
+          ],
+          "macro_recall": 0.20255085566677428,
+          "baseline_macro": 0.20736196319018407,
+          "macro_gain": -0.004811107523409797,
+          "oracle_macro_ceiling": 0.3516306102680013,
+          "remaining_oracle_headroom": 0.14426864707781722,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 163,
+            "false_positive": 95
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        }
+      }
+    },
+    {
+      "grouping": "global",
+      "GP_scale_weight": 0.0,
+      "FP_weight": 0.75,
+      "accepted": false,
+      "decisions": {
+        "earlier": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain",
+            "raw_FP_retention"
+          ],
+          "macro_recall": 0.23298880275624462,
+          "baseline_macro": 0.276916451335056,
+          "macro_gain": -0.043927648578811374,
+          "oracle_macro_ceiling": 0.35680447889750216,
+          "remaining_oracle_headroom": 0.07988802756244617,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 86,
+            "false_positive": 54
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        },
+        "later": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain",
+            "junction_normal_selection"
+          ],
+          "macro_recall": 0.21614465611882466,
+          "baseline_macro": 0.20736196319018407,
+          "macro_gain": 0.00878269292864059,
+          "oracle_macro_ceiling": 0.3516306102680013,
+          "remaining_oracle_headroom": 0.14426864707781722,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 163,
+            "false_positive": 95
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        }
+      }
+    },
+    {
+      "grouping": "global",
+      "GP_scale_weight": 0.0,
+      "FP_weight": 1.0,
+      "accepted": false,
+      "decisions": {
+        "earlier": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain",
+            "raw_FP_retention"
+          ],
+          "macro_recall": 0.24569336778639106,
+          "baseline_macro": 0.276916451335056,
+          "macro_gain": -0.03122308354866493,
+          "oracle_macro_ceiling": 0.35680447889750216,
+          "remaining_oracle_headroom": 0.07988802756244617,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 86,
+            "false_positive": 54
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        },
+        "later": {
+          "accepted": true,
+          "failed_gates": [],
+          "macro_recall": 0.26658056183403295,
+          "baseline_macro": 0.20736196319018407,
+          "macro_gain": 0.059218598643848874,
+          "oracle_macro_ceiling": 0.3516306102680013,
+          "remaining_oracle_headroom": 0.14426864707781722,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 163,
+            "false_positive": 95
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        }
+      }
+    },
+    {
+      "grouping": "global",
+      "GP_scale_weight": 1.645,
+      "FP_weight": 0.5,
+      "accepted": false,
+      "decisions": {
+        "earlier": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain",
+            "raw_FP_retention"
+          ],
+          "macro_recall": 0.24806201550387597,
+          "baseline_macro": 0.276916451335056,
+          "macro_gain": -0.028854435831180025,
+          "oracle_macro_ceiling": 0.35680447889750216,
+          "remaining_oracle_headroom": 0.07988802756244617,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 86,
+            "false_positive": 54
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        },
+        "later": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain"
+          ],
+          "macro_recall": 0.22227962544397806,
+          "baseline_macro": 0.20736196319018407,
+          "macro_gain": 0.014917662253793984,
+          "oracle_macro_ceiling": 0.3516306102680013,
+          "remaining_oracle_headroom": 0.14426864707781722,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 163,
+            "false_positive": 95
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        }
+      }
+    },
+    {
+      "grouping": "global",
+      "GP_scale_weight": 1.645,
+      "FP_weight": 0.75,
+      "accepted": false,
+      "decisions": {
+        "earlier": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain",
+            "raw_FP_retention"
+          ],
+          "macro_recall": 0.2549526270456503,
+          "baseline_macro": 0.276916451335056,
+          "macro_gain": -0.021963824289405687,
+          "oracle_macro_ceiling": 0.35680447889750216,
+          "remaining_oracle_headroom": 0.07988802756244617,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 86,
+            "false_positive": 54
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        },
+        "later": {
+          "accepted": false,
+          "failed_gates": [
+            "visible_FN_retention"
+          ],
+          "macro_recall": 0.26044559250887955,
+          "baseline_macro": 0.20736196319018407,
+          "macro_gain": 0.05308362931869548,
+          "oracle_macro_ceiling": 0.3516306102680013,
+          "remaining_oracle_headroom": 0.14426864707781722,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 163,
+            "false_positive": 95
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        }
+      }
+    },
+    {
+      "grouping": "global",
+      "GP_scale_weight": 1.645,
+      "FP_weight": 1.0,
+      "accepted": false,
+      "decisions": {
+        "earlier": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain"
+          ],
+          "macro_recall": 0.26765719207579675,
+          "baseline_macro": 0.276916451335056,
+          "macro_gain": -0.009259259259259245,
+          "oracle_macro_ceiling": 0.35680447889750216,
+          "remaining_oracle_headroom": 0.07988802756244617,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 86,
+            "false_positive": 54
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        },
+        "later": {
+          "accepted": false,
+          "failed_gates": [
+            "visible_FN_retention"
+          ],
+          "macro_recall": 0.2657087504036164,
+          "baseline_macro": 0.20736196319018407,
+          "macro_gain": 0.05834678721343234,
+          "oracle_macro_ceiling": 0.3516306102680013,
+          "remaining_oracle_headroom": 0.14426864707781722,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 163,
+            "false_positive": 95
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        }
+      }
+    },
+    {
+      "grouping": "cluster",
+      "GP_scale_weight": 0.0,
+      "FP_weight": 0.5,
+      "accepted": false,
+      "decisions": {
+        "earlier": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain",
+            "raw_FP_retention"
+          ],
+          "macro_recall": 0.2239448751076658,
+          "baseline_macro": 0.276916451335056,
+          "macro_gain": -0.05297157622739018,
+          "oracle_macro_ceiling": 0.35680447889750216,
+          "remaining_oracle_headroom": 0.07988802756244617,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 86,
+            "false_positive": 54
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        },
+        "later": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain"
+          ],
+          "macro_recall": 0.21088149822408783,
+          "baseline_macro": 0.20736196319018407,
+          "macro_gain": 0.003519535033903759,
+          "oracle_macro_ceiling": 0.3516306102680013,
+          "remaining_oracle_headroom": 0.14426864707781722,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 163,
+            "false_positive": 95
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        }
+      }
+    },
+    {
+      "grouping": "cluster",
+      "GP_scale_weight": 0.0,
+      "FP_weight": 0.75,
+      "accepted": false,
+      "decisions": {
+        "earlier": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain",
+            "raw_FP_retention"
+          ],
+          "macro_recall": 0.23320413436692505,
+          "baseline_macro": 0.276916451335056,
+          "macro_gain": -0.04371231696813094,
+          "oracle_macro_ceiling": 0.35680447889750216,
+          "remaining_oracle_headroom": 0.07988802756244617,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 86,
+            "false_positive": 54
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        },
+        "later": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain"
+          ],
+          "macro_recall": 0.21175330965450434,
+          "baseline_macro": 0.20736196319018407,
+          "macro_gain": 0.004391346464320267,
+          "oracle_macro_ceiling": 0.3516306102680013,
+          "remaining_oracle_headroom": 0.14426864707781722,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 163,
+            "false_positive": 95
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        }
+      }
+    },
+    {
+      "grouping": "cluster",
+      "GP_scale_weight": 0.0,
+      "FP_weight": 1.0,
+      "accepted": false,
+      "decisions": {
+        "earlier": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain",
+            "raw_FP_retention"
+          ],
+          "macro_recall": 0.23664944013781222,
+          "baseline_macro": 0.276916451335056,
+          "macro_gain": -0.04026701119724377,
+          "oracle_macro_ceiling": 0.35680447889750216,
+          "remaining_oracle_headroom": 0.07988802756244617,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 86,
+            "false_positive": 54
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        },
+        "later": {
+          "accepted": true,
+          "failed_gates": [],
+          "macro_recall": 0.2538585728123991,
+          "baseline_macro": 0.20736196319018407,
+          "macro_gain": 0.046496609622215024,
+          "oracle_macro_ceiling": 0.3516306102680013,
+          "remaining_oracle_headroom": 0.14426864707781722,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 163,
+            "false_positive": 95
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        }
+      }
+    },
+    {
+      "grouping": "cluster",
+      "GP_scale_weight": 1.645,
+      "FP_weight": 0.5,
+      "accepted": false,
+      "decisions": {
+        "earlier": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain",
+            "raw_FP_retention"
+          ],
+          "macro_recall": 0.2239448751076658,
+          "baseline_macro": 0.276916451335056,
+          "macro_gain": -0.05297157622739018,
+          "oracle_macro_ceiling": 0.35680447889750216,
+          "remaining_oracle_headroom": 0.07988802756244617,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 86,
+            "false_positive": 54
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        },
+        "later": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain"
+          ],
+          "macro_recall": 0.21921214078140136,
+          "baseline_macro": 0.20736196319018407,
+          "macro_gain": 0.011850177591217287,
+          "oracle_macro_ceiling": 0.3516306102680013,
+          "remaining_oracle_headroom": 0.14426864707781722,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 163,
+            "false_positive": 95
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        }
+      }
+    },
+    {
+      "grouping": "cluster",
+      "GP_scale_weight": 1.645,
+      "FP_weight": 0.75,
+      "accepted": false,
+      "decisions": {
+        "earlier": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain",
+            "raw_FP_retention"
+          ],
+          "macro_recall": 0.25043066322136087,
+          "baseline_macro": 0.276916451335056,
+          "macro_gain": -0.02648578811369512,
+          "oracle_macro_ceiling": 0.35680447889750216,
+          "remaining_oracle_headroom": 0.07988802756244617,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 86,
+            "false_positive": 54
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        },
+        "later": {
+          "accepted": true,
+          "failed_gates": [],
+          "macro_recall": 0.2538585728123991,
+          "baseline_macro": 0.20736196319018407,
+          "macro_gain": 0.046496609622215024,
+          "oracle_macro_ceiling": 0.3516306102680013,
+          "remaining_oracle_headroom": 0.14426864707781722,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 163,
+            "false_positive": 95
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        }
+      }
+    },
+    {
+      "grouping": "cluster",
+      "GP_scale_weight": 1.645,
+      "FP_weight": 1.0,
+      "accepted": false,
+      "decisions": {
+        "earlier": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain",
+            "raw_FP_retention"
+          ],
+          "macro_recall": 0.24806201550387597,
+          "baseline_macro": 0.276916451335056,
+          "macro_gain": -0.028854435831180025,
+          "oracle_macro_ceiling": 0.35680447889750216,
+          "remaining_oracle_headroom": 0.07988802756244617,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 86,
+            "false_positive": 54
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        },
+        "later": {
+          "accepted": false,
+          "failed_gates": [
+            "visible_FN_retention"
+          ],
+          "macro_recall": 0.2657087504036164,
+          "baseline_macro": 0.20736196319018407,
+          "macro_gain": 0.05834678721343234,
+          "oracle_macro_ceiling": 0.3516306102680013,
+          "remaining_oracle_headroom": 0.14426864707781722,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 163,
+            "false_positive": 95
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        }
+      }
+    },
+    {
+      "grouping": "appearance",
+      "GP_scale_weight": 0.0,
+      "FP_weight": 0.5,
+      "accepted": false,
+      "decisions": {
+        "earlier": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain",
+            "raw_FP_retention"
+          ],
+          "macro_recall": 0.21124031007751937,
+          "baseline_macro": 0.276916451335056,
+          "macro_gain": -0.06567614125753662,
+          "oracle_macro_ceiling": 0.35680447889750216,
+          "remaining_oracle_headroom": 0.07988802756244617,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 86,
+            "false_positive": 54
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        },
+        "later": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain"
+          ],
+          "macro_recall": 0.2064901517597675,
+          "baseline_macro": 0.20736196319018407,
+          "macro_gain": -0.0008718114304165636,
+          "oracle_macro_ceiling": 0.3516306102680013,
+          "remaining_oracle_headroom": 0.14426864707781722,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 163,
+            "false_positive": 95
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        }
+      }
+    },
+    {
+      "grouping": "appearance",
+      "GP_scale_weight": 0.0,
+      "FP_weight": 0.75,
+      "accepted": false,
+      "decisions": {
+        "earlier": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain",
+            "raw_FP_retention"
+          ],
+          "macro_recall": 0.20542635658914726,
+          "baseline_macro": 0.276916451335056,
+          "macro_gain": -0.07149009474590873,
+          "oracle_macro_ceiling": 0.35680447889750216,
+          "remaining_oracle_headroom": 0.07988802756244617,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 86,
+            "false_positive": 54
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        },
+        "later": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain"
+          ],
+          "macro_recall": 0.21394898288666453,
+          "baseline_macro": 0.20736196319018407,
+          "macro_gain": 0.006587019696480456,
+          "oracle_macro_ceiling": 0.3516306102680013,
+          "remaining_oracle_headroom": 0.14426864707781722,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 163,
+            "false_positive": 95
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        }
+      }
+    },
+    {
+      "grouping": "appearance",
+      "GP_scale_weight": 0.0,
+      "FP_weight": 1.0,
+      "accepted": false,
+      "decisions": {
+        "earlier": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain",
+            "raw_FP_retention"
+          ],
+          "macro_recall": 0.22157622739018087,
+          "baseline_macro": 0.276916451335056,
+          "macro_gain": -0.05534022394487512,
+          "oracle_macro_ceiling": 0.35680447889750216,
+          "remaining_oracle_headroom": 0.07988802756244617,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 86,
+            "false_positive": 54
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        },
+        "later": {
+          "accepted": true,
+          "failed_gates": [],
+          "macro_recall": 0.24113658379076525,
+          "baseline_macro": 0.20736196319018407,
+          "macro_gain": 0.03377462060058117,
+          "oracle_macro_ceiling": 0.3516306102680013,
+          "remaining_oracle_headroom": 0.14426864707781722,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 163,
+            "false_positive": 95
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        }
+      }
+    },
+    {
+      "grouping": "appearance",
+      "GP_scale_weight": 1.645,
+      "FP_weight": 0.5,
+      "accepted": false,
+      "decisions": {
+        "earlier": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain",
+            "raw_FP_retention"
+          ],
+          "macro_recall": 0.19853574504737292,
+          "baseline_macro": 0.276916451335056,
+          "macro_gain": -0.07838070628768307,
+          "oracle_macro_ceiling": 0.35680447889750216,
+          "remaining_oracle_headroom": 0.07988802756244617,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 86,
+            "false_positive": 54
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        },
+        "later": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain"
+          ],
+          "macro_recall": 0.2095576364223442,
+          "baseline_macro": 0.20736196319018407,
+          "macro_gain": 0.0021956732321601335,
+          "oracle_macro_ceiling": 0.3516306102680013,
+          "remaining_oracle_headroom": 0.14426864707781722,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 163,
+            "false_positive": 95
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        }
+      }
+    },
+    {
+      "grouping": "appearance",
+      "GP_scale_weight": 1.645,
+      "FP_weight": 0.75,
+      "accepted": false,
+      "decisions": {
+        "earlier": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain",
+            "raw_FP_retention"
+          ],
+          "macro_recall": 0.2342807924203273,
+          "baseline_macro": 0.276916451335056,
+          "macro_gain": -0.0426356589147287,
+          "oracle_macro_ceiling": 0.35680447889750216,
+          "remaining_oracle_headroom": 0.07988802756244617,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 86,
+            "false_positive": 54
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        },
+        "later": {
+          "accepted": true,
+          "failed_gates": [],
+          "macro_recall": 0.2507910881498224,
+          "baseline_macro": 0.20736196319018407,
+          "macro_gain": 0.043429124959638354,
+          "oracle_macro_ceiling": 0.3516306102680013,
+          "remaining_oracle_headroom": 0.14426864707781722,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 163,
+            "false_positive": 95
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        }
+      }
+    },
+    {
+      "grouping": "appearance",
+      "GP_scale_weight": 1.645,
+      "FP_weight": 1.0,
+      "accepted": false,
+      "decisions": {
+        "earlier": {
+          "accepted": false,
+          "failed_gates": [
+            "macro_FN_FP_gain",
+            "raw_FP_retention"
+          ],
+          "macro_recall": 0.25150732127476316,
+          "baseline_macro": 0.276916451335056,
+          "macro_gain": -0.02540913006029283,
+          "oracle_macro_ceiling": 0.35680447889750216,
+          "remaining_oracle_headroom": 0.07988802756244617,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 86,
+            "false_positive": 54
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        },
+        "later": {
+          "accepted": true,
+          "failed_gates": [],
+          "macro_recall": 0.2613174039392961,
+          "baseline_macro": 0.20736196319018407,
+          "macro_gain": 0.053955440749112016,
+          "oracle_macro_ceiling": 0.3516306102680013,
+          "remaining_oracle_headroom": 0.14426864707781722,
+          "required_macro_gain": 0.03,
+          "type_counts": {
+            "false_negative": 163,
+            "false_positive": 95
+          },
+          "oracle_ignores_audit_cost": true,
+          "online_eligibility_assessed": false
+        }
+      }
+    }
+  ],
+  "new_online_policy_adopted": false,
+  "scope": "Separate opened-development comparison only. No new candidate passed both development populations; this does not prove that every environmental threshold method is ineffective."
+}

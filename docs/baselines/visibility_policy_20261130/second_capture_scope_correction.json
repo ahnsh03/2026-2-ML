@@ -1,0 +1,25 @@
+{
+  "version": "quality-location-scope-correction-1",
+  "utc": "2026-11-30T05:05:03.539151+00:00",
+  "cohort": "priority_confirmation_v1",
+  "rows": 480,
+  "source_assessment_sha256": "f10a8c16741181816632a913c7b0a9e25d738b028e69410db5123d59e03d85bb",
+  "original_numerical_assessment_preserved": true,
+  "original_freeze_preserved": true,
+  "numerical_or_model_values_changed": false,
+  "earlier_claim": "Fresh same-map held-out quality locations",
+  "corrected_scope": "Fresh captured diagnostic with two locations near previously opened quality-evaluation coordinates; do not claim complete quality-location separation",
+  "reason": "The earlier planning tree contained quality_fit and calibration but omitted two opened-Dev coordinate packs. Expanded audit includes all four historical roles.",
+  "proximity_violations": [
+    {
+      "route": "priority30_junction_confirmation_0",
+      "nearest_opened_quality_m": 10.925963258721904
+    },
+    {
+      "route": "priority30_main_confirmation_3",
+      "nearest_opened_quality_m": 3.627907085002726
+    }
+  ],
+  "no_accepted_release_or_online_policy_affected": true,
+  "next": "Same frozen GP weights/ranking/gates, one final fixed map-stopline-approach cohort with pinned historical roles and captured-position checks."
+}

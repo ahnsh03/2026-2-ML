@@ -1,0 +1,40 @@
+{
+  "version": "fixed-capture-provenance-audit-1",
+  "utc": "2026-11-30T05:51:47.321140+00:00",
+  "conditions": 96,
+  "raw_front_frames": 576,
+  "primary_frames_planned": 480,
+  "roads": 4,
+  "weather_condition_counts": {
+    "0": 16,
+    "1": 16,
+    "2": 16,
+    "3": 16,
+    "4": 16,
+    "5": 16
+  },
+  "hour_condition_counts": {
+    "5": 24,
+    "7": 24,
+    "13": 24,
+    "21": 24
+  },
+  "every_weather_time_cell_locations": 4,
+  "all_condition_readbacks_matched": true,
+  "RPC_condition_modes": {
+    "acknowledged": 192
+  },
+  "all_front_capture_RPC_succeeded": true,
+  "rejected_frames": 0,
+  "maximum_speed_mps": 1.8399389076373025,
+  "maximum_cross_track_error_m": 0.24454325345633196,
+  "maximum_first_seen_latency_seconds": 0.2989565029856749,
+  "all_exposure_timestamps_missing": true,
+  "all_complete_runs": true,
+  "relay_stop_ack": true,
+  "source_collector_sha256": "7e438bcc7d23129cbe0e8de1a10b7afbf42b1e02a95872a9f182eb385be25901",
+  "source_freeze_sha256": "867d79c780d77c837d17897ea15eeac464ea269714ad65f1df3552f82089e329",
+  "source_sha256": "dea11d4a6b68d226e72e2017c7ac73a2051be01c280c26c6a74b54e5384714ed",
+  "source_completion_sha256": "046f72e111d1f66f19afaf2d2adf7200f77a81800f244687400c53462685c946",
+  "scope": "Four same-map fixed stop-line approach locations, randomized condition order, matched weather/time coverage, low-speed moving Capture Mode. File/RPC presence and vehicle readbacks do not prove common camera exposure or physical visibility."
+}

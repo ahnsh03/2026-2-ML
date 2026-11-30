@@ -1,0 +1,23 @@
+{
+  "version": "full-RGB-inference-parity-1",
+  "utc": "2026-11-30T05:56:11.199999+00:00",
+  "rows": 480,
+  "GT_used_for_scoring": false,
+  "simulator_weather_time_used_for_scoring": false,
+  "RGB_pixel_SHA_equal": true,
+  "NN_bits_equal": true,
+  "summary69_equal": true,
+  "environment408_equal": true,
+  "component26_equal": true,
+  "both_fixed_budget_selections_equal": true,
+  "maximum_common_priority_difference": 1.1590728377086634e-12,
+  "maximum_conditional_priority_difference": 0.0,
+  "source_manifest_sha256": "31a6ba563be325f24df7bc70c2f41dcf86f469c4e530b225fe31806f23bf2e81",
+  "raw_runtime_receipt_sha256": "7d286e86681bda04c224388d9525b90efb97465a69866d23b0c6dd6fd4e139dc",
+  "source_assessment_sha256": "87451c38b73253ac88fb1aa5de25421ed35dc239e4ea26d205d80c5584a0e7cb",
+  "source_freeze_sha256": "867d79c780d77c837d17897ea15eeac464ea269714ad65f1df3552f82089e329",
+  "source_sha256": "578a100045d0391856c6dbfec63a0017e27defeffd67d657d572df1adac2439e",
+  "new_policy_fitted": false,
+  "online_eligible": false,
+  "scope": "Inference parity proves the newly added GT-free RGB execution computes the frozen experiment decisions. It is not an additional independent effect experiment or a live trigger test."
+}

@@ -1,0 +1,12 @@
+{
+  "version": "frozen-protocol-text-erratum-1",
+  "utc": "2026-11-30T05:11:31.917891+00:00",
+  "source_protocol_sha256": "861487f5921a1e7db21d80f3a38037e95995d123bf6c739847aab3520da9601c",
+  "source_plan_sha256": "992af905d2ab9d5d27405c40967de595aa510c61964915b4426115080e895ae7",
+  "field": "collection",
+  "original_text": "4 geometry-only previously unused routes,2junction/2ordinary",
+  "corrected_text": "Four fixed geometry-only stop-line approach locations; all four incoming approaches, not two ordinary-road strata.",
+  "reason": "A descriptive sentence was inherited from the previous collection protocol. The four-route plan and location specification had the correct actual geometry before capture.",
+  "models_gates_routes_or_conditions_changed": false,
+  "frozen_original_preserved": true
+}

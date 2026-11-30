@@ -1,0 +1,97 @@
+{
+  "version": "context-coverage-diagnostic-1",
+  "environment_manifest_sha256": "2b88d878fc718d4f42d427c61f1481b8f124ae0e99c28363a39c1ede9de42080",
+  "contexts": {
+    "4": {
+      "cluster": 4,
+      "rows": 40,
+      "normal": 14,
+      "critical": 26,
+      "OOD": 0,
+      "weather_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 40
+      },
+      "hour_counts": {
+        "5": 20,
+        "7": 0,
+        "13": 0,
+        "21": 20
+      },
+      "frozen_FP_reference": {
+        "normal_rows": 21,
+        "roads": 6,
+        "eligible": false,
+        "local_cutoff": null,
+        "shrinkage_weight": 0.0,
+        "entry_score": 0.2
+      },
+      "legacy": {
+        "selected": 35,
+        "critical_recovered": 24,
+        "normal_selected": 11
+      },
+      "same_GP_global": {
+        "selected": 35,
+        "critical_recovered": 24,
+        "normal_selected": 11
+      },
+      "primary": {
+        "selected": 35,
+        "critical_recovered": 24,
+        "normal_selected": 11
+      }
+    },
+    "15": {
+      "cluster": 15,
+      "rows": 40,
+      "normal": 39,
+      "critical": 1,
+      "OOD": 0,
+      "weather_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 40,
+        "5": 0
+      },
+      "hour_counts": {
+        "5": 20,
+        "7": 0,
+        "13": 0,
+        "21": 20
+      },
+      "frozen_FP_reference": {
+        "normal_rows": 82,
+        "roads": 8,
+        "eligible": true,
+        "local_cutoff": 0.12042264041117216,
+        "shrinkage_weight": 0.5774647887323944,
+        "entry_score": 0.2
+      },
+      "legacy": {
+        "selected": 1,
+        "critical_recovered": 1,
+        "normal_selected": 0
+      },
+      "same_GP_global": {
+        "selected": 1,
+        "critical_recovered": 1,
+        "normal_selected": 0
+      },
+      "primary": {
+        "selected": 1,
+        "critical_recovered": 1,
+        "normal_selected": 0
+      }
+    }
+  },
+  "source_environment_audit_sha256": "4678470990c5e01bcfecdfdc95cc76428ad024a16f4a7a05c79b25d0e448e8c6",
+  "interpretation": "The same recorded snowy05:00/21:00 settings occupy different RGB contexts. C04 has26/40 proxy-positive and only21 Cal normals; C15 has1/40. This does not authorize classifying C04 itself as failure or lowering its cutoff.",
+  "policy_changed": false
+}

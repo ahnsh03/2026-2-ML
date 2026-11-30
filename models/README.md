@@ -16,3 +16,5 @@ Q49/검수69의 입력 순서는 번들 manifest를 따른다. GP_only는 채택
 번들 안 `policy.json`의 `adopted:false`/`frozen_confirmation_candidate`는 동결 당시 설정을 보존한 값이다. 현재 채택 결과는 별도 `adoption.json`, catalog와 current 포인터로 판단한다. 이 값을 사후 바꾸면 검증한 정책/번들 해시가 달라지므로 채택 표시를 위해 가중치나 동결 정책을 덮어쓰지 않는다.
 
 40/50프로필은 [개발환경](../docs/guides/개발환경.md), 갱신 기준은 [재학습 가이드](../docs/guides/인지모델_재학습과_갱신판정.md)를 따른다. 실제40계열 재현과 사람의 휠 조작 시험은 별도다.
+
+11월30일의 [가시성·환경 조건부 후속 실험](../docs/baselines/visibility_policy_20261130/START_HERE.md)은 새 성분 GP와 환경별 기준을 배포하지 않았다. 최종 확인에서 추가 이득0·근거리 FP3장으로 사전 기준을 통과하지 못했다. 인지 가중치·Q49/검수69·current/catalog 해시는 유지했다. 연구용75열 FN 모델·성분당26열 GP·새 photometric_pca8 군집을 현행 온라인 모델로 읽지 않는다.
