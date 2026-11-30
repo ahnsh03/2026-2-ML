@@ -38,3 +38,23 @@ def test_pixel_weighted_uncertainty_keeps_cross_component_covariance():
     # Identical component queries are perfectly posterior-correlated. Treating
     # them as independent would incorrectly shrink the aggregate variance.
     np.testing.assert_allclose(result['FP_fraction_latent_sd']**2,cov[0,0,0],atol=1e-12)
+
+
+def test_frame_FP_boundary_uses_integer_matched_support():
+    from scripts.experiments.visibility_cycle_20261130.fit_component_gp import frame_targets
+    pack=dict(offsets=np.array([0,2,3,3]),areas=np.array([50,50,80]),
+              matched=np.array([40,40,63]))
+    fraction,pixels,event=frame_targets(pack)
+    np.testing.assert_allclose(fraction,[.2,17/80,0])
+    np.testing.assert_array_equal(pixels,[100,80,0])
+    np.testing.assert_array_equal(event,[False,True,False])
+
+
+def test_component_sampling_never_uses_held_out_images():
+    from scripts.experiments.visibility_cycle_20261130.fit_component_gp import sample_components
+    offsets=np.array([0,3,6,9,12]);areas=np.arange(1,13)
+    metadata=dict(group=np.array(['a','b','c','d']),weather=np.array([0,1,2,3]),hour=np.array([5,7,13,21]))
+    selected=sample_components(offsets,areas,metadata,np.array([1,3]),4,301130)
+    owner=np.repeat(np.arange(4),np.diff(offsets))
+    assert len(selected)==4 and len(set(selected.tolist()))==4
+    assert set(owner[selected].tolist())=={1,3}
