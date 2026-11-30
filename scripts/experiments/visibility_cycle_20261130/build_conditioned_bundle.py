@@ -13,6 +13,7 @@ from quality_estimation.spatial_identity import validate_model_perception
 from quality_estimation.support_aware_review import SupportAwareReview
 from quality_estimation.visibility_targets import visibility_definition_sha256
 from quality_estimation.tolerant_review import tolerant_review_definition, tolerant_targets
+from quality_estimation.review_target_registry import target_definition,targets_for_pack,normal_mask
 
 
 def read(path):return json.loads(Path(path).read_text())
@@ -54,14 +55,19 @@ def main():
                                (error_path,root/'error_model.npz')]:
         shutil.copyfile(source,destination)
         if sha256_file(source)!=sha256_file(destination):raise ValueError('model copy differs')
-    shutil.copytree(environment.root,root/'environment')
+    for source in environment.root.rglob('*'):
+        if source.is_file():
+            destination=root/'environment'/source.relative_to(environment.root)
+            destination.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,destination)
+            if sha256_file(source)!=sha256_file(destination):raise ValueError('environment copy differs')
     hashes={name:sha256_file(root/name)for name in ['quality_model.npz','error_model.npz']}
     calibration=dict(reference.calibration,model_sha256=hashes,
         quality_calibration_reused=True,
         original_quality_calibration_sha256=sha256_file(reference.root/'calibration.json'),
         quality_calibration_scope='Unchanged whole-IoU GP retains its previous quality residual calibration; the new review-normal Cal gate is separate.')
     save(root/'calibration.json',calibration)
-    normal_definition=tolerant_review_definition(1,'binary_events')
+    normal_recipe=spec.get('target_recipe','stats_r1')
+    normal_definition=target_definition(normal_recipe,'binary_events')
     gate=dict(chosen['gate'],perception_identity=reference.identity,
         error_model_sha256=hashes['error_model.npz'],
         environment_manifest_sha256=context['manifest_sha256'],
@@ -71,7 +77,8 @@ def main():
         calibration_pack_sha256=sha256_file(Path(spec['datasets']['calibration']['pack'])),
         calibration_target_pack_sha256=sha256_file(Path(spec['datasets']['calibration']['dense'])),
         comparison_summary_sha256=sha256_file(a.comparison/'summary.json'),
-        normal_definition='No radius1-supported near FN/FP and no offroad FP; far-only weakness is a diagnostic, not physical visibility/safety truth',
+        normal_recipe=normal_recipe,
+        normal_definition='No supported near FN/FP or offroad FP under the explicit target recipe; unknown FN support excluded; far-only weakness is diagnostic, not physical visibility/safety truth',
         source_sha256=sha256_file(Path(__file__)))
     save(root/'review_conditioning.json',gate)
     policy=dict(reference.policy,model_sha256=hashes,utility_weights=gate['utility_weights'],
@@ -115,7 +122,7 @@ def main():
         if role=='calibration':
             with np.load(spec['datasets'][role]['dense'])as z:
                 if not np.array_equal(data['ids'],z['ids']):raise ValueError('Cal target membership changed')
-                normal=~tolerant_targets(z['stats_r1'])['error_targets'][:,[0,2]].astype(bool).any(1)
+                normal=normal_mask(targets_for_pack(z,normal_recipe))
             settings=chosen['gate']
             recalculated=fit_conditioned_gate(errors@candidate.weights,errors[:,0],normal,
                 environment.predict(env_vectors),data['site'],**{k:settings[k]for k in[

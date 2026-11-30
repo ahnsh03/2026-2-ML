@@ -17,6 +17,8 @@ def main():
     p.add_argument('--roles', nargs='+', default=['quality_fit', 'development', 'calibration'])
     p.add_argument('--routes', nargs='+')
     p.add_argument('--frames-per-condition', type=int, default=5)
+    p.add_argument('--all-accepted',action='store_true',
+        help='Register every complete frame for temporal replay; separate from the primary uniform-frame assessment')
     p.add_argument('--freeze', type=Path)
     a = p.parse_args()
     if a.output.exists():
@@ -46,7 +48,9 @@ def main():
             raise ValueError('insufficient complete frames for ' + summary['run_id'])
         if freeze_time is not None and any(datetime.fromisoformat(r['requested_utc']) < freeze_time for r in accepted):
             raise ValueError('confirmation was captured before the model/policy freeze')
-        take = set(np.linspace(0, len(accepted) - 1, a.frames_per_condition).astype(int).tolist())
+        if a.all_accepted and len(accepted)>256:raise ValueError('unexpectedly large temporal capture condition')
+        take = (set(range(len(accepted)))if a.all_accepted else
+                set(np.linspace(0, len(accepted) - 1, a.frames_per_condition).astype(int).tolist()))
         for i, capture in enumerate(accepted):
             paths = {name: a.collection / record['path'] for name, record in capture['files'].items()}
             for name, path in paths.items():
@@ -89,7 +93,7 @@ def main():
                        collection_plan_sha256=summary['plan_sha256'], exposure_timestamp=None)
             index.setdefault(role, dict(simulator_release='26.R1', rows=[]))['rows'].append(row)
         run_receipts.append(dict(run=summary['run_id'], role=summary['role'],
-            raw_accepted=len(accepted), selected=a.frames_per_condition,
+            raw_accepted=len(accepted), selected=len(take),
             summary_sha256=sha256_file(root / 'summary.json'),
             capture_manifest_sha256=sha256_file(root / 'manifest.jsonl')))
     if not index:
@@ -99,7 +103,10 @@ def main():
     (a.output / 'raw_front_manifest.jsonl').write_text(''.join(json.dumps(r, allow_nan=False) + '\n' for r in raw_records))
     receipt = dict(version='visibility-capture-registration-1', registered_utc=datetime.now(timezone.utc).isoformat(),
         source_sha256=sha256_file(Path(__file__)), selected_rows={k: len(v['rows']) for k, v in index.items()},
-        frames_per_condition=a.frames_per_condition, selection='Uniform temporal positions among complete frames; no GT/model outcome filtering',
+        frames_per_condition=None if a.all_accepted else a.frames_per_condition,
+        selection=('All complete frames for temporal replay; no GT/model outcome filtering'if a.all_accepted else
+                   'Uniform temporal positions among complete frames; no GT/model outcome filtering'),
+        primary_uniform_assessment=not a.all_accepted,
         original_RGB_copies=0, decoded_RGB_duplicates=0, runs=run_receipts,
         index_sha256=sha256_file(a.output / 'index.json'),
         raw_front_manifest_sha256=sha256_file(a.output / 'raw_front_manifest.jsonl'),

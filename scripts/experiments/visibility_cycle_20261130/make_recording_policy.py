@@ -11,6 +11,7 @@ from quality_estimation.scene_environment import PHOTO_COLUMNS
 from quality_estimation.spatial_identity import validate_pack_perception
 from quality_estimation.support_aware_review import SupportAwareReview
 from quality_estimation.tolerant_review import tolerant_targets
+from quality_estimation.review_target_registry import targets_for_pack,normal_mask
 
 
 def main():
@@ -36,7 +37,7 @@ def main():
     with np.load(a.target_pack)as z:
         for key in ['ids','input_pixel_sha256','counts']:
             if not np.array_equal(data[key],z[key]):raise ValueError('Cal targets do not match input')
-        target=tolerant_targets(z['stats_r1'])
+        target=targets_for_pack(z,model.conditioning.get('normal_recipe','stats_r1'))
     with np.load(a.environment)as z:
         for key in ['ids','input_pixel_sha256']:
             if not np.array_equal(data[key],z[key]):raise ValueError('Cal RGB context differs')
@@ -45,7 +46,8 @@ def main():
     schema=json.loads(a.schema.read_text())
     env=np.c_[hist,data['rgb'][:,[schema['rgb'].index(n)for n in PHOTO_COLUMNS]]]
     prediction=model.predict(feature_matrix(data,schema,model.columns),env)
-    normal=~target['error_targets'][:,[0,2]].astype(bool).any(1);triggered=prediction['review_score']>=1.
+    normal=normal_mask(target);critical=target['error_targets'][:,[0,2]].astype(bool).any(1)
+    unknown=~normal&~critical;triggered=prediction['review_score']>=1.
     if normal.sum()<30:raise ValueError('insufficient review-normal Cal support')
     old=json.loads(a.reference_policy.read_text())
     policy={key:old[key]for key in ['version','consecutive_frames','cooldown_seconds',
@@ -66,7 +68,9 @@ def main():
         contextual_grouping=model.conditioning['grouping'],
         calibration=dict(calibration_rows=len(normal),normal_rows=int(normal.sum()),
             normal_frame_trigger_rate=float(triggered[normal].mean()),
-            error_frame_trigger_rate=float(triggered[~normal].mean())if(~normal).any()else None,
+            error_frame_trigger_rate=float(triggered[critical].mean())if critical.any()else None,
+            unknown_rows=int(unknown.sum()),
+            unknown_frame_trigger_rate=float(triggered[unknown].mean())if unknown.any()else None,
             requested_normal_frame_rate=model.conditioning['maximum_cal_normal_rate'],
             scope='Empirical Cal pointwise review rates. Shrinkage, fallback, temporal hysteresis and continuous segments do not provide a groupwise or safety false-alarm guarantee.'),
         operational_revision=dict(version=3,uses_confirmation_GT=False,

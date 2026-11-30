@@ -14,6 +14,8 @@ from quality_estimation.support_aware_review import SupportAwareReview
 from quality_estimation.tolerant_review import tolerant_targets
 from quality_estimation.offline_review_assessment import judge_offline,offline_conditional_benefit
 from quality_estimation.experiment_scope import candidate_scope
+from quality_estimation.review_target_registry import targets_for_pack,normal_mask
+from quality_estimation.component_review import load_frozen_review
 
 ROOT=Path(__file__).resolve().parents[3]
 EPS=1e-12
@@ -96,6 +98,7 @@ def conditional_benefit(primary,global_control,criteria):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ['freeze','pack','dense','environment','registry','output']:p.add_argument('--'+name,type=Path,required=True)
+    p.add_argument('--components',type=Path,help='GT-free component inputs for an explicitly offline component candidate')
     a=p.parse_args()
     if a.output.exists():raise ValueError('preserve independent assessments')
     freeze=verify(a.freeze,ROOT);receipt=read(a.pack.with_suffix('.json'))
@@ -131,15 +134,28 @@ def main():
             for key in ['ids','pixel_sha256','input_pixel_sha256']:
                 if set(data[key].tolist())&set(z[key].tolist()):raise ValueError('confirmation overlaps an opened role: '+key)
     a.output.mkdir(parents=True)
-    inputs=read(freeze['inputs']);schema=read(inputs['schema']);target=tolerant_targets(dense['stats_r1'])
+    inputs=read(freeze['inputs']);schema=read(inputs['schema'])
+    target=targets_for_pack(dense,freeze.get('primary_target','stats_r1'))
     if receipt['schema_sha256']!=sha256_file(Path(inputs['schema'])):
         raise ValueError('fresh feature-bank schema differs from the frozen inputs')
     raw=support_aware_targets(dense['counts']);results={};predictions={};quality=None
+    component_data=None
+    if any(e.get('kind')=='component_offline'for e in freeze['candidates'].values()):
+        if a.components is None:raise ValueError('offline component candidate requires aligned component inputs')
+        cr=read(a.components.with_suffix('.json'))
+        if cr['sha256']!=sha256_file(a.components)or cr['perception_identity']!=freeze['perception_identity']:
+            raise ValueError('fresh component bytes or NN identity differ')
+        with np.load(a.components)as z:component_data={k:z[k]for k in ['X','areas','offsets','frame_ids','input_pixel_sha256','counts']}
+        if (not np.array_equal(component_data['frame_ids'],data['ids'])or
+                not np.array_equal(component_data['input_pixel_sha256'],data['input_pixel_sha256'])or
+                not np.array_equal(component_data['counts'],data['counts'])):
+            raise ValueError('fresh component membership, input pixels or raw counts differ')
     for name,entry in freeze['candidates'].items():
-        model=SupportAwareReview(entry['bundle'],perception_identity=freeze['perception_identity'])
+        model=load_frozen_review(entry,scope=candidate_scope(freeze),perception_identity=freeze['perception_identity'])
         if hist['columns'].tolist()!=model.environment.hist_columns:raise ValueError('fresh histogram feature order differs')
         environment=np.c_[hist['X'],data['rgb'][:,[schema['rgb'].index(n)for n in PHOTO_COLUMNS]]]
-        pred=model.predict(feature_matrix(data,schema,model.columns),environment)
+        extra={'components':component_data}if entry.get('kind')=='component_offline'else{}
+        pred=model.predict(feature_matrix(data,schema,model.columns),environment,**extra)
         if quality is not None and not np.array_equal(pred['estimated_iou'],quality):raise ValueError('whole-IoU GP changed between policies')
         quality=pred['estimated_iou'];policy=read(entry['recording_policy']);score=pred['review_score']/policy['entry_score']
         results[name]=dict(score_summary(score,score>=1,data,target,raw),
@@ -175,7 +191,7 @@ def main():
         elif 'same_GP_global'in offline_decisions and offline_decisions['same_GP_global']['accepted']:
             offline_selected='same_GP_global'
     if scope=='diagnostic_only':offline_selected=None
-    normal=~target['error_targets'][:,[0,2]].astype(bool).any(1)
+    normal=normal_mask(target)
     descriptive={};quality_metrics={}
     base_prediction=predictions['legacy']
     where_groups=[('overall',np.ones(len(rows),bool)),
@@ -214,7 +230,9 @@ def main():
         source_freeze_sha256=sha256_file(a.freeze),source_registration_sha256=sha256_file(a.registry/'receipt.json'),
         source_pack_sha256=sha256_file(a.pack),source_dense_sha256=sha256_file(a.dense),
         source_environment_sha256=sha256_file(a.environment),source_sha256=sha256_file(Path(__file__)),
+        source_components_sha256=sha256_file(a.components)if a.components else None,
         model_or_threshold_changed_after_freeze=False,
+        primary_target_recipe=freeze.get('primary_target','stats_r1'),
         pointwise_rates_are_not_live_clip_rates=True,physical_visibility_GT_available=False,
         scope=freeze['scope'])
     (a.output/'summary.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')

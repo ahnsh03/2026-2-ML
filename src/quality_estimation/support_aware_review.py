@@ -19,6 +19,7 @@ from .support_review_selection import select_supported_review
 from .visibility_targets import visibility_review_definition, visibility_definition_sha256
 from .conditioned_review import conditioned_review_score
 from .tolerant_review import tolerant_review_definition
+from .review_target_registry import validate_definition
 
 
 class SupportAwareReview:
@@ -33,9 +34,7 @@ class SupportAwareReview:
             definition=self.spec.get('review_target_definition')
             if self.spec['version']=='support-aware-review-bundle-2':
                 if not isinstance(definition,dict):raise ValueError('v2 requires an explicit review target definition')
-                if definition.get('version')=='tolerance-aware-review-target-definition-1':
-                    expected=tolerant_review_definition(definition['radius'],definition['target_mode'])
-                else:expected=visibility_review_definition(definition['proxy_name'],definition['target_mode'])
+                expected=validate_definition(definition)
                 expected_sha=visibility_definition_sha256(expected);self.error_names=expected['error_target_names']
                 self.near_metric_name='offline_trained_review_deficit_or_event_score_not_iou_or_recall'
             else:expected=review_target_definition();expected_sha=review_target_definition_sha256()
@@ -97,7 +96,11 @@ class SupportAwareReview:
                 raise ValueError('context gate belongs to different review weights')
             if 'calibration_normal_target_definition'in self.conditioning:
                 normal=self.conditioning['calibration_normal_target_definition']
-                expected=tolerant_review_definition(1,'binary_events')
+                try:expected=validate_definition(normal)
+                except (ValueError,KeyError,TypeError)as exc:
+                    raise ValueError('context gate normal-target definition differs')from exc
+                if expected['target_mode']!='binary_events':
+                    raise ValueError('normal reference requires binary event targets')
                 if normal!=expected or self.conditioning.get('calibration_normal_target_definition_sha256')!=visibility_definition_sha256(expected):
                     raise ValueError('context gate normal-target definition differs')
 

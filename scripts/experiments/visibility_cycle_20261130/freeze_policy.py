@@ -7,6 +7,9 @@ import subprocess
 from common.bridge import sha256_file
 from quality_estimation.support_aware_review import SupportAwareReview
 from quality_estimation.experiment_scope import candidate_scope
+from quality_estimation.review_target_registry import target_definition
+from quality_estimation.visibility_targets import visibility_definition_sha256
+from quality_estimation.component_review import load_frozen_review
 
 
 def read(path):return json.loads(Path(path).read_text())
@@ -15,14 +18,17 @@ def read(path):return json.loads(Path(path).read_text())
 def verify(path, repo):
     spec=read(path);root=Path(repo).resolve()
     if spec['version']!='visibility-policy-freeze-1':raise ValueError('unknown policy freeze')
-    candidate_scope(spec)
+    scope=candidate_scope(spec)
+    definition=target_definition(spec.get('primary_target','stats_r1'))
+    if 'primary_target_definition_sha256'in spec and spec['primary_target_definition_sha256']!=visibility_definition_sha256(definition):
+        raise ValueError('frozen primary target definition changed')
     for file,digest in spec['artifact_sha256'].items():
         if sha256_file(Path(file))!=digest:raise ValueError('frozen experiment artifact changed: '+file)
     for relative,digest in spec['source_sha256'].items():
         file=(root/relative).resolve();file.relative_to(root)
         if sha256_file(file)!=digest:raise ValueError('frozen source changed: '+relative)
     for entry in spec['candidates'].values():
-        model=SupportAwareReview(entry['bundle'],perception_identity=spec['perception_identity'])
+        model=load_frozen_review(entry,scope=scope,perception_identity=spec['perception_identity'])
         if sha256_file(model.root/'bundle_manifest.json')!=entry['bundle_manifest_sha256']:
             raise ValueError('frozen candidate bundle changed')
         policy=read(entry['recording_policy'])
@@ -54,7 +60,7 @@ def main():
         raise ValueError('fresh confirmation root already contains captured data')
     if set(recipe['candidates']) not in [{'primary','legacy'},{'primary','same_GP_global','legacy'}]:
         raise ValueError('explicit primary and legacy, with at most one predeclared global fallback')
-    models={name:SupportAwareReview(entry['bundle'])for name,entry in recipe['candidates'].items()}
+    models={name:load_frozen_review(entry,scope=scope)for name,entry in recipe['candidates'].items()}
     identity=models['legacy'].identity
     if any(model.identity!=identity for model in models.values()):raise ValueError('NN must remain fixed')
     sources={}
@@ -85,6 +91,9 @@ def main():
                  Path(inputs['schema']),*[Path(f)for f in recipe['plans']],
                  *[Path(f)for f in recipe.get('additional_artifacts',[])]]:
         file=file.resolve();artifacts[str(file)]=sha256_file(file)
+    target_recipe=recipe.get('primary_target',inputs.get('target_recipe','stats_r1'))
+    if target_recipe!=inputs.get('target_recipe','stats_r1'):raise ValueError('freeze and comparison targets differ')
+    definition=target_definition(target_recipe)
     frozen=dict(recipe,version='visibility-policy-freeze-1',frozen_utc=datetime.now(timezone.utc).isoformat(),
         candidate_use=scope,
         source_git=subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip(),
@@ -92,7 +101,8 @@ def main():
         artifact_sha256=dict(sorted(artifacts.items())),confirmation_gates=protocol['confirmation_gates'],
         offline_gates=protocol.get('offline_gates'),
         offline_conditional_benefit_criteria=protocol.get('offline_conditional_benefit_criteria'),
-        primary_target='stats_r1',uses_online_ground_truth=False,
+        primary_target=target_recipe,primary_target_definition_sha256=visibility_definition_sha256(definition),
+        uses_online_ground_truth=False,
         scope='Prospective same-map quality-location confirmation; old opened data are regression only. No neural-training geographic independence claim.')
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(frozen,indent=2,allow_nan=False)+'\n')

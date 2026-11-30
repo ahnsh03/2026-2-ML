@@ -24,6 +24,9 @@ def main():
         p.add_argument('--' + name, type=Path, required=True)
     p.add_argument('--clusters', type=int, nargs='+', default=[8, 16])
     p.add_argument('--seeds', type=int, nargs='+', default=[301130, 301131, 301132])
+    p.add_argument('--representations',nargs='+',
+        choices=['photometric_pca8','photometric_presence_pca10','rgb_hist_pca16'],
+        default=['photometric_pca8','photometric_presence_pca10'])
     a = p.parse_args()
     if a.output.exists():
         raise ValueError('preserve context-cluster fits')
@@ -49,8 +52,9 @@ def main():
              photo_mean=ps.mean_, photo_scale=ps.scale_, illumination_edges=np.quantile(photo[:, 0], [.33, .67]))
     presence = reference.models['presence'].predict_proba(hist)
     records = [];labels = {}
-    for representation in ['photometric_pca8', 'photometric_presence_pca10']:
-        embedding = rgb_context_embedding(hist, photo, presence, t, representation)
+    for representation in a.representations:
+        embedding = (pca.transform(scaled)if representation=='rgb_hist_pca16'else
+                     rgb_context_embedding(hist, photo, presence, t, representation))
         active = np.flatnonzero(embedding.var(0) > 1e-12);xx = np.ascontiguousarray(embedding[:, active], np.float32)
         for k in a.clusters:
             for seed in a.seeds:
@@ -74,7 +78,8 @@ def main():
                     training_source_sha256=sha256_file(Path(__file__)),
                     fit_pack_sha256=sha256_file(a.fit_pack), fit_histogram_sha256=sha256_file(a.fit_histograms),
                     fitting_role_index_sha256=role_sha,
-                    representation_scope='Unsupervised RGB PCA and photometric context' if representation=='photometric_pca8'
+                    representation_scope='Unsupervised spatial RGB histogram PCA; all16 fitted coordinates'if representation=='rgb_hist_pca16'else
+                    'Unsupervised RGB PCA and photometric context' if representation=='photometric_pca8'
                     else 'RGB PCA/photo context plus a frozen supervised RGB marking-presence classifier',
                     semantic_mapping_scope='No old cluster semantic labels transferred; frozen RGB classifiers are separate diagnostic outputs',
                     offline_fit_execution=dict(python=sys.version.split()[0],numpy=np.__version__,faiss=faiss.__version__,
@@ -95,7 +100,7 @@ def main():
                     fit_ood_rate=float(online['environment_ood'].mean()))
                 records.append(rec);print('CONTEXT COMPLETE', name, flush=True)
     stability = {}
-    for rep in ['photometric_pca8', 'photometric_presence_pca10']:
+    for rep in a.representations:
         for k in a.clusters:
             names = [r['name'] for r in records if r['representation']==rep and r['k']==k]
             stability[rep + '_k' + str(k)] = [float(adjusted_rand_score(labels[l], labels[r]))

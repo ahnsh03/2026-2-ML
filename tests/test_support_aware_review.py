@@ -79,6 +79,61 @@ class SupportAwareReviewTests(unittest.TestCase):
             self.assertTrue(np.isfinite(result['review_score']).all())
             self.assertTrue(result['contextual_review_enabled'].all())
 
+    def test_coherent_visibility_bundle_needs_only_runtime_rgb_and_prediction_features(self):
+        from quality_estimation.coherent_visibility import definition
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);x,e,_=self.fixture_v2(root,definition(16))
+            model=SupportAwareReview(root);result=model.predict(x,e)
+            self.assertTrue(np.isfinite(result['review_score']).all())
+            self.assertFalse(result['review_score_is_probability'].any())
+            model.verify_unchanged()
+            self.assertEqual(model.error_names,definition(16)['error_target_names'])
+            path=root/'bundle_manifest.json';spec=json.loads(path.read_text())
+            changed=spec['review_target_definition'];changed['minimum_seed_fraction']=.9
+            spec['review_target_definition_sha256']=visibility_definition_sha256(changed)
+            path.write_text(json.dumps(spec))
+            with self.assertRaisesRegex(ValueError,'canonical recipe'):SupportAwareReview(root)
+
+    def test_component_review_is_gt_free_batch_invariant_and_cannot_load_online(self):
+        from quality_estimation.component_review import ComponentReview,load_frozen_review
+        from quality_estimation.component_quality import FEATURES,aggregate_component_GP
+        from quality_estimation.coherent_visibility import definition
+        with tempfile.TemporaryDirectory()as temporary:
+            root=Path(temporary);x,e,identity=self.fixture(root)
+            original=SupportAwareReview(root);fn=SpatialQualityGP.load(root/'error_model.npz')
+            fn.target_names_=np.array(['near_coherent_FN','far_coherent_FN','offroad_FP']);fn.save(root/'FN_model.npz')
+            rng=np.random.default_rng(301130);cx=rng.normal(size=(len(x),len(FEATURES)))
+            fp=SpatialQualityGP().fit(cx,np.linspace(.1,.3,len(x))[:,None])
+            fp.feature_names_=np.array(FEATURES);fp.target_names_=np.array(['near_component_unmatched_prediction_fraction_r1'])
+            fp.profile_version_=fn.profile_version_;fp.regions_sha256_=fn.regions_sha256_
+            bind_model_perception(fp,identity,original.spec['perception_weights']);fp.save(root/'component_FP_model.npz')
+            gate=dict(version='RGB-conditioned-review-gate-1',grouping='global',groups={},
+                global_entry_score=.5,near_override=False,near_override_cutoff=None)
+            policy=dict(version='offline-component-review-policy-1',FN_utility_weights=[1.,0.,.5],
+                FP_LCB_beta=1.645,FP_severity_floor=.2,gates=dict(FN=gate,FP=gate))
+            (root/'policy.json').write_text(json.dumps(policy))
+            spec=dict(version='offline-component-review-bundle-1',candidate_use='offline_only',
+                perception_identity=identity,checkpoint_sha256=identity['checkpoint_sha256'],perception_weights=original.spec['perception_weights'],
+                profile=original.profile.version,regions_sha256=original.profile.regions_sha256,
+                review_target_definition=definition(16),review_target_definition_sha256=visibility_definition_sha256(definition(16)),
+                quality_columns=original.quality_columns,FN_columns=original.error_columns,
+                ordered_features=original.columns,artifact_sha256={str(p.relative_to(root)):sha256_file(p)
+                    for p in root.rglob('*')if p.is_file()and p.name!='bundle_manifest.json'})
+            (root/'bundle_manifest.json').write_text(json.dumps(spec));model=ComponentReview(root)
+            component=dict(X=cx,areas=np.full(len(x),60),offsets=np.arange(len(x)+1))
+            result=model.predict(x,e,components=component)
+            np.testing.assert_array_equal(result['estimated_iou'],original.model.predict(x)[0][:,0].clip(0,1))
+            reference=aggregate_component_GP(fp,cx[:1],np.array([60]),uncertainty=True)
+            self.assertAlmostEqual(result['component_FP_latent_sd'][0],reference['FP_fraction_latent_sd'])
+            for i in range(len(x)):
+                one=model.predict(x[i:i+1],e[i:i+1],components=dict(X=cx[i:i+1],areas=np.array([60]),offsets=np.array([0,1])))
+                np.testing.assert_allclose(one['review_score'],result['review_score'][i:i+1],rtol=0,atol=1e-9)
+            with self.assertRaisesRegex(ValueError,'no online trigger validation'):
+                load_frozen_review(dict(kind='component_offline',bundle=str(root)),scope='online_if_validated')
+            with self.assertRaisesRegex(ValueError,'unknown support-aware bundle'):SupportAwareReview(root)
+            with self.assertRaisesRegex(ValueError,'aligned bounded'):
+                model.predict(x,e,components=dict(component,offsets=np.zeros(len(x)+1,int)))
+
     def test_context_gate_rejects_a_reweighted_utility_even_if_file_hashes_are_updated(self):
         with tempfile.TemporaryDirectory()as temporary:
             root=Path(temporary);self.fixture_v2(root)

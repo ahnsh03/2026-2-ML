@@ -19,6 +19,7 @@ from quality_estimation.spatial_identity import validate_model_perception, valid
 from quality_estimation.support_aware_review import SupportAwareReview
 from quality_estimation.support_review_selection import select_supported_review
 from quality_estimation.tolerant_review import tolerant_targets
+from quality_estimation.review_target_registry import targets_for_pack,normal_mask
 
 
 def load(path):
@@ -40,15 +41,19 @@ def select_windows(ids, score, *, seed=301130):
 
 def review_metrics(mask, data, target):
     critical = target['error_targets'][:, [0, 2]].astype(bool).any(1)
+    eligible=np.asarray(target.get('normal_eligible',np.ones(len(mask),bool)),bool)
     fn, fp = target['near']['false_negative'], target['near']['false_positive']
     def subset(where):
-        normal = ~critical & where
+        normal = ~critical & eligible & where
+        unknown = ~critical & ~eligible & where
         error = critical & where
         selected = mask & where
         def frac(a, b):
             return float(a.sum()/b.sum()) if b.any() else None
         return dict(rows=int(where.sum()), selected=int(selected.sum()),
             critical_errors=int(error.sum()), review_normals=int(normal.sum()),
+            review_unknowns=int(unknown.sum()),selected_unknowns=int((selected&unknown).sum()),
+            unknown_request_rate=frac(selected&unknown,unknown),
             critical_recall=frac(mask & error, error), critical_precision=frac(selected & critical, selected),
             normal_false_request_rate=frac(mask & normal, normal),
             near_fn_recall=frac(selected & fn, where & fn), near_fp_recall=frac(selected & fp, where & fp))
@@ -98,7 +103,7 @@ def main():
             raise ValueError('dense identity or bytes differ')
         for key in ['ids','input_pixel_sha256','counts']:
             if not np.array_equal(dense[key],data[role][key]):raise ValueError('dense targets misaligned')
-        targets[role]=tolerant_targets(dense['stats_r1']);raw[role]=support_aware_targets(dense['counts'])
+        targets[role]=targets_for_pack(dense,spec.get('target_recipe','stats_r1'));raw[role]=support_aware_targets(dense['counts'])
         hist[role]=load(entry['environment'])
         for key in ['ids','input_pixel_sha256']:
             if not np.array_equal(hist[role][key],data[role][key]):raise ValueError('RGB environment misaligned')
@@ -152,7 +157,7 @@ def main():
         score=error@model.weights/recording['entry_score']
         results[role]={'legacy_op2':score_summary(score,score>=1,data[role],targets[role],raw[role]),
             'uniform_predicted_IoU_07_control':score_summary(-quality[role],quality[role]<.7,data[role],targets[role],raw[role])}
-    normal=~targets['calibration']['error_targets'][:,[0,2]].astype(bool).any(1)
+    normal=normal_mask(targets['calibration'])
     for model_name in predictions:
         for env_name in environment:
             ce=environment[env_name]['calibration'];cc=predictions[model_name]['calibration']
@@ -194,7 +199,8 @@ def main():
             population_confidence_interval=False)
     out=dict(version='mixed-Dev-context-policy-comparison-1',results=results,summary_rows=summary_rows,
         random=random,models=model_records,contexts=environment_records,
-        primary_target='radius1 near FN/FP or offroad FP; far-only weakness separate',
+        primary_target='Explicit recipe near FN/FP or offroad FP; unknown FN support excluded from normal reference; far-only weakness separate',
+        primary_target_recipe=spec.get('target_recipe','stats_r1'),
         raw_near_outcomes_also_reported=True,online_GT_or_simulator_tags_used=False,
         uses_calibration_GT=True,normal_definition_is_not_a_safety_claim=True,
         inputs_sha256=sha256_file(a.inputs),source_sha256=sha256_file(Path(__file__)),confirmation_accessed=False)
