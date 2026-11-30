@@ -23,6 +23,7 @@ perception outputs and already computed features are the online inputs.
 | `plan_confirmation.py` | Select map locations by geometry without inspecting outcomes |
 | `freeze_compact_policy.py` | Verify and freeze models, source and complete location references |
 | `assess_confirmation.py` | Evaluate once on new frozen captures; preserve negative results |
+| `render_evidence.py` | Render descriptive figures and a path-free public summary |
 
 Faiss is needed for fitting only. Runtime assignment uses NumPy and the small
 frozen center array. The scientific baseline is
