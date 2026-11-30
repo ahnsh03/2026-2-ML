@@ -1,0 +1,10 @@
+# RGB-context numerical backend used for the 2026-11-30 fit and evaluation.
+# CPU only; existing rtx40/rtx50 perception images remain separate.
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+threadpoolctl==3.8.0
+opencv-python-headless==5.1.0.95
+cloudpickle==3.1.3
+narwhals==2.29.0

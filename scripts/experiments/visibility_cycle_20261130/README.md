@@ -37,7 +37,7 @@ The RGB manifest accepts **only** `sample_id`, `image` and the original image `s
 
 For a Capture Mode PNG, declare `capture-png-jpeg90`: decode and perform the same JPEG90 roundtrip used during fitting. For an original camera JPEG, declare `camera-jpeg-once`: decode once, without another JPEG conversion. Both paths require the fixed front1280×720 geometry.
 
-The context histogram fitting backend used NumPy2.5.5. A different NumPy version can move hue values across histogram-bin boundaries even when decoded pixels and core features agree. Conditional RGB scoring therefore requires a matched histogram backend. The CPU-only extractor below checks the bundle's reference version, reads RGB only, and produces a pixel-aligned pack:
+The context histogram fitting backend used NumPy2.5.5. A different NumPy version can move hue values across histogram-bin boundaries even when decoded pixels and core features agree. Conditional RGB scoring therefore requires a matched histogram backend. The [pinned CPU context image](../../../docker/context-cpu/README.md) supplies the matched backend for both GPU profiles. The CPU-only extractor below checks the bundle's reference version, reads RGB only, and produces a pixel-aligned pack:
 
 ```bash
 PYTHONPATH=src:ros/src/data_collection/src:. python \
@@ -62,3 +62,8 @@ PYTHONPATH=src:ros/src/data_collection/src:. python \
 Use `--experimental` for an unaccepted research bundle. A common-reference bundle can omit the external pack because its ranking does not use RGB cluster assignments; its context output must still disclose a different histogram backend. A conditional bundle refuses that mismatch. The raw-RGB interface preserves extracted inputs and NN mask bits for later GT joining and replay, without copying images.
 
 Numerical replay on opened development images is an inference-parity check. It is separate from the new-road selection evaluation and from measured live event-clip performance. The current online observer remains documented in [the launch guide](../../../docs/guides/온라인_녹화_실행.md).
+
+
+## Publish a confirmed offline bundle
+
+`publish_offline_priority.py` requires the prospective freeze, completed assessment, passed gates and full raw-RGB decision parity. It copies only the selected bundle's immutable artifacts into a **new** directory under `models/review`, writes `offline_acceptance.json`, and leaves the online catalog/current pointer unchanged. An inconclusive or rejected candidate cannot be published by this command. Reusing the existing quality/review GP pair avoids duplicating its weights.
