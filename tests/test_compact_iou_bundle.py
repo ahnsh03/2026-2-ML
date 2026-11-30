@@ -101,3 +101,13 @@ def test_reported_threshold_group_is_coarse_reference_not_diagnostic_cluster(tmp
     assert np.array_equal(out['review_group'],out['appearance_bin'])
     assert np.array_equal(out['IoU_reference_group'],out['appearance_bin'])
     np.testing.assert_array_equal(out['effective_predicted_IoU_cutoff'],.8)
+
+
+def test_old_event_calibrator_cannot_replace_conditional_score_units(tmp_path,monkeypatch):
+    import sys
+    from scripts.experiments.gp_event_20261130.calibrate_event_policies import main
+    fixture(tmp_path)
+    monkeypatch.setattr(sys,'argv',['calibrate_event_policies','--bundle',str(tmp_path),
+        '--cal-pack',str(tmp_path/'unused.npz'),'--schema',str(tmp_path/'unused.json'),
+        '--output',str(tmp_path/'invalid_calibration')])
+    with pytest.raises(ValueError,match='raw GP utility units'):main()

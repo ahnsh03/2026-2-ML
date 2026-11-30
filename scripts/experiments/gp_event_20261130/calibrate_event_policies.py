@@ -18,6 +18,8 @@ def main():
     a=p.parse_args()
     if a.output.exists():raise ValueError('preserve calibrated event policies')
     model=SupportAwareReview(a.bundle)
+    if model.policy['mode']!='supported_utility'or model.conditioning is not None:
+        raise ValueError('this calibrator requires raw GP utility units; preserve a frozen conditional-IoU/context policy')
     if model.kind!='GP'or model.error_kind!='GP'or model.policy['beta']!=0:
         raise ValueError('GP mean review and independent acquisition required')
     receipt=json.loads(a.cal_pack.with_suffix('.json').read_text())

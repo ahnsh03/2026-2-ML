@@ -125,10 +125,28 @@ def main():
             error_frame_trigger_rate=float((pred['review_score'][critical]>=1).mean())if critical.any()else None,
             scope='Cal pointwise rates only. Continuous clips, temporal hysteresis and unseen environments require separate confirmation.'))
     save(root.parent/'recording_policy.json',recording)
+    # An optional GT-information request must be recalibrated when its quality
+    # GP changes. It never reuses a different version's uncertainty threshold.
+    _,latent=qmodel.predict(feature_matrix(d,schema,reference.quality_columns),observation=False)
+    noise=float(qmodel.noise_variance*qmodel.y_scale_[0]**2)
+    information=.5*np.log1p(np.maximum(latent[:,0,0],0)/noise)
+    save(root.parent/'exploration_policy.json',dict(
+        version='GP-label-acquisition-policy-1',created_utc=datetime.now(timezone.utc).isoformat(),
+        enabled=True,perception_checkpoint_sha256=reference.identity['checkpoint_sha256'],
+        bundle_manifest_sha256=sha256_file(root/'bundle_manifest.json'),
+        quality_model_sha256=hashes['quality_model.npz'],
+        calibration_pack_sha256=sha256_file(pack),schema_sha256=sha256_file(Path(entry['schema'])),
+        source_sha256=sha256_file(Path(__file__)),uses_online_ground_truth=False,automatic_training_admission=False,
+        information_gain_threshold_nats=float(np.quantile(information,.95)),calibration_rows=len(information),
+        cooldown_seconds=60.,quota_period_seconds=600.,maximum_requests_per_period=4,consecutive_frames=2,
+        pending_anchor_limit=16,declares_perception_failure=False,GT_labels_observed_online=False,
+        criterion='0.5*log(1+conditional latent whole-IoU variance/assumed fitted GP residual-noise variance)',
+        scope='Separate optional GT-information quota; default recording remains OFF. Cal95th-percentile pointwise information is a heuristic, not evidence of label efficiency or physical failure.'))
     ReviewTrigger(recording,dict(perception_checkpoint_sha256=reference.identity['checkpoint_sha256'],bundle_manifest_sha256=recording['bundle_manifest_sha256']))
     candidate.verify_unchanged()
     save(root.parent/'build_receipt.json',dict(bundle_manifest_sha256=sha256_file(root/'bundle_manifest.json'),
-        recording_policy_sha256=sha256_file(root.parent/'recording_policy.json'),Cal_prediction_finite=True,
+        recording_policy_sha256=sha256_file(root.parent/'recording_policy.json'),
+        exploration_policy_sha256=sha256_file(root.parent/'exploration_policy.json'),Cal_prediction_finite=True,
         source_columns=len(set(candidate.columns+candidate.environment.columns)),environment_columns=len(env.columns),
         quality_columns=len(candidate.quality_columns),review_columns=len(candidate.error_columns),
         source_sha256=sha256_file(Path(__file__)),deployed=False))
