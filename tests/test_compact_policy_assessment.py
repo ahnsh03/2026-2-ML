@@ -52,3 +52,24 @@ def test_support_and_predictor_accuracy_limits_are_checked():
     out=assess(*values,GATES,quality=dict(candidate_MAE=.06,legacy_MAE=.04))
     assert not out['accepted'];assert 'critical_support'in out['failed_checks']
     assert 'whole_quality_MAE_retention'in out['failed_checks']
+
+
+def test_fixed07_gain_cannot_hide_worse_actual_deployed_night_requests():
+    values=args();values[0]['pointwise']['dark_clock']['normal_request_rate']=.11
+    gates=dict(GATES,minimum_dark_normal_absolute_reduction_vs_legacy=.02,
+               minimum_dark_normal_relative_reduction_vs_legacy=.2)
+    out=assess(*values,gates,quality=dict(candidate_MAE=.04,legacy_MAE=.04))
+    assert not out['accepted']
+    assert out['checks']['dark_reduction_vs_same_support_07']
+    assert not out['checks']['dark_reduction_vs_actual_legacy']
+
+
+def test_road_macro_cannot_hide_lost_total_errors_under_a_fixed_budget():
+    values=args()
+    values[0]['budget']['overall']=dict(critical_recall=.1)
+    values[1]['budget']['overall']=dict(critical_recall=.5)
+    gates=dict(GATES,maximum_budget_overall_recall_drop=.03)
+    out=assess(*values,gates,quality=dict(candidate_MAE=.04,legacy_MAE=.04))
+    assert not out['accepted']
+    assert out['checks']['matched_budget_macro_retention']
+    assert not out['checks']['matched_budget_overall_retention']

@@ -28,6 +28,21 @@ def assess(candidate,legacy,common,fixed07,gates,*,quality):
     checks['dark_reduction_vs_same_support_07']=(reduction+eps>=gates['minimum_dark_normal_absolute_reduction']
         and relative is not None and relative+eps>=gates['minimum_dark_normal_relative_reduction'])
     checks['bright_normals_not_worse']=cp['bright_clock']['normal_request_rate']<=fp['bright_clock']['normal_request_rate']+gates['maximum_bright_normal_increase']+eps
+    legacy_dark=lp['dark_clock'].get('normal_request_rate')
+    legacy_dark_gain=legacy_dark-after if finite(legacy_dark) else None
+    if 'minimum_dark_normal_absolute_reduction_vs_legacy' in gates:
+        checks['dark_reduction_vs_actual_legacy']=(finite(legacy_dark_gain) and legacy_dark>0
+            and legacy_dark_gain+eps>=gates['minimum_dark_normal_absolute_reduction_vs_legacy']
+            and legacy_dark_gain/legacy_dark+eps>=gates['minimum_dark_normal_relative_reduction_vs_legacy'])
+    if 'maximum_bright_normal_increase_vs_legacy' in gates:
+        old_bright=lp['bright_clock'].get('normal_request_rate')
+        checks['bright_retention_vs_actual_legacy']=(finite(old_bright)
+            and cp['bright_clock']['normal_request_rate']<=old_bright+gates['maximum_bright_normal_increase_vs_legacy']+eps)
+    if 'maximum_budget_overall_recall_drop' in gates:
+        current_budget=cb.get('overall',{}).get('critical_recall')
+        old_budget=lb.get('overall',{}).get('critical_recall')
+        checks['matched_budget_overall_retention']=(finite(current_budget) and finite(old_budget)
+            and current_budget+eps>=old_budget-gates['maximum_budget_overall_recall_drop'])
     for kind in ['near_FP','offroad_FP']:
         n=cp['overall'][kind+'_rows'];after=cp['overall'][kind+'_recall'];before_type=lp['overall'][kind+'_recall']
         if n and finite(after)and finite(before_type):
@@ -51,4 +66,5 @@ def assess(candidate,legacy,common,fixed07,gates,*,quality):
         conditional_paths=[name for name,ok in [('better_retrieval',better_retrieval),('fewer_dark_normal_requests',fewer_normal)]if ok],
         dark_normal_absolute_reduction_vs_07=reduction,dark_normal_relative_reduction_vs_07=relative,
         macro_budget_gain_over_common=budget_gain,dark_normal_absolute_gain_over_common=dark_gain,
+        dark_normal_absolute_reduction_vs_actual_legacy=legacy_dark_gain,
         support_notes=notes,scope='Predeclared descriptive gates on dependent simulator frames; not a safety or physical-visibility guarantee')
