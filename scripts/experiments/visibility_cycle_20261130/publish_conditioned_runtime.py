@@ -9,6 +9,7 @@ import sys
 from common.bridge import sha256_file
 from quality_estimation.event_runtime import event_runtime
 from quality_estimation.support_aware_review import SupportAwareReview
+from quality_estimation.experiment_scope import candidate_scope
 
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
@@ -36,8 +37,8 @@ def main():
     decisions={name:judge(results[name],results['legacy'],random,freeze['confirmation_gates'])
                for name in freeze['candidates']if name!='legacy'}
     if decisions!=report['decisions']:raise ValueError('adoption metrics do not satisfy the recorded rules')
-    if freeze.get('candidate_use')=='offline_only':
-        raise ValueError('an offline-only selection experiment cannot update the online runtime')
+    if candidate_scope(freeze)!='online_if_validated':
+        raise ValueError('offline-only or diagnostic-only experiments cannot update the online runtime')
     benefit=None
     if 'same_GP_global'in decisions:
         benefit=conditional_benefit(results['primary'],results['same_GP_global'],freeze['conditional_benefit_criteria'])

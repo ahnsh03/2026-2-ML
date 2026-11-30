@@ -13,6 +13,7 @@ from quality_estimation.spatial_identity import validate_pack_perception
 from quality_estimation.support_aware_review import SupportAwareReview
 from quality_estimation.tolerant_review import tolerant_targets
 from quality_estimation.offline_review_assessment import judge_offline,offline_conditional_benefit
+from quality_estimation.experiment_scope import candidate_scope
 
 ROOT=Path(__file__).resolve().parents[3]
 EPS=1e-12
@@ -160,7 +161,8 @@ def main():
         conditional_gain=conditional_benefit(results['primary'],results['same_GP_global'],freeze['conditional_benefit_criteria'])
     if decisions['primary']['accepted']and(conditional_gain is None or conditional_gain):selected='primary'
     elif 'same_GP_global'in decisions and decisions['same_GP_global']['accepted']:selected='same_GP_global'
-    if freeze.get('candidate_use')=='offline_only':selected=None
+    scope=candidate_scope(freeze)
+    if scope!='online_if_validated':selected=None
     offline_decisions={};offline_selected=None;offline_gain=None
     if freeze.get('offline_gates'):
         offline_decisions={name:judge_offline(value,results['legacy'],random_mean,freeze['offline_gates'])
@@ -172,6 +174,7 @@ def main():
             offline_selected='primary'
         elif 'same_GP_global'in offline_decisions and offline_decisions['same_GP_global']['accepted']:
             offline_selected='same_GP_global'
+    if scope=='diagnostic_only':offline_selected=None
     normal=~target['error_targets'][:,[0,2]].astype(bool).any(1)
     descriptive={};quality_metrics={}
     base_prediction=predictions['legacy']
@@ -197,7 +200,7 @@ def main():
         perception_identity=freeze['perception_identity'],
         candidate_bundle_manifests={name:entry['bundle_manifest_sha256']for name,entry in freeze['candidates'].items()},
         selected_candidate=selected,online_candidate_accepted=selected is not None,
-        candidate_use=freeze.get('candidate_use','online_if_validated'),
+        candidate_use=scope,
         offline_decisions=offline_decisions,selected_offline_candidate=offline_selected,
         offline_conditional_benefit_over_same_GP_global=offline_gain,
         conditional_benefit_over_same_GP_global=conditional_gain,

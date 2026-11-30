@@ -6,6 +6,7 @@ import json
 import subprocess
 from common.bridge import sha256_file
 from quality_estimation.support_aware_review import SupportAwareReview
+from quality_estimation.experiment_scope import candidate_scope
 
 
 def read(path):return json.loads(Path(path).read_text())
@@ -14,6 +15,7 @@ def read(path):return json.loads(Path(path).read_text())
 def verify(path, repo):
     spec=read(path);root=Path(repo).resolve()
     if spec['version']!='visibility-policy-freeze-1':raise ValueError('unknown policy freeze')
+    candidate_scope(spec)
     for file,digest in spec['artifact_sha256'].items():
         if sha256_file(Path(file))!=digest:raise ValueError('frozen experiment artifact changed: '+file)
     for relative,digest in spec['source_sha256'].items():
@@ -44,6 +46,7 @@ def main():
     if not a.recipe or not a.output:p.error('new freezes require --recipe and --output')
     if a.output.exists():raise ValueError('never rewrite a protocol freeze')
     recipe=read(a.recipe)
+    scope=candidate_scope(recipe)
     dirty=subprocess.check_output(['git','-C',str(root),'status','--porcelain','--','src','scripts','config'],text=True)
     if dirty.strip():raise ValueError('commit the scientific/runtime source before confirmation')
     confirmation=Path(recipe['confirmation_root'])
@@ -83,6 +86,7 @@ def main():
                  *[Path(f)for f in recipe.get('additional_artifacts',[])]]:
         file=file.resolve();artifacts[str(file)]=sha256_file(file)
     frozen=dict(recipe,version='visibility-policy-freeze-1',frozen_utc=datetime.now(timezone.utc).isoformat(),
+        candidate_use=scope,
         source_git=subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip(),
         perception_identity=identity,candidates=candidates,source_sha256=dict(sorted(sources.items())),
         artifact_sha256=dict(sorted(artifacts.items())),confirmation_gates=protocol['confirmation_gates'],
