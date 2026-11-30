@@ -191,6 +191,20 @@ class SpatialQualityGP:
             )
         return np.concatenate(means), np.concatenate(covariances)
 
+    def predict_mean(self,X,*,batch_size=512):
+        """Exact posterior mean without the more expensive variance projection."""
+        x=np.asarray(X,np.float64)
+        if (x.ndim!=2 or x.shape[1]!=self.n_features_in_ or not np.isfinite(x).all()
+                or batch_size<1):
+            raise ValueError('finite ordered GP inputs and positive batch size required')
+        x=(x[:,self.selected_]-self.x_mean_)/self.x_scale_*self.x_weight_
+        means=[]
+        for start in range(0,len(x),batch_size):
+            k=self.kernel(x[start:start+batch_size],self.X_)
+            mean=(k@self.weights_)*self.task_eigenvalues_[None,:]
+            means.append((mean@self.task_eigenvectors_.T)*self.y_scale_+self.y_mean_)
+        return np.concatenate(means)if means else np.empty((0,len(self.y_mean_)))
+
     @staticmethod
     def contrast(mean, covariance, left=1, right=2):
         mu = mean[:, left] - mean[:, right]

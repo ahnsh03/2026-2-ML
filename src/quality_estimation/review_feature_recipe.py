@@ -7,7 +7,8 @@ from common.bridge import sha256_file
 def review_implementation_snapshot():
     root=Path(__file__).parent
     return {name:sha256_file(root/name) for name in
-            ['spatial_gp.py','review_feature_recipe.py','tolerant_review.py','lane_shape_features.py']}
+            ['spatial_gp.py','review_feature_recipe.py','tolerant_review.py','lane_shape_features.py',
+             'prediction_component_features.py','prediction_rgb_features.py']}
 
 
 def resolve_review_features(reference, schema, recipe=None):
@@ -18,7 +19,7 @@ def resolve_review_features(reference, schema, recipe=None):
         raise ValueError('unknown review feature recipe')
     columns, groups = spec['columns'], spec['groups']
     allowed = {name for kind in ['rgb', 'output', 'relations', 'histograms',
-                                'uncertainty', 'morphology', 'shape']
+                                'uncertainty', 'morphology', 'shape', 'components', 'agreement']
                for name in schema.get(kind, [])}
     if (not columns or len(set(columns)) != len(columns)
             or not set(columns) <= allowed or len(groups) != len(columns)

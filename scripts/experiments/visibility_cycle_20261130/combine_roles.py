@@ -28,6 +28,19 @@ def stratified_take(data, budget, seed):
     return np.sort(np.concatenate([rng.choice(strata[k], n, replace=False) for k, n in zip(keys, counts) if n]))
 
 
+def canonical_role_rows(parts,role):
+    """Backfill legacy index metadata from the already verified feature pack."""
+    rows=[];pixels=[]
+    for part in parts:
+        for original,digest in zip(part['rows'],part['data']['pixel_sha256'].tolist()):
+            for key in ['pixel_sha256','expected_pixel_sha256']:
+                if original.get(key)is not None and original[key]!=digest:
+                    raise ValueError('index/source-pack decoded RGB digest differs')
+            rows.append(dict(original,pixel_sha256=digest,current_quality_role=role))
+            pixels.append(digest)
+    return rows,pixels
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--recipe', type=Path, required=True);p.add_argument('--output', type=Path, required=True)
@@ -78,10 +91,10 @@ def main():
                             environment_sha256=sha256_file(Path(source['environment'])))))
     index = {};all_ids = set();all_pixels = set()
     for role, parts in sources.items():
-        rows = [dict(r, current_quality_role=role) for part in parts for r in part['rows']]
+        rows,pixels = canonical_role_rows(parts,role)
         if role == 'quality_fit' and len(rows) > 2500:
             raise ValueError('exact-GP fitting budget exceeded')
-        ids = [r['sample_id'] for r in rows];pixels = [r['pixel_sha256'] for r in rows]
+        ids = [r['sample_id'] for r in rows]
         if len(set(ids)) != len(ids) or len(set(pixels)) != len(pixels) or all_ids & set(ids) or all_pixels & set(pixels):
             raise ValueError('fit/Dev/Cal duplicates')
         all_ids.update(ids);all_pixels.update(pixels)

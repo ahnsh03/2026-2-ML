@@ -86,6 +86,8 @@ def main():
         source_git=subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip(),
         perception_identity=identity,candidates=candidates,source_sha256=dict(sorted(sources.items())),
         artifact_sha256=dict(sorted(artifacts.items())),confirmation_gates=protocol['confirmation_gates'],
+        offline_gates=protocol.get('offline_gates'),
+        offline_conditional_benefit_criteria=protocol.get('offline_conditional_benefit_criteria'),
         primary_target='stats_r1',uses_online_ground_truth=False,
         scope='Prospective same-map quality-location confirmation; old opened data are regression only. No neural-training geographic independence claim.')
     a.output.parent.mkdir(parents=True,exist_ok=True)

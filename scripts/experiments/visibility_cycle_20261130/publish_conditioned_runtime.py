@@ -36,6 +36,8 @@ def main():
     decisions={name:judge(results[name],results['legacy'],random,freeze['confirmation_gates'])
                for name in freeze['candidates']if name!='legacy'}
     if decisions!=report['decisions']:raise ValueError('adoption metrics do not satisfy the recorded rules')
+    if freeze.get('candidate_use')=='offline_only':
+        raise ValueError('an offline-only selection experiment cannot update the online runtime')
     benefit=None
     if 'same_GP_global'in decisions:
         benefit=conditional_benefit(results['primary'],results['same_GP_global'],freeze['conditional_benefit_criteria'])

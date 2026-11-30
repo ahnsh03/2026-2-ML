@@ -12,6 +12,7 @@ from quality_estimation.scene_environment import PHOTO_COLUMNS
 from quality_estimation.spatial_identity import validate_pack_perception
 from quality_estimation.support_aware_review import SupportAwareReview
 from quality_estimation.tolerant_review import tolerant_targets
+from quality_estimation.offline_review_assessment import judge_offline,offline_conditional_benefit
 
 ROOT=Path(__file__).resolve().parents[3]
 EPS=1e-12
@@ -65,6 +66,14 @@ def judge(candidate,legacy,random_recall,gates):
         and p['overall']['selected']<=lp['overall']['selected']):
         paths.append('B_fewer_normal_night_requests_with_noninferior_recall')
     if not paths:failed.append('no_predeclared_improvement_path')
+    j=gates['acceptance_paths'].get('C_fewer_junction_normal_requests_with_noninferior_recall')
+    if j and(lp['junction']['normal_false_request_rate']-p['junction']['normal_false_request_rate']+EPS>=j['minimum_junction_normal_FPR_absolute_reduction']
+        and p['overall']['critical_recall']+EPS>=lp['overall']['critical_recall']-j['maximum_pointwise_critical_recall_drop']
+        and p['night']['normal_false_request_rate']<=lp['night']['normal_false_request_rate']+j['maximum_night_normal_FPR_absolute_increase']+EPS
+        and p['day']['normal_false_request_rate']<=lp['day']['normal_false_request_rate']+j['maximum_day_normal_FPR_absolute_increase']+EPS
+        and p['overall']['selected']<=lp['overall']['selected']):
+        paths.append('C_fewer_junction_normal_requests_with_noninferior_recall')
+        if 'no_predeclared_improvement_path'in failed:failed.remove('no_predeclared_improvement_path')
     return dict(accepted=not failed,failed_gates=failed,acceptance_paths=paths,
         fixed_budget_recall_gain=gain,raw_near_FP_assessment=assessed or'No raw near FP support; not established',
         random_enrichment=b['overall']['critical_recall']/random_recall if random_recall>0 else None)
@@ -122,6 +131,8 @@ def main():
                 if set(data[key].tolist())&set(z[key].tolist()):raise ValueError('confirmation overlaps an opened role: '+key)
     a.output.mkdir(parents=True)
     inputs=read(freeze['inputs']);schema=read(inputs['schema']);target=tolerant_targets(dense['stats_r1'])
+    if receipt['schema_sha256']!=sha256_file(Path(inputs['schema'])):
+        raise ValueError('fresh feature-bank schema differs from the frozen inputs')
     raw=support_aware_targets(dense['counts']);results={};predictions={};quality=None
     for name,entry in freeze['candidates'].items():
         model=SupportAwareReview(entry['bundle'],perception_identity=freeze['perception_identity'])
@@ -149,6 +160,18 @@ def main():
         conditional_gain=conditional_benefit(results['primary'],results['same_GP_global'],freeze['conditional_benefit_criteria'])
     if decisions['primary']['accepted']and(conditional_gain is None or conditional_gain):selected='primary'
     elif 'same_GP_global'in decisions and decisions['same_GP_global']['accepted']:selected='same_GP_global'
+    if freeze.get('candidate_use')=='offline_only':selected=None
+    offline_decisions={};offline_selected=None;offline_gain=None
+    if freeze.get('offline_gates'):
+        offline_decisions={name:judge_offline(value,results['legacy'],random_mean,freeze['offline_gates'])
+            for name,value in results.items()if name not in ['legacy','uniform_predicted_IoU_07_control']}
+        if 'same_GP_global'in results:
+            offline_gain=offline_conditional_benefit(results['primary'],results['same_GP_global'],
+                freeze['offline_conditional_benefit_criteria'])
+        if offline_decisions['primary']['accepted']and(offline_gain is None or offline_gain):
+            offline_selected='primary'
+        elif 'same_GP_global'in offline_decisions and offline_decisions['same_GP_global']['accepted']:
+            offline_selected='same_GP_global'
     normal=~target['error_targets'][:,[0,2]].astype(bool).any(1)
     descriptive={};quality_metrics={}
     base_prediction=predictions['legacy']
@@ -174,6 +197,9 @@ def main():
         perception_identity=freeze['perception_identity'],
         candidate_bundle_manifests={name:entry['bundle_manifest_sha256']for name,entry in freeze['candidates'].items()},
         selected_candidate=selected,online_candidate_accepted=selected is not None,
+        candidate_use=freeze.get('candidate_use','online_if_validated'),
+        offline_decisions=offline_decisions,selected_offline_candidate=offline_selected,
+        offline_conditional_benefit_over_same_GP_global=offline_gain,
         conditional_benefit_over_same_GP_global=conditional_gain,
         random=dict(repeats=100,critical_recall_mean=random_mean,
             central95_randomization_range=np.quantile(random_recalls,[.025,.975]).tolist(),population_confidence_interval=False),

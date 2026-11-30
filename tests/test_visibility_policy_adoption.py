@@ -56,3 +56,19 @@ def test_good_average_day_and_night_rates_cannot_hide_junction_false_requests():
     result=judge(candidate,metrics(),.1,gates())
     assert not result['accepted']
     assert 'junction_normal_FPR'in result['failed_gates']
+
+
+def test_junction_improvement_is_separate_when_night_rate_is_already_below_five_percent():
+    rules=gates()
+    rules['acceptance_paths']['C_fewer_junction_normal_requests_with_noninferior_recall']=dict(
+        minimum_junction_normal_FPR_absolute_reduction=.1,maximum_pointwise_critical_recall_drop=.03,
+        maximum_night_normal_FPR_absolute_increase=.03,maximum_day_normal_FPR_absolute_increase=.03,
+        selected_pointwise_rows_must_not_increase=True)
+    legacy=metrics(night=.04)
+    legacy['pointwise']['junction']['normal_false_request_rate']=1.
+    candidate=metrics(point=.9,night=.04,selected=100)
+    result=judge(candidate,legacy,.1,rules)
+    assert result['accepted']
+    assert result['acceptance_paths']==['C_fewer_junction_normal_requests_with_noninferior_recall']
+    candidate['raw_pointwise']['overall']['near_fp_recall']=.8
+    assert not judge(candidate,legacy,.1,rules)['accepted']

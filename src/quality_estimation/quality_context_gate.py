@@ -21,11 +21,14 @@ def fit_quality_context_gate(quality, near, normal, environment, roads, *,
     groups = context_groups(environment, grouping)
     if any(v.shape != quality.shape for v in (near, normal, roads, groups)) or shrinkage < 0:
         raise ValueError('quality context calibration dimensions differ')
+    if (not np.isfinite(quality).all() or not np.isfinite(near).all()
+            or len(np.unique(roads[normal]))<2):
+        raise ValueError('finite quality/near scores and separate normal calibration roads required')
     rate = normal_rate / 2 if near_override else normal_rate
     global_cut = lower_normal_cutoff(quality[normal], rate)
     near_cut = conservative_upper_cutoff(near[normal], rate) if near_override else None
     references = {}
-    for group in np.unique(groups):
+    for group in ([] if grouping=='global' else np.unique(groups)):
         take = normal & (groups == group) & ~np.asarray(environment['environment_ood'], bool)
         n = int(take.sum());nr = len(np.unique(roads[take]))
         eligible = n >= 30 and nr >= 2

@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 from quality_estimation.quality_context_gate import fit_quality_context_gate, apply_quality_context_gate
 
 
@@ -34,3 +35,16 @@ def test_near_guard_can_request_review_when_whole_iou_looks_good():
     out = apply_quality_context_gate(np.full(60, .95), np.full(60, .03),
         np.full(60, .9), np.full(60, .03), env, policy)
     assert out['review_candidate'].all()
+
+
+def test_common_IoU_reference_cannot_have_a_hidden_non_OOD_subgroup():
+    q=np.linspace(.1,.9,160);near=np.linspace(0,1,160);normal=np.ones(160,bool)
+    env=dict(environment_cluster=np.tile([0,1],80),appearance_bin=np.zeros(160,int),
+             environment_ood=np.arange(160)<80)
+    roads=np.tile(['a','b'],80)
+    gate=fit_quality_context_gate(q,near,normal,env,roads,grouping='global',near_override=False)
+    assert gate['groups']=={}
+    applied=apply_quality_context_gate(q,np.ones(160)*.1,near,np.ones(160)*.1,env,gate)
+    assert np.unique(applied['effective_predicted_IoU_cutoff']).size==1
+    with pytest.raises(ValueError):
+        fit_quality_context_gate(q,near,normal,env,np.full(160,'a'))

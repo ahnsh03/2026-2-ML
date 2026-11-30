@@ -12,6 +12,8 @@ from .roi10 import _image_fields, _require_rgb
 from .spatial_features import UNCERTAINTY_FEATURES, extract_global_uncertainty
 from .road_structure_features import MORPHOLOGY, extract_road_structure, ordered_features as road_features
 from .lane_shape_features import extract_lane_shape, ordered_features as shape_features
+from .prediction_component_features import extract_prediction_components,ordered_features as component_features
+from .prediction_rgb_features import extract_prediction_RGB,ordered_features as agreement_features
 
 
 def extract_selected_features(rgb, head_maps, profile, ordered_features, *, marking_probability=None):
@@ -23,6 +25,8 @@ def extract_selected_features(rgb, head_maps, profile, ordered_features, *, mark
     locations.update({name: "uncertainty" for name in UNCERTAINTY_FEATURES})
     locations.update({name: "morphology" for name in road_features()})
     locations.update({name: "shape" for name in shape_features()})
+    locations.update({name: "components" for name in component_features()})
+    locations.update({name: "agreement" for name in agreement_features()})
     if not ordered_features or len(set(ordered_features)) != len(ordered_features):
         raise ValueError("expected a nonempty unique ordered feature list")
     if any(name not in locations for name in ordered_features):
@@ -69,7 +73,7 @@ def extract_selected_features(rgb, head_maps, profile, ordered_features, *, mark
     histogram_columns = [name for name in ordered_features if locations[name] == "histograms"]
     if histogram_columns:
         nodes.update(zip(histogram_columns, native_histograms(rgb, profile, histogram_columns)))
-    raw_kinds={locations[name] for name in ordered_features}&{"uncertainty","morphology","shape"}
+    raw_kinds={locations[name] for name in ordered_features}&{"uncertainty","morphology","shape","components","agreement"}
     if raw_kinds:
         if marking_probability is None or marking_probability.shape != (4, 384, 640):
             raise ValueError("raw uncertainty features require float32 four-class 384x640 softmax")
@@ -85,6 +89,12 @@ def extract_selected_features(rgb, head_maps, profile, ordered_features, *, mark
     if 'shape' in raw_kinds:
         lane=np.isin(marking_probability[:,12:372].argmax(0),(1,2))
         nodes.update(zip(shape_features(),extract_lane_shape(lane,profile)))
+    if raw_kinds&{'components','agreement'}:
+        lane=np.isin(marking_probability[:,12:372].argmax(0),(1,2))
+        if 'components'in raw_kinds:
+            nodes.update(zip(component_features(),extract_prediction_components(lane,profile)))
+        if 'agreement'in raw_kinds:
+            nodes.update(zip(agreement_features(),extract_prediction_RGB(rgb,lane,profile)))
     result = []
     for name in ordered_features:
         if locations[name] == "relations":
