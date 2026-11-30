@@ -1,0 +1,46 @@
+{
+  "version": "compact-ROS-replay-functional-1",
+  "input_messages": 1100,
+  "scored_frames": 222,
+  "input_span_seconds": 110,
+  "accepted_predictions_per_input_span": 2.018181818181818,
+  "session_average_hz": 1.230759439853637,
+  "average_scope": "Session average includes waiting before/after publisher; input-span ratio is descriptive, not a latency percentile.",
+  "event_segments": 2,
+  "original_JPEG_frames": 591,
+  "original_JPEG_bytes": 42918223,
+  "all_original_JPEG_hashes_match_inputs": true,
+  "idle_RGB_outside_event_directories": 0,
+  "returned_to_monitoring": true,
+  "no_byte_growth_after_return": true,
+  "GT_audit_requests": 0,
+  "GP_pending_future_labels": 2,
+  "thresholds_from_actual_anchors": [
+    {
+      "group": 0,
+      "cutoff": 0.647897115226058,
+      "estimated_IoU": 0.5123381119988083
+    },
+    {
+      "group": 1,
+      "cutoff": 0.5507830486400159,
+      "estimated_IoU": 0.035749394226068376
+    }
+  ],
+  "bundle_manifest_sha256": "453d608ba9a831e832b2fedb2a3c57f9fcad04d0debaac3fa9337c9a723630da",
+  "uses_GT": false,
+  "emits_vehicle_commands": false,
+  "clips": [
+    {
+      "frames": 296,
+      "reason": "post_window_complete",
+      "bytes": 21895059
+    },
+    {
+      "frames": 295,
+      "reason": "post_window_complete",
+      "bytes": 21023164
+    }
+  ],
+  "scope": "Own ROS master and opened-Dev RGB replay. Real observer/GPU service and actual G JPEG writes. Does not establish native simulator streaming, manual wheel driving or unseen-condition accuracy."
+}

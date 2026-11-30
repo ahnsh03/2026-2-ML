@@ -102,8 +102,54 @@ def main():
     fig.suptitle('Balanced condition grid; hour is never an online input')
     finish(fig,'04_hour_stratified_requests')
 
-    public_geometry={k:v for k,v in r['geometry'].items()if k!='historical_assets'}
-    public_geometry['historical_assets']=[dict(asset_id=e['asset_id'],sha256=e['sha256'])for e in r['geometry']['historical_assets']]
+    # Simulator metadata stratifies a fixed result; it never selects a cutoff.
+    common_pred=load(a.assessment/'same_GP_global_predictions.npz')
+    if not np.array_equal(d['ids'],common_pred['ids']):
+        raise ValueError('common-reference figure membership differs')
+    request=pred['review_score']>=1;common_request=common_pred['review_score']>=1
+    if int(request.sum())!=r['results']['primary']['pointwise']['overall']['selected']:
+        raise ValueError('the compact figure requires the frozen score1 entry rule')
+    weather=np.unique(d['weather']);joint=[]
+    grids=[np.full((len(weather),len(hours)),np.nan)for _ in range(4)]
+    for wi,w in enumerate(weather):
+        for hi,h in enumerate(hours):
+            take=(d['weather']==w)&(d['hour']==h);valid=take&np.isfinite(d['y'])
+            norm=take&normal;err=take&critical
+            if valid.any():
+                grids[0][wi,hi]=np.median(d['y'][valid])
+                grids[1][wi,hi]=np.median(pred['estimated_iou'][valid])
+            if norm.any():
+                grids[2][wi,hi]=request[norm].mean()
+                grids[3][wi,hi]=request[norm].mean()-common_request[norm].mean()
+            joint.append(dict(weather=int(w),hour=int(h),rows=int(take.sum()),
+                raw_IoU_rows=int(valid.sum()),
+                raw_IoU_median=float(grids[0][wi,hi])if valid.any()else None,
+                estimated_IoU_median=float(grids[1][wi,hi])if valid.any()else None,
+                normal_rows=int(norm.sum()),primary_normal_requests=int(request[norm].sum()),
+                common_normal_requests=int(common_request[norm].sum()),
+                critical_rows=int(err.sum()),primary_critical_requests=int(request[err].sum())))
+    fig,axes=plt.subplots(2,2,figsize=(12.8,7.2))
+    weather_names=['Sunny','Cloudy','Foggy','Storm','Rainy','Snowy']
+    titles=['Median raw whole-image GT IoU','Median GP IoU / same GT-defined rows',
+            'Proxy-normal request rate / selected policy','Normal requests: selected minus same-GP common']
+    for n,(ax,values,title)in enumerate(zip(axes.flat,grids,titles)):
+        cmap='coolwarm'if n==3 else('OrRd'if n==2 else'viridis')
+        limit=(-1,1)if n==3 else(0,1)
+        im=ax.imshow(np.ma.masked_invalid(values),vmin=limit[0],vmax=limit[1],cmap=cmap,aspect='auto')
+        ax.set_xticks(range(len(hours)),hours);ax.set_yticks(range(len(weather)),[weather_names[int(w)]for w in weather])
+        ax.set_title(title,fontsize=10);ax.set_xlabel('Simulator hour / evaluation only')
+        for wi in range(len(weather)):
+            for hi in range(len(hours)):
+                v=values[wi,hi]
+                label='--'if not np.isfinite(v)else(format(v,'.2f')if n<2 else format(v,'+.0%')if n==3 else format(v,'.0%'))
+                color='white'if np.isfinite(v)and((n<2 and v<.5)or(n==2 and v>.5)or(n==3 and abs(v)>.6))else'black'
+                ax.text(hi,wi,label,ha='center',va='center',fontsize=8,color=color)
+        fig.colorbar(im,ax=ax,fraction=.03)
+    fig.suptitle('Weather/time control grid / GT used only for fixed offline evaluation',fontsize=12)
+    finish(fig,'05_weather_hour_grid')
+
+    public_geometry={k:v for k,v in r['geometry'].items()if k!='historical_references'}
+    public_geometry['historical_references']=[dict(asset_id=e['asset_id'],sha256=e['sha256'])for e in r['geometry']['historical_references']]
     public=dict(version='compact-environment-public-evidence-1',rows=r['rows'],conditions=r['conditions'],sites=r['sites'],
         frozen_utc=r['frozen_utc'],freeze_sha256=r['freeze_sha256'],
         assessment_sha256=sha256_file(a.assessment/'summary.json'),source_feature_pack_sha256=sha256_file(a.pack),
@@ -112,6 +158,8 @@ def main():
         quality_columns=model.quality_columns,review_columns=model.error_columns,
         IoU_reference=model.iou_conditioning,
         results=r['results'],sensitivity=r['sensitivity'],quality=r['quality'],appearance_groups=r['appearance_groups'],
+        weather_hour_grid=joint,
+        weather_hour_grid_scope='Both top medians use the identical raw-GT-IoU-defined rows. Normal request rates use all primary proxy-normal rows, including legitimate empty-GT scenes. Simulator labels are evaluation metadata only.',
         geometry=public_geometry,decision=r['decision'],paired_bootstrap=r['paired_bootstrap'],
         environment=dict(k=model.environment.spec['k'],representation=model.environment.spec['representation'],
             ordered_features=model.environment.columns,descriptor_names=model.environment.spec['descriptor_names'],

@@ -1,0 +1,355 @@
+{
+  "role": "opened_development_only",
+  "rows": [
+    {
+      "candidate": "illumination4_k3_s301203__appearance__rate0.1__shrink30__all_support",
+      "GP_quality_sha256": "cb257da457a41ba1780783362a70129028106e55b3fb599f5c5f6cdd89a4bbaa",
+      "GP_error_sha256": "8390ff0bbb62db120523f9290e7b9d1125682acd26cb4fa86923b4df61c898ae",
+      "reference": {
+        "version": "compact-environment-IoU-policy-1",
+        "kind": "group_reference",
+        "grouping": "appearance",
+        "groups": {
+          "0": {
+            "normal_reference_rows": 267,
+            "roads": 3,
+            "eligible": true,
+            "local_cutoff": 0.6560343679930749,
+            "shrinkage_weight": 0.898989898989899,
+            "predicted_IoU_cutoff": 0.6523189918367273
+          },
+          "1": {
+            "normal_reference_rows": 144,
+            "roads": 3,
+            "eligible": true,
+            "local_cutoff": 0.5493824152671493,
+            "shrinkage_weight": 0.8275862068965517,
+            "predicted_IoU_cutoff": 0.5614289202288878
+          },
+          "2": {
+            "normal_reference_rows": 199,
+            "roads": 3,
+            "eligible": true,
+            "local_cutoff": 0.6364665728580681,
+            "shrinkage_weight": 0.868995633187773,
+            "predicted_IoU_cutoff": 0.6342114075114085
+          }
+        },
+        "common_predicted_IoU_cutoff": 0.6192521440452329,
+        "normal_tail_rate": 0.1,
+        "shrinkage": 30,
+        "reference_rows": 611,
+        "minimum_GT_support": 100,
+        "minimum_visible_near_GT_support": 0.0,
+        "minimum_predicted_fraction": 0.0,
+        "guard_cutoff": 0.6119999794683029,
+        "quality_margin_scale": 0.1,
+        "guard_margin_scale": 0.1,
+        "quality_strict_comparison_margin": 1e-09,
+        "interpretation": "Cal-normal predicted-IoU reference; not raw-GT required IoU or a probability",
+        "scope": "Explicit quality-only ablation; GP error heads are diagnostic. Error retention must be measured independently.",
+        "guard_kind": "none"
+      },
+      "critical_recall": 0.9601990049751243,
+      "normal_request_rate": 0.1001926782273603,
+      "dark_normal_request_rate": 0.07547169811320754,
+      "near_FP_recall": 0.9888888888888889,
+      "budget_critical_TP": 29,
+      "budget_critical_rows": 201,
+      "budget_precision": 0.4027777777777778,
+      "budget_macro": 0.484168105929764
+    },
+    {
+      "candidate": "illumination4_k3_s301203__cluster__rate0.1__shrink30__all_support",
+      "GP_quality_sha256": "cb257da457a41ba1780783362a70129028106e55b3fb599f5c5f6cdd89a4bbaa",
+      "GP_error_sha256": "8390ff0bbb62db120523f9290e7b9d1125682acd26cb4fa86923b4df61c898ae",
+      "reference": {
+        "version": "compact-environment-IoU-policy-1",
+        "kind": "group_reference",
+        "grouping": "cluster",
+        "groups": {
+          "0": {
+            "normal_reference_rows": 285,
+            "roads": 3,
+            "eligible": true,
+            "local_cutoff": 0.6509123753503553,
+            "shrinkage_weight": 0.9047619047619048,
+            "predicted_IoU_cutoff": 0.647897115226058
+          },
+          "1": {
+            "normal_reference_rows": 126,
+            "roads": 3,
+            "eligible": true,
+            "local_cutoff": 0.5493824152671493,
+            "shrinkage_weight": 0.8076923076923077,
+            "predicted_IoU_cutoff": 0.5628189015706269
+          },
+          "2": {
+            "normal_reference_rows": 199,
+            "roads": 3,
+            "eligible": true,
+            "local_cutoff": 0.6449328643461706,
+            "shrinkage_weight": 0.868995633187773,
+            "predicted_IoU_cutoff": 0.6415685778438643
+          }
+        },
+        "common_predicted_IoU_cutoff": 0.6192521440452329,
+        "normal_tail_rate": 0.1,
+        "shrinkage": 30,
+        "reference_rows": 611,
+        "minimum_GT_support": 100,
+        "minimum_visible_near_GT_support": 0.0,
+        "minimum_predicted_fraction": 0.0,
+        "guard_cutoff": 0.6119999794683029,
+        "quality_margin_scale": 0.1,
+        "guard_margin_scale": 0.1,
+        "quality_strict_comparison_margin": 1e-09,
+        "interpretation": "Cal-normal predicted-IoU reference; not raw-GT required IoU or a probability",
+        "scope": "Explicit quality-only ablation; GP error heads are diagnostic. Error retention must be measured independently.",
+        "guard_kind": "none"
+      },
+      "critical_recall": 0.9601990049751243,
+      "normal_request_rate": 0.10404624277456648,
+      "dark_normal_request_rate": 0.07816711590296496,
+      "near_FP_recall": 0.9888888888888889,
+      "budget_critical_TP": 27,
+      "budget_critical_rows": 201,
+      "budget_precision": 0.375,
+      "budget_macro": 0.43033966609096147
+    },
+    {
+      "candidate": "illumination4_k4_s301201__cluster__rate0.1__shrink30__all_support",
+      "GP_quality_sha256": "cb257da457a41ba1780783362a70129028106e55b3fb599f5c5f6cdd89a4bbaa",
+      "GP_error_sha256": "8390ff0bbb62db120523f9290e7b9d1125682acd26cb4fa86923b4df61c898ae",
+      "reference": {
+        "version": "compact-environment-IoU-policy-1",
+        "kind": "group_reference",
+        "grouping": "cluster",
+        "groups": {
+          "0": {
+            "normal_reference_rows": 285,
+            "roads": 3,
+            "eligible": true,
+            "local_cutoff": 0.6509123753503553,
+            "shrinkage_weight": 0.9047619047619048,
+            "predicted_IoU_cutoff": 0.647897115226058
+          },
+          "1": {
+            "normal_reference_rows": 100,
+            "roads": 3,
+            "eligible": true,
+            "local_cutoff": 0.5501972347395186,
+            "shrinkage_weight": 0.7692307692307693,
+            "predicted_IoU_cutoff": 0.5661329830408374
+          },
+          "2": {
+            "normal_reference_rows": 122,
+            "roads": 3,
+            "eligible": true,
+            "local_cutoff": 0.6294081536952014,
+            "shrinkage_weight": 0.8026315789473685,
+            "predicted_IoU_cutoff": 0.6274036781063919
+          },
+          "3": {
+            "normal_reference_rows": 101,
+            "roads": 3,
+            "eligible": true,
+            "local_cutoff": 0.6449328643461706,
+            "shrinkage_weight": 0.7709923664122137,
+            "predicted_IoU_cutoff": 0.639051783361223
+          }
+        },
+        "common_predicted_IoU_cutoff": 0.6192521440452329,
+        "normal_tail_rate": 0.1,
+        "shrinkage": 30,
+        "reference_rows": 611,
+        "minimum_GT_support": 100,
+        "minimum_visible_near_GT_support": 0.0,
+        "minimum_predicted_fraction": 0.0,
+        "guard_cutoff": 0.6119999794683029,
+        "quality_margin_scale": 0.1,
+        "guard_margin_scale": 0.1,
+        "quality_strict_comparison_margin": 1e-09,
+        "interpretation": "Cal-normal predicted-IoU reference; not raw-GT required IoU or a probability",
+        "scope": "Explicit quality-only ablation; GP error heads are diagnostic. Error retention must be measured independently.",
+        "guard_kind": "none"
+      },
+      "critical_recall": 0.9601990049751243,
+      "normal_request_rate": 0.10404624277456648,
+      "dark_normal_request_rate": 0.08086253369272237,
+      "near_FP_recall": 0.9888888888888889,
+      "budget_critical_TP": 28,
+      "budget_critical_rows": 201,
+      "budget_precision": 0.3888888888888889,
+      "budget_macro": 0.48589522164651694
+    },
+    {
+      "candidate": "illumination4_k5_s301202__cluster__rate0.1__shrink30__all_support",
+      "GP_quality_sha256": "cb257da457a41ba1780783362a70129028106e55b3fb599f5c5f6cdd89a4bbaa",
+      "GP_error_sha256": "8390ff0bbb62db120523f9290e7b9d1125682acd26cb4fa86923b4df61c898ae",
+      "reference": {
+        "version": "compact-environment-IoU-policy-1",
+        "kind": "group_reference",
+        "grouping": "cluster",
+        "groups": {
+          "0": {
+            "normal_reference_rows": 285,
+            "roads": 3,
+            "eligible": true,
+            "local_cutoff": 0.6509123753503553,
+            "shrinkage_weight": 0.9047619047619048,
+            "predicted_IoU_cutoff": 0.647897115226058
+          },
+          "1": {
+            "normal_reference_rows": 51,
+            "roads": 3,
+            "eligible": true,
+            "local_cutoff": 0.510507110166359,
+            "shrinkage_weight": 0.6296296296296297,
+            "predicted_IoU_cutoff": 0.5507830486400159
+          },
+          "2": {
+            "normal_reference_rows": 119,
+            "roads": 3,
+            "eligible": true,
+            "local_cutoff": 0.6294081536952014,
+            "shrinkage_weight": 0.7986577181208053,
+            "predicted_IoU_cutoff": 0.6273633195374896
+          },
+          "3": {
+            "normal_reference_rows": 53,
+            "roads": 3,
+            "eligible": true,
+            "local_cutoff": 0.6008735067632487,
+            "shrinkage_weight": 0.6385542168674698,
+            "predicted_IoU_cutoff": 0.6075163877085442
+          },
+          "4": {
+            "normal_reference_rows": 101,
+            "roads": 3,
+            "eligible": true,
+            "local_cutoff": 0.6449328643461706,
+            "shrinkage_weight": 0.7709923664122137,
+            "predicted_IoU_cutoff": 0.639051783361223
+          }
+        },
+        "common_predicted_IoU_cutoff": 0.6192521440452329,
+        "normal_tail_rate": 0.1,
+        "shrinkage": 30,
+        "reference_rows": 611,
+        "minimum_GT_support": 100,
+        "minimum_visible_near_GT_support": 0.0,
+        "minimum_predicted_fraction": 0.0,
+        "guard_cutoff": 0.6119999794683029,
+        "quality_margin_scale": 0.1,
+        "guard_margin_scale": 0.1,
+        "quality_strict_comparison_margin": 1e-09,
+        "interpretation": "Cal-normal predicted-IoU reference; not raw-GT required IoU or a probability",
+        "scope": "Explicit quality-only ablation; GP error heads are diagnostic. Error retention must be measured independently.",
+        "guard_kind": "none"
+      },
+      "critical_recall": 0.9800995024875622,
+      "normal_request_rate": 0.1001926782273603,
+      "dark_normal_request_rate": 0.07547169811320754,
+      "near_FP_recall": 0.9888888888888889,
+      "budget_critical_TP": 31,
+      "budget_critical_rows": 201,
+      "budget_precision": 0.4305555555555556,
+      "budget_macro": 0.6525618883131837
+    },
+    {
+      "candidate": "illumination4_k3_s301203__linear__rate0.1__alpha0.01__all_support",
+      "GP_quality_sha256": "cb257da457a41ba1780783362a70129028106e55b3fb599f5c5f6cdd89a4bbaa",
+      "GP_error_sha256": "8390ff0bbb62db120523f9290e7b9d1125682acd26cb4fa86923b4df61c898ae",
+      "reference": {
+        "version": "compact-environment-IoU-policy-1",
+        "kind": "linear_reference",
+        "grouping": "global",
+        "groups": {},
+        "common_predicted_IoU_cutoff": 0.6192521440452329,
+        "normal_tail_rate": 0.1,
+        "shrinkage": 30.0,
+        "reference_rows": 611,
+        "minimum_GT_support": 100,
+        "minimum_visible_near_GT_support": 0.0,
+        "minimum_predicted_fraction": 0.0,
+        "guard_cutoff": 0.6119999794683029,
+        "quality_margin_scale": 0.1,
+        "guard_margin_scale": 0.1,
+        "quality_strict_comparison_margin": 1e-09,
+        "interpretation": "Cal-normal predicted-IoU reference; not raw-GT required IoU or a probability",
+        "scope": "Explicit quality-only ablation; GP error heads are diagnostic. Error retention must be measured independently.",
+        "descriptor_names": [
+          "hood_brightness",
+          "upper_brightness",
+          "hood_dark_fraction",
+          "upper_dark_fraction"
+        ],
+        "descriptor_mean": [
+          0.1704767822488026,
+          0.32545260481784294,
+          0.6449948302475191,
+          0.3983850008929955
+        ],
+        "descriptor_scale": [
+          0.15539143155014706,
+          0.2671899951167692,
+          0.36469512071890653,
+          0.47537321827856843
+        ],
+        "coefficients": [
+          0.024103444416445078,
+          0.0,
+          -0.013111658351523682,
+          0.028798527950987675
+        ],
+        "intercept": 0.6338267954485812,
+        "L1_alpha": 0.01,
+        "guard_kind": "none"
+      },
+      "critical_recall": 0.9601990049751243,
+      "normal_request_rate": 0.10597302504816955,
+      "dark_normal_request_rate": 0.07547169811320754,
+      "near_FP_recall": 0.9888888888888889,
+      "budget_critical_TP": 31,
+      "budget_critical_rows": 201,
+      "budget_precision": 0.4305555555555556,
+      "budget_macro": 0.6525618883131837
+    },
+    {
+      "candidate": "illumination4_k3_s301203__global__rate0.05__shrink0__all_support",
+      "GP_quality_sha256": "cb257da457a41ba1780783362a70129028106e55b3fb599f5c5f6cdd89a4bbaa",
+      "GP_error_sha256": "8390ff0bbb62db120523f9290e7b9d1125682acd26cb4fa86923b4df61c898ae",
+      "reference": {
+        "version": "compact-environment-IoU-policy-1",
+        "kind": "group_reference",
+        "grouping": "global",
+        "groups": {},
+        "common_predicted_IoU_cutoff": 0.575674574717163,
+        "normal_tail_rate": 0.05,
+        "shrinkage": 0,
+        "reference_rows": 611,
+        "minimum_GT_support": 100,
+        "minimum_visible_near_GT_support": 0.0,
+        "minimum_predicted_fraction": 0.0,
+        "guard_cutoff": 0.6119999794683029,
+        "quality_margin_scale": 0.1,
+        "guard_margin_scale": 0.1,
+        "quality_strict_comparison_margin": 1e-09,
+        "interpretation": "Cal-normal predicted-IoU reference; not raw-GT required IoU or a probability",
+        "scope": "Explicit quality-only ablation; GP error heads are diagnostic. Error retention must be measured independently.",
+        "guard_kind": "none"
+      },
+      "critical_recall": 0.9552238805970149,
+      "normal_request_rate": 0.08863198458574181,
+      "dark_normal_request_rate": 0.07277628032345014,
+      "near_FP_recall": 0.9888888888888889,
+      "budget_critical_TP": 29,
+      "budget_critical_rows": 201,
+      "budget_precision": 0.4027777777777778,
+      "budget_macro": 0.484168105929764
+    }
+  ],
+  "complete_summary_sha256": "20aa2c1951740ec2d355d38cf924e28ad185816c5f34922ccaf8bde695fd9094",
+  "scope": "Existing Cal-fitted candidate outcomes only. Identical GP heads, RGB4, all-support rule and disabled error guard; K3/4/5 and coarse3 use rate.1/shrink30. Weighted formula uses rate.1/alpha.01; matched common is preselected rate.05. Not a new test or final-decision change."
+}

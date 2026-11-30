@@ -1,0 +1,75 @@
+{
+  "version": "compact-environment-Dev-choice-1",
+  "created_utc": "2026-11-30T16:41:03.181621+00:00",
+  "status": "conditional_candidate_passed_Dev_gates",
+  "choice": {
+    "variant": "binary_heads025",
+    "candidate": "illumination4_k5_s301202__cluster__rate0.2__shrink30__all_support",
+    "common": "illumination4_k3_s301203__global__rate0.2__shrink0__all_support",
+    "common_passes_core_gates": false,
+    "grouping": "cluster",
+    "kind": "group_reference",
+    "view": "illumination4",
+    "k": 5,
+    "metrics": {
+      "macro": 0.8,
+      "recall": 0.90625,
+      "normal": 0.0625,
+      "dark": 0.08536585365853659,
+      "bright": 0.0
+    },
+    "quality_MAE": 0.047787768814036305,
+    "simplicity": [
+      4,
+      5,
+      0,
+      1,
+      -30.0
+    ],
+    "assessment": {
+      "accepted": true,
+      "failed_checks": [],
+      "checks": {
+        "critical_support": true,
+        "dark_normal_support": true,
+        "bright_normal_support": true,
+        "pointwise_critical_retention": true,
+        "matched_budget_macro_retention": true,
+        "whole_quality_MAE_retention": true,
+        "dark_reduction_vs_same_support_07": true,
+        "bright_normals_not_worse": true,
+        "dark_reduction_vs_actual_legacy": true,
+        "bright_retention_vs_actual_legacy": true,
+        "matched_budget_overall_retention": true,
+        "near_FP_observed_retention": true,
+        "offroad_FP_observed_retention": true,
+        "conditional_advantage_over_common": true
+      },
+      "conditional_benefit": true,
+      "conditional_advantage_required": true,
+      "conditional_paths": [
+        "fewer_dark_normal_requests"
+      ],
+      "dark_normal_absolute_reduction_vs_07": 0.10365853658536585,
+      "dark_normal_relative_reduction_vs_07": 0.5483870967741935,
+      "macro_budget_gain_over_common": 0.0,
+      "dark_normal_absolute_gain_over_common": 0.0274390243902439,
+      "dark_normal_absolute_reduction_vs_actual_legacy": 0.05182926829268293,
+      "support_notes": [
+        "near_FP has fewer than20 frames; population-level FP retention is not established",
+        "offroad_FP has fewer than20 frames; population-level FP retention is not established"
+      ],
+      "scope": "Predeclared descriptive gates on dependent simulator frames; not a safety or physical-visibility guarantee"
+    },
+    "seed_stable": true,
+    "is_global": false,
+    "passes_core": true
+  },
+  "candidate_count": 1716,
+  "conditional_passes": 4,
+  "global_core_passes": 2,
+  "confirmation_accessed": false,
+  "all_current_Cal_and_Dev_previously_opened": true,
+  "former_Dev_is_now_fitting": true,
+  "scope": "Opened Dev choice only. A frozen new-road confirmation is required; it cannot retune this choice."
+}

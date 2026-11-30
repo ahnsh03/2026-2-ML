@@ -59,6 +59,24 @@
           "control_scope": "Diagnostic comparison only; never substitutes for the accepted primary."
         }
       }
+    },
+    {
+      "perception_release": "models/perception/m-v6-r3-20261130",
+      "review_bundles": {
+        "primary": {
+          "path": "models/review/gp-compact-env-20261201-research/primary",
+          "bundle_manifest_sha256": "23378df41b39762290fb5ab8b5a15acf38bab3d79d673be98d5332f23c28551e",
+          "independent_confirmation_evaluated": true,
+          "control_scope": "Frozen same-map quality-location confirmation; no NN-training geography independence claim."
+        },
+        "common_reference": {
+          "path": "models/review/gp-compact-env-20261201-research/common_reference",
+          "bundle_manifest_sha256": "5469a0ac90b2f0050930415094bf1a45087fa4caad4cb24779002270b2f0bfe6",
+          "independent_confirmation_evaluated": true,
+          "control_scope": "Frozen same-map quality-location confirmation; no NN-training geography independence claim."
+        }
+      },
+      "adoption_status": "experimental_never_default"
     }
   ],
   "online_operational_evidence": {

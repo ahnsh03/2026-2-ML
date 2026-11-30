@@ -18,3 +18,7 @@ Q49/검수69의 입력 순서는 번들 manifest를 따른다. GP_only는 채택
 40/50프로필은 [개발환경](../docs/guides/개발환경.md), 갱신 기준은 [재학습 가이드](../docs/guides/인지모델_재학습과_갱신판정.md)를 따른다. 실제40계열 재현과 사람의 휠 조작 시험은 별도다.
 
 11월30일의 [가시성·환경 조건부 후속 실험](../docs/baselines/visibility_policy_20261130/START_HERE.md)은 새 성분 GP와 환경별 기준을 배포하지 않았다. 최종 확인에서 추가 이득0·근거리 FP3장으로 사전 기준을 통과하지 못했다. 인지 가중치·Q49/검수69·current/catalog 해시는 유지했다. 연구용75열 FN 모델·성분당26열 GP·새 photometric_pca8 군집을 현행 온라인 모델로 읽지 않는다.
+
+## 미채택 연구 버전
+
+`gp-compact-env-20261201-research`는 새960장 확인에서 미채택한RGB4/K5·개별IoU 후보와 같은GP 공통 기준을 재현하기 위한 등록이다. `experimental_never_default`이며 현재 op2 포인터를 바꾸지 않았다. [새 판정과 기능 시험](../docs/baselines/compact_environment_20261201/START_HERE.md). 연구 모델의69입력/활성65와 현행 검수GP를 혼용하지 않는다.

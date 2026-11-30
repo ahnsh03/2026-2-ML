@@ -1,0 +1,23 @@
+{
+  "version": "event-anchor-exact-replay-1",
+  "verified": true,
+  "anchors": 18,
+  "unique_scored_anchors": 18,
+  "acquisition_acknowledgments": 18,
+  "maximum_absolute_differences": {
+    "features": 0.0,
+    "predictions": 0.0,
+    "acquisition": 0.0
+  },
+  "absolute_tolerance": 1e-10,
+  "archived_unique_original_frames": 2959,
+  "original_JPEG_bytes_verified": 296363741,
+  "context_sha256": "88cfa46d393be9389a50f020454a407e93426c4f69422fb75ff140b888ed2e36",
+  "predictions_sha256": "72ca4959e1332ccf5b06649468cd1fc557addd53bef370ee8c9b7fbd3387db18",
+  "commits_sha256": "f68941147c7fd051b397a0dc0969d729f9e5e60f445836f7029852dbab73390e",
+  "source_sha256": "34931eab2e103b81cb8c8f7aa223c4c1eb079fffcdd478219043d720829fb8c6",
+  "GT_used": false,
+  "predictive_mean_updated": false,
+  "all_idle_frames_replayed": false,
+  "scope": "Exact inference and planned-label covariance replay of retained event anchors on the same numerical environment. Idle RGB was never written; no all-frame or operational accuracy claim."
+}

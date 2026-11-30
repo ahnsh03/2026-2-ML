@@ -1,0 +1,26 @@
+{
+  "calibration": {
+    "rows": 1200,
+    "sites": [
+      "compact01_junction_confirmation_0",
+      "compact01_main_confirmation_2",
+      "vis30_calibration_s06",
+      "vis30_calibration_s10",
+      "vis30_junction_calibration"
+    ],
+    "feature_sha256": "831a421148f67dd0a5ff4c78c0fb9a7104b52496d3cf2414d31cc6e34265b5b4",
+    "target_sha256": "a7aa13521c9cf49cd6d00e2c6b77dd1114ca4d62982c5828416732286dd60bfc"
+  },
+  "development": {
+    "rows": 480,
+    "sites": [
+      "compact01_junction_confirmation_1",
+      "compact01_main_confirmation_3"
+    ],
+    "feature_sha256": "d4692e1bdcfde469e6aae3a6518f58d6f076c3be1e088c880786d4b0345c7b67",
+    "target_sha256": "c5e9a40d77c7608e801dcc69823d433a5a2f4b3ccc083d37de1ad243a4ee1a3a"
+  },
+  "protocol_sha256": "a96fc82e9580ac3a7f492c49727dfcca5342e3cbbcf4a9d98f4c2784fc38f369",
+  "exact_fit_Cal_Dev_overlap": 0,
+  "RGB_copies": 0
+}

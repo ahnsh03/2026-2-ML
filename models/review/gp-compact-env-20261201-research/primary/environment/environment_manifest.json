@@ -1,0 +1,56 @@
+{
+  "version": "compact-RGB-appearance-1",
+  "representation": "illumination4",
+  "method": "official_e_means_ep20",
+  "seed": 301202,
+  "k": 5,
+  "profile": "roi9-front-v1",
+  "regions_sha256": "96871a98fc7ce4f268c4d9aacbc34603c720e4c7bf70964e5b238aa2375a9786",
+  "ordered_features": [
+    "hood.intensity",
+    "upper_top_left.intensity",
+    "upper_top_right.intensity",
+    "hood.dark_fraction",
+    "upper_top_left.dark_fraction",
+    "upper_top_right.dark_fraction"
+  ],
+  "descriptor_names": [
+    "hood_brightness",
+    "upper_brightness",
+    "hood_dark_fraction",
+    "upper_dark_fraction"
+  ],
+  "scale_floor": 0.03,
+  "standardized_clip": [
+    -4.0,
+    4.0
+  ],
+  "coarse_brightness_edges": [
+    0.07356031890958548,
+    0.3654060438275337
+  ],
+  "appearance_labels": [
+    "RGB-low",
+    "RGB-dim",
+    "RGB-mid",
+    "RGB-light",
+    "RGB-high"
+  ],
+  "center_order": "Ascending fitted hood/upper brightness; group IDs are frozen model identities",
+  "assignment": "Float64 nearest final center, exact shared implementation",
+  "clock_weather_or_NN_prediction_inputs": false,
+  "fitting_role_index_sha256": "fd25593ab62f5ef9ac164029f7348ec2d5e0e9606bf9756fa795044f41d6e03b",
+  "fit_pack_sha256": "d710b7e790329fff392d08635b616eddd5fea3966dbeeffc705d5ee6005c771c",
+  "source_sha256": "e2189c78c0d037a6bbe0746caecb61b7c718a0e4be892b4a5ef614203f3b21f9",
+  "implementation_sha256": "332441e6d06e74a443fb4f7e70aaea6f6a32192cf12ad0d843251775ee75ad68",
+  "execution": {
+    "python": "3.12.13",
+    "numpy": "2.5.5",
+    "faiss": "1.16.0",
+    "e_means_sha256": "fc7750ba735b502d7831a27ccebb8c22b91c0405d74717a12c90df22eb85e06b"
+  },
+  "artifact_sha256": {
+    "compact_state.npz": "3c52d18e1bb083ac6b0aca91fc04c73e886fa2f30ff86ac0c5c39c8e6756780e"
+  },
+  "scope": "RGB appearance groups ordered by fitting-only observed brightness; no inferred clock hour or certified visibility"
+}

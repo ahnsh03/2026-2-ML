@@ -1,0 +1,19 @@
+{
+  "version": "default-op2-restoration-native-smoke-1",
+  "verified": true,
+  "runtime_version": "gp-event-20261130-op2",
+  "bundle_manifest_sha256": "d2a5d6a4f52edb1b72557527b7e8cbf1f04f07fda1182e2a21e6b375b76cbfa1",
+  "current_pointer_sha256": "5bc91dd9f4d1c69251926d87a59965c00acf5045d8c88fc8fe9c4d5c60d25f6f",
+  "current_pointer_unchanged": true,
+  "scored_frames": 49,
+  "episodes": 0,
+  "idle_RGB_files_written": 0,
+  "GT_audit_requests": 0,
+  "uses_ground_truth": false,
+  "observer_emits_vehicle_commands": false,
+  "conditional_IoU_enabled": false,
+  "observer_stopped": true,
+  "status_sha256": "56d372b985c0da47b1fd2f9d8d2fe9f1673fb498f24ccb73cfb57a8e55e9eb0b",
+  "context_sha256": "5df81aff06940ca0ef13e0d2496c0f3df05c7b4a6134b3adc4f17eeadeb5a656",
+  "scope": "Actual native camera at restored Sunny13 pose. Bounded functional startup/restoration check; not a selection accuracy evaluation. Production GPU backend and ROS bridge remain ready, observer is stopped."
+}

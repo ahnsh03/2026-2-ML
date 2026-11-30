@@ -1,0 +1,23 @@
+{
+  "version": "frozen-confirmation-technical-continuation-1",
+  "created_utc": "2026-11-30T18:17:20.111843+00:00",
+  "freeze_sha256": "eea6909be1b8bfba34c4395d22e2b3f9b561f6ed17e14db61218169395bb779f",
+  "original_exit_sha256": "3550e50aa75efc518134bd41583c9d96b6926135d285b5c6c2cfc644c1fabbee",
+  "original_restoration_sha256": "253f8e644a2a1eb37ed5e26cd89cbfe8e8b3f79850059b250d9e5fd3369d6db8",
+  "failure": "Initial batch assertion (SDK mode/UDP gear/single-actor predicate) before any ce02f1019 files or motion. Exact subpredicate was not logged; current direct SDK recheck is Keyboard/Park/singleEgo. No quality outcomes have been generated or inspected.",
+  "change": "Re-arm Keyboard/Park and record four consistent directSDK/UDP preflight observations before each remaining6-condition batch. Source collector, control law, speed5kph, .8s capture interval, NN/GP/targets/criteria/plan/locations remain byte-identical.",
+  "reuse": "Keep all114 completed conditions/3651accepted sets with hashes; collect only the78remaining frozen conditions. No retries or deletion of captured conditions.",
+  "planned_total_conditions": 192,
+  "remaining_conditions": 78,
+  "outcome_metrics_accessed": false,
+  "NN_or_GP_or_thresholds_changed": false,
+  "technical_amendment_sha256": "72ae264f6aba3ebb38f865ebcb6c25b50b7060173b3c00fe46eeb25edf9bc9f6",
+  "completed_conditions": 114,
+  "accepted_sets_preserved": 3651,
+  "continuation_source_hashes": {
+    "collect_spatial_final_resume_v2.py": "1d960e4fb1ffb513ea9a25cab7dbebb2ebc3ad49a352ae3292a1fd763b0647b9",
+    "spatial_capture_preflight_v2.py": "dfb3aaaaf53ad267d3fb219c363f889ee47b8c3f018039855f37fa321105cee9",
+    "preprocess_spatial_final_resume_v2.py": "3885afe3df11d0a4e9a05f89b077c5a76a876bda0cd8fa966985c61bca6d37a5",
+    "replay_spatial_temporal_resume_v2.py": "5c36401d8d2bbcca63a9817acba6d56a77dcc2e647cb584df1210cfdf80892d2"
+  }
+}

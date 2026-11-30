@@ -1,0 +1,783 @@
+{
+  "version": "native-camera-encoding-integration-2",
+  "opencv": "5.1.0",
+  "numpy": "2.5.5",
+  "reference_PNG_reencoding": "OpenCV JPEG quality90, local QA encoding; not asserted byte-identical to capture preprocessing",
+  "created_utc": "2026-11-30T19:51:27.641466+00:00",
+  "rows": [
+    {
+      "phase": 0,
+      "weather": 0,
+      "hour": 13,
+      "reference": {
+        "rgb_sha256": "4337a75fadd50b461c1c79a2ded777a2ea912b2e4460fb1cec7cebbc37baf160",
+        "pixel_sha256": "642f8f96df0186bc294963a1d6b7b50e4332a961dedf7b25e25aa709a737cab5",
+        "estimated_iou": 0.8458261606538866,
+        "cluster": 4,
+        "ood": false,
+        "descriptors": [
+          0.470246821641922,
+          0.6249966025352478,
+          0.22603680193424225,
+          0.0
+        ],
+        "cutoff": 0.7119520705607963,
+        "review_score": 0.7318635969370184,
+        "request_basis": "below_gate"
+      },
+      "native": [
+        {
+          "rgb_sha256": "b72db8b28e2c55d1e77e8672d6aba19611e55e20a6993aefadb07467406acb7b",
+          "pixel_sha256": "d00681638baf1b525ef6f8a208816e1032fe0f1ed324c61b1951892fa1d80c3a",
+          "estimated_iou": 0.8447797665739578,
+          "cluster": 4,
+          "ood": false,
+          "descriptors": [
+            0.4702220559120178,
+            0.6254061758518219,
+            0.22589947283267975,
+            0.0
+          ],
+          "cutoff": 0.7119520705607963,
+          "review_score": 0.7401573687909353,
+          "request_basis": "below_gate"
+        },
+        {
+          "rgb_sha256": "865dfbf7866603e864d48628e5f47fc05da8886cfd66abf3cdb0f8ae47a29b9d",
+          "pixel_sha256": "fe6907beaf2d360c2e8a04e6680248a495ba785b179522bee972302cc1c5c427",
+          "estimated_iou": 0.845190542209173,
+          "cluster": 4,
+          "ood": false,
+          "descriptors": [
+            0.47025758028030396,
+            0.6253893673419952,
+            0.22617413103580475,
+            0.0
+          ],
+          "cutoff": 0.7119520705607963,
+          "review_score": 0.7578009866196076,
+          "request_basis": "below_gate"
+        },
+        {
+          "rgb_sha256": "e1c78b88dbbc25f65fcf3d0740181a27aff84c266afeba5eef68e8167e1d6c04",
+          "pixel_sha256": "3a30f5fb434a0857bed9f678cccc12f18a99ec1b1e385832bdcfb5672f53f660",
+          "estimated_iou": 0.8456399211677063,
+          "cluster": 4,
+          "ood": false,
+          "descriptors": [
+            0.4702226221561432,
+            0.6253744661808014,
+            0.22603680193424225,
+            0.0
+          ],
+          "cutoff": 0.7119520705607963,
+          "review_score": 0.7398827666450145,
+          "request_basis": "below_gate"
+        },
+        {
+          "rgb_sha256": "7223371797d1f69f031636cdc92b9f360b15ba8c605946db6ea32f8508267f17",
+          "pixel_sha256": "2842a6373379f6a1d8a5adab976cb8da4995934c2a585af07a4abeb7422ea70f",
+          "estimated_iou": 0.8453739228236203,
+          "cluster": 4,
+          "ood": false,
+          "descriptors": [
+            0.4701676666736603,
+            0.6253639459609985,
+            0.22617413103580475,
+            0.0
+          ],
+          "cutoff": 0.7119520705607963,
+          "review_score": 0.7385530613373908,
+          "request_basis": "below_gate"
+        },
+        {
+          "rgb_sha256": "a27466b5935ae9c9db8f982eb140dd7e4d9a61d1131f2e4400538c428277d593",
+          "pixel_sha256": "9527693516c001b1627bf9cce9e65544b868bb3f1e1da65769f2bdf9185f337a",
+          "estimated_iou": 0.8455730678069922,
+          "cluster": 4,
+          "ood": false,
+          "descriptors": [
+            0.4701903164386749,
+            0.6253593862056732,
+            0.22644877433776855,
+            0.0
+          ],
+          "cutoff": 0.7119520705607963,
+          "review_score": 0.7363911239281848,
+          "request_basis": "below_gate"
+        },
+        {
+          "rgb_sha256": "3a61148405e2430bd6734b7aa727e36bb64924307e7471d5154a1fd8a572aba8",
+          "pixel_sha256": "968d9deeb1c700f2643a1d3dfd157f089488ca25946920625541baf2815b07cd",
+          "estimated_iou": 0.8448586431310158,
+          "cluster": 4,
+          "ood": false,
+          "descriptors": [
+            0.4701988995075226,
+            0.6253269016742706,
+            0.22644877433776855,
+            0.0
+          ],
+          "cutoff": 0.7119520705607963,
+          "review_score": 0.7390845558972814,
+          "request_basis": "below_gate"
+        },
+        {
+          "rgb_sha256": "29b1d0945469dffc45af8e2aec70ba51acbb605507a4682f5880732f31e7ba22",
+          "pixel_sha256": "fdb068dd433e9f622742b9c1f30eb001f8fc7046ba86ec4e2df2a3d07aa507e9",
+          "estimated_iou": 0.8452526704997547,
+          "cluster": 4,
+          "ood": false,
+          "descriptors": [
+            0.470247358083725,
+            0.6252978146076202,
+            0.22603680193424225,
+            0.0
+          ],
+          "cutoff": 0.7119520705607963,
+          "review_score": 0.7616650789727324,
+          "request_basis": "below_gate"
+        }
+      ],
+      "native_cluster_counts": {
+        "4": 7
+      },
+      "native_estimated_IoU_quantiles": [
+        0.8448270925081925,
+        0.8452526704997547,
+        0.8455998091512777
+      ],
+      "median_estimated_IoU_difference": -0.0005734901541318838,
+      "median_descriptor_difference": [
+        -2.4765729904174805e-05,
+        0.0003673434257507324,
+        0.0001373291015625,
+        0.0
+      ],
+      "matching_cluster_frames": 7,
+      "pose_difference_m": 0.003408282041319184,
+      "yaw_difference_degrees": 0.0340728759765625
+    },
+    {
+      "phase": 1,
+      "weather": 1,
+      "hour": 17,
+      "reference": {
+        "rgb_sha256": "eab600cb65892837327c1f06a4d963cb4908aab83a88e5faded102a1f5b93ed6",
+        "pixel_sha256": "dae04d5d928eb6b5eabf41dca7f9b5702ba6fcfb593512d2d623e7be0ab103da",
+        "estimated_iou": 0.7144055087353287,
+        "cluster": 4,
+        "ood": false,
+        "descriptors": [
+          0.33001330494880676,
+          0.6310339868068695,
+          0.2558363080024719,
+          0.0
+        ],
+        "cutoff": 0.7119520705607963,
+        "review_score": 0.9754656172546764,
+        "request_basis": "below_gate"
+      },
+      "native": [
+        {
+          "rgb_sha256": "1ef49eae6b8da81e669b5fa0180017340bebb27b91f7caf3120d1af3cac314f5",
+          "pixel_sha256": "b4ba42e20fd4977fd1e9c6edb90d5b687cfbfe640d7d0e93eca762a74a2410fd",
+          "estimated_iou": 0.7196993752863414,
+          "cluster": 4,
+          "ood": false,
+          "descriptors": [
+            0.32955124974250793,
+            0.636649876832962,
+            0.25638559460639954,
+            0.0
+          ],
+          "cutoff": 0.7119520705607963,
+          "review_score": 0.9225269517445492,
+          "request_basis": "below_gate"
+        },
+        {
+          "rgb_sha256": "aa917ed068c33f92e28c13c59a6e92eabb8501a04a7a87a11379c57d48211d44",
+          "pixel_sha256": "9b4d8eca45ce3554b2871387d2392fdd0d4bb7d1bbf2db70795bfe2b53150953",
+          "estimated_iou": 0.7218005003664423,
+          "cluster": 4,
+          "ood": false,
+          "descriptors": [
+            0.32953834533691406,
+            0.6362525820732117,
+            0.2559736371040344,
+            0.0
+          ],
+          "cutoff": 0.7119520705607963,
+          "review_score": 0.9015157009435407,
+          "request_basis": "below_gate"
+        },
+        {
+          "rgb_sha256": "95476b53c8d51b0fc54f07880427b4963c13f5cb486c13ae6a6f5038e387812b",
+          "pixel_sha256": "62a1f35c3f3ba6858438911112b38c1ec1bd9ce81b5de96d71316aa0a77a36d3",
+          "estimated_iou": 0.7197376731412521,
+          "cluster": 4,
+          "ood": false,
+          "descriptors": [
+            0.3295151889324188,
+            0.6359339356422424,
+            0.2556989789009094,
+            0.0
+          ],
+          "cutoff": 0.7119520705607963,
+          "review_score": 0.9221439731954421,
+          "request_basis": "below_gate"
+        },
+        {
+          "rgb_sha256": "2be35936d220aca237f1ec7758d5763ba97a54be2cc65fa9496f4946bc33a67d",
+          "pixel_sha256": "a3a3c1e7fbf064e166c1cd2595c11b48792407aecc3fd89caed39f0f9a15036a",
+          "estimated_iou": 0.7190317088252296,
+          "cluster": 4,
+          "ood": false,
+          "descriptors": [
+            0.32950764894485474,
+            0.6357888877391815,
+            0.2562482953071594,
+            0.0
+          ],
+          "cutoff": 0.7119520705607963,
+          "review_score": 0.9292036163556675,
+          "request_basis": "below_gate"
+        },
+        {
+          "rgb_sha256": "99a00e5e7e38143e853c1750f1cfb4208dfc4eb869c4a4de3b74cd5c4c43046f",
+          "pixel_sha256": "0196771d380c852d099482dab969b13154078cf3a1f36c6eab4d9e689012b81f",
+          "estimated_iou": 0.7185070942748197,
+          "cluster": 4,
+          "ood": false,
+          "descriptors": [
+            0.32950276136398315,
+            0.6354101002216339,
+            0.2559736371040344,
+            0.0
+          ],
+          "cutoff": 0.7119520705607963,
+          "review_score": 0.9344497618597661,
+          "request_basis": "below_gate"
+        },
+        {
+          "rgb_sha256": "f72d469296022d5cc78061ab37c38807bff3a1c008f41b98d5dc8f58a5c5b2ff",
+          "pixel_sha256": "b6c86b99ba7a39cec6c545d6880af0f431bd9ce3c5035233eae46f64a97607fd",
+          "estimated_iou": 0.7210329650665531,
+          "cluster": 4,
+          "ood": false,
+          "descriptors": [
+            0.32951411604881287,
+            0.6349418461322784,
+            0.2561109662055969,
+            0.0
+          ],
+          "cutoff": 0.7119520705607963,
+          "review_score": 0.9091910539424323,
+          "request_basis": "below_gate"
+        },
+        {
+          "rgb_sha256": "4bb63dd3ce942d8c2240d85d8735c483c99f0704e84970dd28d03bf284440eff",
+          "pixel_sha256": "2950e0cb5e66d4062ac9ca950fc596074d31c6841674ca060b352828011d1b81",
+          "estimated_iou": 0.720049799552524,
+          "cluster": 4,
+          "ood": false,
+          "descriptors": [
+            0.3294941484928131,
+            0.6343217194080353,
+            0.2561109662055969,
+            0.0
+          ],
+          "cutoff": 0.7119520705607963,
+          "review_score": 0.9190227090827233,
+          "request_basis": "below_gate"
+        }
+      ],
+      "native_cluster_counts": {
+        "4": 7
+      },
+      "native_estimated_IoU_quantiles": [
+        0.7188218630050657,
+        0.7197376731412521,
+        0.7213399791865088
+      ],
+      "median_estimated_IoU_difference": 0.005332164405923434,
+      "median_descriptor_difference": [
+        -0.0004991888999938965,
+        0.004754900932312012,
+        0.000274658203125,
+        0.0
+      ],
+      "matching_cluster_frames": 7,
+      "pose_difference_m": 0.003408282041319184,
+      "yaw_difference_degrees": 0.0345458984375
+    },
+    {
+      "phase": 2,
+      "weather": 0,
+      "hour": 17,
+      "reference": {
+        "rgb_sha256": "29d3c7c7ff59b8ea099a15045aa9e2890618280014ca1c783e0d70d2c1b6a2f1",
+        "pixel_sha256": "ce9516f307de0f8f7f2655f206577299466e1851360d25ad804964eca5ce78a1",
+        "estimated_iou": 0.7061429749389003,
+        "cluster": 4,
+        "ood": false,
+        "descriptors": [
+          0.3298867642879486,
+          0.5968154519796371,
+          0.2558363080024719,
+          0.0
+        ],
+        "cutoff": 0.7119520705607963,
+        "review_score": 1.0580909552189601,
+        "request_basis": "conditional_IoU"
+      },
+      "native": [
+        {
+          "rgb_sha256": "21442af7a9144b346ebaa38e8a17fadb2973b7a02a2b54d7846f6a983563fb37",
+          "pixel_sha256": "f6bf982c0ac81529b654486bd396f1761176d1b1c89ef6eca098672410ee2fbd",
+          "estimated_iou": 0.707585250232871,
+          "cluster": 4,
+          "ood": false,
+          "descriptors": [
+            0.32952219247817993,
+            0.5998706370592117,
+            0.2555616497993469,
+            0.0
+          ],
+          "cutoff": 0.7119520705607963,
+          "review_score": 1.0436682022792534,
+          "request_basis": "conditional_IoU"
+        },
+        {
+          "rgb_sha256": "c94b41d043abe6d5f205e768baa653d1e10b236051585ed4604d980a16a8adfe",
+          "pixel_sha256": "e5a91d1ff825ba5ce766506298f6d3bf59a905689bbb1f49143fd98567111385",
+          "estimated_iou": 0.7040769204477033,
+          "cluster": 4,
+          "ood": false,
+          "descriptors": [
+            0.329477995634079,
+            0.5998757481575012,
+            0.2559736371040344,
+            0.0
+          ],
+          "cutoff": 0.7119520705607963,
+          "review_score": 1.0787515001309302,
+          "request_basis": "conditional_IoU"
+        },
+        {
+          "rgb_sha256": "779d477a9cd2339f8c59e9d744090ae4686393e18e97c209963377c0887f26ed",
+          "pixel_sha256": "dcf473771df80a6ba15a7b20a3b5d2bf242a9076059c171b6e87269ba6208c8c",
+          "estimated_iou": 0.7047430095756956,
+          "cluster": 4,
+          "ood": false,
+          "descriptors": [
+            0.32947424054145813,
+            0.5998478382825851,
+            0.2561109662055969,
+            0.0
+          ],
+          "cutoff": 0.7119520705607963,
+          "review_score": 1.0720906088510076,
+          "request_basis": "conditional_IoU"
+        },
+        {
+          "rgb_sha256": "b9d15be53a9492571c464711bb0e1213a699f17a1af2f0ee69f3a1f01ec6022d",
+          "pixel_sha256": "bb9458b8bb1a0ff8423e5e22aeaf5d8de6dd05b56862c0c147068e7b651e8d9c",
+          "estimated_iou": 0.7041333666868487,
+          "cluster": 4,
+          "ood": false,
+          "descriptors": [
+            0.3294607698917389,
+            0.5998851656913757,
+            0.2559736371040344,
+            0.0
+          ],
+          "cutoff": 0.7119520705607963,
+          "review_score": 1.0781870377394767,
+          "request_basis": "conditional_IoU"
+        },
+        {
+          "rgb_sha256": "b7f81037db33544e5c15c38bb5011d43893b16c5e22c2625a7694b35a66de76d",
+          "pixel_sha256": "27c0beb322b4ba38aa69a2d610fbfe7df6530e7afa8f01b2f34b21e7b4af978c",
+          "estimated_iou": 0.705457465620848,
+          "cluster": 4,
+          "ood": false,
+          "descriptors": [
+            0.3295421004295349,
+            0.5998760163784027,
+            0.2555616497993469,
+            0.0
+          ],
+          "cutoff": 0.7119520705607963,
+          "review_score": 1.0649460483994835,
+          "request_basis": "conditional_IoU"
+        },
+        {
+          "rgb_sha256": "2aa2412c2dd888b6d66c4e9fc84df55bb40031152da955ac221f8ed375b26612",
+          "pixel_sha256": "62755649e7c0916994a852919ea7e8bbad359f5f6db31377e18d6e860488b644",
+          "estimated_iou": 0.7053534897229702,
+          "cluster": 4,
+          "ood": false,
+          "descriptors": [
+            0.32950764894485474,
+            0.5998874455690384,
+            0.2556989789009094,
+            0.0
+          ],
+          "cutoff": 0.7119520705607963,
+          "review_score": 1.0659858073782615,
+          "request_basis": "conditional_IoU"
+        },
+        {
+          "rgb_sha256": "cc04978cde49aa40b0ff928ba12140beae6567e81c3a33fffc01f9119e9e3bc5",
+          "pixel_sha256": "e4d22dc2d631dc806f2a2c20ef65f92bdd211d69b44a4d447dec81ac7c4e0a3a",
+          "estimated_iou": 0.7038376522824509,
+          "cluster": 4,
+          "ood": false,
+          "descriptors": [
+            0.32951948046684265,
+            0.5999153554439545,
+            0.2561109662055969,
+            0.0
+          ],
+          "cutoff": 0.7119520705607963,
+          "review_score": 1.0811441817834546,
+          "request_basis": "conditional_IoU"
+        }
+      ],
+      "native_cluster_counts": {
+        "4": 7
+      },
+      "native_estimated_IoU_quantiles": [
+        0.7039812131816023,
+        0.7047430095756956,
+        0.7063085794656572
+      ],
+      "median_estimated_IoU_difference": -0.001399965363204747,
+      "median_descriptor_difference": [
+        -0.00037911534309387207,
+        0.003060564398765564,
+        0.0001373291015625,
+        0.0
+      ],
+      "matching_cluster_frames": 7,
+      "pose_difference_m": 0.003393665833334016,
+      "yaw_difference_degrees": 0.03497314453125
+    },
+    {
+      "phase": 3,
+      "weather": 5,
+      "hour": 1,
+      "reference": {
+        "rgb_sha256": "308c29b35bdbee0ce6a8a6987d3b1e106ff1fc550621929634cf52e21749c58f",
+        "pixel_sha256": "058d31b17ee5e481ac5b6f0bb48be2a7101f9f33e34d851dd23e1b53b48c917e",
+        "estimated_iou": 0.611655999740131,
+        "cluster": 0,
+        "ood": false,
+        "descriptors": [
+          0.030509289354085922,
+          0.08505358174443245,
+          1.0,
+          0.9880813956260681
+        ],
+        "cutoff": 0.6534365901406618,
+        "review_score": 1.4178059030053083,
+        "request_basis": "conditional_IoU"
+      },
+      "native": [
+        {
+          "rgb_sha256": "c9ea96f34cca750e5d0f57e7448987403dea7dafb44f3760b3330d4ac6c13a02",
+          "pixel_sha256": "688855f3b29fcd707c750c0ca411464f07f951fde984b5a94466090927780440",
+          "estimated_iou": 0.6208776858245842,
+          "cluster": 0,
+          "ood": false,
+          "descriptors": [
+            0.03348951041698456,
+            0.08465771749615669,
+            0.9975281357765198,
+            0.9902616143226624
+          ],
+          "cutoff": 0.6534365901406618,
+          "review_score": 1.3255890421607754,
+          "request_basis": "conditional_IoU"
+        },
+        {
+          "rgb_sha256": "360f9f547e12268b3d0b91ac291b8102164add2a7b33a1c6f243c2ea1308f1a6",
+          "pixel_sha256": "7084bb5dbed0d2792e1379d374d563a238393e58afde768351b2795715cba853",
+          "estimated_iou": 0.5816491881739235,
+          "cluster": 0,
+          "ood": false,
+          "descriptors": [
+            0.0329800583422184,
+            0.08533145859837532,
+            1.0,
+            0.9873546361923218
+          ],
+          "cutoff": 0.6534365901406618,
+          "review_score": 1.7178740186673829,
+          "request_basis": "conditional_IoU"
+        },
+        {
+          "rgb_sha256": "bb302347020cd7cb4091a439393627b890c9ead39a64830c9f60840d0ae54919",
+          "pixel_sha256": "15cccd3b022d6d81d4eaf8586c6b5a5f5b10ae4b3d8783db1d430f73f27f263f",
+          "estimated_iou": 0.5784601517642946,
+          "cluster": 0,
+          "ood": false,
+          "descriptors": [
+            0.032873429358005524,
+            0.08838891237974167,
+            1.0,
+            0.9725290536880493
+          ],
+          "cutoff": 0.6534365901406618,
+          "review_score": 1.7497643827636726,
+          "request_basis": "conditional_IoU"
+        },
+        {
+          "rgb_sha256": "0653aeea8f71776a72c0ef81b155a702dd9cbcf7f7b7a022fa71d50c84997073",
+          "pixel_sha256": "bfa5dce797a0d7b2a121a56a0621a6f7d989d7623541749bad240834fb10155e",
+          "estimated_iou": 0.5907885149797641,
+          "cluster": 0,
+          "ood": false,
+          "descriptors": [
+            0.03293589875102043,
+            0.08471386879682541,
+            1.0,
+            0.9893895089626312
+          ],
+          "cutoff": 0.6534365901406618,
+          "review_score": 1.6264807506089767,
+          "request_basis": "conditional_IoU"
+        },
+        {
+          "rgb_sha256": "bcced7932a60585bdd2a22897bab9355ac06b673de5f0f4e34fc67283d5430d9",
+          "pixel_sha256": "17e301748444b241caaee31035ae1ecd1c7be622891ea2d79df7b3031227718c",
+          "estimated_iou": 0.5729816011505918,
+          "cluster": 0,
+          "ood": false,
+          "descriptors": [
+            0.032971445471048355,
+            0.08507153764367104,
+            1.0,
+            0.9873546659946442
+          ],
+          "cutoff": 0.6534365901406618,
+          "review_score": 1.8045498889007,
+          "request_basis": "conditional_IoU"
+        },
+        {
+          "rgb_sha256": "aab7c72b41e8daf0f4f9e9ce028f9a496accf9c475791b427dfa086efa2b3151",
+          "pixel_sha256": "ebbd625a5c6e2f7c9ce28439fc8fd4af2178e0f2f8159fd2b8f8855c1918dfea",
+          "estimated_iou": 0.5927232877122974,
+          "cluster": 0,
+          "ood": false,
+          "descriptors": [
+            0.0329800583422184,
+            0.08428152278065681,
+            1.0,
+            0.9896802306175232
+          ],
+          "cutoff": 0.6534365901406618,
+          "review_score": 1.6071330232836436,
+          "request_basis": "conditional_IoU"
+        },
+        {
+          "rgb_sha256": "1c0d1ae4b7de9129ecef7642567478c1252d96a2cc225675c115cdc24b0389a1",
+          "pixel_sha256": "bd902f65f0da064fd18e39cff0b89a971b4a9a6157df123e6c848492abb0baae",
+          "estimated_iou": 0.5906979463572096,
+          "cluster": 0,
+          "ood": false,
+          "descriptors": [
+            0.03408188745379448,
+            0.08483869209885597,
+            0.996566891670227,
+            0.9881540834903717
+          ],
+          "cutoff": 0.6534365901406618,
+          "review_score": 1.6273864368345219,
+          "request_basis": "conditional_IoU"
+        }
+      ],
+      "native_cluster_counts": {
+        "0": 7
+      },
+      "native_estimated_IoU_quantiles": [
+        0.5762687315188134,
+        0.5906979463572096,
+        0.6039850469572121
+      ],
+      "median_estimated_IoU_difference": -0.020958053382921338,
+      "median_descriptor_difference": [
+        0.002470768988132477,
+        -0.00021488964557647705,
+        0.0,
+        7.268786430358887e-05
+      ],
+      "matching_cluster_frames": 7,
+      "pose_difference_m": 0.0033703622123719863,
+      "yaw_difference_degrees": 0.035308837890625
+    },
+    {
+      "phase": 4,
+      "weather": 2,
+      "hour": 1,
+      "reference": {
+        "rgb_sha256": "2aa750dcdf5bdad9b489fe6a19d08be711a7f0b79b957537b17b041854078aee",
+        "pixel_sha256": "961f92c750eee1400a08a2ae3f7559208ac116a61e6a9a311b75f1348872581c",
+        "estimated_iou": 0.7143515246209046,
+        "cluster": 3,
+        "ood": false,
+        "descriptors": [
+          0.06707917898893356,
+          0.6627449989318848,
+          1.0,
+          0.0
+        ],
+        "cutoff": 0.6707014210802734,
+        "review_score": 0.5635120691989677,
+        "request_basis": "below_gate"
+      },
+      "native": [
+        {
+          "rgb_sha256": "395ca5bc227db1139718d7b162a8eafed904d2492eb1e9f3d699927fcc0ec175",
+          "pixel_sha256": "5e8fa075ae0493b2955bb828ae366873430d4bfadf52c5cad20c2457833e2f92",
+          "estimated_iou": 0.7122125429133321,
+          "cluster": 3,
+          "ood": false,
+          "descriptors": [
+            0.06910136342048645,
+            0.6627452671527863,
+            1.0,
+            0.0
+          ],
+          "cutoff": 0.6707014210802734,
+          "review_score": 0.5848887806694127,
+          "request_basis": "below_gate"
+        },
+        {
+          "rgb_sha256": "8d588812c3dbd25c5e179a2e3a01f1c5f92d986f8626662e0497ac15c06c9f34",
+          "pixel_sha256": "78f3574115e64f040e63a1c90624fe866629822c444f41266f6430d2d9784a38",
+          "estimated_iou": 0.7305163524457603,
+          "cluster": 3,
+          "ood": false,
+          "descriptors": [
+            0.06104334443807602,
+            0.6627787053585052,
+            1.0,
+            0.0
+          ],
+          "cutoff": 0.6707014210802734,
+          "review_score": 0.6559797788425049,
+          "request_basis": "below_gate"
+        },
+        {
+          "rgb_sha256": "68b33924d9a972106e43d9d85906993cb42c0e11475cfe2acf0cc6729a859ecb",
+          "pixel_sha256": "225b37ad35df6f3b06b11dc039a54e6b24fd1a5562d20305d96f6b8dccc3a0a2",
+          "estimated_iou": 0.7193952761495501,
+          "cluster": 3,
+          "ood": false,
+          "descriptors": [
+            0.06542481482028961,
+            0.6627449989318848,
+            1.0,
+            0.0
+          ],
+          "cutoff": 0.6707014210802734,
+          "review_score": 0.5944034605155075,
+          "request_basis": "below_gate"
+        },
+        {
+          "rgb_sha256": "eb26481f9e5365e4e7e0193d3228bffed9626e61fd480c579a3487b9e4e5b5b9",
+          "pixel_sha256": "ce61d70c00fff8c78d13f95c4f2e99f799a88b6e09acdbe06a60199b03fb04ca",
+          "estimated_iou": 0.7019668550783486,
+          "cluster": 3,
+          "ood": false,
+          "descriptors": [
+            0.07045845687389374,
+            0.6627452671527863,
+            1.0,
+            0.0
+          ],
+          "cutoff": 0.6707014210802734,
+          "review_score": 0.6873456590192486,
+          "request_basis": "below_gate"
+        },
+        {
+          "rgb_sha256": "a3fb736dde799919cb0b04a5ef2ae6bfdd58d47765f4ded6d2838a77e1283f0b",
+          "pixel_sha256": "73636e0974984118f1cb0585b2c264de83eda90fcc09477269c85707343af1d5",
+          "estimated_iou": 0.7084934734644398,
+          "cluster": 3,
+          "ood": false,
+          "descriptors": [
+            0.06785735487937927,
+            0.6627792716026306,
+            1.0,
+            0.0
+          ],
+          "cutoff": 0.6707014210802734,
+          "review_score": 0.6220794751583361,
+          "request_basis": "below_gate"
+        },
+        {
+          "rgb_sha256": "6964a086d3caac740058352b18b84f506138272551744702c399b6f5b6a8961d",
+          "pixel_sha256": "30b25710f2eb884a30c1088ea4cd7893d9681ccace6c8b5c903f05dbc0793ffa",
+          "estimated_iou": 0.7113318459427506,
+          "cluster": 3,
+          "ood": false,
+          "descriptors": [
+            0.0701121836900711,
+            0.6627792119979858,
+            1.0,
+            0.0
+          ],
+          "cutoff": 0.6707014210802734,
+          "review_score": 0.5936957503752285,
+          "request_basis": "below_gate"
+        },
+        {
+          "rgb_sha256": "88804fb9071a496772096275dd1b94addc13e6fff0afb778d57e67580f27e5e7",
+          "pixel_sha256": "676d7c921663adb12d131acf01217d86e9ae70f355c5654af8443226b4df7e57",
+          "estimated_iou": 0.7161005994410968,
+          "cluster": 3,
+          "ood": false,
+          "descriptors": [
+            0.06712765246629715,
+            0.6627452671527863,
+            1.0,
+            0.0
+          ],
+          "cutoff": 0.6707014210802734,
+          "review_score": 0.5630971678469855,
+          "request_basis": "below_gate"
+        }
+      ],
+      "native_cluster_counts": {
+        "3": 7
+      },
+      "native_estimated_IoU_quantiles": [
+        0.7058828261100033,
+        0.7122125429133321,
+        0.7238437066680342
+      ],
+      "median_estimated_IoU_difference": -0.0021389817075724293,
+      "median_descriptor_difference": [
+        0.0007781758904457092,
+        2.682209014892578e-07,
+        0.0,
+        0.0
+      ],
+      "matching_cluster_frames": 7,
+      "pose_difference_m": 0.0033850102608615363,
+      "yaw_difference_degrees": 0.035675048828125
+    }
+  ],
+  "phases": 5,
+  "native_RGB_frames": 35,
+  "bundle_manifest_sha256": "23378df41b39762290fb5ab8b5a15acf38bab3d79d673be98d5332f23c28551e",
+  "source_sha256": "4e933267ecb96d26e80f9f63d7eddc2f29ef1d480fff874133cef1a09d97b044",
+  "PNG_receipt_sha256": "096448f1ed515c85e264b01a2d53151667985a1b763d66d8802c8f9826d9f81a",
+  "uses_GT_for_scoring": false,
+  "thresholds_changed": false,
+  "simultaneous_exposures": false,
+  "scope": "Same parked pose and requested condition, CapturePNG reencodedJPEG90 vs later native-camera JPEGs. Weather particles/exposure/timing can differ. Descriptive integration QA, not fresh selection accuracy or threshold tuning."
+}

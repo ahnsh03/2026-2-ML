@@ -1,0 +1,46 @@
+{
+  "status": "provisional_development_and_functional_figures",
+  "figures": [
+    {
+      "file": "figures/Cal_K5_appearance_gallery_v2.png",
+      "sha256": "16e58df1392fa9436a81f1de22165a1e5aacf887abf606aa6ce2b525f9a2f9e9",
+      "bytes": 856083
+    },
+    {
+      "file": "figures/Cal_same_road_day_dark_v1.png",
+      "sha256": "7118063dc23d544805c2853303d45fa69acd1444a43e06634c04aa4ef6065fbe",
+      "bytes": 578511
+    },
+    {
+      "file": "figures/Dev_QA_near_FN_sparse_prediction.png",
+      "sha256": "6b8b7b2cb4e0a47a3ea9a6e839472028d0738b3e5446a7dbd4770a221aa6d0f2",
+      "bytes": 445246
+    },
+    {
+      "file": "figures/Dev_QA_near_FP_recalled.png",
+      "sha256": "e112670a68a574d38ab20a94824d0b855e11f19e752b0328326e9b3e1b7ff1c6",
+      "bytes": 495585
+    },
+    {
+      "file": "figures/Dev_QA_normal_review_removed.png",
+      "sha256": "e61a74236b622a33c138a19fbea7871722b47a0d2ba313f21a7da00ae6b0bfd9",
+      "bytes": 484579
+    },
+    {
+      "file": "figures/Dev_QA_remaining_missed_proxy.png",
+      "sha256": "c53b21b3788ff60acc31ddb622c962a689e14ee0b0d67d61bd99791022429bcb",
+      "bytes": 492183
+    },
+    {
+      "file": "figures/Dev_time_weather_v1.png",
+      "sha256": "504d789127b5f1dd69908d21b143727e078b514813e91b773c2e06ad17746a7d",
+      "bytes": 201832
+    },
+    {
+      "file": "figures/HUD_ROS_replay_recording.jpg",
+      "sha256": "8e4e7a1645222f1e682ecf26bec224ef688c352aa6dcffeefae255b24b13d5fe",
+      "bytes": 117611
+    }
+  ],
+  "scope": "Actual simulator RGB/GT/perception and own ROS replay; no fabricated experiment images. Cal/Dev figures are not frozen confirmation."
+}

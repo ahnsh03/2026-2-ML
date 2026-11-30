@@ -1,0 +1,34 @@
+{
+  "created_utc": "2026-11-30T20:01:33.324979+00:00",
+  "full_suite_passed": 670,
+  "full_suite_seconds": 12.27,
+  "full_suite_log_sha256": "ee679d38598106a2af79701c17039f0a7d12ae5c02bf473a3b0ea3340480be3e",
+  "post_publication_targeted_checks_passed": 30,
+  "post_publication_log_sha256": "f9e0df8d3ee3984c24b5fea6ac31153bbfc8392ce8df3e41d21a9cbcc5f34486",
+  "frozen_scientific_snapshots_verified": {
+    "F1": "db0633ac046e6709b72e97d6e60bec48ca0967d9",
+    "F2": "ab8430dd83b56128ab269453a3d892f89bf97ceb"
+  },
+  "active_local_file_links_checked": 2215,
+  "active_broken_file_links": 0,
+  "privacy_hits": 0,
+  "changed_JSON_parsed": 57,
+  "archived_original_bytes_verified": 5,
+  "historical_original_link_base_references": 71,
+  "scope": "Active file targets checked. Fragment/anchor names and external URLs not checked. Archived originals retain their original relative-link base intentionally.",
+  "current_runtime": "gp-event-20261130-op2",
+  "current_pointer_unchanged": true,
+  "production_source_fingerprints_match": true,
+  "published_research_artifacts": {
+    "primary": {
+      "bundle_manifest_sha256": "23378df41b39762290fb5ab8b5a15acf38bab3d79d673be98d5332f23c28551e",
+      "verified_artifacts": 7
+    },
+    "common_reference": {
+      "bundle_manifest_sha256": "5469a0ac90b2f0050930415094bf1a45087fa4caad4cb24779002270b2f0bfe6",
+      "verified_artifacts": 7
+    }
+  },
+  "research_activated": false,
+  "staged_document_check_sha256": "b10be0195684669240b318bea4c648ae26a0ddc20ada5addf43b4a30bc9f6769"
+}

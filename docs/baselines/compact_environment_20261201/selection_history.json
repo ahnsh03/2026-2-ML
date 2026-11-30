@@ -1,0 +1,129 @@
+{
+  "original_choice": {
+    "variant": "recent_quality_only",
+    "candidate": "illumination4_k3_s301203__linear__rate0.1__alpha0.01__NNsupport",
+    "common": "illumination4_k3_s301203__global__rate0.05__shrink0__NNsupport",
+    "common_passes_core_gates": true,
+    "grouping": "global",
+    "kind": "linear_reference",
+    "view": "illumination4",
+    "k": 3,
+    "metrics": {
+      "macro": 0.6525618883131837,
+      "recall": 0.9502487562189055,
+      "normal": 0.10597302504816955,
+      "dark": 0.07547169811320754,
+      "bright": 0.18243243243243243
+    },
+    "quality_MAE": 0.05158207894249975,
+    "simplicity": [
+      4,
+      3,
+      1,
+      2,
+      -30.0
+    ],
+    "assessment": {
+      "accepted": true,
+      "failed_checks": [],
+      "checks": {
+        "critical_support": true,
+        "dark_normal_support": true,
+        "bright_normal_support": true,
+        "pointwise_critical_retention": true,
+        "matched_budget_macro_retention": true,
+        "whole_quality_MAE_retention": true,
+        "dark_reduction_vs_same_support_07": true,
+        "bright_normals_not_worse": true,
+        "near_FP_observed_retention": true,
+        "conditional_advantage_over_common": true
+      },
+      "conditional_benefit": true,
+      "conditional_paths": [
+        "better_retrieval"
+      ],
+      "dark_normal_absolute_reduction_vs_07": 0.1671159029649596,
+      "dark_normal_relative_reduction_vs_07": 0.688888888888889,
+      "macro_budget_gain_over_common": 0.16839378238341973,
+      "dark_normal_absolute_gain_over_common": -0.002695417789757404,
+      "support_notes": [
+        "offroad_FP has no observed positive support"
+      ],
+      "scope": "Predeclared descriptive gates on dependent simulator frames; not a safety or physical-visibility guarantee"
+    },
+    "is_global": false,
+    "passes_core": true
+  },
+  "discrete_choice": {
+    "variant": "recent_quality_only",
+    "candidate": "illumination4_k5_s301202__cluster__rate0.1__shrink30__all_support",
+    "common": "illumination4_k3_s301203__global__rate0.05__shrink0__all_support",
+    "common_passes_core_gates": true,
+    "grouping": "cluster",
+    "kind": "group_reference",
+    "view": "illumination4",
+    "k": 5,
+    "metrics": {
+      "macro": 0.6525618883131837,
+      "recall": 0.9800995024875622,
+      "normal": 0.1001926782273603,
+      "dark": 0.07547169811320754,
+      "bright": 0.16216216216216217
+    },
+    "quality_MAE": 0.05158207894249975,
+    "simplicity": [
+      4,
+      5,
+      0,
+      2,
+      -30.0
+    ],
+    "assessment": {
+      "accepted": true,
+      "failed_checks": [],
+      "checks": {
+        "critical_support": true,
+        "dark_normal_support": true,
+        "bright_normal_support": true,
+        "pointwise_critical_retention": true,
+        "matched_budget_macro_retention": true,
+        "whole_quality_MAE_retention": true,
+        "dark_reduction_vs_same_support_07": true,
+        "bright_normals_not_worse": true,
+        "near_FP_observed_retention": true,
+        "conditional_advantage_over_common": true
+      },
+      "conditional_benefit": true,
+      "conditional_paths": [
+        "better_retrieval"
+      ],
+      "dark_normal_absolute_reduction_vs_07": 0.1671159029649596,
+      "dark_normal_relative_reduction_vs_07": 0.688888888888889,
+      "macro_budget_gain_over_common": 0.16839378238341973,
+      "dark_normal_absolute_gain_over_common": -0.002695417789757404,
+      "support_notes": [
+        "offroad_FP has no observed positive support"
+      ],
+      "scope": "Predeclared descriptive gates on dependent simulator frames; not a safety or physical-visibility guarantee"
+    },
+    "is_global": false,
+    "passes_core": true
+  },
+  "amendment": {
+    "created_utc": "2026-11-30T13:28:18.347381+00:00",
+    "stage": "After opened Dev selection, before any final capture",
+    "previous_automatic_choice_sha256": "385b0fdfb6fe826df00b1e0fd3006bf11de51f04fcd2ce4997d17e1f6fb9501f",
+    "discrete_primary_choice_sha256": "d11a6b9043026effd29ea06f7bac856ff0179eefdbdd81ab2cdfe8e37ba222e0",
+    "selector_source_sha256": "8344a9904cb57514db19e42387f33eb42f0614740e3cfc4e009bd64317f8bc34",
+    "rationale": "The user requested3-5 explicit per-environment references. The earlierautomatic simplicity ordering favored a three-center diagnostic plus continuous formula, and ignored pointwise recall in ties. Restrict the primary to discrete3-5clusters, retain the1pp macro indifference band, then maximize pointwise error recall and minimize normal requests. The chosenK5 improves pointwise recall and normal requests vs the earlier formula at identical10%macro recall.",
+    "selected_variant": "recent_quality_only",
+    "selected_candidate": "illumination4_k5_s301202__cluster__rate0.1__shrink30__all_support",
+    "calibration_thresholds_changed": false,
+    "GP_models_changed_after_Dev": false,
+    "all_existing_adoption_gates_unchanged": true,
+    "linear_formula": "Frozen diagnostic with the same GP pair and no NN-support filtering; cannot replace the primary after seeing final results.",
+    "final_confirmation_accessed": false
+  },
+  "freeze_sha256": "17f02919c172ed210128b85c34a133735e38b83b1e094762b8dbe850fb5e68bf",
+  "scope": "Explicit Dev-stage revision before any fresh capture; no Cal threshold refitted and no confirmation-driven switch"
+}

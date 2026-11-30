@@ -1,0 +1,72 @@
+{
+  "version": "Dev-window-quota-bound-1",
+  "blocks": [
+    {
+      "road": "vis30_development_s05",
+      "rows": 100,
+      "critical": 0,
+      "budget": 10,
+      "maximum_recoverable": 0
+    },
+    {
+      "road": "vis30_development_s05",
+      "rows": 100,
+      "critical": 1,
+      "budget": 10,
+      "maximum_recoverable": 1
+    },
+    {
+      "road": "vis30_development_s05",
+      "rows": 40,
+      "critical": 1,
+      "budget": 4,
+      "maximum_recoverable": 1
+    },
+    {
+      "road": "vis30_development_s09",
+      "rows": 100,
+      "critical": 2,
+      "budget": 10,
+      "maximum_recoverable": 2
+    },
+    {
+      "road": "vis30_development_s09",
+      "rows": 100,
+      "critical": 4,
+      "budget": 10,
+      "maximum_recoverable": 4
+    },
+    {
+      "road": "vis30_development_s09",
+      "rows": 40,
+      "critical": 0,
+      "budget": 4,
+      "maximum_recoverable": 0
+    },
+    {
+      "road": "vis30_extra_junction_0_calibration",
+      "rows": 100,
+      "critical": 77,
+      "budget": 10,
+      "maximum_recoverable": 10
+    },
+    {
+      "road": "vis30_extra_junction_0_calibration",
+      "rows": 100,
+      "critical": 82,
+      "budget": 10,
+      "maximum_recoverable": 10
+    },
+    {
+      "road": "vis30_extra_junction_0_calibration",
+      "rows": 40,
+      "critical": 34,
+      "budget": 4,
+      "maximum_recoverable": 4
+    }
+  ],
+  "maximum_recoverable": 32,
+  "total_critical": 201,
+  "total_budget": 72,
+  "scope": "Descriptive loose GT upper bound under the study per-road/window quotas, ignores the mandatory random-audit coupling. Not an online rate or achieved model metric."
+}

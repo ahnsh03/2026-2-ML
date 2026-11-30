@@ -1,0 +1,17 @@
+{
+  "version": "frozen-selected-RGB-parity-1",
+  "rows": 37,
+  "feature_max_abs": 0.0,
+  "max_prediction_abs": 9.536815781530095e-13,
+  "cluster_and_OOD_and_decisions_equal": true,
+  "first_call_seconds": 14.277899409993552,
+  "steady_state_rows": 34,
+  "p50_service_seconds": 0.051317903999006376,
+  "p95_service_seconds": 0.06205944877583533,
+  "source_union_columns": 69,
+  "environment_raw_columns": 6,
+  "descriptor_dimensions": 4,
+  "bundle_manifest_sha256": "23378df41b39762290fb5ab8b5a15acf38bab3d79d673be98d5332f23c28551e",
+  "source_sha256": "6f30238da57cf2e5bf0c0b987a2179172bbc9f9cb1f0b4ae81254a9a3fb877cb",
+  "scope": "Opened Dev RGB integration only. CPU-reference feature packs vs5070Ti live-service implementation. No GT/clock/weather inputs to scoring; no fresh confirmation accessed. PNG reencodedJPEG90 once, not native-camera exposure synchronization proof."
+}

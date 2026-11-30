@@ -1,0 +1,24 @@
+{
+  "version": "frozen-confirmation-technical-continuation-2",
+  "created_utc": "2026-11-30T18:59:42.117576+00:00",
+  "freeze_sha256": "eea6909be1b8bfba34c4395d22e2b3f9b561f6ed17e14db61218169395bb779f",
+  "previous_amendment_sha256": "72ae264f6aba3ebb38f865ebcb6c25b50b7060173b3c00fe46eeb25edf9bc9f6",
+  "original_exit_sha256": "dbe8c5a2f9f825cc095cf89ac06ea6f21010be3f79c5443854e75b32ccab6c9d",
+  "original_restoration_sha256": "809e123d5f3a3b12d27e8ab55c57fb47244353703020e00edcc743f992e4bd74",
+  "failure": "Window focus preflight failed before ce02r1010 drive or capture. Simulator responding; retry of the existing guarded focus helper succeeded, previous processChrome. Failed exit/STOPACK/KeyboardPark restore preserved.",
+  "change": "Allow up to3 logged guarded window-focus attempts before a batch; no keys/mouse are sent. Keep the same SDK/UDP parked handshake and all frozen scientific settings.",
+  "reuse": "Preserve174completed conditions; acquire only18remaining frozen conditions. No captured run overwritten or rerun.",
+  "planned_total_conditions": 192,
+  "remaining_conditions": 18,
+  "outcome_metrics_accessed": false,
+  "NN_or_GP_or_thresholds_changed": false,
+  "technical_amendment_sha256": "15d0b2854d7efdb3421599e2bc2053e3afca308b8004b5136d0791dd64539b14",
+  "completed_conditions": 174,
+  "accepted_sets_preserved": 5559,
+  "continuation_source_hashes": {
+    "collect_spatial_final_resume_v3.py": "50a11023ac2bf03cdeefebe960a8f9512039d1e38a8a9cdbc9891e52e96df160",
+    "spatial_capture_preflight_v2.py": "dfb3aaaaf53ad267d3fb219c363f889ee47b8c3f018039855f37fa321105cee9",
+    "preprocess_spatial_final_resume_v3.py": "04a5fbb4cff45720061932f4adbd52f32c565b0e423d908efe5cba6e0957cadd",
+    "replay_spatial_temporal_resume_v3.py": "360fddef225b17de6509595a49a517e0827a487f1fc6a74158f639233fa857f0"
+  }
+}

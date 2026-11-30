@@ -1,0 +1,29 @@
+{
+  "version": "review-recording-policy-1",
+  "consecutive_frames": 2,
+  "cooldown_seconds": 0.0,
+  "maximum_prediction_gap_seconds": 3.0,
+  "exit_consecutive_frames": 3,
+  "continuous_failure_recording": true,
+  "recording_semantics": "Start after consecutive high scores, extend through a persistent episode, roll bounded segments without losing the prebuffer, end after consecutive low scores and post-context.",
+  "created_utc": "2026-11-30T16:43:03.543551+00:00",
+  "entry_score": 1.0,
+  "exit_score": 0.9,
+  "perception_checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+  "bundle_manifest_sha256": "23378df41b39762290fb5ab8b5a15acf38bab3d79d673be98d5332f23c28551e",
+  "review_policy_sha256": "a8c360c4d23aea5b4ddc195620014ecf6a19fb98f9b2390c2041e7bbba419b35",
+  "conditional_IoU_sha256": "e83e4bdf9003bb2443f157623a1b521a0003dfab6b38f191defc45428749a64b",
+  "environment_manifest_sha256": "f97229fcaa6da024095f538e5feef396995c952073b9cbbf37f5a55ca967ddc6",
+  "uses_online_ground_truth": false,
+  "automatic_training_admission": false,
+  "priority_definition": "1 + maximum of conditional estimated-IoU deficit, near GP task excess and offroad GP task excess, scaled by0.1. Far-only output is diagnostic. Not a probability.",
+  "score_definition": "Normalized margin; empirical reference, not a failure probability",
+  "calibration": {
+    "rows": 1200,
+    "normal_rows": 1058,
+    "critical_rows": 142,
+    "normal_frame_trigger_rate": 0.21644612476370512,
+    "error_frame_trigger_rate": 0.7323943661971831,
+    "scope": "Cal pointwise rates only. Continuous clips, temporal hysteresis and unseen environments require separate confirmation."
+  }
+}

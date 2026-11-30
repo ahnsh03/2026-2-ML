@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-11-30T19:42:16.123366+00:00",
+  "result": "no_qualifying_route_candidates",
+  "planned_route_length_m": 32,
+  "available_junction": 0,
+  "available_main": 0,
+  "limits": {
+    "historical_XY_m": 20,
+    "prior_route_m": 42,
+    "between_new_routes_m": 42
+  },
+  "geography_spec_sha256": "82d87ee25635f759448dab41f8a8d339477f9681e42c70231f98472ed3be9457",
+  "planner_source_sha256": "828054357d972285819116aa155fd73afb89da28696f9c56e542175b10ccad9f",
+  "scope": "Geometry-only search excluding all declared historical XY and prior paths, including F2. No RGB/GT outcomes used for location selection; limits not weakened; no F3 captured."
+}

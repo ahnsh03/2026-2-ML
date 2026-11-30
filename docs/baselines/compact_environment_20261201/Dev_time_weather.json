@@ -1,0 +1,839 @@
+{
+  "role": "opened_development_descriptive_only",
+  "cells": [
+    {
+      "weather": "Sunny",
+      "hour": 1,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.6079282760620117,
+      "raw_IoU_road_means": [
+        0.734939455986023,
+        0.708808183670044,
+        0.38003724813461304
+      ],
+      "raw_IoU_min": 0.25227460265159607,
+      "raw_IoU_max": 0.7737834453582764,
+      "GP_MAE": 0.04604223180987363,
+      "proxy_normal_rows": 10,
+      "primary_critical_rows": 5
+    },
+    {
+      "weather": "Sunny",
+      "hour": 3,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.637935996055603,
+      "raw_IoU_road_means": [
+        0.8041404485702515,
+        0.7315791249275208,
+        0.37808841466903687
+      ],
+      "raw_IoU_min": 0.23977823555469513,
+      "raw_IoU_max": 0.8311111330986023,
+      "GP_MAE": 0.0461962969164758,
+      "proxy_normal_rows": 11,
+      "primary_critical_rows": 4
+    },
+    {
+      "weather": "Sunny",
+      "hour": 5,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.6730524301528931,
+      "raw_IoU_road_means": [
+        0.8313288688659668,
+        0.7557991743087769,
+        0.4320290982723236
+      ],
+      "raw_IoU_min": 0.2445870041847229,
+      "raw_IoU_max": 0.8421750664710999,
+      "GP_MAE": 0.0546918260216044,
+      "proxy_normal_rows": 12,
+      "primary_critical_rows": 3
+    },
+    {
+      "weather": "Sunny",
+      "hour": 7,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.7004807591438293,
+      "raw_IoU_road_means": [
+        0.7912305593490601,
+        0.8059666752815247,
+        0.5042452216148376
+      ],
+      "raw_IoU_min": 0.34912461042404175,
+      "raw_IoU_max": 0.833142876625061,
+      "GP_MAE": 0.043958258607059576,
+      "proxy_normal_rows": 12,
+      "primary_critical_rows": 3
+    },
+    {
+      "weather": "Sunny",
+      "hour": 13,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.7595789432525635,
+      "raw_IoU_road_means": [
+        0.8921334147453308,
+        0.8174396753311157,
+        0.5691635608673096
+      ],
+      "raw_IoU_min": 0.27525773644447327,
+      "raw_IoU_max": 0.8992007374763489,
+      "GP_MAE": 0.03556361720588666,
+      "proxy_normal_rows": 14,
+      "primary_critical_rows": 1
+    },
+    {
+      "weather": "Sunny",
+      "hour": 17,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.639019787311554,
+      "raw_IoU_road_means": [
+        0.7987157702445984,
+        0.7611522674560547,
+        0.3571912348270416
+      ],
+      "raw_IoU_min": 0.2598540186882019,
+      "raw_IoU_max": 0.8282425999641418,
+      "GP_MAE": 0.04532291197910145,
+      "proxy_normal_rows": 11,
+      "primary_critical_rows": 4
+    },
+    {
+      "weather": "Sunny",
+      "hour": 19,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.5855146050453186,
+      "raw_IoU_road_means": [
+        0.7518011927604675,
+        0.7106746435165405,
+        0.2940678000450134
+      ],
+      "raw_IoU_min": 0.17034883797168732,
+      "raw_IoU_max": 0.7810283899307251,
+      "GP_MAE": 0.048742134560020536,
+      "proxy_normal_rows": 10,
+      "primary_critical_rows": 5
+    },
+    {
+      "weather": "Sunny",
+      "hour": 23,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.5958367586135864,
+      "raw_IoU_road_means": [
+        0.7482816576957703,
+        0.7113357782363892,
+        0.3278930187225342
+      ],
+      "raw_IoU_min": 0.14229053258895874,
+      "raw_IoU_max": 0.7763863801956177,
+      "GP_MAE": 0.05111695366945764,
+      "proxy_normal_rows": 11,
+      "primary_critical_rows": 4
+    },
+    {
+      "weather": "Cloudy",
+      "hour": 1,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.5917762517929077,
+      "raw_IoU_road_means": [
+        0.7411035895347595,
+        0.7153130173683167,
+        0.31891220808029175
+      ],
+      "raw_IoU_min": 0.19161289930343628,
+      "raw_IoU_max": 0.7811120748519897,
+      "GP_MAE": 0.042405198581720566,
+      "proxy_normal_rows": 10,
+      "primary_critical_rows": 5
+    },
+    {
+      "weather": "Cloudy",
+      "hour": 3,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.6629182696342468,
+      "raw_IoU_road_means": [
+        0.8063148260116577,
+        0.7432081699371338,
+        0.4392320513725281
+      ],
+      "raw_IoU_min": 0.27973976731300354,
+      "raw_IoU_max": 0.8331108093261719,
+      "GP_MAE": 0.0384590564544015,
+      "proxy_normal_rows": 11,
+      "primary_critical_rows": 4
+    },
+    {
+      "weather": "Cloudy",
+      "hour": 5,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.6726337671279907,
+      "raw_IoU_road_means": [
+        0.8289539217948914,
+        0.7597553133964539,
+        0.42919212579727173
+      ],
+      "raw_IoU_min": 0.32608696818351746,
+      "raw_IoU_max": 0.8472099304199219,
+      "GP_MAE": 0.046294989281728906,
+      "proxy_normal_rows": 11,
+      "primary_critical_rows": 4
+    },
+    {
+      "weather": "Cloudy",
+      "hour": 7,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.682433009147644,
+      "raw_IoU_road_means": [
+        0.7859948873519897,
+        0.798580527305603,
+        0.46272358298301697
+      ],
+      "raw_IoU_min": 0.23724696040153503,
+      "raw_IoU_max": 0.8237307667732239,
+      "GP_MAE": 0.05750126702281187,
+      "proxy_normal_rows": 12,
+      "primary_critical_rows": 3
+    },
+    {
+      "weather": "Cloudy",
+      "hour": 13,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.7598676085472107,
+      "raw_IoU_road_means": [
+        0.8932288289070129,
+        0.809205174446106,
+        0.5771687626838684
+      ],
+      "raw_IoU_min": 0.20716845989227295,
+      "raw_IoU_max": 0.9019001126289368,
+      "GP_MAE": 0.04437450311258243,
+      "proxy_normal_rows": 14,
+      "primary_critical_rows": 1
+    },
+    {
+      "weather": "Cloudy",
+      "hour": 17,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.6289079785346985,
+      "raw_IoU_road_means": [
+        0.7991155385971069,
+        0.7604373097419739,
+        0.3271711468696594
+      ],
+      "raw_IoU_min": 0.14025695621967316,
+      "raw_IoU_max": 0.8284574747085571,
+      "GP_MAE": 0.031099478900124343,
+      "proxy_normal_rows": 11,
+      "primary_critical_rows": 4
+    },
+    {
+      "weather": "Cloudy",
+      "hour": 19,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.5927031636238098,
+      "raw_IoU_road_means": [
+        0.7508860230445862,
+        0.7207731008529663,
+        0.3064502775669098
+      ],
+      "raw_IoU_min": 0.1538868397474289,
+      "raw_IoU_max": 0.7870739102363586,
+      "GP_MAE": 0.050149344100180356,
+      "proxy_normal_rows": 10,
+      "primary_critical_rows": 5
+    },
+    {
+      "weather": "Cloudy",
+      "hour": 23,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.590767502784729,
+      "raw_IoU_road_means": [
+        0.7422571182250977,
+        0.7049341201782227,
+        0.3251113295555115
+      ],
+      "raw_IoU_min": 0.2095106840133667,
+      "raw_IoU_max": 0.7704626321792603,
+      "GP_MAE": 0.056146495270645594,
+      "proxy_normal_rows": 11,
+      "primary_critical_rows": 4
+    },
+    {
+      "weather": "Foggy",
+      "hour": 1,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.5717431902885437,
+      "raw_IoU_road_means": [
+        0.7677538394927979,
+        0.6650721430778503,
+        0.28240373730659485
+      ],
+      "raw_IoU_min": 0.1666666716337204,
+      "raw_IoU_max": 0.7884362936019897,
+      "GP_MAE": 0.04192339062494226,
+      "proxy_normal_rows": 11,
+      "primary_critical_rows": 4
+    },
+    {
+      "weather": "Foggy",
+      "hour": 3,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.6109135150909424,
+      "raw_IoU_road_means": [
+        0.784006655216217,
+        0.7178820371627808,
+        0.3308522403240204
+      ],
+      "raw_IoU_min": 0.2601562440395355,
+      "raw_IoU_max": 0.8006203174591064,
+      "GP_MAE": 0.049538482551138366,
+      "proxy_normal_rows": 10,
+      "primary_critical_rows": 5
+    },
+    {
+      "weather": "Foggy",
+      "hour": 5,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.6333026885986328,
+      "raw_IoU_road_means": [
+        0.8162043690681458,
+        0.7340835332870483,
+        0.34962016344070435
+      ],
+      "raw_IoU_min": 0.25790008902549744,
+      "raw_IoU_max": 0.8319252729415894,
+      "GP_MAE": 0.03934200897740747,
+      "proxy_normal_rows": 10,
+      "primary_critical_rows": 5
+    },
+    {
+      "weather": "Foggy",
+      "hour": 7,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.6908565163612366,
+      "raw_IoU_road_means": [
+        0.7995489239692688,
+        0.7920549511909485,
+        0.48096537590026855
+      ],
+      "raw_IoU_min": 0.3192771077156067,
+      "raw_IoU_max": 0.8276249170303345,
+      "GP_MAE": 0.05302216734164865,
+      "proxy_normal_rows": 12,
+      "primary_critical_rows": 3
+    },
+    {
+      "weather": "Foggy",
+      "hour": 13,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.7721479535102844,
+      "raw_IoU_road_means": [
+        0.887045681476593,
+        0.815325915813446,
+        0.6140722036361694
+      ],
+      "raw_IoU_min": 0.32572615146636963,
+      "raw_IoU_max": 0.8909335732460022,
+      "GP_MAE": 0.03874529466746066,
+      "proxy_normal_rows": 14,
+      "primary_critical_rows": 1
+    },
+    {
+      "weather": "Foggy",
+      "hour": 17,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.6447822451591492,
+      "raw_IoU_road_means": [
+        0.7925707101821899,
+        0.7522706985473633,
+        0.38950541615486145
+      ],
+      "raw_IoU_min": 0.12195122241973877,
+      "raw_IoU_max": 0.8158602118492126,
+      "GP_MAE": 0.05926752094658753,
+      "proxy_normal_rows": 11,
+      "primary_critical_rows": 4
+    },
+    {
+      "weather": "Foggy",
+      "hour": 19,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.5548376441001892,
+      "raw_IoU_road_means": [
+        0.7688451409339905,
+        0.6071940660476685,
+        0.2884737253189087
+      ],
+      "raw_IoU_min": 0.2799495458602905,
+      "raw_IoU_max": 0.7923280596733093,
+      "GP_MAE": 0.041335155445197634,
+      "proxy_normal_rows": 8,
+      "primary_critical_rows": 7
+    },
+    {
+      "weather": "Foggy",
+      "hour": 23,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.5480764508247375,
+      "raw_IoU_road_means": [
+        0.7775036096572876,
+        0.6183873414993286,
+        0.24833819270133972
+      ],
+      "raw_IoU_min": 0.19184890389442444,
+      "raw_IoU_max": 0.7969498634338379,
+      "GP_MAE": 0.05069336173900408,
+      "proxy_normal_rows": 8,
+      "primary_critical_rows": 7
+    },
+    {
+      "weather": "Storm",
+      "hour": 1,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.5703796148300171,
+      "raw_IoU_road_means": [
+        0.7155065536499023,
+        0.7088437080383301,
+        0.2867887020111084
+      ],
+      "raw_IoU_min": 0.14683690667152405,
+      "raw_IoU_max": 0.7599294185638428,
+      "GP_MAE": 0.05988042420308901,
+      "proxy_normal_rows": 10,
+      "primary_critical_rows": 5
+    },
+    {
+      "weather": "Storm",
+      "hour": 3,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.6274957060813904,
+      "raw_IoU_road_means": [
+        0.796087384223938,
+        0.7275823354721069,
+        0.3588173985481262
+      ],
+      "raw_IoU_min": 0.19641464948654175,
+      "raw_IoU_max": 0.8299379944801331,
+      "GP_MAE": 0.05291043918433172,
+      "proxy_normal_rows": 11,
+      "primary_critical_rows": 4
+    },
+    {
+      "weather": "Storm",
+      "hour": 5,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.6652922034263611,
+      "raw_IoU_road_means": [
+        0.8326188921928406,
+        0.7585936784744263,
+        0.4046642780303955
+      ],
+      "raw_IoU_min": 0.2850574851036072,
+      "raw_IoU_max": 0.8443752527236938,
+      "GP_MAE": 0.04386394919018768,
+      "proxy_normal_rows": 11,
+      "primary_critical_rows": 4
+    },
+    {
+      "weather": "Storm",
+      "hour": 7,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.6601521372795105,
+      "raw_IoU_road_means": [
+        0.7682074904441833,
+        0.7118082642555237,
+        0.5004404783248901
+      ],
+      "raw_IoU_min": 0.42105263471603394,
+      "raw_IoU_max": 0.786620020866394,
+      "GP_MAE": 0.08344189538803884,
+      "proxy_normal_rows": 13,
+      "primary_critical_rows": 2
+    },
+    {
+      "weather": "Storm",
+      "hour": 13,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.6799531579017639,
+      "raw_IoU_road_means": [
+        0.8272063136100769,
+        0.7565737962722778,
+        0.4560794234275818
+      ],
+      "raw_IoU_min": 0.21058091521263123,
+      "raw_IoU_max": 0.8484848737716675,
+      "GP_MAE": 0.05803917589891928,
+      "proxy_normal_rows": 11,
+      "primary_critical_rows": 4
+    },
+    {
+      "weather": "Storm",
+      "hour": 17,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.5758085250854492,
+      "raw_IoU_road_means": [
+        0.7123982310295105,
+        0.6803169250488281,
+        0.3347102105617523
+      ],
+      "raw_IoU_min": 0.0675526037812233,
+      "raw_IoU_max": 0.7430136799812317,
+      "GP_MAE": 0.04537582598888565,
+      "proxy_normal_rows": 10,
+      "primary_critical_rows": 5
+    },
+    {
+      "weather": "Storm",
+      "hour": 19,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.580883800983429,
+      "raw_IoU_road_means": [
+        0.734959065914154,
+        0.6812618970870972,
+        0.3264302611351013
+      ],
+      "raw_IoU_min": 0.14215147495269775,
+      "raw_IoU_max": 0.7666666507720947,
+      "GP_MAE": 0.057877468430575396,
+      "proxy_normal_rows": 10,
+      "primary_critical_rows": 5
+    },
+    {
+      "weather": "Storm",
+      "hour": 23,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.5749014616012573,
+      "raw_IoU_road_means": [
+        0.7333986759185791,
+        0.6947013735771179,
+        0.2966039776802063
+      ],
+      "raw_IoU_min": 0.14960630238056183,
+      "raw_IoU_max": 0.7534186244010925,
+      "GP_MAE": 0.06094300606380989,
+      "proxy_normal_rows": 10,
+      "primary_critical_rows": 5
+    },
+    {
+      "weather": "Rainy",
+      "hour": 1,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.5884170532226562,
+      "raw_IoU_road_means": [
+        0.7453725337982178,
+        0.7081555724143982,
+        0.3117230534553528
+      ],
+      "raw_IoU_min": 0.13886010646820068,
+      "raw_IoU_max": 0.7804128527641296,
+      "GP_MAE": 0.056558187718085094,
+      "proxy_normal_rows": 11,
+      "primary_critical_rows": 4
+    },
+    {
+      "weather": "Rainy",
+      "hour": 3,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.6386076211929321,
+      "raw_IoU_road_means": [
+        0.8071290850639343,
+        0.7495570182800293,
+        0.359136700630188
+      ],
+      "raw_IoU_min": 0.22301515936851501,
+      "raw_IoU_max": 0.8365086317062378,
+      "GP_MAE": 0.04514227978350802,
+      "proxy_normal_rows": 11,
+      "primary_critical_rows": 4
+    },
+    {
+      "weather": "Rainy",
+      "hour": 5,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.6519871354103088,
+      "raw_IoU_road_means": [
+        0.8225783109664917,
+        0.7499649524688721,
+        0.38341817259788513
+      ],
+      "raw_IoU_min": 0.21261261403560638,
+      "raw_IoU_max": 0.8393253684043884,
+      "GP_MAE": 0.048904508007006166,
+      "proxy_normal_rows": 12,
+      "primary_critical_rows": 3
+    },
+    {
+      "weather": "Rainy",
+      "hour": 7,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.6604135036468506,
+      "raw_IoU_road_means": [
+        0.7972080707550049,
+        0.7604528069496155,
+        0.42357969284057617
+      ],
+      "raw_IoU_min": 0.24977293610572815,
+      "raw_IoU_max": 0.8094823956489563,
+      "GP_MAE": 0.0592250158730787,
+      "proxy_normal_rows": 11,
+      "primary_critical_rows": 4
+    },
+    {
+      "weather": "Rainy",
+      "hour": 13,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.6837190985679626,
+      "raw_IoU_road_means": [
+        0.8557256460189819,
+        0.780059814453125,
+        0.4153718948364258
+      ],
+      "raw_IoU_min": 0.2380952388048172,
+      "raw_IoU_max": 0.8674107193946838,
+      "GP_MAE": 0.03116049568399736,
+      "proxy_normal_rows": 12,
+      "primary_critical_rows": 3
+    },
+    {
+      "weather": "Rainy",
+      "hour": 17,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.6248447299003601,
+      "raw_IoU_road_means": [
+        0.7614904642105103,
+        0.7153096199035645,
+        0.39773401618003845
+      ],
+      "raw_IoU_min": 0.07383966445922852,
+      "raw_IoU_max": 0.7990174293518066,
+      "GP_MAE": 0.03910440542727208,
+      "proxy_normal_rows": 12,
+      "primary_critical_rows": 3
+    },
+    {
+      "weather": "Rainy",
+      "hour": 19,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.5594220757484436,
+      "raw_IoU_road_means": [
+        0.7218499183654785,
+        0.6945055723190308,
+        0.26191070675849915
+      ],
+      "raw_IoU_min": 0.12248144298791885,
+      "raw_IoU_max": 0.73758864402771,
+      "GP_MAE": 0.07635440243565414,
+      "proxy_normal_rows": 10,
+      "primary_critical_rows": 5
+    },
+    {
+      "weather": "Rainy",
+      "hour": 23,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.5735623240470886,
+      "raw_IoU_road_means": [
+        0.7487196922302246,
+        0.6908491849899292,
+        0.28111809492111206
+      ],
+      "raw_IoU_min": 0.14766685664653778,
+      "raw_IoU_max": 0.7779249548912048,
+      "GP_MAE": 0.0749706110856592,
+      "proxy_normal_rows": 10,
+      "primary_critical_rows": 5
+    },
+    {
+      "weather": "Snowy",
+      "hour": 1,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.5309116840362549,
+      "raw_IoU_road_means": [
+        0.6920049786567688,
+        0.6430086493492126,
+        0.25772154331207275
+      ],
+      "raw_IoU_min": 0.18551723659038544,
+      "raw_IoU_max": 0.7147225737571716,
+      "GP_MAE": 0.045790175585167854,
+      "proxy_normal_rows": 10,
+      "primary_critical_rows": 5
+    },
+    {
+      "weather": "Snowy",
+      "hour": 3,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.5184234380722046,
+      "raw_IoU_road_means": [
+        0.6573725938796997,
+        0.625876784324646,
+        0.2720208764076233
+      ],
+      "raw_IoU_min": 0.21202003955841064,
+      "raw_IoU_max": 0.6909558773040771,
+      "GP_MAE": 0.061193059289390825,
+      "proxy_normal_rows": 9,
+      "primary_critical_rows": 6
+    },
+    {
+      "weather": "Snowy",
+      "hour": 5,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.43175452947616577,
+      "raw_IoU_road_means": [
+        0.5790578126907349,
+        0.5373558402061462,
+        0.17885005474090576
+      ],
+      "raw_IoU_min": 0.06066536158323288,
+      "raw_IoU_max": 0.6178399920463562,
+      "GP_MAE": 0.07892521836902591,
+      "proxy_normal_rows": 9,
+      "primary_critical_rows": 6
+    },
+    {
+      "weather": "Snowy",
+      "hour": 7,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.6456668376922607,
+      "raw_IoU_road_means": [
+        0.7641119956970215,
+        0.765537440776825,
+        0.4073511064052582
+      ],
+      "raw_IoU_min": 0.34375,
+      "raw_IoU_max": 0.8094435334205627,
+      "GP_MAE": 0.0759726532594644,
+      "proxy_normal_rows": 11,
+      "primary_critical_rows": 4
+    },
+    {
+      "weather": "Snowy",
+      "hour": 13,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.7060583829879761,
+      "raw_IoU_road_means": [
+        0.8655837774276733,
+        0.7907049655914307,
+        0.46188634634017944
+      ],
+      "raw_IoU_min": 0.1947224736213684,
+      "raw_IoU_max": 0.8720420598983765,
+      "GP_MAE": 0.0345201137738901,
+      "proxy_normal_rows": 12,
+      "primary_critical_rows": 3
+    },
+    {
+      "weather": "Snowy",
+      "hour": 17,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.5947030186653137,
+      "raw_IoU_road_means": [
+        0.7936609983444214,
+        0.6828576326370239,
+        0.307590514421463
+      ],
+      "raw_IoU_min": 0.10692588239908218,
+      "raw_IoU_max": 0.8202047348022461,
+      "GP_MAE": 0.05526124976592703,
+      "proxy_normal_rows": 9,
+      "primary_critical_rows": 6
+    },
+    {
+      "weather": "Snowy",
+      "hour": 19,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.4212764799594879,
+      "raw_IoU_road_means": [
+        0.5760126113891602,
+        0.5367345809936523,
+        0.15108224749565125
+      ],
+      "raw_IoU_min": 0.054089710116386414,
+      "raw_IoU_max": 0.6110868453979492,
+      "GP_MAE": 0.06049899956391284,
+      "proxy_normal_rows": 10,
+      "primary_critical_rows": 5
+    },
+    {
+      "weather": "Snowy",
+      "hour": 23,
+      "rows": 15,
+      "roads": 3,
+      "raw_IoU_mean": 0.5272821187973022,
+      "raw_IoU_road_means": [
+        0.6657596826553345,
+        0.6549502611160278,
+        0.2611362934112549
+      ],
+      "raw_IoU_min": 0.14997105300426483,
+      "raw_IoU_max": 0.7514635324478149,
+      "GP_MAE": 0.058094283484048846,
+      "proxy_normal_rows": 9,
+      "primary_critical_rows": 6
+    }
+  ],
+  "summary": {
+    "dark_clock": {
+      "rows": 540,
+      "raw_IoU_mean": 0.5916278958320618,
+      "primary_critical_fraction": 0.31296296296296294,
+      "proxy_normal_rows": 371
+    },
+    "bright_clock": {
+      "rows": 180,
+      "raw_IoU_mean": 0.7001106142997742,
+      "primary_critical_fraction": 0.17777777777777778,
+      "proxy_normal_rows": 148
+    }
+  },
+  "feature_pack_sha256": "00f8aa3dfc4e7ac2460e7bf52daf76d127fbe1ff9033052da9e3940b1b598229",
+  "target_pack_sha256": "12d8baae31fd8b8f40b5637e3f806ddf6d415cf5d7d9589fdedc8da43845807b",
+  "source_sha256": "9a70395f3d7a538261193e9d09f2eff192a5bfae2d2ce2a0876d384894610c4a",
+  "scope": "Same-map dependent frames from a balanced 3-road grid; clock/weather are QA metadata, not online inputs. No policy fitting, final data, causal weather attribution or human-visibility ground truth."
+}

@@ -1,0 +1,17 @@
+{
+  "version": "event-RGB-corpus-1",
+  "unique_source_frames": 2959,
+  "overlapping_clip_duplicate_files": 410,
+  "physical_JPEG_bytes_verified": 296363741,
+  "RGB_bytes_copied": 0,
+  "GT_available": false,
+  "automatic_training_admission": false,
+  "dataset_image_files_verified": 3369,
+  "unexpected_idle_image_files": 0,
+  "every_RGB_file_belongs_to_a_model_bound_triggered_clip": true,
+  "source_context_sha256": "88cfa46d393be9389a50f020454a407e93426c4f69422fb75ff140b888ed2e36",
+  "source_final_status_sha256": "72a57b309594d9f304539650e68fdac7f884e1bb9c9193c06539efad576b0575",
+  "manifest_sha256": "0381b1e3a4a7cf469d9ef37b03bad37ba9422a8f86bff6ee817f8bc750062cf0",
+  "source_sha256": "db0916b0455a377d2d72a4bdf4621bfe0396598869aabc3e079852f217c9e4dc",
+  "scope": "Original received JPEGs are referenced once without copies or reencoding. GT is still required; exact simulator GT cannot be reconstructed from image headers alone. SDK weather/time are not fabricated from inferred tags."
+}
