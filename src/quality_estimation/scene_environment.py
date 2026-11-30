@@ -20,6 +20,15 @@ def photo_summary(raw):
                             .5*(raw[:,3]+raw[:,4]),raw[:,5],.5*(raw[:,6]+raw[:,7])])
 
 
+def load_scene_environment(directory):
+    """Load the exact frozen representation, never reinterpret old cluster IDs."""
+    from .compact_environment import CompactSceneEnvironment, VERSION
+    version=json.loads((Path(directory)/'environment_manifest.json').read_text()).get('version')
+    if version==VERSION:
+        return CompactSceneEnvironment(directory)
+    return SceneEnvironment(directory)
+
+
 class SceneEnvironment:
     def __init__(self,directory):
         self.root=Path(directory).resolve();self.spec=json.loads((self.root/'environment_manifest.json').read_text())

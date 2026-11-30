@@ -39,6 +39,8 @@ def main():
     args = parser.parse_args()
     if args.output.exists(): raise ValueError('preserve an existing frozen recording policy')
     model = SupportAwareReview(args.bundle)
+    if model.policy['mode']=='conditional_iou':
+        raise ValueError('conditional IoU uses its frozen model-bound margin gate; calibrate the source references before building the recording policy')
     receipt = json.loads(args.cal_pack.with_suffix('.json').read_text())
     if receipt.get('role')!='calibration_only':raise ValueError('recording thresholds require an explicitly separate Cal pack')
     validate_pack_perception(receipt, model.identity, 'model_state_dict')

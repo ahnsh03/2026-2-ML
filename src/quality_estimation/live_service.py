@@ -32,8 +32,8 @@ class LiveGPScorer:
         self.review=self.scorer.reviews['primary']
         if self.review.kind!='GP' or self.review.error_kind!='GP':
             raise ValueError('the live default requires both quality and review GP models')
-        if self.review.policy['mode']!='supported_utility' or self.review.policy['beta']!=0:
-            raise ValueError('failure review must use GP mean utility; uncertainty has a separate GT-audit budget')
+        if self.review.policy['mode']not in['supported_utility','conditional_iou'] or self.review.policy['beta']!=0:
+            raise ValueError('live review requires GP posterior means; uncertainty has a separate GT-audit budget')
         self.histories=OrderedDict()
         self.pending=OrderedDict()
         root=Path(__file__).resolve().parents[2]
@@ -58,7 +58,12 @@ class LiveGPScorer:
             review_target_names=self.review.error_names,
             review_target_definition_sha256=self.review.spec.get('review_target_definition_sha256'),
             contextual_review_enabled=self.review.conditioning is not None,
-            review_context_grouping=self.review.conditioning['grouping']if self.review.conditioning else None,
+            review_context_grouping=(self.review.iou_conditioning['grouping']if self.review.iou_conditioning else
+                self.review.conditioning['grouping']if self.review.conditioning else None),
+            conditional_iou_enabled=self.review.iou_conditioning is not None,
+            environment_kind=self.review.environment.spec['version'],
+            environment_manifest_sha256=sha256_file(Path(bundle)/'environment/environment_manifest.json'),
+            conditional_iou_sha256=sha256_file(Path(bundle)/self.review.spec['conditional_iou_file'])if self.review.iou_conditioning else None,
             source_union_columns=len(self.scorer.columns),device=str(self.scorer.device),
             gpu=torch.cuda.get_device_name(self.scorer.device)if self.scorer.device.type=='cuda'else None,
             torch=torch.__version__,opencv=cv2.__version__,numpy=np.__version__,

@@ -96,8 +96,20 @@ def render_hud(source,response,status,image_mode='paired_prediction'):
         text('90%% interval [%.3f, %.3f]'%(p['interval90_lower'],p['interval90_upper']),x,y,.47);y+=25
         text('GP predictive SD %.3f'%p['quality_predictive_scale'],x,y,.48);y+=34
         contextual=p.get('contextual_review_enabled',False)
+        conditional_iou=p.get('conditional_iou_enabled',False)
         text(('REVIEW ratio 'if contextual else'REVIEW score ')+format(p['review_score'],'.3f'),x,y,.55);y+=25
-        if contextual:
+        if conditional_iou:
+            text('IoU reference %.3f [%s]'%(p['effective_predicted_IoU_cutoff'],
+                ('linear'if p.get('IoU_reference_kind')=='linear_reference'else'group')if p['IoU_reference_used']else'common'),x,y,.44);y+=23
+            if p.get('GP_corroboration_required'):
+                text('Qlow %s | evidence %s | hard %s'%(p['quality_below_cutoff'],p['GP_corroboration_request'],p['GP_guard_request']),x,y,.4);y+=23
+            else:
+                text('IoU %s | GP guard %s'%(p['quality_gate_request'],p['GP_guard_request']),x,y,.43);y+=23
+            if p.get('GP_guard_kind')=='separate_near_offroad':
+                text('Near cut %.2f / off %.2f'%(p['GP_near_guard_cutoff'],p['GP_offroad_guard_cutoff']),x,y,.43);y+=27
+            else:
+                text('Entry %.2f | empirical reference'%status['recording_entry_score'],x,y,.43);y+=27
+        elif contextual:
             text('Utility %.3f / local cut %.3f'%(p['utility_raw_mean'],p['contextual_entry_raw']),x,y,.43);y+=23
             if p.get('contextual_near_override'):
                 text('Common near cut %.3f'%p['contextual_near_cutoff'],x,y,.43);y+=23
@@ -107,17 +119,21 @@ def render_hud(source,response,status,image_mode='paired_prediction'):
             text('Review gate %.3f'%status['recording_entry_score'],x,y,.48);y+=28
         text('Raw GP review components',x,y,.47);y+=23
         weights=status.get('review_utility_weights')or[1.,.25,.5]
-        far_title='Far (diagnostic)'if weights[1]==0 else'Far'
+        far_title='Far (diagnostic)'if weights[1]==0 or p.get('GP_guard_kind')=='separate_near_offroad'else'Far'
         for title,value in zip(['Near',far_title,'Off-road FP'],p.get('raw_error_task_mean',p['error_task_scores'])):
             text('%s  %.3f'%(title,value),x,y,.48);y+=23
         y+=8;text('GT EXPLORATION [%s]'%('ON'if status.get('GT_audit_recording_enabled')else'OFF'),x,y,.48,(40,190,255));y+=24
         text('Information %.3f nats'%a['information_gain_nats'],x,y,.46);y+=23
         text('Pending GT anchors %d'%a['pending_audit_labels'],x,y,.46);y+=29
         text('Inferred RGB context',x,y,.48);y+=23
-        weather=['sunny','cloudy','foggy','storm','rainy','snowy'][p['predicted_weather']]
-        text('%s / cluster %s'%(weather,p['environment_cluster']),x,y,.46);y+=23
-        lighting=['day','twilight','night'][p['predicted_lighting']]
-        text('%s | OOD %s'%(lighting,p['environment_ood']),x,y,.46);y+=27
+        if p.get('environment_kind')=='compact-RGB-appearance-1':
+            text('%s / group %s'%(p['environment_appearance'],p['environment_cluster']),x,y,.43);y+=23
+            text('RGB appearance | OOD %s'%p['environment_ood'],x,y,.43);y+=27
+        else:
+            weather=['sunny','cloudy','foggy','storm','rainy','snowy'][p['predicted_weather']]
+            text('%s / cluster %s'%(weather,p['environment_cluster']),x,y,.46);y+=23
+            lighting=['day','twilight','night'][p['predicted_lighting']]
+            text('%s | OOD %s'%(lighting,p['environment_ood']),x,y,.46);y+=27
         text('Scored RGB age %.2f s'%max(0,age or 0),x,y,.43)
         latency=status.get('source_to_prediction_latency_seconds',{}).get('p95')
         if latency is not None:text('%.2f Hz | RX->GP P95 %.2f s'%(status.get('realized_inference_hz',0),latency),x,615,.42)
