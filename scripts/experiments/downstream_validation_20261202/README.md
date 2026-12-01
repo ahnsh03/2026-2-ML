@@ -21,6 +21,27 @@ JPEGs. Original-pixel and transformed-input hashes are distinct.
 Training, snapshot choice, all-weather/hour retention gates and the fresh
 confirmation plan are frozen before the corresponding outcomes. Previous
 opened results are development only. Exact source/configuration/model hashes
-and detailed manifests remain in the local experiment volume. A new perception
-release requires a matching quality/review GP and calibration; this study does
-not change the project website.
+and detailed manifests remain in the local experiment volume. Online activation
+requires a matching quality/review GP, calibration and native runtime checks.
+A confirmed neural-only development release can be exported separately. This
+study does not change the project website.
+
+`choose_perception.py` selects one common checkpoint step across all seven arms
+using development data. `assess_confirmation.py` evaluates that sealed choice
+and all matched controls without selecting a replacement from fresh results.
+Source executions finish 30,000 updates; the deployed snapshot can be earlier.
+Available membership, selected-step exposure and full source execution are
+recorded separately.
+
+After a successful neural confirmation, export only the exact inference state:
+
+```bash
+PYTHONPATH=src:. python scripts/experiments/downstream_validation_20261202/publish_perception_release.py \
+  --study "$STUDY_ROOT" --repo . --version "$PERCEPTION_VERSION" \
+  --output "$STUDY_ROOT/reports/neural_publication.json"
+```
+
+The exporter recomputes neural guards, verifies the sealed choice, derives the
+parent version from executed lineage, and rejects optimizer/RNG checkpoints.
+It preserves `models/online/current.json`; exporting a neural release does not
+deploy an old GP against new perception weights.
