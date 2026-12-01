@@ -20,19 +20,25 @@ def main():
     p.add_argument('--all-accepted',action='store_true',
         help='Register every complete frame for temporal replay; separate from the primary uniform-frame assessment')
     p.add_argument('--freeze', type=Path)
+    p.add_argument('--acquisition-freeze', type=Path,
+        help='Raw-only acquisition recipe sealed before capture. Does not assert that model weights existed before capture; outcome opening needs a separate Dev-choice seal.')
     a = p.parse_args()
     if a.output.exists():
         raise ValueError('preserve previous registrations')
     if not 2 <= a.frames_per_condition <= 20:
         raise ValueError('bounded predeclared frame count required')
-    if 'confirmation' in a.roles and a.freeze is None:
-        raise ValueError('confirmation registration requires a frozen model/policy receipt')
+    if a.freeze and a.acquisition_freeze:
+        raise ValueError('choose model/policy freeze or explicitly raw-only acquisition freeze')
+    if 'confirmation' in a.roles and a.freeze is None and a.acquisition_freeze is None:
+        raise ValueError('confirmation registration requires a frozen model/policy or raw-acquisition receipt')
     plans = {}
     for path in a.plans:
         spec = json.loads(path.read_text())
         plans[sha256_file(path)] = {r['route_id']: r for r in spec['routes']}
     before = []
-    freeze_time = datetime.fromisoformat(json.loads(a.freeze.read_text())['frozen_utc']) if a.freeze else None
+    receipt_path = a.freeze or a.acquisition_freeze
+    freeze_key = 'frozen_utc' if a.freeze else 'created_utc'
+    freeze_time = datetime.fromisoformat(json.loads(receipt_path.read_text())[freeze_key]) if receipt_path else None
     index = {};raw_records = [];used = set();pixels = {};run_receipts = []
     for success in sorted((a.collection / 'runs').glob('*/_SUCCESS')):
         root = success.parent
@@ -111,6 +117,8 @@ def main():
         index_sha256=sha256_file(a.output / 'index.json'),
         raw_front_manifest_sha256=sha256_file(a.output / 'raw_front_manifest.jsonl'),
         freeze_sha256=sha256_file(a.freeze) if a.freeze else None,
+        acquisition_freeze_sha256=sha256_file(a.acquisition_freeze) if a.acquisition_freeze else None,
+        model_or_policy_frozen_before_capture=bool(a.freeze),
         scope='Common capture request and bounded readback are not camera-exposure synchronization proof. Separate content-alignment audit required.')
     (a.output / 'receipt.json').write_text(json.dumps(receipt, indent=2, allow_nan=False) + '\n')
     print(json.dumps(receipt['selected_rows']), flush=True)
