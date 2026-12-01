@@ -45,3 +45,11 @@ The exporter recomputes neural guards, verifies the sealed choice, derives the
 parent version from executed lineage, and rejects optimizer/RNG checkpoints.
 It preserves `models/online/current.json`; exporting a neural release does not
 deploy an old GP against new perception weights.
+
+`plot_results.py` renders the fixed primary comparisons and checks the full
+matched grid. `plot_spatial_tradeoff.py` is a post-confirmation descriptive audit
+that separates near FN/FP from whole-image IoU and discloses the saturated far
+flag. `plot_review_results.py` retains the fixed GP/RF results, interval widths
+and an explicitly posthoc GT upper-bound diagnostic. None changes the sealed
+choice or gates. They require the external study assets; the public handoff is
+in [the evidence directory](../../../docs/baselines/downstream_validation_20261202/START_HERE.md).

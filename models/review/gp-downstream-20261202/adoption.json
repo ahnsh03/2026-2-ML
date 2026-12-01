@@ -1,0 +1,29 @@
+{
+  "version": "downstream-offline-pair-acceptance-1",
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "8875580401a1791d82bbaa65aba68b14e5b47d5dfe94400b34f859fc5fb77147",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "84a146b2b1529d08e90f3b2b544f4c112fae569d3408656da1ed952fe53be9d5"
+  },
+  "offline_pair_passed": true,
+  "neural_assessment_sha256": "56b506dd3cabdec9d3bdf7cc112952fad76b1a0fe561a7539be7ae4b8669b1f2",
+  "review_assessment_sha256": "ad05b2e2ce84d4bc2b6447f1fa93bef2445b371be6c6789018004f2698d981d8",
+  "quality_condition_macro_MAE": 0.04133075316370619,
+  "interval90_coverage": 0.974074074074074,
+  "weighted_error_recall": 0.2071651090342679,
+  "matched_random_recall": 0.10037383177570094,
+  "quality_columns": 49,
+  "error_columns": 69,
+  "gates": {
+    "passes": true,
+    "failed_gates": []
+  },
+  "default_GT_audit_recording_enabled": false,
+  "automatic_training_admission": false,
+  "uses_online_ground_truth": false,
+  "native_acceptance_record": "native_acceptance.json",
+  "scope": "Offline GP acceptance is distinct from native activation. Same2160 weather/hour frames as NN confirmation; not an independent second test. Raw far-error target is saturated and joint-normal false-request rate is undefined."
+}

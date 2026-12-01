@@ -1,0 +1,10 @@
+{
+  "all_numerical_rows_and_gates_identical": true,
+  "original_renderer_sha256": "4988a4923c25c989692402a067c8a495908fe1a6c675b6d682db964d93f11837",
+  "reviewed_renderer_sha256": "a47ccea06c4409a94df95f62c5bc8e14cf1aed2e71351638cafeccea399c96cb",
+  "changes": [
+    "r3/r4 labels replace ambiguous current/selected figure labels",
+    "Undefined normal-scene rates explicitly marked N/A instead of empty axis",
+    "Coverage legend moved away from bar labels"
+  ]
+}

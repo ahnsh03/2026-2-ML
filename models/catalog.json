@@ -1,24 +1,24 @@
 {
   "schema_version": "team-runtime-model-catalog-1",
-  "perception_version": "m-v6-r3-20261130",
-  "perception_release": "models/perception/m-v6-r3-20261130",
-  "reference_review_bundle": "models/review/gp-event-20261130/primary",
-  "reference_adoption": "models/review/gp-event-20261130/adoption.json",
-  "review_bundle_manifest_sha256": "d2a5d6a4f52edb1b72557527b7e8cbf1f04f07fda1182e2a21e6b375b76cbfa1",
-  "reference_status": "GP-default r3 pair passed prospective same-map confirmation and native5070Ti event-only/recovery/anchor QA. Human wheel and40-series tests remain separate.",
+  "perception_version": "m-v6-r4-20261202",
+  "perception_release": "models/perception/m-v6-r4-20261202",
+  "reference_review_bundle": "models/review/gp-downstream-20261202/primary",
+  "reference_adoption": "models/review/gp-downstream-20261202/adoption.json",
+  "review_bundle_manifest_sha256": "0b6f31a8b10b4f558cd71237ba98ccb4099049713035e119ce8d42a75c9b54f3",
+  "reference_status": "Sealed r4 NN/GP49/69 passed equal-condition confirmation and native5070Ti parked-camera event/recovery/replay QA. Human wheel,40hardware and physical visibility remain separate.",
   "default_demo_manifest": "models/examples/rgb.jsonl",
   "comparison_review_bundles": {
     "GP_only": {
-      "path": "models/review/gp-event-20261130/GP_only",
-      "bundle_manifest_sha256": "d2a5d6a4f52edb1b72557527b7e8cbf1f04f07fda1182e2a21e6b375b76cbfa1",
+      "path": "models/review/gp-downstream-20261202/GP_only",
+      "bundle_manifest_sha256": "0b6f31a8b10b4f558cd71237ba98ccb4099049713035e119ce8d42a75c9b54f3",
       "independent_confirmation_evaluated": true,
-      "control_scope": "GP_only aliases the accepted GP pair; RF_only is a diagnostic comparison and cannot replace the GP default."
+      "control_scope": "GP alias of the accepted pair; RF fixed diagnostic. Q49 for both, E69/E49 differ. No post-test primary substitution."
     },
     "RF_only": {
-      "path": "models/review/gp-event-20261130/RF_only",
-      "bundle_manifest_sha256": "db087bdc336b23ef1e2d3f5e4b33702f74a96a9665dbcb3070fb71d68dada8c1",
+      "path": "models/review/gp-downstream-20261202/RF_only",
+      "bundle_manifest_sha256": "f4c5c834627bb0f9a457ae6420cc074478bc28467099e1e374daa9066eb0e474",
       "independent_confirmation_evaluated": true,
-      "control_scope": "GP_only aliases the accepted GP pair; RF_only is a diagnostic comparison and cannot replace the GP default."
+      "control_scope": "GP alias of the accepted pair; RF fixed diagnostic. Q49 for both, E69/E49 differ. No post-test primary substitution."
     }
   },
   "historical_runtimes": [
@@ -77,12 +77,40 @@
         }
       },
       "adoption_status": "experimental_never_default"
+    },
+    {
+      "perception_release": "models/perception/m-v6-r3-20261130",
+      "review_bundles": {
+        "primary": {
+          "path": "models/review/gp-event-20261130/primary",
+          "bundle_manifest_sha256": "d2a5d6a4f52edb1b72557527b7e8cbf1f04f07fda1182e2a21e6b375b76cbfa1"
+        },
+        "GP": {
+          "path": "models/review/gp-event-20261130/GP_only",
+          "bundle_manifest_sha256": "d2a5d6a4f52edb1b72557527b7e8cbf1f04f07fda1182e2a21e6b375b76cbfa1",
+          "independent_confirmation_evaluated": true,
+          "control_scope": "GP_only aliases the accepted GP pair; RF_only is a diagnostic comparison and cannot replace the GP default."
+        },
+        "RF": {
+          "path": "models/review/gp-event-20261130/RF_only",
+          "bundle_manifest_sha256": "db087bdc336b23ef1e2d3f5e4b33702f74a96a9665dbcb3070fb71d68dada8c1",
+          "independent_confirmation_evaluated": true,
+          "control_scope": "GP_only aliases the accepted GP pair; RF_only is a diagnostic comparison and cannot replace the GP default."
+        }
+      },
+      "operational_evidence": {
+        "path": "docs/baselines/gp_event_20261130/operational_evidence.json",
+        "sha256": "71c755b442522ebc506bdf2ddeb041141333929138473991973e7bfd71281c6a",
+        "runtime_version": "gp-event-20261130-op2",
+        "actual_human_wheel_test": false,
+        "actual_40_series_GPU_test": false
+      }
     }
   ],
   "online_operational_evidence": {
-    "path": "docs/baselines/gp_event_20261130/operational_evidence.json",
-    "sha256": "71c755b442522ebc506bdf2ddeb041141333929138473991973e7bfd71281c6a",
-    "runtime_version": "gp-event-20261130-op2",
+    "path": "docs/baselines/downstream_validation_20261202/reports/native_validation.json",
+    "sha256": "8c83ef401b707a4fdd0bd614e7f8316e8e4e2bcc6a7f3929ce4f978e92dc254f",
+    "runtime_version": "gp-downstream-20261202",
     "actual_human_wheel_test": false,
     "actual_40_series_GPU_test": false
   }

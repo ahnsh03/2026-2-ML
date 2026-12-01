@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-01T21:55:21.060410+00:00",
+  "quality_columns": 49,
+  "error_columns": 69,
+  "all_declared_GP_columns_active": true,
+  "quality_order_identical_to_r3": true,
+  "error_order_identical_to_r3": true,
+  "quality_model_sha256": "a97830d7e03bf3847b53f0332a20c8ace0e3b2c04f02c6135ef16bcca767ac9b",
+  "error_model_sha256": "460ed37a87859d1965839d8194c310672e35165bacc1782a4dc945eee8d53f51",
+  "fit_rows": 2500,
+  "refit_error_comparison": {
+    "GP": 69,
+    "RF": 49
+  },
+  "source_feature_widths_not_new_feature_invention": true,
+  "scope": "Actual r4 model scaling/feature order. r3 permutation results are historical selection evidence, not newly repeated r4 ablations."
+}

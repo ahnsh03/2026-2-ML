@@ -1,0 +1,54 @@
+{
+  "version": "quality-location-geography-assessment-1",
+  "passed": true,
+  "failed_checks": [],
+  "planned": false,
+  "limits": {
+    "historical_XY_m": 25,
+    "prior_route_m": 35,
+    "between_new_routes_m": 35
+  },
+  "per_route": {
+    "downstream02_junction_confirmation_0": {
+      "rows": 720,
+      "nearest_historical_XY_m": 108.83550476325453,
+      "nearest_prior_route_m": 105.91753804721495
+    },
+    "downstream02_junction_confirmation_1": {
+      "rows": 720,
+      "nearest_historical_XY_m": 119.26864423026393,
+      "nearest_prior_route_m": 119.10866168535543
+    },
+    "downstream02_main_confirmation_2": {
+      "rows": 720,
+      "nearest_historical_XY_m": 93.66189575819666,
+      "nearest_prior_route_m": 91.97272432420644
+    }
+  },
+  "pairwise_new_route_distance_m": {
+    "downstream02_junction_confirmation_0 / downstream02_junction_confirmation_1": 158.65835025699627,
+    "downstream02_junction_confirmation_0 / downstream02_main_confirmation_2": 224.09102915931436,
+    "downstream02_junction_confirmation_1 / downstream02_main_confirmation_2": 142.89218021731244
+  },
+  "historical_references": [
+    {
+      "asset_id": "reopened_F1",
+      "sha256": "f7cd9864fd29367324ffecfeee557b84e9484e670b880d0fff15a8713761fbe8",
+      "rows": 3263
+    },
+    {
+      "asset_id": "reopened_F2",
+      "sha256": "b6b9ade8cac2a83ca8d08cf5aeca1a4b0c35edaed89550c88317879cfc7506ae",
+      "rows": 6139
+    },
+    {
+      "asset_id": "NN_Dev",
+      "sha256": "00f8aa3dfc4e7ac2460e7bf52daf76d127fbe1ff9033052da9e3940b1b598229",
+      "rows": 720
+    }
+  ],
+  "unique_prior_routes": 11,
+  "source_specification_sha256": "c62d12ba158e208438e91e3dbeb938578fbcabdcc6b2d74a8591f91902591e72",
+  "source_implementation_sha256": "c1583228b252c7090d782e70adfba05ded025c9ee90ad4773e104cf28578f0a5",
+  "scope": "Known quality-location XY separation on one simulator map. Correlated nearby views remain possible; NN-training geographic independence is not established."
+}

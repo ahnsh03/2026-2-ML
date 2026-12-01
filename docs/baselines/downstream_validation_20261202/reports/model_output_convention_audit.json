@@ -1,0 +1,59 @@
+{
+  "version": "FP32-inference-convention-coherence-1",
+  "utc": "2026-12-01T21:33:44.728457+00:00",
+  "results": {
+    "current": {
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+      },
+      "rows": 2160,
+      "original_and_transformed_pixels_identical": true,
+      "all_nine_region_GT_support_identical": true,
+      "exact_all_ROI_prediction_count_rows": 2159,
+      "maximum_absolute_ROI_count_difference": 1,
+      "supported_whole_IoU_mean_absolute_difference": 5.333944245769392e-08,
+      "supported_whole_IoU_maximum_absolute_difference": 0.00011521319570861888,
+      "supported_error_indicator_flips": {
+        "near_supported_error": 0,
+        "far_supported_error": 0,
+        "offroad_supported_fp": 0
+      },
+      "source_NN_summary_sha256": "4fbcbc64fac3629dc42b7028d62febf0607bdbb7b14e69c85af9a232ec45f9bd",
+      "source_GP_pack_sha256": "3bdd054444a34b44ea058a4c2e41237b0730d676622ac32c6eb0737f484e289a"
+    },
+    "selected": {
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "8875580401a1791d82bbaa65aba68b14e5b47d5dfe94400b34f859fc5fb77147",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "84a146b2b1529d08e90f3b2b544f4c112fae569d3408656da1ed952fe53be9d5"
+      },
+      "rows": 2160,
+      "original_and_transformed_pixels_identical": true,
+      "all_nine_region_GT_support_identical": true,
+      "exact_all_ROI_prediction_count_rows": 2158,
+      "maximum_absolute_ROI_count_difference": 1,
+      "supported_whole_IoU_mean_absolute_difference": 3.875198929850879e-07,
+      "supported_whole_IoU_maximum_absolute_difference": 0.00042535091450446316,
+      "supported_error_indicator_flips": {
+        "near_supported_error": 0,
+        "far_supported_error": 0,
+        "offroad_supported_fp": 0
+      },
+      "source_NN_summary_sha256": "9651b330ca880236704009a7c726b4f13dcc04fb1a22384b872eb4f972872621",
+      "source_GP_pack_sha256": "11bd1b339e359d45193e6cad51b471110cdc5810eecebd4fe15749a8544ad0ad"
+    }
+  },
+  "NN_primary": "FP32 batch4, raw-logit argmax; deterministic cuDNN/TF32off",
+  "GP_and_native": "FP32 batch1, float32 softmax-plane argmax; deterministic cuDNN/TF32off",
+  "outcomes_modified": false,
+  "source_sha256": "95dcf62a918b1dfbbe0339c3f512939eaf00d3d0c6defa67b7ba20c8fb52f0ef",
+  "scope": "Post-freeze technical audit only. Identical source/JPEG90pixels, NNidentity and everyROI GT support are required. Prediction-count differences due to batch/numerical/softmax-argmax conventions are quantified, not silently corrected. GP/RF share one version-matched feature/target pack; primary NN adoption retains its frozen batch4 convention. No gate or selector changes."
+}

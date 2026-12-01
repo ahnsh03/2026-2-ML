@@ -1,0 +1,49 @@
+{
+  "weather_names": [
+    "Sunny",
+    "Cloudy",
+    "Foggy",
+    "Storm",
+    "Rainy",
+    "Snowy"
+  ],
+  "hours": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "site_aliases": {
+    "downstream02_junction_confirmation_0": "A",
+    "downstream02_junction_confirmation_1": "B",
+    "downstream02_main_confirmation_2": "C"
+  },
+  "frames_per_site_weather_hour": 5,
+  "sites": 3,
+  "total_primary_frames": 2160,
+  "primary_GT_minimum_pixels": 50,
+  "primary_target": "Whole-image white+yellow lane IoU; stoplines excluded",
+  "averaging": "Equal weather/hour cells; equal supported-site means inside each cell; missing support explicit",
+  "RGB_encoding": "CapturePNG roundtripped through OpenCVJPEG90 at native resolution, then letterboxed; approximation of ROS encoding, not an exposure or codec identity claim",
+  "source_plan_sha256": "1e7c569cf7ba4ad5d2e287fa73449ad698f4040ec42b6dc621bf9916bdcb9f2d"
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "long-adaptation-1",
+  "selection_arms": [
+    "ReplayOnlyCumulative"
+  ],
+  "seed": 20261201,
+  "steps": 30000,
+  "new_per_batch": 0,
+  "replay_per_batch": 8,
+  "batch_size": 8,
+  "learning_rate": 3e-06,
+  "minimum_lr_factor": 0.2,
+  "warmup_steps": 200,
+  "weight_decay": 0.0001,
+  "gradient_clip_norm": 10.0,
+  "precision": "BF16",
+  "loss_precision": "FP32 reductions",
+  "workers": 4,
+  "checkpoint_every": 1000,
+  "replay_distillation_weight": 0.5,
+  "distillation_temperature": 2.0,
+  "augmentation": "none",
+  "normalization": "BN running moments frozen, affine trainable",
+  "parent_perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+  },
+  "cumulative_replay_rows": 34193,
+  "new_rows": 0,
+  "original_replay_rows": 26001,
+  "previous_admitted_replay_rows": 8192,
+  "source_git": "f86db2b22f492b68f06aab35a63e906142e822a0",
+  "scope": "Same-r3 cumulative replay-only control with same30000steps/batch8/objective/seed. Full34193parent rows retained; old exposure is higher and front-view mix differs from new-front arms.",
+  "selection_protocol_sha256": "5c20e16b6b112b2215d6d705c3fe54d8b5b62aaf5204dd6ea5f6c23de78c7549",
+  "loss_kwargs": {
+    "road_marking_tversky_alpha": 0.5
+  },
+  "source_implementation_sha256": "dddc104cda8dcb73955c530b137865dce4abd73a02e6a79a5b9ef728b9d26947",
+  "export_checkpoints_at": [
+    10000,
+    20000
+  ],
+  "development_selection_steps": [
+    10000,
+    20000,
+    30000
+  ],
+  "GT_arm_uses_GT_for_selection": false,
+  "GP_and_random_individual_ranking_uses_GT": false,
+  "fresh_confirmation_accessed": false,
+  "cumulative_replay_only": true
+}

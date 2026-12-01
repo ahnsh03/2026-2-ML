@@ -1,6 +1,6 @@
 {
   "schema_version": "perception-development-releases-1",
-  "active_development_version": "m-v6-r3-20261130",
+  "active_development_version": "m-v6-r4-20261202",
   "releases": {
     "m-v6": {
       "kind": "baseline",
@@ -45,6 +45,19 @@
         "decision_sha256": "f8a57484b1a633209ac8598f30d112cc01106677858e6cbb3060b7f1b91f8001"
       },
       "scope": "Prospectively selected neural endpoint; review and online acceptance are independent."
+    },
+    "m-v6-r4-20261202": {
+      "kind": "adaptation",
+      "checkpoint_sha256": "8875580401a1791d82bbaa65aba68b14e5b47d5dfe94400b34f859fc5fb77147",
+      "adaptation_run_sha256": "84a146b2b1529d08e90f3b2b544f4c112fae569d3408656da1ed952fe53be9d5",
+      "parent_version": "m-v6-r3-20261130",
+      "repository_model_release": "models/perception/m-v6-r4-20261202",
+      "repository_release_manifest_sha256": "b779940b34b3049e25b52a70fad759a0956666e881736e6345ffb62bcd0b6e8a",
+      "confirmation": {
+        "freeze_sha256": "8148cd1ea3b7bc2f378605809bafba93f82ba994d8847651734f3153805ec63a",
+        "decision_sha256": "56b506dd3cabdec9d3bdf7cc112952fad76b1a0fe561a7539be7ae4b8669b1f2"
+      },
+      "scope": "Confirmed neural development release; online identity remains separately bound."
     }
   }
 }

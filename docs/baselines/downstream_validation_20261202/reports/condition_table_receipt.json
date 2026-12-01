@@ -1,0 +1,222 @@
+{
+  "version": "all-sites-heads-conditions-1",
+  "utc": "2026-12-01T21:17:46.603458+00:00",
+  "models": {
+    "ClusterIoU": {
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "41d542fd044e8b43285cb6a1a13788e0d4e1fe79426d762aa2e4fef7b0f20515",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "f79a3cf770eb445ff705e27476d0fb8ed24c5710dc13db27926dda936ee0179a"
+      },
+      "summary_sha256": "211f7e7a7b8a1fef6edc47a855a8b38acbcbbb7aef34a533a26af89d6ebac80d"
+    },
+    "CommonIoU": {
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "96c012db156f665e02228b1d7bbadc602ff7d69405455ddc9f52bd59c3f30b2b",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "488cb58758c13c5418e793b10d8f380e4adf3ddfb409d87936e2ad9b21e4eb74"
+      },
+      "summary_sha256": "3892d9b6244cf4e46dd254393a46cb79f405e2b995994edb882360e7a5769282"
+    },
+    "LegacyGP": {
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c7bfba864f080fd8893313ac858e106f38f775191e8a2672b8f087e1bc7e170f",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "6997e351113dcce21ebb14fe0a2b3880f99bddff72e6d5a1e0cb3ef37ea0efd5"
+      },
+      "summary_sha256": "c573dd86a7b753d6ea8bd6ba38f4570da86717a47bc58f5984052ee55f42b7de"
+    },
+    "RGBBalancedRandom": {
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "9fdedda14075436645e69672dd2caa3c17ad3177462310a05ad01e8895f2121b",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "15798c5876f3ba84566e536ac71fdf2c72c06af05c1cfd6b43ae6901fd5a882f"
+      },
+      "summary_sha256": "573287f0ea9afd96d2d65d4b85d0b27cc5702ae701d3e89acdc9808846cf768c"
+    },
+    "RGBBalancedRisk": {
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "d5b0ea265814f8252cae11da52594ae8c6e2cc665e03c8b4a6abac1ccc7e9261",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "575ce2ed13acfed1dc3a8e0047d37fb0156107817b02e59d8bf348d9756f9c7d"
+      },
+      "summary_sha256": "666cf13caf50d12a37a1a8ae979acc5bfbdf13eb0a5c4e7498f7de233f0fbc79"
+    },
+    "ReplayOnlyCumulative": {
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "6d9cf57a9cf2f56b933b96a0b04c0bbdc09cbc42f3193fc6df8df659ce20e45d",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "5a3827b59d2f1d71aa0a194b6f8e4b1e48c5dc40b8dca364d98e6df149200618"
+      },
+      "summary_sha256": "683af55153d2f2307fcd1d625adfbb9d001206d7f72c5b452785c45c3c2f029e"
+    },
+    "UniformRandom": {
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "8875580401a1791d82bbaa65aba68b14e5b47d5dfe94400b34f859fc5fb77147",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "84a146b2b1529d08e90f3b2b544f4c112fae569d3408656da1ed952fe53be9d5"
+      },
+      "summary_sha256": "9651b330ca880236704009a7c726b4f13dcc04fb1a22384b872eb4f972872621"
+    },
+    "parent": {
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+      },
+      "summary_sha256": "4fbcbc64fac3629dc42b7028d62febf0607bdbb7b14e69c85af9a232ec45f9bd"
+    },
+    "r2_reference": {
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c5ffd0fb2d500d858affca02cc3b107bd2ca995bde3b338ed64088146fcbbfa1",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "1cc9c56fd61b8366a66de6838145b2bf1a0e84eb38e2bcd478c7f8f0d55c3421"
+      },
+      "summary_sha256": "b3ebc27412db68c007c1d8722b05db4816b2cbf9357e4edbef2ea525d05ce309"
+    },
+    "v6_reference": {
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "baseline",
+        "checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": null
+      },
+      "summary_sha256": "bb3d3618b0daf46f316320e8a6f3456c10683edf440cbd1f4c7c04c2d6b990c5"
+    }
+  },
+  "rows": 21600,
+  "sites": 3,
+  "weathers": 6,
+  "hours": 24,
+  "heads": 5,
+  "models_count": 10,
+  "illustrated_model": "UniformRandom",
+  "illustration_status": "Dev-selected NN; NN confirmation passed",
+  "table_sha256": "83d93c9a4613a4934f7af7b87e34bd8e22f944ee116400e10fc309133c7e960b",
+  "source_sha256": "57ae52f69f6e50d76ae151450cf83c8cfdd882bf1b47a818456ddb8f3a42e6ab",
+  "source_assessment_sha256": "56b506dd3cabdec9d3bdf7cc112952fad76b1a0fe561a7539be7ae4b8669b1f2",
+  "primary_adoption_unchanged": true,
+  "whole_cohort_error_components": {
+    "ClusterIoU": {
+      "near_FN_frames": 252,
+      "near_FP_frames": 77,
+      "near_error_frames": 318,
+      "far_error_frames": 2160,
+      "upper_bonnet_FP_frames": 85,
+      "near_GT_supported_frames": 2160,
+      "frames": 2160
+    },
+    "CommonIoU": {
+      "near_FN_frames": 239,
+      "near_FP_frames": 89,
+      "near_error_frames": 316,
+      "far_error_frames": 2160,
+      "upper_bonnet_FP_frames": 92,
+      "near_GT_supported_frames": 2160,
+      "frames": 2160
+    },
+    "LegacyGP": {
+      "near_FN_frames": 270,
+      "near_FP_frames": 70,
+      "near_error_frames": 329,
+      "far_error_frames": 2160,
+      "upper_bonnet_FP_frames": 84,
+      "near_GT_supported_frames": 2160,
+      "frames": 2160
+    },
+    "RGBBalancedRandom": {
+      "near_FN_frames": 343,
+      "near_FP_frames": 85,
+      "near_error_frames": 412,
+      "far_error_frames": 2160,
+      "upper_bonnet_FP_frames": 69,
+      "near_GT_supported_frames": 2160,
+      "frames": 2160
+    },
+    "RGBBalancedRisk": {
+      "near_FN_frames": 291,
+      "near_FP_frames": 77,
+      "near_error_frames": 352,
+      "far_error_frames": 2160,
+      "upper_bonnet_FP_frames": 78,
+      "near_GT_supported_frames": 2160,
+      "frames": 2160
+    },
+    "ReplayOnlyCumulative": {
+      "near_FN_frames": 214,
+      "near_FP_frames": 147,
+      "near_error_frames": 345,
+      "far_error_frames": 2160,
+      "upper_bonnet_FP_frames": 81,
+      "near_GT_supported_frames": 2160,
+      "frames": 2160
+    },
+    "UniformRandom": {
+      "near_FN_frames": 314,
+      "near_FP_frames": 84,
+      "near_error_frames": 386,
+      "far_error_frames": 2160,
+      "upper_bonnet_FP_frames": 74,
+      "near_GT_supported_frames": 2160,
+      "frames": 2160
+    },
+    "parent": {
+      "near_FN_frames": 347,
+      "near_FP_frames": 83,
+      "near_error_frames": 421,
+      "far_error_frames": 2160,
+      "upper_bonnet_FP_frames": 41,
+      "near_GT_supported_frames": 2160,
+      "frames": 2160
+    },
+    "r2_reference": {
+      "near_FN_frames": 624,
+      "near_FP_frames": 64,
+      "near_error_frames": 675,
+      "far_error_frames": 2160,
+      "upper_bonnet_FP_frames": 32,
+      "near_GT_supported_frames": 2160,
+      "frames": 2160
+    },
+    "v6_reference": {
+      "near_FN_frames": 1265,
+      "near_FP_frames": 31,
+      "near_error_frames": 1292,
+      "far_error_frames": 2160,
+      "upper_bonnet_FP_frames": 23,
+      "near_GT_supported_frames": 2160,
+      "frames": 2160
+    }
+  },
+  "error_target_definition_sha256": "d933497a920b7e54357b7b0dca19e900eec7448eefe9998fb6cdc95f70cf7207",
+  "scope": "Descriptive full-factorial export of all10models\u00d75heads\u00d73sites\u00d76weather\u00d724hour cells. Every row identifies class-specificGT>=50pixel support; absent-class cells are undefined rather than perfect. Lane rows additionally separate supported nearFN/FP,far error and upper/bonnetFP counts under the frozen raw-GT review definition. Their union can improve while one component worsens; no new adoption gate is added. Averaged per-frameIoU within each site-condition; pooled-pixel accuracy and physical visibility are not implied. No new checkpoint or policy choice uses this table."
+}

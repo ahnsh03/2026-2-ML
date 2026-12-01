@@ -1,0 +1,31 @@
+{
+  "version": "public-downstream-evidence-provenance-1",
+  "created_utc": "2026-12-01T21:34:57.123682+00:00",
+  "source_protocol_sha256": {
+    "main_training_freeze_v1.json": "8148cd1ea3b7bc2f378605809bafba93f82ba994d8847651734f3153805ec63a",
+    "capture_freeze_v1.json": "14c3cc2d16e8c0fd8a760266ae28d27e8aa7f0e2111483aec0786554535b5dfa",
+    "capture_resume_amendment_v2.json": "16349e8f838f4b66fe534fea5329a1da7451507a90b7c183decacb47e6564fbc",
+    "reporting_source_freeze_v2.json": "2669e0baf6370b9ab9f09d4cd522f759012e48b55307728a4740a81e78e407cf",
+    "review_execution_freeze_v4.json": "46e7edf24a73ad0f1dc477c520c0ac873054b16b86548906544cc97b36bd3871",
+    "review_refit_inputs_v2.json": "20e543c78eca9def24e71f4e429428d45d025cc4dfcc46b25347a043627f0337",
+    "downstream_gates_v1.json": "895dd6d9948ab00181ae61e779d5a73cda19cc0f1ee9a74045ef614c112b41fb",
+    "review_update_gates_v1.json": "f0b512789b1a55015dd024ae21076d56a1054ade1b6955e4e32385bdcab650a6",
+    "training_text_erratum_v1.json": "f83cfcb83f7b71a4a2b7d40930039b66c6760e504f809b69eb05e8269bb20da0",
+    "replay_only_training_v1.json": "249c7b7c2fe6e4b7756c220080db5761c804565ea2c8447d24a8f8b49e21da6b",
+    "training_mixture_execution_v2.json": "82963d93d378a409a37a5d237a6264df80b2770217e55fe05d9b6511711dfe15",
+    "training_execution_extension_v1.json": "7a172e92a34f522dccab92b08c65a40f0cf4ca789d1acba93de4098f150b81a4",
+    "compute_scheduling_amendment_v1.json": "7cf9d8665ccf6d6feae863629d512093e7bd99563595069c4650291e3b220d02",
+    "figure_and_case_plan_v1.json": "b07f8db3b3b93aab118ea2a248a16225a434c7b934d82248a6912e24e8cbf3b2",
+    "public_examples_plan_v1.json": "8a02816359b17a7eb808b129ccdd508e615633c3ca9978114a16eee73f5c74fd",
+    "perception_execution_continuation_v3.json": "06fd2dddeaef82a6f7869357562b8a813a80c10fcba037fcba947e27ee3d0dc6"
+  },
+  "training_source_commit": "f86db2b22f492b68f06aab35a63e906142e822a0",
+  "reporting_source_commit": "a4cbcf194fb477a76ee759111f0083cc683815f0",
+  "gpu_image_id": "sha256:ea927e3905528eb524a5957d55087687c7507b8a3bf32c0c25bd1ecfad3fb145",
+  "fresh_outcomes_opened_only_after_Dev_choice": true,
+  "raw_capture_can_precede_finished_weights": true,
+  "website_files_edited": false,
+  "website_published": false,
+  "source_exporter_sha256": "03de7136702b6a2993892802af12f547d7179c0f5bc91cdaae81d7c97923812c",
+  "scope": "Whitelisted aggregates,verified display examples andsource hashes only. No original nativeRGB/Semantic corpus, full memberships, optimizer, fit packs or private paths. Model/GP/native runtime adoption is a separate final decision."
+}

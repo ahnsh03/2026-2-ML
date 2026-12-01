@@ -1,0 +1,21 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Actual MORAI 26R1 ROS camera; r4 perception with GP49/69.
+The car remains parked. No online GT or vehicle commands.
+
+00:00:06.000 --> 00:00:11.500
+RECORDING: post-event context is still being stored.
+The review utility has fallen; buffered context closes next.
+
+00:00:12.000 --> 00:00:25.000
+MONITORING: the review clip has closed after recovery.
+Idle RGB stays in RAM; it is not written to the dataset.
+
+00:00:25.000 --> 00:00:40.000
+IoU and its interval are predictions, not online measurements.
+A separate SDK controller changes weather/time, without driving.
+
+00:00:40.000 --> 00:01:00.000
+This video demonstrates native operation with the fixed new pair.
+Accuracy is evaluated separately on the 2,160-frame offline GT grid.

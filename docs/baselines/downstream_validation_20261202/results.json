@@ -1,0 +1,769 @@
+{
+  "created_utc": "2026-12-01T21:22:34.701398+00:00",
+  "protocol": {
+    "new_rows": 2560,
+    "replay_rows": 34193,
+    "arms": 7,
+    "common_steps": 10000,
+    "source_execution_steps": 30000,
+    "seed": 20261201,
+    "weather_states": 6,
+    "hours": 24,
+    "sites": 3,
+    "frames": 2160,
+    "primary": "Equal weather/hour means with equal supported-site means; whole-frame white+yellow lane IoU;GT>=50pixels."
+  },
+  "parent_macro": 0.7351398388850588,
+  "Dev_selected_arm": "UniformRandom",
+  "selected_NN_passes_confirmation": true,
+  "diagnostic_illustrated_arm": "UniformRandom",
+  "matched_results": [
+    {
+      "arm": "ReplayOnlyCumulative",
+      "common_step": 10000,
+      "fresh_condition_macro_IoU": 0.7421989817834656,
+      "delta_vs_parent": 0.007059142898406667,
+      "dark_clock_fraction": null,
+      "condition_gates_pass": true,
+      "failed_gates": "",
+      "Dev_selected": false
+    },
+    {
+      "arm": "UniformRandom",
+      "common_step": 10000,
+      "fresh_condition_macro_IoU": 0.7523283703638971,
+      "delta_vs_parent": 0.017188531478838365,
+      "dark_clock_fraction": 0.75390625,
+      "condition_gates_pass": true,
+      "failed_gates": "",
+      "Dev_selected": true
+    },
+    {
+      "arm": "LegacyGP",
+      "common_step": 10000,
+      "fresh_condition_macro_IoU": 0.7506391002367193,
+      "delta_vs_parent": 0.015499261351660461,
+      "dark_clock_fraction": 0.93203125,
+      "condition_gates_pass": true,
+      "failed_gates": "",
+      "Dev_selected": false
+    },
+    {
+      "arm": "CommonIoU",
+      "common_step": 10000,
+      "fresh_condition_macro_IoU": 0.7503470471780394,
+      "delta_vs_parent": 0.015207208292980633,
+      "dark_clock_fraction": 0.903515625,
+      "condition_gates_pass": true,
+      "failed_gates": "",
+      "Dev_selected": false
+    },
+    {
+      "arm": "ClusterIoU",
+      "common_step": 10000,
+      "fresh_condition_macro_IoU": 0.7497758605484892,
+      "delta_vs_parent": 0.014636021663430362,
+      "dark_clock_fraction": 0.85703125,
+      "condition_gates_pass": true,
+      "failed_gates": "",
+      "Dev_selected": false
+    },
+    {
+      "arm": "RGBBalancedRandom",
+      "common_step": 10000,
+      "fresh_condition_macro_IoU": 0.7512545821454494,
+      "delta_vs_parent": 0.0161147432603906,
+      "dark_clock_fraction": 0.64609375,
+      "condition_gates_pass": true,
+      "failed_gates": "",
+      "Dev_selected": false
+    },
+    {
+      "arm": "RGBBalancedRisk",
+      "common_step": 10000,
+      "fresh_condition_macro_IoU": 0.7488717458615276,
+      "delta_vs_parent": 0.013731906976468894,
+      "dark_clock_fraction": 0.7109375,
+      "condition_gates_pass": true,
+      "failed_gates": "",
+      "Dev_selected": false
+    }
+  ],
+  "matched_contrasts": {
+    "ReplayOnlyCumulative__to__LegacyGP": {
+      "condition_macro_delta": 0.008440118453253796,
+      "fixed_site_weather_stratified_hour_bootstrap95": [
+        0.0068948317809949,
+        0.010107448556705744
+      ],
+      "by_weather_delta": {
+        "0": 0.0015693078613675526,
+        "1": 0.0024258167892778904,
+        "2": 0.0041771778019114025,
+        "3": 0.016279466872533455,
+        "4": 0.009284441869619076,
+        "5": 0.016904499524813765
+      },
+      "by_hour_delta": {
+        "0": 0.0072046401068834864,
+        "1": 0.0077839611262658925,
+        "2": 0.006703479527052303,
+        "3": 0.00755214196654852,
+        "4": 0.014814705508920611,
+        "5": 0.010669271495113763,
+        "6": 0.005061689886587395,
+        "7": 0.0039664121930991225,
+        "8": 0.005088372733564439,
+        "9": 0.011441612018190161,
+        "10": 0.004423326666907923,
+        "11": 0.0033985547848733866,
+        "12": 0.002600505472079573,
+        "13": 0.002966207443249491,
+        "14": 0.007914699766868316,
+        "15": 0.0035413674965422137,
+        "16": 0.006902338180224121,
+        "17": 0.01717629728653547,
+        "18": 0.018931249430919728,
+        "19": 0.007244251216419917,
+        "20": 0.01089720443855724,
+        "21": 0.01671787235879796,
+        "22": 0.011612157920741772,
+        "23": 0.00795052385314865
+      },
+      "by_site_delta": {
+        "downstream02_junction_confirmation_0": 0.003936288236033425,
+        "downstream02_junction_confirmation_1": 0.010621049815764283,
+        "downstream02_main_confirmation_2": 0.010763017307963807
+      },
+      "minimum_condition_delta": -0.0039906034156752535,
+      "bootstrap_draws": 2000,
+      "seed": 201202,
+      "scope": "Paired weather-stratified hour-block diagnostic on fixed sites. Not a confidence interval over independent cities, training seeds or human safety outcomes.",
+      "minimum_effect_and_interval_pass": true
+    },
+    "ReplayOnlyCumulative__to__ClusterIoU": {
+      "condition_macro_delta": 0.007576878765023696,
+      "fixed_site_weather_stratified_hour_bootstrap95": [
+        0.006039840738591838,
+        0.009295218445796826
+      ],
+      "by_weather_delta": {
+        "0": 0.0005104083933508141,
+        "1": 0.0015739971663583097,
+        "2": 0.005283568841462083,
+        "3": 0.01631739850116498,
+        "4": 0.008032724083266607,
+        "5": 0.013743175604539859
+      },
+      "by_hour_delta": {
+        "0": 0.005007970513758231,
+        "1": 0.006300706924165733,
+        "2": 0.005469377483292792,
+        "3": 0.007292971752578259,
+        "4": 0.013510702746009406,
+        "5": 0.008710649672896142,
+        "6": 0.010606860291869191,
+        "7": 0.004088079826264468,
+        "8": 0.004147783999261412,
+        "9": 0.010011930201425656,
+        "10": 0.0033518685245020885,
+        "11": 0.0024359902889206086,
+        "12": 0.0018332269292558045,
+        "13": 0.002792375641294753,
+        "14": 0.007274244493714499,
+        "15": 0.003634539248412061,
+        "16": 0.007286881916254595,
+        "17": 0.022188167478916165,
+        "18": 0.01622931207390066,
+        "19": 0.004880022647408833,
+        "20": 0.007450634193478356,
+        "21": 0.012599508322132635,
+        "22": 0.008993337440009741,
+        "23": 0.005747947750847082
+      },
+      "by_site_delta": {
+        "downstream02_junction_confirmation_0": 0.006409414199469832,
+        "downstream02_junction_confirmation_1": 0.011001087997258963,
+        "downstream02_main_confirmation_2": 0.005320134098342644
+      },
+      "minimum_condition_delta": -0.005814124753600103,
+      "bootstrap_draws": 2000,
+      "seed": 201202,
+      "scope": "Paired weather-stratified hour-block diagnostic on fixed sites. Not a confidence interval over independent cities, training seeds or human safety outcomes.",
+      "minimum_effect_and_interval_pass": true
+    },
+    "ReplayOnlyCumulative__to__RGBBalancedRisk": {
+      "condition_macro_delta": 0.006672764078062227,
+      "fixed_site_weather_stratified_hour_bootstrap95": [
+        0.0050688918664911825,
+        0.008509362472025992
+      ],
+      "by_weather_delta": {
+        "0": -0.00018716177688327118,
+        "1": 1.9237468873778418e-05,
+        "2": 0.008016511762169665,
+        "3": 0.014216382914679748,
+        "4": 0.005395868738298115,
+        "5": 0.012575745361235624
+      },
+      "by_hour_delta": {
+        "0": 0.002095361793182149,
+        "1": 0.002623708732853336,
+        "2": 0.004979764532942577,
+        "3": 0.00742242575007368,
+        "4": 0.014255632810833307,
+        "5": 0.008427380839533316,
+        "6": 0.00485732142011841,
+        "7": 0.004430224823393725,
+        "8": 0.005891691375286889,
+        "9": 0.011233311121105927,
+        "10": 0.004469255480399115,
+        "11": 0.0035335232935825855,
+        "12": 0.0027774605570165534,
+        "13": 0.0034143878645895853,
+        "14": 0.008994126401350333,
+        "15": 0.005252054482413504,
+        "16": 0.008566982434162096,
+        "17": 0.021663981236215824,
+        "18": 0.009955987079245388,
+        "19": 0.002024946111670589,
+        "20": 0.004970864113519546,
+        "21": 0.01028660488070321,
+        "22": 0.005180972865195699,
+        "23": 0.0028383678741064067
+      },
+      "by_site_delta": {
+        "downstream02_junction_confirmation_0": 0.005073224435004131,
+        "downstream02_junction_confirmation_1": 0.007874135299141716,
+        "downstream02_main_confirmation_2": 0.007070932500041205
+      },
+      "minimum_condition_delta": -0.008777126703848337,
+      "bootstrap_draws": 2000,
+      "seed": 201202,
+      "scope": "Paired weather-stratified hour-block diagnostic on fixed sites. Not a confidence interval over independent cities, training seeds or human safety outcomes.",
+      "minimum_effect_and_interval_pass": true
+    },
+    "ReplayOnlyCumulative__to__UniformRandom": {
+      "condition_macro_delta": 0.010129388580431699,
+      "fixed_site_weather_stratified_hour_bootstrap95": [
+        0.009148596415948541,
+        0.011077975621468476
+      ],
+      "by_weather_delta": {
+        "0": 0.008427236012046868,
+        "1": 0.008329043078783904,
+        "2": 0.005846779318029016,
+        "3": 0.018557008434877842,
+        "4": 0.013713655875618791,
+        "5": 0.005902608763233785
+      },
+      "by_hour_delta": {
+        "0": 0.013970591511448971,
+        "1": 0.013205744158847565,
+        "2": 0.012537909862544439,
+        "3": 0.013181965647208194,
+        "4": 0.010823249233658072,
+        "5": 0.011879887559437807,
+        "6": 0.011629020474820173,
+        "7": 0.004581570141935609,
+        "8": 0.00969049727174165,
+        "9": 0.008146356683509826,
+        "10": 0.006346365059856307,
+        "11": 0.004714776248619934,
+        "12": 0.004605587216005014,
+        "13": 0.004909385393090604,
+        "14": 0.006690768478854636,
+        "15": 0.006005068484127074,
+        "16": 0.008152783782658046,
+        "17": 0.023239873137713474,
+        "18": 0.009601446203402197,
+        "19": 0.01133610233857052,
+        "20": 0.011605509005143677,
+        "21": 0.011914070125718546,
+        "22": 0.01065949990893933,
+        "23": 0.013677298002508609
+      },
+      "by_site_delta": {
+        "downstream02_junction_confirmation_0": 0.0024321432851486247,
+        "downstream02_junction_confirmation_1": 0.0047709387200650655,
+        "downstream02_main_confirmation_2": 0.023185083736081524
+      },
+      "minimum_condition_delta": -0.002814294010521301,
+      "bootstrap_draws": 2000,
+      "seed": 201202,
+      "scope": "Paired weather-stratified hour-block diagnostic on fixed sites. Not a confidence interval over independent cities, training seeds or human safety outcomes.",
+      "minimum_effect_and_interval_pass": true
+    },
+    "ReplayOnlyCumulative__to__CommonIoU": {
+      "condition_macro_delta": 0.008148065394573967,
+      "fixed_site_weather_stratified_hour_bootstrap95": [
+        0.006448563501470907,
+        0.010027569229067883
+      ],
+      "by_weather_delta": {
+        "0": 0.001138067045952873,
+        "1": 0.0020177001715881993,
+        "2": 0.005566279980835476,
+        "3": 0.015478376157523677,
+        "4": 0.007715028463459617,
+        "5": 0.016972940548084514
+      },
+      "by_hour_delta": {
+        "0": 0.005430037721634751,
+        "1": 0.0069690791680548925,
+        "2": 0.007228349921014954,
+        "3": 0.009278389122158948,
+        "4": 0.015974044114693275,
+        "5": 0.01050421528328227,
+        "6": 0.00988383114929603,
+        "7": 0.004580918150891344,
+        "8": 0.0038253990345531452,
+        "9": 0.009636040974275728,
+        "10": 0.0026145377133112158,
+        "11": 0.0017444887409657772,
+        "12": 0.0014310225815008515,
+        "13": 0.0020556297999498874,
+        "14": 0.0067250428575603705,
+        "15": 0.0027459993597969135,
+        "16": 0.006342382648895084,
+        "17": 0.0208296588271758,
+        "18": 0.02042679895087507,
+        "19": 0.005843790992192677,
+        "20": 0.008915145539214908,
+        "21": 0.01607967920441622,
+        "22": 0.010353103981883938,
+        "23": 0.006135983632181485
+      },
+      "by_site_delta": {
+        "downstream02_junction_confirmation_0": 0.007031769907757113,
+        "downstream02_junction_confirmation_1": 0.01005607492748517,
+        "downstream02_main_confirmation_2": 0.007356351348479673
+      },
+      "minimum_condition_delta": -0.005294090342758961,
+      "bootstrap_draws": 2000,
+      "seed": 201202,
+      "scope": "Paired weather-stratified hour-block diagnostic on fixed sites. Not a confidence interval over independent cities, training seeds or human safety outcomes.",
+      "minimum_effect_and_interval_pass": true
+    },
+    "ReplayOnlyCumulative__to__RGBBalancedRandom": {
+      "condition_macro_delta": 0.009055600361983933,
+      "fixed_site_weather_stratified_hour_bootstrap95": [
+        0.007935763582018682,
+        0.01021537738500961
+      ],
+      "by_weather_delta": {
+        "0": 0.004955750007210269,
+        "1": 0.004549400984774632,
+        "2": 0.007956567248670443,
+        "3": 0.018973400051279232,
+        "4": 0.010813583651580472,
+        "5": 0.007084900228388591
+      },
+      "by_hour_delta": {
+        "0": 0.00775435029815108,
+        "1": 0.008215373242985269,
+        "2": 0.009472334492407253,
+        "3": 0.009793860242248709,
+        "4": 0.011728092643552457,
+        "5": 0.01039496568918774,
+        "6": 0.011883956211693025,
+        "7": 0.003829705188161725,
+        "8": 0.0106806196780449,
+        "9": 0.010224478694727868,
+        "10": 0.006910504615819324,
+        "11": 0.006006388421423203,
+        "12": 0.005279159445792492,
+        "13": 0.005398323603132527,
+        "14": 0.008517429084338946,
+        "15": 0.007027537881679535,
+        "16": 0.009985651794992223,
+        "17": 0.026038760361964952,
+        "18": 0.005511772310551888,
+        "19": 0.00625312738245154,
+        "20": 0.009536074917213644,
+        "21": 0.010750574376596878,
+        "22": 0.007316716448953375,
+        "23": 0.008824651661544225
+      },
+      "by_site_delta": {
+        "downstream02_junction_confirmation_0": 0.0029811294909878328,
+        "downstream02_junction_confirmation_1": 0.0032102163716900556,
+        "downstream02_main_confirmation_2": 0.02097545522327393
+      },
+      "minimum_condition_delta": -0.0042835767030561245,
+      "bootstrap_draws": 2000,
+      "seed": 201202,
+      "scope": "Paired weather-stratified hour-block diagnostic on fixed sites. Not a confidence interval over independent cities, training seeds or human safety outcomes.",
+      "minimum_effect_and_interval_pass": true
+    },
+    "UniformRandom__to__LegacyGP": {
+      "condition_macro_delta": -0.0016892701271779033,
+      "fixed_site_weather_stratified_hour_bootstrap95": [
+        -0.0032653349164744,
+        5.031067565247586e-06
+      ],
+      "by_weather_delta": {
+        "0": -0.0068579281506793155,
+        "1": -0.005903226289506014,
+        "2": -0.0016696015161176136,
+        "3": -0.0022775415623443873,
+        "4": -0.004429214005999715,
+        "5": 0.01100189076157998
+      },
+      "by_hour_delta": {
+        "0": -0.0067659514045654845,
+        "1": -0.005421783032581673,
+        "2": -0.005834430335492136,
+        "3": -0.0056298236806596735,
+        "4": 0.003991456275262539,
+        "5": -0.0012106160643240438,
+        "6": -0.006567330588232778,
+        "7": -0.0006151579488364867,
+        "8": -0.00460212453817721,
+        "9": 0.003295255334680336,
+        "10": -0.001923038392948384,
+        "11": -0.0013162214637465475,
+        "12": -0.002005081743925441,
+        "13": -0.0019431779498411128,
+        "14": 0.00122393128801368,
+        "15": -0.0024637009875848603,
+        "16": -0.001250445602433925,
+        "17": -0.006063575851178005,
+        "18": 0.00932980322751753,
+        "19": -0.004091851122150603,
+        "20": -0.0007083045665864374,
+        "21": 0.004803802233079413,
+        "22": 0.000952658011802443,
+        "23": -0.005726774149359959
+      },
+      "by_site_delta": {
+        "downstream02_junction_confirmation_0": 0.0015041449508848004,
+        "downstream02_junction_confirmation_1": 0.0058501110956992175,
+        "downstream02_main_confirmation_2": -0.012422066428117717
+      },
+      "minimum_condition_delta": -0.01510475367314823,
+      "bootstrap_draws": 2000,
+      "seed": 201202,
+      "scope": "Paired weather-stratified hour-block diagnostic on fixed sites. Not a confidence interval over independent cities, training seeds or human safety outcomes.",
+      "minimum_effect_and_interval_pass": false
+    },
+    "UniformRandom__to__ClusterIoU": {
+      "condition_macro_delta": -0.0025525098154080017,
+      "fixed_site_weather_stratified_hour_bootstrap95": [
+        -0.003992406586776815,
+        -0.000959558020448255
+      ],
+      "by_weather_delta": {
+        "0": -0.007916827618696054,
+        "1": -0.006755045912425595,
+        "2": -0.0005632104765669332,
+        "3": -0.0022396099337128605,
+        "4": -0.005680931792352184,
+        "5": 0.007840566841306074
+      },
+      "by_hour_delta": {
+        "0": -0.00896262099769074,
+        "1": -0.006905037234681832,
+        "2": -0.007068532379251646,
+        "3": -0.005888993894629935,
+        "4": 0.0026874535123513343,
+        "5": -0.003169237886541665,
+        "6": -0.0010221601829509819,
+        "7": -0.0004934903156711412,
+        "8": -0.0055427132724802375,
+        "9": 0.0018655735179158306,
+        "10": -0.0029944965353542186,
+        "11": -0.0022787859596993254,
+        "12": -0.002772360286749209,
+        "13": -0.002117009751795851,
+        "14": 0.0005834760148598628,
+        "15": -0.002370529235715013,
+        "16": -0.0008659018664034512,
+        "17": -0.0010517056587973084,
+        "18": 0.006627865870498462,
+        "19": -0.006456079691161687,
+        "20": -0.004154874811665321,
+        "21": 0.0006854381964140899,
+        "22": -0.0016661624689295884,
+        "23": -0.007929350251661527
+      },
+      "by_site_delta": {
+        "downstream02_junction_confirmation_0": 0.003977270914321207,
+        "downstream02_junction_confirmation_1": 0.006230149277193897,
+        "downstream02_main_confirmation_2": -0.01786494963773888
+      },
+      "minimum_condition_delta": -0.017266981651968827,
+      "bootstrap_draws": 2000,
+      "seed": 201202,
+      "scope": "Paired weather-stratified hour-block diagnostic on fixed sites. Not a confidence interval over independent cities, training seeds or human safety outcomes.",
+      "minimum_effect_and_interval_pass": false
+    },
+    "UniformRandom__to__RGBBalancedRisk": {
+      "condition_macro_delta": -0.0034566245023694704,
+      "fixed_site_weather_stratified_hour_bootstrap95": [
+        -0.004955575167787533,
+        -0.0017252902649104846
+      ],
+      "by_weather_delta": {
+        "0": -0.00861439778893014,
+        "1": -0.008309805609910126,
+        "2": 0.0021697324441406485,
+        "3": -0.004340625520198094,
+        "4": -0.008317787137320676,
+        "5": 0.006673136598001839
+      },
+      "by_hour_delta": {
+        "0": -0.011875229718266822,
+        "1": -0.01058203542599423,
+        "2": -0.007558145329601862,
+        "3": -0.0057595398971345135,
+        "4": 0.0034323835771752353,
+        "5": -0.003452506719904491,
+        "6": -0.006771699054701763,
+        "7": -0.0001513453185418845,
+        "8": -0.00379880589645476,
+        "9": 0.003086954437596101,
+        "10": -0.0018771095794571924,
+        "11": -0.0011812529550373485,
+        "12": -0.0018281266589884604,
+        "13": -0.0014949975285010186,
+        "14": 0.002303357922495697,
+        "15": -0.00075301400171357,
+        "16": 0.00041419865150404966,
+        "17": -0.0015758919014976502,
+        "18": 0.00035454087584319005,
+        "19": -0.00931115622689993,
+        "20": -0.006634644891624131,
+        "21": -0.001627465245015336,
+        "22": -0.005478527043743631,
+        "23": -0.010838930128402202
+      },
+      "by_site_delta": {
+        "downstream02_junction_confirmation_0": 0.0026410811498555065,
+        "downstream02_junction_confirmation_1": 0.0031031965790766503,
+        "downstream02_main_confirmation_2": -0.01611415123604032
+      },
+      "minimum_condition_delta": -0.020365500858977148,
+      "bootstrap_draws": 2000,
+      "seed": 201202,
+      "scope": "Paired weather-stratified hour-block diagnostic on fixed sites. Not a confidence interval over independent cities, training seeds or human safety outcomes.",
+      "minimum_effect_and_interval_pass": false
+    },
+    "UniformRandom__to__CommonIoU": {
+      "condition_macro_delta": -0.001981323185857731,
+      "fixed_site_weather_stratified_hour_bootstrap95": [
+        -0.003677508461953729,
+        -0.0001325379915248448
+      ],
+      "by_weather_delta": {
+        "0": -0.007289168966093995,
+        "1": -0.006311342907195705,
+        "2": -0.0002804993371935405,
+        "3": -0.0030786322773541652,
+        "4": -0.005998627412159174,
+        "5": 0.011070331784850729
+      },
+      "by_hour_delta": {
+        "0": -0.00854055378981422,
+        "1": -0.006236664990792673,
+        "2": -0.005309559941529485,
+        "3": -0.003903576525049246,
+        "4": 0.005150794881035203,
+        "5": -0.0013756722761555373,
+        "6": -0.0017451893255241435,
+        "7": -6.519910442648325e-07,
+        "8": -0.005865098237188504,
+        "9": 0.0014896842907659025,
+        "10": -0.0037318273465450913,
+        "11": -0.002970287507654157,
+        "12": -0.0031745646345041623,
+        "13": -0.0028537555931407166,
+        "14": 3.427437870573424e-05,
+        "15": -0.0032590691243301606,
+        "16": -0.0018104011337629622,
+        "17": -0.0024102143105376728,
+        "18": 0.010825352747472872,
+        "19": -0.005492311346377843,
+        "20": -0.002690363465928769,
+        "21": 0.004165609078697674,
+        "22": -0.00030639592705539176,
+        "23": -0.0075413143703271235
+      },
+      "by_site_delta": {
+        "downstream02_junction_confirmation_0": 0.004599626622608488,
+        "downstream02_junction_confirmation_1": 0.005285136207420105,
+        "downstream02_main_confirmation_2": -0.01582873238760185
+      },
+      "minimum_condition_delta": -0.015363342375380284,
+      "bootstrap_draws": 2000,
+      "seed": 201202,
+      "scope": "Paired weather-stratified hour-block diagnostic on fixed sites. Not a confidence interval over independent cities, training seeds or human safety outcomes.",
+      "minimum_effect_and_interval_pass": false
+    },
+    "UniformRandom__to__RGBBalancedRandom": {
+      "condition_macro_delta": -0.0010737882184477655,
+      "fixed_site_weather_stratified_hour_bootstrap95": [
+        -0.001778178478042046,
+        -0.00034419735759361495
+      ],
+      "by_weather_delta": {
+        "0": -0.003471486004836599,
+        "1": -0.0037796420940092723,
+        "2": 0.002109787930641427,
+        "3": 0.00041639161640139033,
+        "4": -0.002900072224038319,
+        "5": 0.0011822914651548055
+      },
+      "by_hour_delta": {
+        "0": -0.006216241213297891,
+        "1": -0.004990370915862297,
+        "2": -0.0030655753701371857,
+        "3": -0.003388105404959485,
+        "4": 0.0009048434098943847,
+        "5": -0.0014849218702500666,
+        "6": 0.0002549357368728522,
+        "7": -0.0007518649537738842,
+        "8": 0.000990122406303251,
+        "9": 0.002078122011218042,
+        "10": 0.0005641395559630169,
+        "11": 0.0012916121728032692,
+        "12": 0.000673572229787478,
+        "13": 0.0004889382100419226,
+        "14": 0.0018266606054843093,
+        "15": 0.0010224693975524612,
+        "16": 0.0018328680123341767,
+        "17": 0.0027988872242514784,
+        "18": -0.00408967389285031,
+        "19": -0.00508297495611898,
+        "20": -0.0020694340879300333,
+        "21": -0.001163495749121668,
+        "22": -0.003342783459985954,
+        "23": -0.004852646340964384
+      },
+      "by_site_delta": {
+        "downstream02_junction_confirmation_0": 0.0005489862058392081,
+        "downstream02_junction_confirmation_1": -0.00156072234837501,
+        "downstream02_main_confirmation_2": -0.002209628512807593
+      },
+      "minimum_condition_delta": -0.010736487895654179,
+      "bootstrap_draws": 2000,
+      "seed": 201202,
+      "scope": "Paired weather-stratified hour-block diagnostic on fixed sites. Not a confidence interval over independent cities, training seeds or human safety outcomes.",
+      "minimum_effect_and_interval_pass": false
+    },
+    "CommonIoU__to__ClusterIoU": {
+      "condition_macro_delta": -0.0005711866295502709,
+      "fixed_site_weather_stratified_hour_bootstrap95": [
+        -0.0009877835663336402,
+        -0.00020810885173794009
+      ],
+      "by_weather_delta": {
+        "0": -0.0006276586526020589,
+        "1": -0.0004437030052298896,
+        "2": -0.00028271113937339276,
+        "3": 0.0008390223436413047,
+        "4": 0.00031769561980699024,
+        "5": -0.003229764943544655
+      },
+      "by_hour_delta": {
+        "0": -0.00042206720787651975,
+        "1": -0.0006683722438891593,
+        "2": -0.0017589724377221616,
+        "3": -0.0019854173695806887,
+        "4": -0.002463341368683869,
+        "5": -0.0017935656103861275,
+        "6": 0.0007230291425731616,
+        "7": -0.0004928383246268764,
+        "8": 0.0003223849647082666,
+        "9": 0.0003758892271499281,
+        "10": 0.0007373308111908727,
+        "11": 0.0006915015479548314,
+        "12": 0.00040220434775495306,
+        "13": 0.0007367458413448658,
+        "14": 0.0005492016361541285,
+        "15": 0.0008885398886151474,
+        "16": 0.000944499267359511,
+        "17": 0.0013585086517403644,
+        "18": -0.00419748687697441,
+        "19": -0.0009637683447838441,
+        "20": -0.0014645113457365522,
+        "21": -0.003480170882283584,
+        "22": -0.0013597665418741967,
+        "23": -0.00038803588133440314
+      },
+      "by_site_delta": {
+        "downstream02_junction_confirmation_0": -0.000622355708287281,
+        "downstream02_junction_confirmation_1": 0.0009450130697737924,
+        "downstream02_main_confirmation_2": -0.002036217250137029
+      },
+      "minimum_condition_delta": -0.017537259082881063,
+      "bootstrap_draws": 2000,
+      "seed": 201202,
+      "scope": "Paired weather-stratified hour-block diagnostic on fixed sites. Not a confidence interval over independent cities, training seeds or human safety outcomes.",
+      "minimum_effect_and_interval_pass": false
+    },
+    "RGBBalancedRandom__to__RGBBalancedRisk": {
+      "condition_macro_delta": -0.002382836283921705,
+      "fixed_site_weather_stratified_hour_bootstrap95": [
+        -0.0033827101446632767,
+        -0.0012635096672422323
+      ],
+      "by_weather_delta": {
+        "0": -0.00514291178409354,
+        "1": -0.0045301635159008535,
+        "2": 5.9944513499221586e-05,
+        "3": -0.004757017136599484,
+        "4": -0.0054177149132823565,
+        "5": 0.005490845132847033
+      },
+      "by_hour_delta": {
+        "0": -0.0056589885049689315,
+        "1": -0.005591664510131933,
+        "2": -0.004492569959464676,
+        "3": -0.0023714344921750286,
+        "4": 0.0025275401672808506,
+        "5": -0.0019675848496544246,
+        "6": -0.007026634791574615,
+        "7": 0.0006005196352319997,
+        "8": -0.004788928302758011,
+        "9": 0.001008832426378059,
+        "10": -0.0024412491354202093,
+        "11": -0.0024728651278406177,
+        "12": -0.0025016988887759384,
+        "13": -0.0019839357385429413,
+        "14": 0.0004766973170113875,
+        "15": -0.0017754833992660313,
+        "16": -0.001418669360830127,
+        "17": -0.004374779125749129,
+        "18": 0.0044442147686935,
+        "19": -0.004228181270780951,
+        "20": -0.0045652108036940975,
+        "21": -0.000463969495893668,
+        "22": -0.0021357435837576766,
+        "23": -0.005986283787437818
+      },
+      "by_site_delta": {
+        "downstream02_junction_confirmation_0": 0.0020920949440162984,
+        "downstream02_junction_confirmation_1": 0.00466391892745166,
+        "downstream02_main_confirmation_2": -0.013904522723232726
+      },
+      "minimum_condition_delta": -0.012952797164040408,
+      "bootstrap_draws": 2000,
+      "seed": 201202,
+      "scope": "Paired weather-stratified hour-block diagnostic on fixed sites. Not a confidence interval over independent cities, training seeds or human safety outcomes.",
+      "minimum_effect_and_interval_pass": false
+    }
+  },
+  "limits": [
+    "One optimizer seed and one simulator map; no real-road/safety claim.",
+    "Admission pool consists of explicitly reopened policy experiments, not a blinded prospective annotation trial.",
+    "NN location separation covers declared incremental admission/Dev roads, not original NN pretraining or every GP fitting location.",
+    "Raw-GT IoU/FP/FN proxies do not provide human visibility truth.",
+    "Replay-only changes front-view/exposure mix; matched new-data random controls better isolate selector effects.",
+    "Balanced curation can include below-trigger exploration scenes; not automatically equivalent to current event-only logging."
+  ],
+  "source_assessment_sha256": "56b506dd3cabdec9d3bdf7cc112952fad76b1a0fe561a7539be7ae4b8669b1f2",
+  "source_choice_sha256": "de31b5ca9c7a71b571d3f9df2146cd31da0b77380d825b2ca1e2823e08dbc259",
+  "source_selection_sha256": "5c20e16b6b112b2215d6d705c3fe54d8b5b62aaf5204dd6ea5f6c23de78c7549",
+  "renderer_sha256": "c9f7f85e4bfcf407563c42623eb49a31282ee6d187aee2d56f7a1c9ed561b516"
+}

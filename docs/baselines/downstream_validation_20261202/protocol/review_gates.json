@@ -1,0 +1,42 @@
+{
+  "version": "downstream-version-matched-GP-gates-1",
+  "review": {
+    "fixed_window": 100,
+    "selection_fraction": 0.1,
+    "audit_fraction": 0.1,
+    "minimum_weighted_error_recall_to_random_mean_ratio": 1.5,
+    "random_controls": 100,
+    "random_seed": 301130,
+    "maximum_defined_quality_road_macro_MAE": 0.1,
+    "minimum_empirical_interval90_coverage": 0.8,
+    "scope": "Global whole-image IoU; supported near/far/off-road event indicators are offline auxiliary targets. GP review utility is not a probability or operational failure verdict."
+  },
+  "online": {
+    "inference_hz": 2,
+    "maximum_P95_accepted_receiver_to_prediction_seconds": 1.0,
+    "maximum_result_age_seconds": 2.0,
+    "idle_RGB_on_disk": 0,
+    "continuous_recording_expected": true,
+    "event_anchor_replay_absolute_tolerance": 1e-10,
+    "manual_driver_controls_untouched": true,
+    "GP_audit_does_not_declare_failure": true
+  },
+  "fixed_recipe": {
+    "source_sha256": "2a6db52564c42de7fc9df039308a029ccfa6a5268916c0cbdf66f77927747a15",
+    "quality_columns": 49,
+    "error_candidate_columns": [
+      49,
+      69
+    ],
+    "search_seed": 301129,
+    "budget_per_model": 12,
+    "search": "random",
+    "GP_default": true,
+    "RF_diagnostic": true,
+    "error_view_rule": "Within-family historicalDev utilityroadmacro within.005 and nearroadmacro within.01 ->49 core; otherwise69 support. No fresh selection.",
+    "RGB_environment_unchanged": true,
+    "inputs_sha256": "e27497a081fd21601e457b9a5f09eee76d49c0f305dd247e2fd5ddf401d2bce9"
+  },
+  "role_change": "HistoricalGP fit2500,Dev1152,Cal1219 reused with recomputed exact-child NN outputs. Prospective2160 weather/hour frames opened only after NN Dev choice and fixed GP recipe; no all-history quality-fitting geographic independence claim.",
+  "operational_exit_rule": "After Cal entry, exit=max(Cal normal q80,0.9*entry);3consecutive low scores. Same operational correction as current op2; never tune on fresh observations."
+}

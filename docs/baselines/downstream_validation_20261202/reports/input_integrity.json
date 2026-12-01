@@ -1,0 +1,209 @@
+{
+  "conditions": 432,
+  "RGB_frames_decoded": 1296,
+  "all_nonblack": true,
+  "all_first_middle_last_RGB_distinct": true,
+  "accepted_raw_frames": 4762,
+  "training_populations": {
+    "replay": {
+      "rows": 34193,
+      "unique_IDs": 34193,
+      "unique_pixels": 34193,
+      "source_roles": {
+        "f0_train": 26001,
+        "previously_admitted": 8192
+      },
+      "views": {
+        "front": 16859,
+        "left": 8667,
+        "right": 8667
+      },
+      "manifest_sha256": "67bbaa502f11a5351bac831d18f0c35e9e7740571661ba6cc9690ef85f6df053"
+    },
+    "development": {
+      "rows": 720,
+      "unique_IDs": 720,
+      "unique_pixels": 720,
+      "source_roles": {
+        "opened_perception_Dev": 720
+      },
+      "views": {
+        "front": 720
+      },
+      "manifest_sha256": "7202628a78b5eba3c6dafa1c83a91318fbb3dd564f687f8c2554f474cd6ab92f"
+    },
+    "legacy": {
+      "rows": 1404,
+      "unique_IDs": 1404,
+      "unique_pixels": 1404,
+      "source_roles": {
+        "historical_dev": 1404
+      },
+      "views": {
+        "front": 468,
+        "left": 468,
+        "right": 468
+      },
+      "manifest_sha256": "e718589dcc496c6ca61aa4a2ae1e719d09a6c53dc69835b72cb2d84e7ca057e0"
+    },
+    "ClusterIoU": {
+      "rows": 2560,
+      "unique_IDs": 2560,
+      "unique_pixels": 2560,
+      "source_roles": {
+        "after_r3_training": 2560
+      },
+      "views": {
+        "front": 2560
+      },
+      "manifest_sha256": "a775d4e393ce1bbce5cba07f30db7d746aad857c045f5b420887e5433d2aceb3"
+    },
+    "CommonIoU": {
+      "rows": 2560,
+      "unique_IDs": 2560,
+      "unique_pixels": 2560,
+      "source_roles": {
+        "after_r3_training": 2560
+      },
+      "views": {
+        "front": 2560
+      },
+      "manifest_sha256": "b861d0909e5ea5b17f54f39a1976a87374fc1b51d7edbee7341ce85cc61b28e8"
+    },
+    "LegacyGP": {
+      "rows": 2560,
+      "unique_IDs": 2560,
+      "unique_pixels": 2560,
+      "source_roles": {
+        "after_r3_training": 2560
+      },
+      "views": {
+        "front": 2560
+      },
+      "manifest_sha256": "6e5d1727e4af1eb45b9a7287f27b5a373f0ce6c9c8b51fc5e4bffb506f25f269"
+    },
+    "RGBBalancedRandom": {
+      "rows": 2560,
+      "unique_IDs": 2560,
+      "unique_pixels": 2560,
+      "source_roles": {
+        "after_r3_training": 2560
+      },
+      "views": {
+        "front": 2560
+      },
+      "manifest_sha256": "5e17c4dd2b23f60952e6d6bed8df26c84b437cbfa903cff9766317cec695ccc6"
+    },
+    "RGBBalancedRisk": {
+      "rows": 2560,
+      "unique_IDs": 2560,
+      "unique_pixels": 2560,
+      "source_roles": {
+        "after_r3_training": 2560
+      },
+      "views": {
+        "front": 2560
+      },
+      "manifest_sha256": "8d6f278fff0fe995bf37d47d9143da88cb283161c8b8cf9f0910badb4b7ee5dc"
+    },
+    "UniformRandom": {
+      "rows": 2560,
+      "unique_IDs": 2560,
+      "unique_pixels": 2560,
+      "source_roles": {
+        "after_r3_training": 2560
+      },
+      "views": {
+        "front": 2560
+      },
+      "manifest_sha256": "7a8ecfdf476454f1b4cc2be3a0699417d4c85f150ec4a04d597abb5d6ab86f23"
+    }
+  },
+  "training_evaluation_ID_pixel_overlaps": {
+    "replay__vs__development": {
+      "ID": 0,
+      "pixels": 0
+    },
+    "replay__vs__legacy": {
+      "ID": 0,
+      "pixels": 0
+    },
+    "ClusterIoU__vs__development": {
+      "ID": 0,
+      "pixels": 0
+    },
+    "ClusterIoU__vs__legacy": {
+      "ID": 0,
+      "pixels": 0
+    },
+    "ClusterIoU__vs__replay": {
+      "ID": 0,
+      "pixels": 0
+    },
+    "CommonIoU__vs__development": {
+      "ID": 0,
+      "pixels": 0
+    },
+    "CommonIoU__vs__legacy": {
+      "ID": 0,
+      "pixels": 0
+    },
+    "CommonIoU__vs__replay": {
+      "ID": 0,
+      "pixels": 0
+    },
+    "LegacyGP__vs__development": {
+      "ID": 0,
+      "pixels": 0
+    },
+    "LegacyGP__vs__legacy": {
+      "ID": 0,
+      "pixels": 0
+    },
+    "LegacyGP__vs__replay": {
+      "ID": 0,
+      "pixels": 0
+    },
+    "RGBBalancedRandom__vs__development": {
+      "ID": 0,
+      "pixels": 0
+    },
+    "RGBBalancedRandom__vs__legacy": {
+      "ID": 0,
+      "pixels": 0
+    },
+    "RGBBalancedRandom__vs__replay": {
+      "ID": 0,
+      "pixels": 0
+    },
+    "RGBBalancedRisk__vs__development": {
+      "ID": 0,
+      "pixels": 0
+    },
+    "RGBBalancedRisk__vs__legacy": {
+      "ID": 0,
+      "pixels": 0
+    },
+    "RGBBalancedRisk__vs__replay": {
+      "ID": 0,
+      "pixels": 0
+    },
+    "UniformRandom__vs__development": {
+      "ID": 0,
+      "pixels": 0
+    },
+    "UniformRandom__vs__legacy": {
+      "ID": 0,
+      "pixels": 0
+    },
+    "UniformRandom__vs__replay": {
+      "ID": 0,
+      "pixels": 0
+    }
+  },
+  "oldDev_native_cached_input_smoke_rows": 4,
+  "oldDev_native_cached_input_all_exact": true,
+  "source_RGB_integrity_sha256": "926f9c16fc4386d3fbb798defaeb90d52b32a79d675b422448102045c3e94e09",
+  "source_overlap_audit_sha256": "d9c95ee7bc067edb16b12a276beefb3c6c2e69b89c3b489501e234fe4e61dcaa",
+  "scope": "Technical preservation checks, not physical exposure synchronization, scene independence or model-accuracy claims."
+}

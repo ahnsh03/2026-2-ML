@@ -7,3 +7,11 @@ docs/baselines/scene_cycle_20261128/confirmation/tables/*.csv whitespace=trailin
 docs/baselines/shadow_cycle_20261129/**/*.svg -whitespace linguist-generated
 docs/baselines/final_cycle_20261129/**/*.svg -whitespace linguist-generated
 docs/baselines/final_cycle_20261129/**/*.csv whitespace=trailing-space,space-before-tab,cr-at-eol
+# Hash-bound inference releases must survive checkouts with core.autocrlf=true.
+models/** -text
+config/perception_releases.json -text
+docs/baselines/downstream_validation_20261202/** -text
+docs/archive/인지모델_재학습_r3_20261202_보존.md -text
+# Preserve generated SVG spacing and RFC-style CSV CRLF without changing bytes.
+docs/baselines/downstream_validation_20261202/**/*.svg -whitespace linguist-generated
+docs/baselines/downstream_validation_20261202/**/*.csv whitespace=trailing-space,space-before-tab,cr-at-eol

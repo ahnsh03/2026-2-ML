@@ -1,0 +1,33 @@
+{
+  "created_utc": "2026-12-01T21:27:31.748876+00:00",
+  "perception_checkpoint_sha256": "8875580401a1791d82bbaa65aba68b14e5b47d5dfe94400b34f859fc5fb77147",
+  "bundle_manifest_sha256": "0b6f31a8b10b4f558cd71237ba98ccb4099049713035e119ce8d42a75c9b54f3",
+  "calibration_pack_sha256": "667921f2fc3aa263f46892e7cb6597e89a9d9941ca0556a83347d4feebd29ed0",
+  "schema_sha256": "d4b108571a88f8c81b5e543c6d5e36b250d50d68315783b6ebe2c9eb89aae1c8",
+  "source_sha256": "69bd091c2b911971ec0fe29a69f92d1e68677b0ee54f8fc7f8b09f58387004ba",
+  "uses_online_ground_truth": false,
+  "automatic_training_admission": false,
+  "version": "review-recording-policy-1",
+  "entry_score": 0.7670462582041462,
+  "exit_score": 0.6903416323837316,
+  "exit_consecutive_frames": 3,
+  "consecutive_frames": 2,
+  "cooldown_seconds": 0.0,
+  "maximum_prediction_gap_seconds": 3.0,
+  "continuous_failure_recording": true,
+  "review_policy_sha256": "6ad5cc0cdac542ab205c3bd52c39238fdc20219a278c759aa95fd2d0c4e1d643",
+  "priority_definition": "untruncated GP supported-error mean @ [1,.25,.5]; uncertainty is a separate GT-audit request",
+  "score_definition": "supported-error weighted review utility, not a probability or IoU",
+  "calibration": {
+    "calibration_rows": 1219,
+    "normal_rows": 183,
+    "normal_frame_trigger_rate": 0.04371584699453552,
+    "error_frame_trigger_rate": 0.08976833976833977,
+    "target_normal_frame_rate": 0.05,
+    "exit_normal_quantile": 0.8,
+    "scope": "Pointwise finite-sample calibration; temporal hysteresis and continuous segment rates require live evaluation. No safety false-alarm guarantee."
+  },
+  "recording_semantics": "Start after consecutive high scores, extend through a persistent episode, roll bounded segments without losing the prebuffer, end after consecutive low scores and post-context.",
+  "previous_calibrated_policy_sha256": "07b20881bffe49aa5ed881072ef651e3f39a0ae4daba6b1168d1453b5bf15f3a",
+  "operational_revision": "Predeclared op2-style exit=max(Cal normalq80,0.9entry); no fresh tuning."
+}

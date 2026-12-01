@@ -1,0 +1,33 @@
+{
+  "assets": [
+    {
+      "asset_id": "production-GP-monitor-r3-60s",
+      "repo_relative_path": "docs/baselines/gp_event_20261130/videos/continuous_GP_HUD_60s.mp4",
+      "poster": "docs/baselines/gp_event_20261130/videos/poster.png",
+      "captions": "docs/baselines/gp_event_20261130/videos/captions.en.vtt",
+      "receipt": "docs/baselines/gp_event_20261130/videos/video_receipt.json",
+      "recommended_as_system_demo": true,
+      "caption": "Native ROS RGB monitoring with an r3 perception/GP pair. The observer sends no vehicle commands; a separate research controller supplies low-speed motion. HUD values are estimates, not GT. This historical functional video does not prove a later NN version\u2019s accuracy.",
+      "sha256": "51e180e8ca64a8fd30dfda1bfc76f54fa0376e88c64f54a38c7a0d914afa277d",
+      "bytes": 4015140,
+      "duration_seconds": 60,
+      "playback_speed": 1.0,
+      "perception_checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+      "receipt_sha256": "4636f473029b6c7138d9e7675ac28eefeed09c9d4d6ce777e1099debe90e0785"
+    },
+    {
+      "asset_id": "experimental-K5-monitor-r3-60s",
+      "repo_relative_path": "docs/baselines/compact_environment_20261201/native_functional/native_GP_groups_60s_research.mp4",
+      "receipt": "docs/baselines/compact_environment_20261201/native_functional/native_GP_groups_60s_research.json",
+      "recommended_as_system_demo": false,
+      "caption": "Functional test of an unadopted RGB4/K5 conditional-IoU candidate. It failed prospective selection gates and was never the default. The clip illustrates the research interface, not an accuracy gain.",
+      "sha256": "0c5ccf07d6048052f35e8294775d3f664ac30eb9e75412a1c28cb97c5750be2f",
+      "bytes": 4689652,
+      "duration_seconds": 60,
+      "playback_speed": 1.0,
+      "perception_checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+      "receipt_sha256": "2abe3bd63bd3b281f07a665d18cd8624a8b0aa04d878f03645c0955113b7687d"
+    }
+  ],
+  "scope": "Verified pre-existing repository media only; no video duplication or website modification. Replace the recommended hero only after a separately verified updated-version native recording exists."
+}
