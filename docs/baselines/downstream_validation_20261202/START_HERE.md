@@ -21,5 +21,6 @@
 - [12개 고정 RGB/진짜 GT/예측·오류 레이어](frame_index.json), 모든 표시 이미지640×360/16:9
 - [새 r4 정차 HUD60초](videos/native_r4_HUD_stationary_60s.mp4) · [영어 자막](videos/native_r4_HUD_stationary_60s.vtt)
 - [새 인지·GP 입력 열 결합](feature_binding.csv), 원래49/69순서 유지·모든 GP열 활성
+- [기본 컨테이너·ROS 런치 확인](reports/deployment_readiness.json) · [최종 파일·모델 해시와 검증](verification.json)
 
 웹사이트는 이번 단위에서 수정·게시하지 않았다. 원래 v6→r4 누적 성과, 이번 같은 예산 대조, 온라인 기능은 각각 다른 주장이다. 기존576장 수치와 r3 주행 영상은 과거 버전 근거로 보존한다.
