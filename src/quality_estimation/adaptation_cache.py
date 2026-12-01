@@ -109,6 +109,40 @@ class CachedAdaptationSamples(Dataset):
                     valid_mask=torch.from_numpy(target[:,:,2].copy()).bool(),index=index)
 
 
+class EncodedCachedSamples(CachedAdaptationSamples):
+    """Evaluate a native-resolution JPEG approximation with unchanged GT cache.
+
+    Reencoding the already resized cache would be a different camera transform.
+    Read and verify the original RGB, roundtrip at native resolution, then apply
+    the established letterbox. Original files and cache objects are unchanged.
+    """
+    def __init__(self, cache, rows, data_root, quality=90, *, verify=True):
+        from .rgb_encoding import validate_source_reencoding, input_transform
+        self.transform = input_transform(quality)
+        validate_source_reencoding(rows, quality)
+        super().__init__(cache, rows, verify=verify)
+        self.data_root, self.quality = Path(data_root), quality
+
+    def __getitem__(self, index):
+        from .rgb_encoding import jpeg_roundtrip_rgb
+        row = self.rows[index]
+        item = super().__getitem__(index)
+        bgr, digest = read_image(self.data_root, row['image'], cv2.IMREAD_UNCHANGED)
+        if digest != row['expected_sha256']['rgb']:
+            raise ValueError('evaluation RGB source changed')
+        bgr = color_channels(bgr, 'RGB')
+        rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+        if decoded_pixel_sha256(rgb) != row['pixel_sha256']:
+            raise ValueError('evaluation original pixels changed')
+        rgb = jpeg_roundtrip_rgb(rgb, self.quality)
+        image, geometry = letterbox_bgr(cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR))
+        if not np.array_equal(geometric_valid(geometry), item['valid_mask'].numpy()):
+            raise ValueError('camera transform changed evaluation GT geometry')
+        item['image'] = torch.from_numpy(image)
+        item['input_pixel_sha256'] = decoded_pixel_sha256(rgb)
+        return item
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ['manifest','data-root','cache','output']:p.add_argument('--'+name,type=Path,required=True)

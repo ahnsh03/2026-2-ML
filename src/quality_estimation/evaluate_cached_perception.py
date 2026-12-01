@@ -5,7 +5,7 @@ from pathlib import Path
 import cv2,numpy as np,torch
 from torch.utils.data import DataLoader
 from common.bridge import load_target_model,sha256_file
-from .adaptation_cache import CachedAdaptationSamples
+from .adaptation_cache import CachedAdaptationSamples, EncodedCachedSamples
 from .artifacts import write_json
 from .perception_identity import resolve_quality_perception
 from .spatial_features import SpatialProfile
@@ -31,7 +31,10 @@ def main():
     model=p.add_mutually_exclusive_group(required=True);model.add_argument('--checkpoint',type=Path);model.add_argument('--adaptation-run',type=Path)
     p.add_argument('--device',default='cuda');p.add_argument('--batch-size',type=int,default=4);p.add_argument('--workers',type=int,default=2)
     p.add_argument('--role',choices=['development_retention','heldout_diagnostic','confirmation'],required=True)
+    p.add_argument('--jpeg-quality',type=int,help='Native-resolution offline JPEG approximation, with unchanged cached GT')
+    p.add_argument('--data-root',type=Path,help='Required only for the explicit JPEG evaluation transform')
     a=p.parse_args();rows=[json.loads(s) for s in a.manifest.read_text().splitlines() if s.strip()]
+    if (a.jpeg_quality is None)!=(a.data_root is None):raise ValueError('JPEG evaluation requires both quality and original data root')
     if a.output.exists():raise ValueError('evaluation output exists')
     if not rows or len({r['sample_id'] for r in rows})!=len(rows):raise ValueError('empty or duplicate evaluation rows')
     permitted={'development_retention':['development','retention'],'heldout_diagnostic':['heldout_diagnostic'],'confirmation':['confirmation']}[a.role]
@@ -42,7 +45,9 @@ def main():
     a.output.mkdir(parents=True);cv2.setNumThreads(1);torch.set_num_threads(2)
     torch.backends.cudnn.benchmark=False;torch.backends.cudnn.deterministic=True;torch.backends.cudnn.allow_tf32=False;torch.backends.cuda.matmul.allow_tf32=False
     device=torch.device(a.device);loaded=load_target_model(checkpoint,device,weights='ema' if identity['kind']=='baseline' else 'model')
-    loader=DataLoader(CachedAdaptationSamples(a.cache,rows,verify=True),batch_size=a.batch_size,num_workers=a.workers,pin_memory=device.type=='cuda',shuffle=False)
+    samples=(CachedAdaptationSamples(a.cache,rows,verify=True)if a.jpeg_quality is None else
+             EncodedCachedSamples(a.cache,rows,a.data_root,a.jpeg_quality,verify=True))
+    loader=DataLoader(samples,batch_size=a.batch_size,num_workers=a.workers,pin_memory=device.type=='cuda',shuffle=False)
     profile=SpatialProfile.load();roi=profile.native[::2,::2];records=[];start=time.monotonic()
     with torch.inference_mode(),(a.output/'per_frame.jsonl').open('x') as stream:
         for batch in loader:
@@ -54,6 +59,7 @@ def main():
                          'drivable':counts(drive[j]==1,batch['targets']['drivable'][j].numpy()==1)}
                 for name,c in [('white',1),('yellow',2),('stopline',3)]:metrics[name]=counts(pred==c,truth==c)
                 record={k:row.get(k) for k in ['sample_id','parent_session_id','view','site','source_key','weather','hour','xy','adaptation_role','pixel_sha256']};record['counts']=metrics
+                if a.jpeg_quality is not None:record['input_pixel_sha256']=batch['input_pixel_sha256'][j]
                 if row['view']=='front':
                     p=np.isin(pred[12:372],[1,2]);t=np.isin(truth[12:372],[1,2]);region=np.stack([np.bincount(roi[m],minlength=9) for m in [p&t,p&~t,~p&t]],1)
                     if region.sum(0).tolist()!=metrics['lane']:raise ValueError('image-band counts differ from whole-image target')
@@ -70,6 +76,7 @@ def main():
                   metrics=summarize(records),grouped=grouped,elapsed_seconds=time.monotonic()-start,device=str(device),precision='FP32; TF32 off; deterministic cuDNN',
                   gpu=torch.cuda.get_device_name(device)if device.type=='cuda'else None,
                   gpu_capability=torch.cuda.get_device_capability(device)if device.type=='cuda'else None,
+                  rgb_input_transform={'kind':'native'}if a.jpeg_quality is None else samples.transform,
                   torch=torch.__version__,cuda=torch.version.cuda,
                   scope='Newly captured frozen confirmation; no post-test retuning or safety/visibility claim.'if a.role=='confirmation'else'Previously opened cohorts excluded from new adaptation; paired diagnostic, not independent safety/visibility truth.')
     write_json(a.output/'summary.json',metadata);(a.output/'_SUCCESS').write_text(sha256_file(a.output/'summary.json')+'\n')
