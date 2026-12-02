@@ -23,6 +23,7 @@ from .distillation import masked_replay_distillation
 from .perception_data import POLICY_SHA256
 from .perception_identity import resolve_quality_perception
 from .adaptation_lineage import validate_cumulative_membership
+from .optimizer_schedule import schedule_progress
 
 
 class BalancedBatches(Sampler):
@@ -69,6 +70,7 @@ def main():
     p.add_argument('--checkpoint');p.add_argument('--parent-adaptation-run',type=Path)
     p.add_argument('--arm',required=True);p.add_argument('--resume',action='store_true')
     a=p.parse_args();protocol=json.loads(a.protocol.read_text());out=a.output_dir
+    schedule_progress(1,protocol['steps'],protocol.get('learning_rate_horizon_steps'))
     if out.exists() and not a.resume:raise ValueError('training output exists')
     new=[json.loads(s) for s in a.new_manifest.read_text().splitlines() if s.strip()]
     replay=[json.loads(s) for s in a.replay_manifest.read_text().splitlines() if s.strip()];rows=new+replay
@@ -108,6 +110,7 @@ def main():
                   selection='fixed optimizer step; no test/checkpoint selection',strict_bitwise_determinism=False,
                   precision=protocol['precision'],allowed_nondeterministic_operations=['adaptive_avg_pool2d_backward_cuda'])
     metadata['loss_intervention']=protocol.get('loss_kwargs',{})
+    metadata['learning_rate_horizon_steps']=protocol.get('learning_rate_horizon_steps',protocol['steps'])
     metadata['cumulative_replay_only_control']=cumulative_control
     milestones=protocol.get('export_checkpoints_at',[])
     if(not isinstance(milestones,list)or len(set(milestones))!=len(milestones)
@@ -191,7 +194,7 @@ def main():
             for step,batch in enumerate(loader,start+1):
                 image=batch['image'].to(device,non_blocking=True);targets={k:v.to(device,non_blocking=True) for k,v in batch['targets'].items()};valid=batch['valid_mask'].to(device,non_blocking=True)
                 optimizer.zero_grad(set_to_none=True)
-                progress=(step-1)/max(protocol['steps']-1,1)
+                progress=schedule_progress(step,protocol['steps'],protocol.get('learning_rate_horizon_steps'))
                 factor=protocol.get('minimum_lr_factor',1.)+(1-protocol.get('minimum_lr_factor',1.))*.5*(1+np.cos(np.pi*progress))
                 if step<=protocol.get('warmup_steps',0):factor*=step/protocol['warmup_steps']
                 for group in optimizer.param_groups:group['lr']=protocol['learning_rate']*factor
