@@ -23,6 +23,7 @@ from .distillation import masked_replay_distillation
 from .perception_data import POLICY_SHA256
 from .perception_identity import resolve_quality_perception
 from .adaptation_lineage import validate_cumulative_membership
+from .optimizer_schedule import schedule_progress
 
 
 class BalancedBatches(Sampler):
@@ -69,6 +70,7 @@ def main():
     p.add_argument('--checkpoint');p.add_argument('--parent-adaptation-run',type=Path)
     p.add_argument('--arm',required=True);p.add_argument('--resume',action='store_true')
     a=p.parse_args();protocol=json.loads(a.protocol.read_text());out=a.output_dir
+    schedule_progress(1,protocol['steps'],protocol.get('learning_rate_horizon_steps'))
     if out.exists() and not a.resume:raise ValueError('training output exists')
     new=[json.loads(s) for s in a.new_manifest.read_text().splitlines() if s.strip()]
     replay=[json.loads(s) for s in a.replay_manifest.read_text().splitlines() if s.strip()];rows=new+replay
@@ -102,12 +104,14 @@ def main():
     metadata=dict(schema_version='ml-perception-adaptation-1',status='running',created_utc=datetime.now(timezone.utc).isoformat(),
                   arm=a.arm,seed=protocol['seed'],initial_checkpoint_sha256=DEFAULT_CHECKPOINT_SHA256,target_policy_sha256=POLICY_SHA256,
                   new_rows=0 if control else len(new),replacement_replay_rows=len(new) if control else 0,replay_rows=len(replay),steps=protocol['steps'],protocol_sha256=sha256_file(a.protocol),
-                  source_sha256={str(Path(__file__).name):sha256_file(Path(__file__)), 'adaptation_cache.py':sha256_file(Path(__file__).with_name('adaptation_cache.py'))},
+                  source_sha256={str(Path(__file__).name):sha256_file(Path(__file__)), 'adaptation_cache.py':sha256_file(Path(__file__).with_name('adaptation_cache.py')),
+                                 'optimizer_schedule.py':sha256_file(Path(__file__).with_name('optimizer_schedule.py'))},
                   train_parent_groups=sorted({r.get('parent_session_id',r.get('group','unknown')) for r in rows}),
                   final_test_accessed=False,quality_regressor_recalibrated_for_f1=False,
                   selection='fixed optimizer step; no test/checkpoint selection',strict_bitwise_determinism=False,
                   precision=protocol['precision'],allowed_nondeterministic_operations=['adaptive_avg_pool2d_backward_cuda'])
     metadata['loss_intervention']=protocol.get('loss_kwargs',{})
+    metadata['learning_rate_horizon_steps']=protocol.get('learning_rate_horizon_steps',protocol['steps'])
     metadata['cumulative_replay_only_control']=cumulative_control
     milestones=protocol.get('export_checkpoints_at',[])
     if(not isinstance(milestones,list)or len(set(milestones))!=len(milestones)
@@ -132,7 +136,7 @@ def main():
             if (saved_parent['parent_perception_identity']!=parent_identity or saved_parent['parent_run']!=parent_run
                     or saved_parent['membership_audit']!=lineage):raise ValueError('resume parent lineage changed')
         metadata['source_sha256']['adaptation_lineage.py']=sha256_file(Path(__file__).with_name('adaptation_lineage.py'))
-    for source in [Path(__file__),Path(__file__).with_name('adaptation_cache.py')]:
+    for source in [Path(__file__),Path(__file__).with_name('adaptation_cache.py'),Path(__file__).with_name('optimizer_schedule.py')]:
         destination=out/'source'/source.name;destination.parent.mkdir(exist_ok=True)
         if not destination.exists():shutil.copyfile(source,destination)
         if sha256_file(destination)!=sha256_file(source):raise ValueError('resume source changed')
@@ -191,7 +195,7 @@ def main():
             for step,batch in enumerate(loader,start+1):
                 image=batch['image'].to(device,non_blocking=True);targets={k:v.to(device,non_blocking=True) for k,v in batch['targets'].items()};valid=batch['valid_mask'].to(device,non_blocking=True)
                 optimizer.zero_grad(set_to_none=True)
-                progress=(step-1)/max(protocol['steps']-1,1)
+                progress=schedule_progress(step,protocol['steps'],protocol.get('learning_rate_horizon_steps'))
                 factor=protocol.get('minimum_lr_factor',1.)+(1-protocol.get('minimum_lr_factor',1.))*.5*(1+np.cos(np.pi*progress))
                 if step<=protocol.get('warmup_steps',0):factor*=step/protocol['warmup_steps']
                 for group in optimizer.param_groups:group['lr']=protocol['learning_rate']*factor
@@ -228,7 +232,7 @@ def main():
         write_json(out/'summary.json',dict(metadata,status='complete',elapsed_seconds=prior_seconds+time.monotonic()-began,
                    new_draws=0 if control else protocol['steps']*protocol['new_per_batch'],replay_draws=protocol['steps']*(protocol['replay_per_batch']+(protocol['new_per_batch'] if control else 0)),
                    first_loss=logged[0]['losses']['loss'],last_loss=logged[-1]['losses']['loss'],checkpoint_sha256=sha256_file(out/'checkpoint.pt'),batch_norm_buffers_unchanged=True))
-        hashes={name:sha256_file(out/name) for name in ['checkpoint.pt','training_membership.json','protocol.json','summary.json','new_manifest.jsonl','replay_manifest.jsonl','training_steps.jsonl','source/retrain_streaming.py','source/adaptation_cache.py']}
+        hashes={name:sha256_file(out/name) for name in ['checkpoint.pt','training_membership.json','protocol.json','summary.json','new_manifest.jsonl','replay_manifest.jsonl','training_steps.jsonl','source/retrain_streaming.py','source/adaptation_cache.py','source/optimizer_schedule.py']}
         if parent_identity is not None:
             for name in ['parent_lineage.json','source/adaptation_lineage.py']:hashes[name]=sha256_file(out/name)
         for step in milestones:
