@@ -14,6 +14,7 @@ primary endpoint with a favorable secondary metric.
 | Rare-condition stress | GP whole-quality versus uniform;128 masks, three paired replicates | Explicit400-frame90:10 Sunny/Foggy13h versus Storm/Rainy mixture; batch2,8k updates; existing simulator tags construct the population, not the ranking |
 | Additional r3 objective probe | Pure whole-quality GP49 versus the previously fixed same-r3 uniform bank;2,560 masks | Same r3 parent and exact10k prefix of its30k learning-rate horizon; separate resource gate, one/optionally two optimizer seeds |
 | Prior spatial finding | Previously trained GP-utility and uniform descendants of r3 | No new training; the old auxiliary near-road finding is checked on new poses, with a predeclared whole-image noninferiority limit |
+| Opened moving-cohort transfer | All six fixed rare-mixture children plus original-v6 parent on the earlier2,160-frame moving/JPEG90 cohort | No new training/capture; same FP32batch2 within this retrospective comparison; all models/seeds/conditions, separate from new confirmation |
 | Headroom/coverage pilot | Environment-relative GP headroom and frozen-feature coverage versus uniform;128 masks | One resource-gated exploratory pair; reference quantiles use original GP fitting labels; batch2/8k updates; no candidate GT in ranking |
 
 The original-v6 factorial seals one policy/budget from Dev before opening new
@@ -31,7 +32,7 @@ not an isolated optimizer-only variance estimate.
 The new confirmation is432 native-PNG frames: three fixed parked poses, six
 weather settings,24hours, one first technically accepted frame per cell. It is
 not a moving-route, independent-city, human-visibility or safety evaluation.
-It is separate from the earlier2,160-frame JPEG90 cohort. All these new study
+It is separate from the earlier2,160-frame JPEG90 cohort. The primary/spatial/rare/r3/headroom
 questions share the432-frame grid; they are not independent replications of
 each other. Hour/seed resampling intervals are conditional on the fixed sites,
 with limited seeds and no familywise adjustment for the secondary studies.
@@ -83,3 +84,11 @@ Source commits, input hashes, recipes, time-only execution amendments and
 actual completed endpoints belong to the evidence receipts and local asset
 map. Current online model pointers require their own matched GP/Cal/native
 acceptance and are not changed by these research comparisons.
+
+`export_condition_tables.py` checks every completed432-frame model against its
+registered primary macro and exports all heads/sites/conditions and original
+retention endpoints. `plot_moving_transfer.py` separately checks the opened
+2,160-frame diagnostic cohort, all seven models and all head/condition cells.
+The historical confirmation manifest is preserved; a hashed derivative only
+changes its role to opened diagnostic, keeping pixels/GT/cache/IDs unchanged.
+Its role and supporting nature must not be described as a fresh test.

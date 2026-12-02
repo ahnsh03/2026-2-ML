@@ -18,10 +18,10 @@ def main():
     arms=['UniformRandom','GPQuality','RGBBalancedRandom','GPBalanced']
     labels=['Pool uniform','GP whole-quality','RGB balanced random','RGB balanced GP']
     lookup={r['bank']:r for r in data}
-    metrics=[('nominal17_through05_fraction','Nominal17:00..05:00 fraction',100,'% of selected frames'),
+    metrics=[('nominal17_through05_fraction','Nominal 17:00–05:00 fraction',100,'% of selected frames'),
              ('effective_site_weather_hour_cells','Effective capture-condition count',1,'1 / sum(condition fraction squared)'),
              ('pool_to_bank_GP_input_distance_p90','90th percentile pool-to-bank distance',1,'Standardized GP-input RMS distance'),
-             ('GP_mean_estimated_IoU','Mean predicted IoU of selected frames',1,'Frozen original-v6 GP28 estimate')]
+             ('GP_mean_estimated_IoU','Mean predicted IoU of selected frames',1,'Frozen original-v6 GP estimate (28 features)')]
     fig,axes=plt.subplots(2,2,figsize=(11.8,7.8),constrained_layout=True)
     for ax,(field,title,mult,ylabel)in zip(axes.flat,metrics):
         for j,(budget,colour)in enumerate([(512,'#317eaa'),(2048,'#d09b47')]):

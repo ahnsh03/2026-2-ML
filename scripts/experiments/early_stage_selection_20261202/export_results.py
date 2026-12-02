@@ -4,6 +4,21 @@ from datetime import datetime,timezone
 from pathlib import Path
 
 
+def copy_files(source, destination):
+    """Copy bytes without requiring ownership/permission support on asset volumes."""
+    destination.mkdir(parents=True, exist_ok=False)
+    for path in source.rglob('*'):
+        target = destination / path.relative_to(source)
+        if path.is_symlink():
+            raise ValueError('Evidence export requires ordinary files')
+        if path.is_dir():
+            target.mkdir(exist_ok=False)
+        elif path.is_file():
+            shutil.copyfile(path, target)
+            if hashlib.sha256(path.read_bytes()).digest() != hashlib.sha256(target.read_bytes()).digest():
+                raise ValueError('Copied bytes differ')
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--study',type=Path,required=True)
@@ -20,6 +35,12 @@ def main():
         (o/name).write_text(text)
     sources={}
     reports={
+        'historical_r1_claim_audit.json':'reports/historical_r1_claim_source_audit_v2.json',
+        'confirmation_RGB_QA.json':'reports/confirmation_RGB_technical_audit_v2.json',
+        'fixed_pose_GT_stability.json':'reports/fixed_pose_GT_stability_v1.json',
+        'original_train_membership.json':'reports/original_train_membership_check_v2.json',
+        'rare_RGB_admissions.json':'rare_condition/protocol/admission_seal_v1.json',
+        'scientific_source_recheck.json':'reports/source_freezes_recheck_v1.json',
         'primary.json':'reports/fresh_assessment_complete_v1.json',
         'weak_weather_secondary.json':'reports/weak_weather_secondary_complete_v1.json',
         'frozen_original_GP_quality.json':'reports/fresh_original_GP_quality_v1.json',
@@ -27,6 +48,8 @@ def main():
         'spatial_confirmation.json':'spatial_confirmation/reports/comparison_complete_v1.json',
         'r3_quality_objective.json':'r3_quality_objective/reports/comparison_complete_v1.json',
         'headroom_coverage_pilot.json':'headroom_coverage/reports/comparison_complete_v1.json',
+        'opened_moving_transfer.json':'rare_opened_moving/reports/comparison_complete_v1.json',
+        'opened_moving_not_executed.json':'rare_opened_moving/reports/not_executed_v1.json',
         'headroom_not_executed.json':'headroom_coverage/reports/not_executed_v1.json'}
     for name,file in reports.items():
         f=p/file
@@ -47,23 +70,35 @@ def main():
     save('reports/protocol_and_execution.json',scientific)
     # Whitelist scalar scientific receipts; original train_parent_groups contain
     # private capture names and must never be recursively copied.
-    receipts=[]
+    receipts=[];recipes=[]
+    recipe_fields=['schema_version','selection_arms','seed','steps','new_per_batch','replay_per_batch','batch_size','learning_rate','learning_rate_horizon_steps','minimum_lr_factor','warmup_steps','weight_decay','gradient_clip_norm','precision','loss_precision','workers','checkpoint_every','replay_distillation_weight','distillation_temperature','augmentation','normalization','loss_kwargs','export_checkpoints_at','source_parent','parent_checkpoint_sha256','scope']
     roots=[('v6',p/'runs'),('rare_stress',p/'rare_condition/runs'),('r3_objective',p/'r3_quality_objective/runs'),('headroom',p/'headroom_coverage/runs')]
     fields=['schema_version','status','created_utc','arm','seed','initial_checkpoint_sha256','target_policy_sha256','new_rows','replacement_replay_rows','replay_rows','steps','protocol_sha256','source_sha256','final_test_accessed','strict_bitwise_determinism','precision','allowed_nondeterministic_operations','export_checkpoints_at','runtime_hardware','elapsed_seconds','new_draws','replay_draws','first_loss','last_loss','checkpoint_sha256','batch_norm_buffers_unchanged']
     for family,root in roots:
         for f in sorted(root.glob('*/summary.json')):
-            r=read(f);receipts.append(dict(study=family,name=f.parent.name,**{k:r[k]for k in fields if k in r}));sources[str(f.relative_to(p))]=sha(f)
+            r=read(f)
+            protocol=f.parent/'protocol.json'
+            if protocol.exists():
+                raw=read(protocol);recipes.append(dict(study=family,name=f.parent.name,executed=True,raw_protocol_sha256=sha(protocol),parameters={k:raw[k]for k in recipe_fields if k in raw}))
+            receipts.append(dict(study=family,name=f.parent.name,**{k:r[k]for k in fields if k in r}));sources[str(f.relative_to(p))]=sha(f)
     save('reports/training_receipts.json',dict(models=receipts,scope='Available rows, actual draws, optimizer steps and source execution are distinct; no raw membership or optimizer included.'))
+    save('reports/executed_training_recipes.json',dict(models=recipes,scope='Executed new runs only, scientific protocol fields whitelisted. Reused historical r3 uniform control is its old10k snapshot from30k source execution; see the preserved prior study, not a new10k source job.'))
     for name,source in [('figures',a.rendered/'figures'),('tables',a.rendered/'tables')]:
-        shutil.copytree(source,o/name)
+        copy_files(source,o/name)
     save('reports/figure_export.json',read(a.rendered/'export_receipt.json'))
     cases=p/'figures/fixed_cases_v1'
     if not(cases/'frame_index.json').exists():raise ValueError('Verified fixed GT layers required')
     index=read(cases/'frame_index.json');assert index['primary_counts_exact']and index['images']==96
-    shutil.copytree(cases,o/'cases')
-    contacts=p/'figures/fixed_case_contacts_v1'
-    if contacts.exists():shutil.copytree(contacts,o/'case_contacts')
-    for folder in ['figures','tables','cases','case_contacts']:
+    copy_files(cases,o/'cases')
+    rare_cases=p/'figures/rare_fixed_cases_v1'
+    if (rare_cases/'frame_index.json').exists():
+        rare_index=read(rare_cases/'frame_index.json');assert rare_index['primary_counts_exact'] and rare_index['images']==96
+        copy_files(rare_cases,o/'rare_cases')
+    rare_contacts=p/'figures/rare_fixed_case_contacts_v1'
+    if rare_contacts.exists():copy_files(rare_contacts,o/'rare_case_contacts')
+    contacts=p/'figures/fixed_case_contacts_v2'
+    if contacts.exists():copy_files(contacts,o/'case_contacts')
+    for folder in ['figures','tables','cases','case_contacts','rare_cases','rare_case_contacts']:
         root=o/folder
         if not root.exists():continue
         for f in root.rglob('*'):

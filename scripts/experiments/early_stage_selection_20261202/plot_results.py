@@ -65,7 +65,7 @@ def main():
     if not advanced:
         ax.text(.02, .02, 'GP comparison did not advance from Dev; descriptive endpoints', transform=ax.transAxes, fontsize=8, color='#9b403b')
     fig.text(.5, -.015, 'Exploratory curves: seed0 only. One policy/budget was sealed on Dev before confirmation.\n'
-             'Shared10k updates, batch8, full26,001-image replay; three fixed parked poses,6weather×24hours.', ha='center', fontsize=8)
+             'Shared 10k updates, batch8, full 26,001-image replay; three fixed parked poses,6weather×24hours.', ha='center', fontsize=8)
     figure(fig, '01_original_v6_budget_curves')
     fig, ax = plt.subplots(figsize=(8.4, 4.6))
     labels, effects, low, high = [], [], [], []
@@ -118,7 +118,7 @@ def main():
         ax.scatter(actual[ix], predicted[ix], s=13, alpha=.55, color=colour, label=weather[w].strip('*'))
     ax.plot([0, 1], [0, 1], '--', color='#344b62')
     ax.set(xlim=(0, 1), ylim=(0, 1), xlabel='Actual original-v6 lane IoU', ylabel='Frozen GP estimate',
-           title=f'Original-v6/GP28, new432-frame check\nMAE {quality["MAE"]:.4f}; rank correlation {quality["rank_correlation"]:.3f}')
+           title=f'Original v6 / GP (28 features), new 432-frame check\nMAE {quality["MAE"]:.4f}; rank correlation {quality["rank_correlation"]:.3f}')
     ax.legend(frameon=False, fontsize=8)
     figure(fig, '04_frozen_original_GP_quality')
     studies = [('v6', P / 'confirmation/models')]
@@ -134,17 +134,17 @@ def main():
             records = {r['name']: r['condition'] for r in rare['models']}
             values = [np.mean([records[f'{a}_r{rep}']['by_weather'][str(w)] for w in [3, 4]])
                       for a in ['RareUniform', 'RareGPQuality']]
-            axes[0].plot([0, 1], values, 'o-', alpha=.8, label=f'Paired seed{rep+1}')
+            axes[0].plot([0, 1], values, 'o-', alpha=.8, label=f'Paired replicate {rep+1}')
         axes[0].set(xticks=[0, 1], xticklabels=['Uniform', 'GP quality'], ylim=(0, 1),
-                    ylabel='Preset Storm/Rainy condition-macro IoU', title='All three paired seeds')
+                    ylabel='Preset Storm/Rainy condition-macro IoU', title='All three paired replicates')
         axes[0].legend(frameon=False)
         delta = np.array(rare['weather_macro_deltas']) * 100
         axes[1].bar(np.arange(6), delta, color=['#168c85' if v >= 0 else '#c4706a' for v in delta])
         axes[1].axhline(0, color='#344b62', lw=.8)
         axes[1].set(xticks=np.arange(6), xticklabels=weather, ylabel='GP minus uniform (IoU pp)', title='Every weather marginal')
         axes[1].tick_params(axis='x', rotation=35)
-        fig.suptitle('Disclosed90:10 condition-mixture stress test,128 additional masks', fontsize=12)
-        fig.text(.5, -.06, 'Separate batch2/8k-step regime, same settings within each pair.\n'
+        fig.suptitle('Controlled 90:10 condition mixture, 128 additional masks', fontsize=12)
+        fig.text(.5, -.06, 'Separate batch 2 / 8k-update regime, same settings within each pair.\n'
                  'Controlled prevalence, not natural driving or a rarity-only causal ablation.', ha='center', fontsize=8)
         fig.tight_layout()
         figure(fig, '05_rare_condition_stress')
@@ -173,9 +173,9 @@ def main():
             for j, key in enumerate(['near_FN_frames', 'near_FP_frames', 'near_error_frames']):
                 axes[1].bar(j + (i-.5)*.36, r[key], width=.34, color=['#7a8995', '#168c85'][i], label=name if j==0 else None)
         axes[0].set(xticks=[0, 1], xticklabels=['Uniform', 'GP utility'], ylim=(0, 1), ylabel='Near-road F1', title='Frozen near-road continuous target')
-        axes[1].set(xticks=range(3), xticklabels=['FN', 'FP', 'FN or FP'], ylabel='Supported error frames /432', title='Binary0.8 recall/precision definition')
+        axes[1].set(xticks=range(3), xticklabels=['FN', 'FP', 'FN or FP'], ylabel='Supported error frames /432', title='Binary 0.8 recall/precision definition')
         axes[1].legend(frameon=False)
-        fig.suptitle('New confirmation of the previous auxiliary spatial tradeoff')
+        fig.suptitle('New spatial check: small gains below the preset effect gates' if not spatial['spatial_advantage_claim_passes'] else 'New spatial check: preset effect gates passed')
         fig.text(.5, -.03, 'One fixed optimizer seed, identical original-r3 descendants, new parked poses.\n'
                  'F1 gain, binary error counts and whole-image IoU are separate outcomes; FN/FP overlap.', ha='center', fontsize=8)
         fig.tight_layout(); figure(fig, '07_prior_spatial_confirmation')
