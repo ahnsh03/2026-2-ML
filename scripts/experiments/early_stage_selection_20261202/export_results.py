@@ -27,10 +27,16 @@ def main():
     a=parser.parse_args();p,o=a.study,a.output
     if o.exists():raise ValueError('Preserve previous exports')
     read=lambda f:json.loads(f.read_text());sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
-    forbidden=re.compile(r'/(?:mnt|home|Users)/|[A-Z]:[\\/]')
+    forbidden=re.compile(r'/(?:mnt|home|Users)/|[A-Z]:[\\/]|\b20\d{6}_\d{6}_')
     o.mkdir(parents=True);(o/'reports').mkdir()
+    def public_labels(value):
+        if isinstance(value,dict):
+            return {key:({f'legacy_group_{i+1:02d}':v for i,(_,v)in enumerate(sorted(item.items()))}
+                         if key=='supported_by_road'else public_labels(item))for key,item in value.items()}
+        if isinstance(value,list):return [public_labels(item)for item in value]
+        return value
     def save(name,obj):
-        text=json.dumps(obj,indent=2,allow_nan=False)+'\n'
+        text=json.dumps(public_labels(obj),indent=2,allow_nan=False)+'\n'
         if forbidden.search(text):raise ValueError('Private identifier in '+name)
         (o/name).write_text(text)
     sources={}
@@ -113,6 +119,7 @@ def main():
     save('export.json',dict(version='early-stage-reviewed-aggregate-export-1',utc=datetime.now(timezone.utc).isoformat(),
         exporter_sha256=sha(Path(__file__)),primary_report_sha256=sha(p/'reports/fresh_assessment_complete_v1.json'),raw_datasets_included=False,
         full_memberships_included=False,optimizer_included=False,current_runtime_changed=False,website_edited=False,
+        legacy_capture_names_anonymized=True,legacy_alias_scope='Sorted original validation route names, same cohort across models; numerical per-route metrics unchanged. Raw names and original report hashes remain in the external source ledger.',
         scope='All declared completed comparisons and negative outcomes retained. Additional original-model/mature-model studies are not one common training regime. Shared new432-frame grid, no independent-city or human-visibility claim.'))
     print(json.dumps(dict(output_files=sum(f.is_file()for f in o.rglob('*')),training_receipts=len(receipts))),flush=True)
 
