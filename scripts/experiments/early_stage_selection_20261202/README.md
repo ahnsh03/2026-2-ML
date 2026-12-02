@@ -17,8 +17,12 @@ primary endpoint with a favorable secondary metric.
 | Headroom/coverage pilot | Environment-relative GP headroom and frozen-feature coverage versus uniform;128 masks | One resource-gated exploratory pair; reference quantiles use original GP fitting labels; batch2/8k updates; no candidate GT in ranking |
 
 The original-v6 factorial seals one policy/budget from Dev before opening new
-confirmation outcomes, then repeats its matched comparisons with two more
-optimizer seeds. A balanced-GP winner also retains the balanced-random control.
+confirmation outcomes, originally planning two more matched
+replicates. After the512-mask Dev results and before any2,048-mask Dev or new
+confirmation outcome, an explicit futility amendment required at least0.002
+Dev advantage over every named control to advance to those repeats. A stop
+retains all first-seed endpoints but forbids primary or weak-weather efficacy
+claims, even if the later descriptive confirmation looks favorable. A balanced-GP winner also retains the balanced-random control.
 Every first-seed endpoint and every planned repeat must be reported, including
 negative results. The GP-ranked bank is fixed across replicates, while uniform
 memberships and optimizer seeds vary together; these are paired replicates,
