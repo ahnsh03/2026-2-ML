@@ -104,7 +104,8 @@ def main():
     metadata=dict(schema_version='ml-perception-adaptation-1',status='running',created_utc=datetime.now(timezone.utc).isoformat(),
                   arm=a.arm,seed=protocol['seed'],initial_checkpoint_sha256=DEFAULT_CHECKPOINT_SHA256,target_policy_sha256=POLICY_SHA256,
                   new_rows=0 if control else len(new),replacement_replay_rows=len(new) if control else 0,replay_rows=len(replay),steps=protocol['steps'],protocol_sha256=sha256_file(a.protocol),
-                  source_sha256={str(Path(__file__).name):sha256_file(Path(__file__)), 'adaptation_cache.py':sha256_file(Path(__file__).with_name('adaptation_cache.py'))},
+                  source_sha256={str(Path(__file__).name):sha256_file(Path(__file__)), 'adaptation_cache.py':sha256_file(Path(__file__).with_name('adaptation_cache.py')),
+                                 'optimizer_schedule.py':sha256_file(Path(__file__).with_name('optimizer_schedule.py'))},
                   train_parent_groups=sorted({r.get('parent_session_id',r.get('group','unknown')) for r in rows}),
                   final_test_accessed=False,quality_regressor_recalibrated_for_f1=False,
                   selection='fixed optimizer step; no test/checkpoint selection',strict_bitwise_determinism=False,
@@ -135,7 +136,7 @@ def main():
             if (saved_parent['parent_perception_identity']!=parent_identity or saved_parent['parent_run']!=parent_run
                     or saved_parent['membership_audit']!=lineage):raise ValueError('resume parent lineage changed')
         metadata['source_sha256']['adaptation_lineage.py']=sha256_file(Path(__file__).with_name('adaptation_lineage.py'))
-    for source in [Path(__file__),Path(__file__).with_name('adaptation_cache.py')]:
+    for source in [Path(__file__),Path(__file__).with_name('adaptation_cache.py'),Path(__file__).with_name('optimizer_schedule.py')]:
         destination=out/'source'/source.name;destination.parent.mkdir(exist_ok=True)
         if not destination.exists():shutil.copyfile(source,destination)
         if sha256_file(destination)!=sha256_file(source):raise ValueError('resume source changed')
@@ -231,7 +232,7 @@ def main():
         write_json(out/'summary.json',dict(metadata,status='complete',elapsed_seconds=prior_seconds+time.monotonic()-began,
                    new_draws=0 if control else protocol['steps']*protocol['new_per_batch'],replay_draws=protocol['steps']*(protocol['replay_per_batch']+(protocol['new_per_batch'] if control else 0)),
                    first_loss=logged[0]['losses']['loss'],last_loss=logged[-1]['losses']['loss'],checkpoint_sha256=sha256_file(out/'checkpoint.pt'),batch_norm_buffers_unchanged=True))
-        hashes={name:sha256_file(out/name) for name in ['checkpoint.pt','training_membership.json','protocol.json','summary.json','new_manifest.jsonl','replay_manifest.jsonl','training_steps.jsonl','source/retrain_streaming.py','source/adaptation_cache.py']}
+        hashes={name:sha256_file(out/name) for name in ['checkpoint.pt','training_membership.json','protocol.json','summary.json','new_manifest.jsonl','replay_manifest.jsonl','training_steps.jsonl','source/retrain_streaming.py','source/adaptation_cache.py','source/optimizer_schedule.py']}
         if parent_identity is not None:
             for name in ['parent_lineage.json','source/adaptation_lineage.py']:hashes[name]=sha256_file(out/name)
         for step in milestones:
