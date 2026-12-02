@@ -1,0 +1,150 @@
+{
+  "version": "completed-research-training-ledger-1",
+  "utc": "2026-12-02T09:24:31.551408+00:00",
+  "new_NN_training_runs": 17,
+  "models": [
+    {
+      "study": "v6",
+      "name": "GPBalanced_b2048_r0",
+      "seed": 20261202,
+      "steps": 10000,
+      "summary_sha256": "55e5be928b81e6a29ea6d65afcebd79cd51fd18019f83a3bda0b2fa20d36f04c",
+      "checkpoint_sha256": "5dd49fc108805e4a19185b6f8d6d9a06068d8fcaa776f59c5fb76d54167450f9"
+    },
+    {
+      "study": "v6",
+      "name": "GPBalanced_b512_r0",
+      "seed": 20261202,
+      "steps": 10000,
+      "summary_sha256": "207a47ff473cab20321b1d32d0705050a4e9a4c2db960d747343df5a70c9334d",
+      "checkpoint_sha256": "9dbf1e383884fb8be54d97c4b33893ef0b4886055fe3c2e69cc0c2d94b5441d7"
+    },
+    {
+      "study": "v6",
+      "name": "GPQuality_b2048_r0",
+      "seed": 20261202,
+      "steps": 10000,
+      "summary_sha256": "a276ef494637cb929290afee968f9914a11da95d737e57530eb8a01deab93ae9",
+      "checkpoint_sha256": "e89627497bf241d0f63579a3c551b11e6ee83cb7b88e64a0bec151958f22216a"
+    },
+    {
+      "study": "v6",
+      "name": "GPQuality_b512_r0",
+      "seed": 20261202,
+      "steps": 10000,
+      "summary_sha256": "65a21e4912a53e2dde903e38d89a755c02b69be26020735ef4f8cda07582a7cc",
+      "checkpoint_sha256": "e9186dc3d0f7e1c1921e90bef4eb0129a79a1190c93aaee51aa6fa723694c5bf"
+    },
+    {
+      "study": "v6",
+      "name": "RGBBalancedRandom_b2048_r0",
+      "seed": 20261202,
+      "steps": 10000,
+      "summary_sha256": "4079b21877ff31938b4f1225bccd1c3b9d026fde268ce0f60799477cff649942",
+      "checkpoint_sha256": "a9c95d8c3b1acc5d15d400e143ee873566d2af9a425b94aaa2c98c88d5082b61"
+    },
+    {
+      "study": "v6",
+      "name": "RGBBalancedRandom_b512_r0",
+      "seed": 20261202,
+      "steps": 10000,
+      "summary_sha256": "9f528002129d1c0617f48c0804532d55f0d76c13cdb67d792571e33a9968c643",
+      "checkpoint_sha256": "71b176c2284a544b5a3cec02cc35d24d6acab7473c459d103c607c37ec0b8a0b"
+    },
+    {
+      "study": "v6",
+      "name": "UniformRandom_b2048_r0",
+      "seed": 20261202,
+      "steps": 10000,
+      "summary_sha256": "5e2b6377d6af5d160065a9a4a0715f840a1d3d146a3d9258207f14ef92f40831",
+      "checkpoint_sha256": "2256125bcd6f1e77b17c4ddca8daea1687af726bb9dd1c453b040e3e2db6b907"
+    },
+    {
+      "study": "v6",
+      "name": "UniformRandom_b512_r0",
+      "seed": 20261202,
+      "steps": 10000,
+      "summary_sha256": "7d2896623580295e57be3c4c71886367ef1052506942e2d27ab54b19817c88d6",
+      "checkpoint_sha256": "280822093fbc2f6c3be713f852c7e4d508b07c2fffe14a5b0e7d24b9a2c46c0d"
+    },
+    {
+      "study": "rare",
+      "name": "RareGPQuality_r0",
+      "seed": 20261205,
+      "steps": 8000,
+      "summary_sha256": "ce5fb3111f2f79f15bef3953799bba7d79562f904101708fd7798d92c4ea83ae",
+      "checkpoint_sha256": "df03f75de3989592debd10480d4eaa8c59063a7f9be497f9a1dc4cc7e2ea5f95"
+    },
+    {
+      "study": "rare",
+      "name": "RareGPQuality_r1",
+      "seed": 20261206,
+      "steps": 8000,
+      "summary_sha256": "4d19babbd3b5cd8b4f03a0c935c039092136d69a114176af28c423a7d3019a43",
+      "checkpoint_sha256": "74b2f312b6ef56ad499acfc4f8313f7c30980f38f468d488a532015c3484be95"
+    },
+    {
+      "study": "rare",
+      "name": "RareGPQuality_r2",
+      "seed": 20261207,
+      "steps": 8000,
+      "summary_sha256": "bf1f6fe085698192fb796a918dd168c1d90433251f24025616596de55019ee34",
+      "checkpoint_sha256": "fb8f755962b6216fee4c3ab806550db4af8e11e27e3daff3cc564ac33825c154"
+    },
+    {
+      "study": "rare",
+      "name": "RareUniform_r0",
+      "seed": 20261205,
+      "steps": 8000,
+      "summary_sha256": "d98f069c40d87017ce2532fb187e7bb88a9e20922b356432876fa9776b999bba",
+      "checkpoint_sha256": "7266dd4b5eb7907a3abb95b653b7cb061089daad3189145ca26a6326428ef2dd"
+    },
+    {
+      "study": "rare",
+      "name": "RareUniform_r1",
+      "seed": 20261206,
+      "steps": 8000,
+      "summary_sha256": "eb7e839ca93c5fc5a08bee5f4eb72f2f839c88859c1dfc44f30f4f40c04a81b0",
+      "checkpoint_sha256": "6553437957894026eb8bccbd9160f9b0963d66785287bdfbbf3999e457cbc8f4"
+    },
+    {
+      "study": "rare",
+      "name": "RareUniform_r2",
+      "seed": 20261207,
+      "steps": 8000,
+      "summary_sha256": "b25b2f668a2be8586da7a76043eba78aa8ae152f8df106b9428ae0898d34a895",
+      "checkpoint_sha256": "ee56db1bada81d8c47d35441dfb968c5a96a4a44edc1401d2233173697184cbe"
+    },
+    {
+      "study": "r3_whole_quality",
+      "name": "GPWholeQualityR3_r0",
+      "seed": 20261201,
+      "steps": 10000,
+      "summary_sha256": "320747e465eee1b49a005d7235c280a202629fdfdec0085e2adf701a9d64babc",
+      "checkpoint_sha256": "1b32a94a39b623a3f4afa07a5b62c8d7552b8e42640f9aead66bb3172c511988"
+    },
+    {
+      "study": "headroom_coverage",
+      "name": "GPHeadroomCoverage",
+      "seed": 20261208,
+      "steps": 8000,
+      "summary_sha256": "3863fdffec352edd47af0dc1ec608990a2a6e165fc6cc6c803e05cb8e087a7fb",
+      "checkpoint_sha256": "e87d6a1c480d312ba4aa7457c364735c6a80edb43e861e6fb30a0880c24d52ca"
+    },
+    {
+      "study": "headroom_coverage",
+      "name": "WholeUniform128",
+      "seed": 20261208,
+      "steps": 8000,
+      "summary_sha256": "12e0a04fc531bb5bb169b54d2faf962fe0e6a89a515d3d32ae5d96ffd0f171fa",
+      "checkpoint_sha256": "d97602edd074e7857ab06a36e504e4f1a0f85f4adb7fe11355c0676f555d437e"
+    }
+  ],
+  "factorial_planned_additional_repeats_executed": false,
+  "factorial_Dev_futility_stop": true,
+  "r3_extra_pair_executed": false,
+  "r3_extra_pair_Dev_gate_failed": true,
+  "source_spatial_and_moving_NN_training_runs": 0,
+  "operating_model_changed": false,
+  "scope": "New NN executions only. Reused r3 uniform and old spatial models are assessment endpoints, not new training runs. All trained models and negative results are retained."
+}

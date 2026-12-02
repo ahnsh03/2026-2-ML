@@ -1,0 +1,676 @@
+{
+  "models": [
+    {
+      "study": "v6",
+      "name": "GPBalanced_b2048_r0",
+      "executed": true,
+      "raw_protocol_sha256": "48df1904c50d34bb2583d2aec9362891365371657f41f8b45c4b77df76165b55",
+      "parameters": {
+        "schema_version": "long-adaptation-1",
+        "selection_arms": [
+          "UniformRandom",
+          "GPQuality",
+          "RGBBalancedRandom",
+          "GPBalanced"
+        ],
+        "seed": 20261202,
+        "steps": 10000,
+        "new_per_batch": 4,
+        "replay_per_batch": 4,
+        "batch_size": 8,
+        "learning_rate": 1e-05,
+        "minimum_lr_factor": 0.1,
+        "warmup_steps": 200,
+        "weight_decay": 0.0001,
+        "gradient_clip_norm": 10.0,
+        "precision": "BF16",
+        "loss_precision": "FP32 reductions",
+        "workers": 4,
+        "checkpoint_every": 1000,
+        "replay_distillation_weight": 0.5,
+        "distillation_temperature": 2.0,
+        "augmentation": "none",
+        "normalization": "BN moments frozen; affine trainable",
+        "loss_kwargs": {
+          "road_marking_tversky_alpha": 0.5
+        },
+        "source_parent": "Original Medium v6 EMA",
+        "parent_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "scope": "Original-model data efficiency study; full26001 replay for every arm; same draw budget and endpoint. New512/2048 membership budgets differ, supervised exposure is fixed40knew+40kreplay."
+      }
+    },
+    {
+      "study": "v6",
+      "name": "GPBalanced_b512_r0",
+      "executed": true,
+      "raw_protocol_sha256": "48df1904c50d34bb2583d2aec9362891365371657f41f8b45c4b77df76165b55",
+      "parameters": {
+        "schema_version": "long-adaptation-1",
+        "selection_arms": [
+          "UniformRandom",
+          "GPQuality",
+          "RGBBalancedRandom",
+          "GPBalanced"
+        ],
+        "seed": 20261202,
+        "steps": 10000,
+        "new_per_batch": 4,
+        "replay_per_batch": 4,
+        "batch_size": 8,
+        "learning_rate": 1e-05,
+        "minimum_lr_factor": 0.1,
+        "warmup_steps": 200,
+        "weight_decay": 0.0001,
+        "gradient_clip_norm": 10.0,
+        "precision": "BF16",
+        "loss_precision": "FP32 reductions",
+        "workers": 4,
+        "checkpoint_every": 1000,
+        "replay_distillation_weight": 0.5,
+        "distillation_temperature": 2.0,
+        "augmentation": "none",
+        "normalization": "BN moments frozen; affine trainable",
+        "loss_kwargs": {
+          "road_marking_tversky_alpha": 0.5
+        },
+        "source_parent": "Original Medium v6 EMA",
+        "parent_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "scope": "Original-model data efficiency study; full26001 replay for every arm; same draw budget and endpoint. New512/2048 membership budgets differ, supervised exposure is fixed40knew+40kreplay."
+      }
+    },
+    {
+      "study": "v6",
+      "name": "GPQuality_b2048_r0",
+      "executed": true,
+      "raw_protocol_sha256": "48df1904c50d34bb2583d2aec9362891365371657f41f8b45c4b77df76165b55",
+      "parameters": {
+        "schema_version": "long-adaptation-1",
+        "selection_arms": [
+          "UniformRandom",
+          "GPQuality",
+          "RGBBalancedRandom",
+          "GPBalanced"
+        ],
+        "seed": 20261202,
+        "steps": 10000,
+        "new_per_batch": 4,
+        "replay_per_batch": 4,
+        "batch_size": 8,
+        "learning_rate": 1e-05,
+        "minimum_lr_factor": 0.1,
+        "warmup_steps": 200,
+        "weight_decay": 0.0001,
+        "gradient_clip_norm": 10.0,
+        "precision": "BF16",
+        "loss_precision": "FP32 reductions",
+        "workers": 4,
+        "checkpoint_every": 1000,
+        "replay_distillation_weight": 0.5,
+        "distillation_temperature": 2.0,
+        "augmentation": "none",
+        "normalization": "BN moments frozen; affine trainable",
+        "loss_kwargs": {
+          "road_marking_tversky_alpha": 0.5
+        },
+        "source_parent": "Original Medium v6 EMA",
+        "parent_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "scope": "Original-model data efficiency study; full26001 replay for every arm; same draw budget and endpoint. New512/2048 membership budgets differ, supervised exposure is fixed40knew+40kreplay."
+      }
+    },
+    {
+      "study": "v6",
+      "name": "GPQuality_b512_r0",
+      "executed": true,
+      "raw_protocol_sha256": "48df1904c50d34bb2583d2aec9362891365371657f41f8b45c4b77df76165b55",
+      "parameters": {
+        "schema_version": "long-adaptation-1",
+        "selection_arms": [
+          "UniformRandom",
+          "GPQuality",
+          "RGBBalancedRandom",
+          "GPBalanced"
+        ],
+        "seed": 20261202,
+        "steps": 10000,
+        "new_per_batch": 4,
+        "replay_per_batch": 4,
+        "batch_size": 8,
+        "learning_rate": 1e-05,
+        "minimum_lr_factor": 0.1,
+        "warmup_steps": 200,
+        "weight_decay": 0.0001,
+        "gradient_clip_norm": 10.0,
+        "precision": "BF16",
+        "loss_precision": "FP32 reductions",
+        "workers": 4,
+        "checkpoint_every": 1000,
+        "replay_distillation_weight": 0.5,
+        "distillation_temperature": 2.0,
+        "augmentation": "none",
+        "normalization": "BN moments frozen; affine trainable",
+        "loss_kwargs": {
+          "road_marking_tversky_alpha": 0.5
+        },
+        "source_parent": "Original Medium v6 EMA",
+        "parent_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "scope": "Original-model data efficiency study; full26001 replay for every arm; same draw budget and endpoint. New512/2048 membership budgets differ, supervised exposure is fixed40knew+40kreplay."
+      }
+    },
+    {
+      "study": "v6",
+      "name": "RGBBalancedRandom_b2048_r0",
+      "executed": true,
+      "raw_protocol_sha256": "48df1904c50d34bb2583d2aec9362891365371657f41f8b45c4b77df76165b55",
+      "parameters": {
+        "schema_version": "long-adaptation-1",
+        "selection_arms": [
+          "UniformRandom",
+          "GPQuality",
+          "RGBBalancedRandom",
+          "GPBalanced"
+        ],
+        "seed": 20261202,
+        "steps": 10000,
+        "new_per_batch": 4,
+        "replay_per_batch": 4,
+        "batch_size": 8,
+        "learning_rate": 1e-05,
+        "minimum_lr_factor": 0.1,
+        "warmup_steps": 200,
+        "weight_decay": 0.0001,
+        "gradient_clip_norm": 10.0,
+        "precision": "BF16",
+        "loss_precision": "FP32 reductions",
+        "workers": 4,
+        "checkpoint_every": 1000,
+        "replay_distillation_weight": 0.5,
+        "distillation_temperature": 2.0,
+        "augmentation": "none",
+        "normalization": "BN moments frozen; affine trainable",
+        "loss_kwargs": {
+          "road_marking_tversky_alpha": 0.5
+        },
+        "source_parent": "Original Medium v6 EMA",
+        "parent_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "scope": "Original-model data efficiency study; full26001 replay for every arm; same draw budget and endpoint. New512/2048 membership budgets differ, supervised exposure is fixed40knew+40kreplay."
+      }
+    },
+    {
+      "study": "v6",
+      "name": "RGBBalancedRandom_b512_r0",
+      "executed": true,
+      "raw_protocol_sha256": "48df1904c50d34bb2583d2aec9362891365371657f41f8b45c4b77df76165b55",
+      "parameters": {
+        "schema_version": "long-adaptation-1",
+        "selection_arms": [
+          "UniformRandom",
+          "GPQuality",
+          "RGBBalancedRandom",
+          "GPBalanced"
+        ],
+        "seed": 20261202,
+        "steps": 10000,
+        "new_per_batch": 4,
+        "replay_per_batch": 4,
+        "batch_size": 8,
+        "learning_rate": 1e-05,
+        "minimum_lr_factor": 0.1,
+        "warmup_steps": 200,
+        "weight_decay": 0.0001,
+        "gradient_clip_norm": 10.0,
+        "precision": "BF16",
+        "loss_precision": "FP32 reductions",
+        "workers": 4,
+        "checkpoint_every": 1000,
+        "replay_distillation_weight": 0.5,
+        "distillation_temperature": 2.0,
+        "augmentation": "none",
+        "normalization": "BN moments frozen; affine trainable",
+        "loss_kwargs": {
+          "road_marking_tversky_alpha": 0.5
+        },
+        "source_parent": "Original Medium v6 EMA",
+        "parent_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "scope": "Original-model data efficiency study; full26001 replay for every arm; same draw budget and endpoint. New512/2048 membership budgets differ, supervised exposure is fixed40knew+40kreplay."
+      }
+    },
+    {
+      "study": "v6",
+      "name": "UniformRandom_b2048_r0",
+      "executed": true,
+      "raw_protocol_sha256": "48df1904c50d34bb2583d2aec9362891365371657f41f8b45c4b77df76165b55",
+      "parameters": {
+        "schema_version": "long-adaptation-1",
+        "selection_arms": [
+          "UniformRandom",
+          "GPQuality",
+          "RGBBalancedRandom",
+          "GPBalanced"
+        ],
+        "seed": 20261202,
+        "steps": 10000,
+        "new_per_batch": 4,
+        "replay_per_batch": 4,
+        "batch_size": 8,
+        "learning_rate": 1e-05,
+        "minimum_lr_factor": 0.1,
+        "warmup_steps": 200,
+        "weight_decay": 0.0001,
+        "gradient_clip_norm": 10.0,
+        "precision": "BF16",
+        "loss_precision": "FP32 reductions",
+        "workers": 4,
+        "checkpoint_every": 1000,
+        "replay_distillation_weight": 0.5,
+        "distillation_temperature": 2.0,
+        "augmentation": "none",
+        "normalization": "BN moments frozen; affine trainable",
+        "loss_kwargs": {
+          "road_marking_tversky_alpha": 0.5
+        },
+        "source_parent": "Original Medium v6 EMA",
+        "parent_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "scope": "Original-model data efficiency study; full26001 replay for every arm; same draw budget and endpoint. New512/2048 membership budgets differ, supervised exposure is fixed40knew+40kreplay."
+      }
+    },
+    {
+      "study": "v6",
+      "name": "UniformRandom_b512_r0",
+      "executed": true,
+      "raw_protocol_sha256": "48df1904c50d34bb2583d2aec9362891365371657f41f8b45c4b77df76165b55",
+      "parameters": {
+        "schema_version": "long-adaptation-1",
+        "selection_arms": [
+          "UniformRandom",
+          "GPQuality",
+          "RGBBalancedRandom",
+          "GPBalanced"
+        ],
+        "seed": 20261202,
+        "steps": 10000,
+        "new_per_batch": 4,
+        "replay_per_batch": 4,
+        "batch_size": 8,
+        "learning_rate": 1e-05,
+        "minimum_lr_factor": 0.1,
+        "warmup_steps": 200,
+        "weight_decay": 0.0001,
+        "gradient_clip_norm": 10.0,
+        "precision": "BF16",
+        "loss_precision": "FP32 reductions",
+        "workers": 4,
+        "checkpoint_every": 1000,
+        "replay_distillation_weight": 0.5,
+        "distillation_temperature": 2.0,
+        "augmentation": "none",
+        "normalization": "BN moments frozen; affine trainable",
+        "loss_kwargs": {
+          "road_marking_tversky_alpha": 0.5
+        },
+        "source_parent": "Original Medium v6 EMA",
+        "parent_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "scope": "Original-model data efficiency study; full26001 replay for every arm; same draw budget and endpoint. New512/2048 membership budgets differ, supervised exposure is fixed40knew+40kreplay."
+      }
+    },
+    {
+      "study": "rare_stress",
+      "name": "RareGPQuality_r0",
+      "executed": true,
+      "raw_protocol_sha256": "b772922d69370b782045602ff1c3bcbfeaba3514cfb8f9080637901a6a0ce92f",
+      "parameters": {
+        "schema_version": "long-adaptation-1",
+        "selection_arms": [
+          "RareUniform",
+          "RareGPQuality"
+        ],
+        "seed": 20261205,
+        "steps": 8000,
+        "new_per_batch": 1,
+        "replay_per_batch": 1,
+        "batch_size": 2,
+        "learning_rate": 1e-05,
+        "minimum_lr_factor": 0.1,
+        "warmup_steps": 200,
+        "weight_decay": 0.0001,
+        "gradient_clip_norm": 10.0,
+        "precision": "BF16",
+        "loss_precision": "FP32 reductions",
+        "workers": 4,
+        "checkpoint_every": 1000,
+        "replay_distillation_weight": 0.5,
+        "distillation_temperature": 2.0,
+        "augmentation": "none",
+        "normalization": "BN moments frozen; affine trainable",
+        "loss_kwargs": {
+          "road_marking_tversky_alpha": 0.5
+        },
+        "export_checkpoints_at": [],
+        "source_parent": "Original Medium v6 EMA",
+        "parent_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "scope": "A separate small-batch resource-bounded pilot: batch2=1new/1original replay,8000steps,LR1e-5 cosine, teacher distillation0.5, BN moments frozen. Both arms share every setting. Do not compare its absolute effects causally to the512/2048 batch8 factorial."
+      }
+    },
+    {
+      "study": "rare_stress",
+      "name": "RareGPQuality_r1",
+      "executed": true,
+      "raw_protocol_sha256": "104ee88d1262007c665b59e4c072354f05abd5f55e27239629c20e4ed7d82d75",
+      "parameters": {
+        "schema_version": "long-adaptation-1",
+        "selection_arms": [
+          "RareUniform",
+          "RareGPQuality"
+        ],
+        "seed": 20261206,
+        "steps": 8000,
+        "new_per_batch": 1,
+        "replay_per_batch": 1,
+        "batch_size": 2,
+        "learning_rate": 1e-05,
+        "minimum_lr_factor": 0.1,
+        "warmup_steps": 200,
+        "weight_decay": 0.0001,
+        "gradient_clip_norm": 10.0,
+        "precision": "BF16",
+        "loss_precision": "FP32 reductions",
+        "workers": 4,
+        "checkpoint_every": 1000,
+        "replay_distillation_weight": 0.5,
+        "distillation_temperature": 2.0,
+        "augmentation": "none",
+        "normalization": "BN moments frozen; affine trainable",
+        "loss_kwargs": {
+          "road_marking_tversky_alpha": 0.5
+        },
+        "export_checkpoints_at": [],
+        "source_parent": "Original Medium v6 EMA",
+        "parent_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "scope": "A separate small-batch resource-bounded pilot: batch2=1new/1original replay,8000steps,LR1e-5 cosine, teacher distillation0.5, BN moments frozen. Both arms share every setting. Do not compare its absolute effects causally to the512/2048 batch8 factorial."
+      }
+    },
+    {
+      "study": "rare_stress",
+      "name": "RareGPQuality_r2",
+      "executed": true,
+      "raw_protocol_sha256": "c8928bc5d64429ec129884a60bd7884282f73a5b1b1702e3d4404c40499a78de",
+      "parameters": {
+        "schema_version": "long-adaptation-1",
+        "selection_arms": [
+          "RareUniform",
+          "RareGPQuality"
+        ],
+        "seed": 20261207,
+        "steps": 8000,
+        "new_per_batch": 1,
+        "replay_per_batch": 1,
+        "batch_size": 2,
+        "learning_rate": 1e-05,
+        "minimum_lr_factor": 0.1,
+        "warmup_steps": 200,
+        "weight_decay": 0.0001,
+        "gradient_clip_norm": 10.0,
+        "precision": "BF16",
+        "loss_precision": "FP32 reductions",
+        "workers": 4,
+        "checkpoint_every": 1000,
+        "replay_distillation_weight": 0.5,
+        "distillation_temperature": 2.0,
+        "augmentation": "none",
+        "normalization": "BN moments frozen; affine trainable",
+        "loss_kwargs": {
+          "road_marking_tversky_alpha": 0.5
+        },
+        "export_checkpoints_at": [],
+        "source_parent": "Original Medium v6 EMA",
+        "parent_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "scope": "A separate small-batch resource-bounded pilot: batch2=1new/1original replay,8000steps,LR1e-5 cosine, teacher distillation0.5, BN moments frozen. Both arms share every setting. Do not compare its absolute effects causally to the512/2048 batch8 factorial."
+      }
+    },
+    {
+      "study": "rare_stress",
+      "name": "RareUniform_r0",
+      "executed": true,
+      "raw_protocol_sha256": "b772922d69370b782045602ff1c3bcbfeaba3514cfb8f9080637901a6a0ce92f",
+      "parameters": {
+        "schema_version": "long-adaptation-1",
+        "selection_arms": [
+          "RareUniform",
+          "RareGPQuality"
+        ],
+        "seed": 20261205,
+        "steps": 8000,
+        "new_per_batch": 1,
+        "replay_per_batch": 1,
+        "batch_size": 2,
+        "learning_rate": 1e-05,
+        "minimum_lr_factor": 0.1,
+        "warmup_steps": 200,
+        "weight_decay": 0.0001,
+        "gradient_clip_norm": 10.0,
+        "precision": "BF16",
+        "loss_precision": "FP32 reductions",
+        "workers": 4,
+        "checkpoint_every": 1000,
+        "replay_distillation_weight": 0.5,
+        "distillation_temperature": 2.0,
+        "augmentation": "none",
+        "normalization": "BN moments frozen; affine trainable",
+        "loss_kwargs": {
+          "road_marking_tversky_alpha": 0.5
+        },
+        "export_checkpoints_at": [],
+        "source_parent": "Original Medium v6 EMA",
+        "parent_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "scope": "A separate small-batch resource-bounded pilot: batch2=1new/1original replay,8000steps,LR1e-5 cosine, teacher distillation0.5, BN moments frozen. Both arms share every setting. Do not compare its absolute effects causally to the512/2048 batch8 factorial."
+      }
+    },
+    {
+      "study": "rare_stress",
+      "name": "RareUniform_r1",
+      "executed": true,
+      "raw_protocol_sha256": "104ee88d1262007c665b59e4c072354f05abd5f55e27239629c20e4ed7d82d75",
+      "parameters": {
+        "schema_version": "long-adaptation-1",
+        "selection_arms": [
+          "RareUniform",
+          "RareGPQuality"
+        ],
+        "seed": 20261206,
+        "steps": 8000,
+        "new_per_batch": 1,
+        "replay_per_batch": 1,
+        "batch_size": 2,
+        "learning_rate": 1e-05,
+        "minimum_lr_factor": 0.1,
+        "warmup_steps": 200,
+        "weight_decay": 0.0001,
+        "gradient_clip_norm": 10.0,
+        "precision": "BF16",
+        "loss_precision": "FP32 reductions",
+        "workers": 4,
+        "checkpoint_every": 1000,
+        "replay_distillation_weight": 0.5,
+        "distillation_temperature": 2.0,
+        "augmentation": "none",
+        "normalization": "BN moments frozen; affine trainable",
+        "loss_kwargs": {
+          "road_marking_tversky_alpha": 0.5
+        },
+        "export_checkpoints_at": [],
+        "source_parent": "Original Medium v6 EMA",
+        "parent_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "scope": "A separate small-batch resource-bounded pilot: batch2=1new/1original replay,8000steps,LR1e-5 cosine, teacher distillation0.5, BN moments frozen. Both arms share every setting. Do not compare its absolute effects causally to the512/2048 batch8 factorial."
+      }
+    },
+    {
+      "study": "rare_stress",
+      "name": "RareUniform_r2",
+      "executed": true,
+      "raw_protocol_sha256": "c8928bc5d64429ec129884a60bd7884282f73a5b1b1702e3d4404c40499a78de",
+      "parameters": {
+        "schema_version": "long-adaptation-1",
+        "selection_arms": [
+          "RareUniform",
+          "RareGPQuality"
+        ],
+        "seed": 20261207,
+        "steps": 8000,
+        "new_per_batch": 1,
+        "replay_per_batch": 1,
+        "batch_size": 2,
+        "learning_rate": 1e-05,
+        "minimum_lr_factor": 0.1,
+        "warmup_steps": 200,
+        "weight_decay": 0.0001,
+        "gradient_clip_norm": 10.0,
+        "precision": "BF16",
+        "loss_precision": "FP32 reductions",
+        "workers": 4,
+        "checkpoint_every": 1000,
+        "replay_distillation_weight": 0.5,
+        "distillation_temperature": 2.0,
+        "augmentation": "none",
+        "normalization": "BN moments frozen; affine trainable",
+        "loss_kwargs": {
+          "road_marking_tversky_alpha": 0.5
+        },
+        "export_checkpoints_at": [],
+        "source_parent": "Original Medium v6 EMA",
+        "parent_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "scope": "A separate small-batch resource-bounded pilot: batch2=1new/1original replay,8000steps,LR1e-5 cosine, teacher distillation0.5, BN moments frozen. Both arms share every setting. Do not compare its absolute effects causally to the512/2048 batch8 factorial."
+      }
+    },
+    {
+      "study": "r3_objective",
+      "name": "GPWholeQualityR3_r0",
+      "executed": true,
+      "raw_protocol_sha256": "b7801a49db0dcbcf41ebc5cf1a2c8e9870b69081981382b4a4f48226cfd50ed7",
+      "parameters": {
+        "schema_version": "long-adaptation-1",
+        "selection_arms": [
+          "UniformRandomR3",
+          "GPWholeQualityR3"
+        ],
+        "seed": 20261201,
+        "steps": 10000,
+        "new_per_batch": 4,
+        "replay_per_batch": 4,
+        "batch_size": 8,
+        "learning_rate": 3e-06,
+        "learning_rate_horizon_steps": 30000,
+        "minimum_lr_factor": 0.2,
+        "warmup_steps": 200,
+        "weight_decay": 0.0001,
+        "gradient_clip_norm": 10.0,
+        "precision": "BF16",
+        "loss_precision": "FP32 reductions",
+        "workers": 4,
+        "checkpoint_every": 1000,
+        "replay_distillation_weight": 0.5,
+        "distillation_temperature": 2.0,
+        "augmentation": "none",
+        "normalization": "BN running moments frozen, affine trainable",
+        "loss_kwargs": {
+          "road_marking_tversky_alpha": 0.5
+        },
+        "export_checkpoints_at": [],
+        "scope": "Executed10000-step prefix with original30000-step LR horizon; all other numerical training settings retained.",
+        "parent_perception_identity": {
+          "schema_version": "ml-perception-identity-1",
+          "kind": "adaptation",
+          "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+          "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+          "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+          "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+        },
+        "cumulative_replay_rows": 34193,
+        "new_rows": 2560,
+        "original_replay_rows": 26001,
+        "previous_admitted_replay_rows": 8192,
+        "source_git": "e1e89878851bf78794f5f6f53665884c279eb1af",
+        "source_implementation_sha256": "46f0807d3c56bb2a0b94cca2ae5efb884aa297c9bbd87e3c05975bd9c9ffcc37",
+        "selection_protocol_sha256": "5c20e16b6b112b2215d6d705c3fe54d8b5b62aaf5204dd6ea5f6c23de78c7549",
+        "development_selection_steps": [
+          10000
+        ]
+      }
+    },
+    {
+      "study": "headroom",
+      "name": "GPHeadroomCoverage",
+      "executed": true,
+      "raw_protocol_sha256": "7878748987f1894494f462a25837b1367c4a78f3e07d69d884d7676a8a8e0daf",
+      "parameters": {
+        "schema_version": "long-adaptation-1",
+        "selection_arms": [
+          "WholeUniform128",
+          "GPHeadroomCoverage"
+        ],
+        "seed": 20261208,
+        "steps": 8000,
+        "new_per_batch": 1,
+        "replay_per_batch": 1,
+        "batch_size": 2,
+        "learning_rate": 1e-05,
+        "minimum_lr_factor": 0.1,
+        "warmup_steps": 200,
+        "weight_decay": 0.0001,
+        "gradient_clip_norm": 10.0,
+        "precision": "BF16",
+        "loss_precision": "FP32 reductions",
+        "workers": 4,
+        "checkpoint_every": 1000,
+        "replay_distillation_weight": 0.5,
+        "distillation_temperature": 2.0,
+        "augmentation": "none",
+        "normalization": "BN moments frozen; affine trainable",
+        "loss_kwargs": {
+          "road_marking_tversky_alpha": 0.5
+        },
+        "export_checkpoints_at": [],
+        "source_parent": "Original Medium v6 EMA",
+        "parent_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "scope": "One exploratory pair only. batch2=1new/1original replay,8000steps,1e-5cosine,KD0.5,BNmomentsfrozen,full26001replay available,8000replay draws. No favorable endpoint/seed choice."
+      }
+    },
+    {
+      "study": "headroom",
+      "name": "WholeUniform128",
+      "executed": true,
+      "raw_protocol_sha256": "7878748987f1894494f462a25837b1367c4a78f3e07d69d884d7676a8a8e0daf",
+      "parameters": {
+        "schema_version": "long-adaptation-1",
+        "selection_arms": [
+          "WholeUniform128",
+          "GPHeadroomCoverage"
+        ],
+        "seed": 20261208,
+        "steps": 8000,
+        "new_per_batch": 1,
+        "replay_per_batch": 1,
+        "batch_size": 2,
+        "learning_rate": 1e-05,
+        "minimum_lr_factor": 0.1,
+        "warmup_steps": 200,
+        "weight_decay": 0.0001,
+        "gradient_clip_norm": 10.0,
+        "precision": "BF16",
+        "loss_precision": "FP32 reductions",
+        "workers": 4,
+        "checkpoint_every": 1000,
+        "replay_distillation_weight": 0.5,
+        "distillation_temperature": 2.0,
+        "augmentation": "none",
+        "normalization": "BN moments frozen; affine trainable",
+        "loss_kwargs": {
+          "road_marking_tversky_alpha": 0.5
+        },
+        "export_checkpoints_at": [],
+        "source_parent": "Original Medium v6 EMA",
+        "parent_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "scope": "One exploratory pair only. batch2=1new/1original replay,8000steps,1e-5cosine,KD0.5,BNmomentsfrozen,full26001replay available,8000replay draws. No favorable endpoint/seed choice."
+      }
+    }
+  ],
+  "scope": "Executed new runs only, scientific protocol fields whitelisted. Reused historical r3 uniform control is its old10k snapshot from30k source execution; see the preserved prior study, not a new10k source job."
+}

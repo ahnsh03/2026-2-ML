@@ -18,6 +18,9 @@
 
 실제26R1 ROS RGB의 **새 버전 쌍**으로 약2Hz·수신→수락 P95 **0.238초**, 평상시 원본 RGB 저장0·지속 구간 이어쓰기·정상 복귀·9개 anchor 정확 재생을 확인했다. 이번 새 쌍의 기능 시험은 정차한 상태에서 날씨·시각을 바꾼 것으로, 사람 휠 주행과40실기 검증은 별도다. 관찰기는 차량을 제어하지 않으며 GT 탐색 녹화는 기본OFF, 자동 학습 편입은 하지 않는다.
 
+<!-- early-stage-selection-20261202 -->
+**12월2일 추가 연구:** 원래 v6의 인공 90:10 희소 환경·128장·세 짝 비교에서 GP 선별이 무작위보다 악천후 IoU +4.777%p, 전체 +3.254%p 개선됐다. 넓은 후보 풀의 GP 우위는 확인하지 못했고 운영 r4는 유지한다. [모든 비교·한계](docs/experiments/초기모델과_선별목표_추가검증_20261202.md) · [발표용 그림·영어 인계](docs/baselines/early_stage_selection_20261202/START_HERE.md).
+
 이전 [r3·576장 확인](docs/baselines/gp_event_20261130/START_HERE.md), [가시성 QA](docs/baselines/visibility_QA_20261130/README.md), [간소 환경군집 미채택](docs/baselines/compact_environment_20261201/START_HERE.md)은 당시 버전의 이력으로 보존한다. 야간0.5나 군집별 IoU 컷을 새 운영 기본으로 강제하지 않았다. BO·GT 정보량 탐색의 추가 성능 이득도 미확정이다.
 
 **웹사이트 파일은 이번 단위에서 수정·게시하지 않았다.** [영어 페이지 인계와 검증한 영상·그림](docs/baselines/downstream_validation_20261202/PROJECT_PAGE_HANDOFF.md)을 다음 작업에 사용한다. 내부 완료12/4, 영어8분 발표12/9, 영어 public 페이지 제출12/13 일정은 유지한다.

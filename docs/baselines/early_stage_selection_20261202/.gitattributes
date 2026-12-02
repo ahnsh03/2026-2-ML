@@ -1,0 +1,4 @@
+# Preserve the exact reviewed bytes recorded in verification.json on every platform.
+* -text
+*.svg -whitespace linguist-generated
+*.csv whitespace=trailing-space,space-before-tab,cr-at-eol

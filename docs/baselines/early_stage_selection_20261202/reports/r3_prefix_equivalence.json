@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-02T04:34:40.092228+00:00",
+  "sampler_first10000_batches_exact": true,
+  "all10000_learning_rate_progress_values_exact": true,
+  "sampler_indices_sha256": "2ae5ddfd3c0971ff1e21514aab949240e20e358fb208ae7726167860836980db",
+  "actual_execution_steps": 10000,
+  "LR_schedule_horizon_steps": 30000,
+  "old_protocol_sha256": "b19e58c0455c59d63953a1efec52dfc49ac66709dd2e6bbc3d6c0add81c7c0c1",
+  "new_protocol_sha256": "ce6858e07d847795cdab957ced29cdf11fae07d6b22be41fef4fb1c7e267a3db",
+  "scope": "Numeric/sampler prefix equivalence, not cross-run GPU bitwise determinism. Published source run length remains explicit.",
+  "source_sha256": "a9eb1d0b25fa3a4107a7642bb154de86883f14d739fa3bcf19c811106aa9bcfd"
+}

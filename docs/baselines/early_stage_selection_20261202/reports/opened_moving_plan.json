@@ -1,0 +1,53 @@
+{
+  "version": "opened-moving-cohort-transfer-plan-1",
+  "utc": "2026-12-02T07:47:25.814271+00:00",
+  "population": "Previously opened2160-frame6weather\u00d724hours\u00d73shortmovingsegments\u00d75frames/cell cohort, used for an earlier r4 study. This is retrospective supporting evidence, not a new untouched confirmation.",
+  "models": "Original-v6 EMA parent plus all6 already trained RareUniform/RareGPQuality models,3pairedreplicates. No favorable model, checkpoint, seed, condition or cohort subset.",
+  "primary_target_weathers": [
+    3,
+    4
+  ],
+  "all_reported_weathers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "hours": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "input_transform": "Same historical native-resolution OpenCV JPEG90 roundtrip, unchanged GT caches. All compared models use FP32batch2; actualhistoricalr4report usedbatch4 and is not a matched model in this comparison.",
+  "metrics": "Same equalweather/hour/site IoU aggregation. Show targetStorm/Rainy andall6weather/24hour outcomes. Targetgain>=.01,globalfloor\u2212.003,otherweatherfloor\u2212.01,>=2/3positive,conditional2000replicate/hourbootstraplower>0. These supportive gates never replace a failednew432primary.",
+  "resource": "Wait primary432assessment, rare432assessment, andheadroomcompleted/notexecuted. No new historicalmodel starts after10:45UTC. Batch2inferenceonly can coexist withoneR3batch8training; no addedNNtraining or data copying.",
+  "new_capture_frames": 0,
+  "new_training_runs": 0,
+  "original_manifest_sha256": "6ec73ad7e6f5f9ec67a053da80a171a9608f844d7707fff2cdcf3468f76e7148",
+  "derived_diagnostic_manifest_sha256": "0d0757d401d01db2a6878c5ae61b6ce98ef5afcfb6f06a7ecb64b20c19edc47a",
+  "source_sha256": "98bcac1a30d0533b6f54cbee89e6b30da91c920ebc7ee448af2e751178ddaea0",
+  "scope": "A prospectively fixed analysis on an already opened cohort; retain negative andpositive outcomes regardless ofnewprimarydecision. No new independentcity/humanvisibility/safety claim."
+}

@@ -1,0 +1,23 @@
+{
+  "version": "original-train-membership-confirmation-2",
+  "utc": "2026-12-02T07:32:35.661346+00:00",
+  "exposure_split_counts": {
+    "train": 26001,
+    "val": 1404
+  },
+  "original_replay_rows": 26001,
+  "replay_equals_exact_original_train_ID_set": true,
+  "replay_nontrain_ID_overlaps": 0,
+  "replay_legacy_ID_overlaps": 0,
+  "view_counts": {
+    "front": 8667,
+    "left": 8667,
+    "right": 8667
+  },
+  "unique_original_capture_moments": 8667,
+  "source_exposure_sha256": "14a05bec14a531c901705524c48f5029cfd47cfa22afb1593ba487047a0c80e3",
+  "replay_manifest_sha256": "6fff2840566559dde92adcda8a8aacb76c89fa9c7da210a630240e9dc035aaa4",
+  "scope": "Exact ID eligibility audit against the previously frozen original split exposure ledger, not geographic independence or new original-data relabelling.",
+  "prior_receipt_sha256": "e9b4ca2b1ec5663bd424c28cd4a5b6fb534827cea8449e3e5338334942fcab69",
+  "replay_legacy_pixel_overlaps": 0
+}

@@ -1,0 +1,94 @@
+{
+  "version": "initial-v6-selection-study-intent-1",
+  "created_utc": "2026-12-02T04:05:05.142398+00:00",
+  "deadline_utc": "2026-12-02T12:00:00+00:00",
+  "parent": "original Medium v6 EMA",
+  "parent_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+  "candidate_rows": 9402,
+  "replay_rows": 26001,
+  "budgets": [
+    512,
+    2048
+  ],
+  "selection_arms": [
+    "UniformRandom",
+    "GPQuality",
+    "RGBBalancedRandom",
+    "GPBalanced"
+  ],
+  "first_training_seed": 20261202,
+  "selection_seed": 201202,
+  "input_transform": "Native lossless Capture PNG for bank ranking/training and primary evaluation; historical JPEG90 is auxiliary, separately named.",
+  "source_pool": "Previously opened controlled-capture pools, explicitly reopened. Uniform means pool-uniform, not a natural-driving distribution.",
+  "GP_selection": "Predicted whole-image IoU deficit; no new near/far binary-error GP. Old9-region28-column baseline bundle is version-bound to original v6.",
+  "environment": "Frozen original-v6 RGB27/e-means K8 appearance groups; not simulator weather labels.",
+  "training": "All arms share original v6 parent, full26001 original replay, batch8=4new/4replay, seed and fixed10000step common endpoint. Exact HP recipe sealed before outcomes.",
+  "development": "Previously opened three-road720-frame development, diagnostic selection only. Source/member/geographic limitations recorded.",
+  "confirmation": "A newly captured six-weather/24-hour grid at newly declared geometry-only segments. Candidate policy/budget/seed summaries sealed before opening its NN outcomes.",
+  "repeats": "After first factorial Dev results, select one budget and one GP policy by a deterministic Dev rule, then repeat the selected matched pair with two additional declared seeds. All exploratory outcomes retained.",
+  "deployment": "Current r4/GP runtime is preserved. Research version comparisons do not automatically downgrade deployment.",
+  "numeric_integrity": "Never edit measured values. Changes to conditions/metrics are declared before new outcomes; exploratory/version-specific claims require separate confirmation.",
+  "source_sha256": "ee6e5e17e2c3f03d6ab3c48fa263eafd311c95031fb21db4575c507ac672efb2",
+  "original_plan_not_final_execution": true,
+  "actual_execution": {
+    "utc": "2026-12-02T08:31:31.873904+00:00",
+    "advanced": false,
+    "selected": {
+      "arm": "GPBalanced",
+      "budget": 2048,
+      "controls": [
+        "UniformRandom",
+        "RGBBalancedRandom"
+      ],
+      "Dev_gains": {
+        "UniformRandom": -0.014498665863820981,
+        "RGBBalancedRandom": -0.0088206295973412
+      },
+      "minimum_Dev_gain": -0.014498665863820981
+    },
+    "minimum_Dev_advantage_to_advance": 0.002,
+    "confirmation_model_outcomes_opened": false,
+    "amendment_sha256": "f5397920bf5885392fe728e004c8b1b6db472942498d2ec8028d5767e29a7150",
+    "rule": "Same original Dev choice; repeat only if its minimum Dev advantage over every named control is at least0.002. Otherwise no primary efficacy confirmation may pass, even if the later single-seed descriptive grid is favorable."
+  },
+  "prospective_amendment": {
+    "version": "prospective-Dev-futility-amendment-2",
+    "utc": "2026-12-02T06:35:52.726777+00:00",
+    "reason": "All four512-mask Dev endpoints are available and both GP policies underperform their controls. Avoid spending the remaining fixed user time repeating an unpromising approach, while retaining all512/2048 first-seed models and their untouched scientific settings.",
+    "timing": "Before any2048-model Dev outcome, before any new432-grid model outcome, before any primary repeat.",
+    "rule": "Complete the original4policy\u00d72budget factorial and the original deterministic policy/budget choice. Advance to the originally planned3paired replicates only if the selected minimum Dev gain versus every named control is>=0.002. Otherwise report not advanced, one-seed descriptive confirmation and no primary or weak-weather efficacy claim, regardless of fresh outcomes.",
+    "consequences": "Never select a replacement from the new grid, hide negative results, change measured values, weaken retention/effect gates or change existing checkpoints/training memberships. The independently sealed three-seed rare-condition study and prior spatial confirmation remain unchanged.",
+    "replaces_only": "Original repeat-always execution decision and its downstream assumption of three completed replicates; this is an explicit futility amendment, not the original preregistration.",
+    "original_training_freeze_sha256": "b053ca76dd505f6a5e1e11291b534635065f71c8593528d5589e0b7980923ebb",
+    "prelaunch_draft_sha256": "33c8182f2e9fddc75b96b418d893593c6bbdecbc773537082f92958f00c0de32",
+    "prelaunch_revision": "Clarify variable actual replicate counts in result scope; no numerical rule or dataset change. Draft1 and its exact source files are retained, never executed.",
+    "source_sha256": {
+      "run_factorial_with_futility_v4.py": "27689ac3763dca014612252bbf1890388dc31d8b87c969015fec89135e004bbb",
+      "assess_fresh_with_futility_v3.py": "9bf4f856fe7d081faf2a695acff25e90f2e87f7712c506cf94663c6a030e6223",
+      "assess_weak_weather_with_futility_v3.py": "5abd5211587b51ca664470a1d5db5bdf62a9f381d14192498291227ece6d24c0"
+    }
+  },
+  "source_commits": {
+    "factorial": "cc7d845b04332b58aa05f73d2addc418a7ba10b9",
+    "r3_prefix": "e1e89878851bf78794f5f6f53665884c279eb1af",
+    "headroom": "7a5195f"
+  },
+  "label_budget": {
+    "utc": "2026-12-02T04:26:03.798695+00:00",
+    "GP_fit_vectors": 2480,
+    "GP_feature_width": 28,
+    "roles": {
+      "quality_fit": 2480,
+      "development": 937,
+      "calibration": 612,
+      "heldout_diagnostic": 834
+    },
+    "original_perception_replay_images": 26001,
+    "new_annotation_budgets": [
+      512,
+      2048
+    ],
+    "frozen_GP_sha256": "8bfe8b61ed5a9c5806db3fe5e762ae70930b511c828f29768ba348920c1a52dd",
+    "scope": "The512/2048 counts describe additional per-cycle masks given an already trained quality estimator and existing original NN data. They exclude upfront GP fit/calibration/development labels; no net annotation-time saving or cost-free GP setup claim. The 834 historical heldout rows are previously opened diagnostic data, not the new confirmation."
+  }
+}

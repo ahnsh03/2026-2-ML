@@ -1,0 +1,32 @@
+{
+  "version": "scientific-source-freezes-recheck-2",
+  "utc": "2026-12-02T09:25:42.712137+00:00",
+  "checks": [
+    {
+      "freeze": "protocol/training_freeze_v1.json",
+      "files": 766,
+      "all_identical": true,
+      "freeze_sha256": "b053ca76dd505f6a5e1e11291b534635065f71c8593528d5589e0b7980923ebb"
+    },
+    {
+      "freeze": "rare_condition/protocol/execution_freeze_v1.json",
+      "files": 17,
+      "all_identical": true,
+      "freeze_sha256": "02fa95fa8f54240868a99cc7971eff3fbe6fe56849a5965c6f02ac133e9de0a0"
+    },
+    {
+      "freeze": "r3_quality_objective/protocol/execution_freeze_v1.json",
+      "files": 10,
+      "all_identical": true,
+      "freeze_sha256": "60b838387e928df05c4edf7a12fc4632d08b8eec480e9cac082c315d83073213"
+    },
+    {
+      "freeze": "headroom_coverage/protocol/execution_freeze_v1.json",
+      "files": 8,
+      "all_identical": true,
+      "freeze_sha256": "abb4fcab587b6dbd75e97941e19df810825c7a5cd8f36e3e7d85769d4587dd6f"
+    }
+  ],
+  "all_unchanged": true,
+  "scope": "All NN training is complete. Frozen training/input bytes remain unchanged; technical driver and Dev-only amendments remain separately preserved."
+}

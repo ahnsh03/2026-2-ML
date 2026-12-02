@@ -1,0 +1,52 @@
+{
+  "utc": "2026-12-02T04:49:56.382281+00:00",
+  "intent_sha256": "c90defa76c7428008d16e789dbba32f88ce2912510f66d4084178ca7e53397a7",
+  "selections": [
+    {
+      "arm": "RareUniform",
+      "replicate": 0,
+      "RGB_manifest_sha256": "6257a01c58e67348ed861ff9948d4f1b8cbfd8115cfe4c3a5d9dcbe84d93f0fa",
+      "selected_rows": 128,
+      "selected_adverse_weather_rows": 13
+    },
+    {
+      "arm": "RareGPQuality",
+      "replicate": 0,
+      "RGB_manifest_sha256": "1b4e6f69e75858c8c2589d2990fa5daa00a40d09ebc3a9e619636abb4bf8ea4d",
+      "selected_rows": 128,
+      "selected_adverse_weather_rows": 34
+    },
+    {
+      "arm": "RareUniform",
+      "replicate": 1,
+      "RGB_manifest_sha256": "40c7c8d18f3a81826ecd53a39ab4f530b3bffeb97aaa867f51abd1a7a8c0c788",
+      "selected_rows": 128,
+      "selected_adverse_weather_rows": 10
+    },
+    {
+      "arm": "RareGPQuality",
+      "replicate": 1,
+      "RGB_manifest_sha256": "1b4e6f69e75858c8c2589d2990fa5daa00a40d09ebc3a9e619636abb4bf8ea4d",
+      "selected_rows": 128,
+      "selected_adverse_weather_rows": 34
+    },
+    {
+      "arm": "RareUniform",
+      "replicate": 2,
+      "RGB_manifest_sha256": "1aa8ae74f4980f2581969fe63baaca38f9ee4132e13c3fb2fdc00697b0a4fe6f",
+      "selected_rows": 128,
+      "selected_adverse_weather_rows": 13
+    },
+    {
+      "arm": "RareGPQuality",
+      "replicate": 2,
+      "RGB_manifest_sha256": "1b4e6f69e75858c8c2589d2990fa5daa00a40d09ebc3a9e619636abb4bf8ea4d",
+      "selected_rows": 128,
+      "selected_adverse_weather_rows": 34
+    }
+  ],
+  "source_RGB_predictions_sha256": "c257fe456509c62ed137600f361e19211198202d0590fffb1bdfe7d29f2fa452",
+  "pool_rows": 400,
+  "GP_scores_used_for_pool_construction": false,
+  "candidate_GT_used_for_ranking": false
+}

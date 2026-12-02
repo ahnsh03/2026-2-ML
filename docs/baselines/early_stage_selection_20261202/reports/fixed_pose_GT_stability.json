@@ -1,0 +1,39 @@
+{
+  "version": "fixed-pose-GT-rendering-stability-1",
+  "utc": "2026-12-02T08:49:31.023998+00:00",
+  "rows": 432,
+  "reference": "Same fixed site Sunny13h mask, frozen white+yellow/valid target policy",
+  "by_site": [
+    {
+      "site": "early02_pose_0",
+      "conditions": 144,
+      "GT_lane_pixels_min": 2647,
+      "GT_lane_pixels_max": 2651,
+      "canonical_GT_IoU_min": 0.998868351565447,
+      "canonical_GT_IoU_mean": 0.9994602487474844
+    },
+    {
+      "site": "early02_pose_1",
+      "conditions": 144,
+      "GT_lane_pixels_min": 2292,
+      "GT_lane_pixels_max": 2297,
+      "canonical_GT_IoU_min": 0.9978232477144101,
+      "canonical_GT_IoU_mean": 0.9995827891452619
+    },
+    {
+      "site": "early02_pose_2",
+      "conditions": 144,
+      "GT_lane_pixels_min": 6234,
+      "GT_lane_pixels_max": 6256,
+      "canonical_GT_IoU_min": 0.9834841988248372,
+      "canonical_GT_IoU_mean": 0.99234474892466
+    }
+  ],
+  "target_hashes_verified": true,
+  "all_GT_pixel_counts_equal_registered_parent_counts": true,
+  "targets_changed": false,
+  "frames_removed": false,
+  "used_for_selection_or_retraining": false,
+  "source_sha256": "612f5c85090ef41c25840bafd66fa2a9e8e5dc097a6e42751b45c849725caf19",
+  "scope": "Post-assessment technical consistency across rendering conditions, not proof of human visibility, safety, or every pixel being semantically correct. Preserve every planned frame and all original outcomes."
+}

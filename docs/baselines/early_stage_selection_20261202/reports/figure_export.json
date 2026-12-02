@@ -1,0 +1,20 @@
+{
+  "version": "early-stage-plot-and-table-export-1",
+  "utc": "2026-12-02T09:21:33.652532+00:00",
+  "primary_claim_passes": false,
+  "weak_weather_secondary_passes": false,
+  "actual_replicates": 1,
+  "advanced_from_Dev": false,
+  "chosen_policy": "GPBalanced",
+  "additional_budget": 2048,
+  "model_rows": 9,
+  "full_head_condition_rows": 15120,
+  "quality_MAE": 0.07840243416593162,
+  "rare_condition_available": true,
+  "r3_probe_available": true,
+  "spatial_confirmation_available": true,
+  "headroom_pilot_available": true,
+  "source_report_sha256": "186d63221ecb5e3e31a69b1461b745629c15b482f310654a5e6fd649df4dfc5d",
+  "source_renderer_sha256": "df8d37f59ebc6a551ca96aee31bf818a538606a3a4ae205c975e4001675f180e",
+  "scope": "Figures are descriptive exports of frozen results; no metric, policy, seed or condition is chosen here."
+}

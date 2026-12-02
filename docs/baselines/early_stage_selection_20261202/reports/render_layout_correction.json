@@ -1,0 +1,11 @@
+{
+  "version": "render-layout-only-correction-1",
+  "csv_files_unchanged": [
+    "all_studies_heads_weather_hour.csv",
+    "all_v6_endpoints.csv",
+    "bank_condition_histograms.csv",
+    "bank_diagnostics.csv"
+  ],
+  "raw_assessment_changed": false,
+  "reason": "Move captions clear of axis labels; preserve all values and preliminary outputs."
+}

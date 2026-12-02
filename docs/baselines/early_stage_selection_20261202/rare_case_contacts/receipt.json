@@ -1,0 +1,57 @@
+{
+  "version": "all-fixed-case-contacts-2",
+  "regime_label": "Rare pool: 128 admitted masks, replicate 0",
+  "GP_label": "GP-quality NN",
+  "source_sha256": "ac409209323a07599266780f66ab428d666741faf8310a7dd332c184918fb2d2",
+  "figures": [
+    {
+      "file": "weather_0_fixed_day_night.png",
+      "sha256": "c5afc07dfffe945c49637da9c50d9d7502f54fa713315f40246b4294c467a321",
+      "cases": [
+        "w0_h01",
+        "w0_h13"
+      ]
+    },
+    {
+      "file": "weather_1_fixed_day_night.png",
+      "sha256": "b561f3fe95d2defc6e6f16c2f0d1ea65ede237d1fc244e0e990c3a252aadebb3",
+      "cases": [
+        "w1_h01",
+        "w1_h13"
+      ]
+    },
+    {
+      "file": "weather_2_fixed_day_night.png",
+      "sha256": "21aeb56a87039566a12c882e01ecb52fd7469855683a1ee1207439f12aa97b04",
+      "cases": [
+        "w2_h01",
+        "w2_h13"
+      ]
+    },
+    {
+      "file": "weather_3_fixed_day_night.png",
+      "sha256": "1dd001dd35b9cbea4575ba4320b328275b772b71a4e5fedd298522df270c7413",
+      "cases": [
+        "w3_h01",
+        "w3_h13"
+      ]
+    },
+    {
+      "file": "weather_4_fixed_day_night.png",
+      "sha256": "0e24ec6a151a2e239f438747fa6fbcf8f4b101082c3b97eca0840ec69e4e0ab7",
+      "cases": [
+        "w4_h01",
+        "w4_h13"
+      ]
+    },
+    {
+      "file": "weather_5_fixed_day_night.png",
+      "sha256": "7183972543b812c3de6d166c449bb96b181c60dc81d2da3ac5811fd17cc27142",
+      "cases": [
+        "w5_h01",
+        "w5_h13"
+      ]
+    }
+  ],
+  "all_twelve_cases_shown": true
+}

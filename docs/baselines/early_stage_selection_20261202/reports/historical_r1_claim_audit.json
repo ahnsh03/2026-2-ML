@@ -1,0 +1,44 @@
+{
+  "version": "historical-r1-risk-claim-source-audit-2",
+  "utc": "2026-12-02T08:14:20.906972+00:00",
+  "question": "Look up earlier completed studies without editing values or hiding their failed adoption gates.",
+  "public_closeout_evidence_sha256": "5c7e9cf5d148ffcd43f6a9032be2bbcf9c5a5a5669e1c2ad84e792d19cad2515",
+  "selection_manifest_sha256": "0c1831a675c310d21c92ac98b4147f9e7782c726b9e7f5255e6f862bc4c2f637",
+  "exact_selection_bundle_sha256": "fe3930448df0d61097e5b666108f143535c6249bf1af6e97483ccf3119d45cc6",
+  "quality_kind": "GP",
+  "quality_columns": 74,
+  "error_kind": "RF",
+  "error_columns": 74,
+  "ranking_mode": "supported_utility",
+  "beta": 0.0,
+  "information_fraction": 0.0,
+  "audit_fraction": 0.1,
+  "ranking_interpretation": "RF supported-error mean priority plus10%random audit. Companion GP quality estimator is not the NN-admission ranker in this comparison; no GP-only or uncertainty-benefit attribution.",
+  "mean_Risk_minus_environment_matched_random": {
+    "iou": 0.493024570765769,
+    "fn": -10.0,
+    "fp": 0.3333333333333333
+  },
+  "all_original_optimizer_seeds": [
+    281128,
+    281129,
+    281130
+  ],
+  "same_random_bank_across_seeds": true,
+  "all_gate_retention_ok": false,
+  "original_verdict": "maintain",
+  "raw_evaluation_frames": 590,
+  "IoU_supported_frames": 441,
+  "scope": "Retrospective reading of a published older-r1 three-seed study on an already opened same-map cohort. Lane gain does not override near-FP increase or one-seed stopline-retention failure. Does not change currentr4 or earlier original evidence.",
+  "prior_receipt_sha256": "e6283886f238990f69aeee2416ca6cdaabe7c5bd12bd9577444e2035817d377a",
+  "retention_reference_rows": 2675,
+  "utility_weights": [
+    1,
+    0.25,
+    0.5
+  ],
+  "selection_grouping": "global",
+  "historical_bank_prototype_adopted": false,
+  "training_mixture": "new2/replay14 perbatch16,18000steps,29073oldavailable; different from current original-v6batch8/50%newfactorial.",
+  "quality_scope_clarification": "This2048-bank uses its exactGP74/RF74 bundle. The earlier fixed63-frame GP52 diagnostic is a different quality-bundle scope and must not be substituted as the NN-admission ranker."
+}

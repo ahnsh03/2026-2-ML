@@ -1,0 +1,789 @@
+{
+  "models": [
+    {
+      "study": "v6",
+      "name": "GPBalanced_b2048_r0",
+      "schema_version": "ml-perception-adaptation-1",
+      "status": "complete",
+      "created_utc": "2026-12-02T08:04:03.686600+00:00",
+      "arm": "GPBalanced",
+      "seed": 20261202,
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "new_rows": 2048,
+      "replacement_replay_rows": 0,
+      "replay_rows": 26001,
+      "steps": 10000,
+      "protocol_sha256": "48df1904c50d34bb2583d2aec9362891365371657f41f8b45c4b77df76165b55",
+      "source_sha256": {
+        "retrain_streaming.py": "dddc104cda8dcb73955c530b137865dce4abd73a02e6a79a5b9ef728b9d26947",
+        "adaptation_cache.py": "86b8004f50486ac8bf68c23208dc6bdeb7391e39c9c014ec4cfeb7303ec8ddc0"
+      },
+      "final_test_accessed": false,
+      "strict_bitwise_determinism": false,
+      "precision": "BF16",
+      "allowed_nondeterministic_operations": [
+        "adaptive_avg_pool2d_backward_cuda"
+      ],
+      "export_checkpoints_at": [],
+      "runtime_hardware": {
+        "torch": "2.7.1+cu128",
+        "numpy": "2.2.6",
+        "opencv": "5.1.0",
+        "cuda_runtime": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "gpu_memory_bytes": 17066360832
+      },
+      "elapsed_seconds": 1329.0943945309846,
+      "new_draws": 40000,
+      "replay_draws": 40000,
+      "first_loss": 0.6025697588920593,
+      "last_loss": 0.07743917405605316,
+      "checkpoint_sha256": "5dd49fc108805e4a19185b6f8d6d9a06068d8fcaa776f59c5fb76d54167450f9",
+      "batch_norm_buffers_unchanged": true
+    },
+    {
+      "study": "v6",
+      "name": "GPBalanced_b512_r0",
+      "schema_version": "ml-perception-adaptation-1",
+      "status": "complete",
+      "created_utc": "2026-12-02T05:47:53.512306+00:00",
+      "arm": "GPBalanced",
+      "seed": 20261202,
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "new_rows": 512,
+      "replacement_replay_rows": 0,
+      "replay_rows": 26001,
+      "steps": 10000,
+      "protocol_sha256": "48df1904c50d34bb2583d2aec9362891365371657f41f8b45c4b77df76165b55",
+      "source_sha256": {
+        "retrain_streaming.py": "dddc104cda8dcb73955c530b137865dce4abd73a02e6a79a5b9ef728b9d26947",
+        "adaptation_cache.py": "86b8004f50486ac8bf68c23208dc6bdeb7391e39c9c014ec4cfeb7303ec8ddc0"
+      },
+      "final_test_accessed": false,
+      "strict_bitwise_determinism": false,
+      "precision": "BF16",
+      "allowed_nondeterministic_operations": [
+        "adaptive_avg_pool2d_backward_cuda"
+      ],
+      "export_checkpoints_at": [],
+      "runtime_hardware": {
+        "torch": "2.7.1+cu128",
+        "numpy": "2.2.6",
+        "opencv": "5.1.0",
+        "cuda_runtime": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "gpu_memory_bytes": 17066360832
+      },
+      "elapsed_seconds": 1750.9480425220681,
+      "new_draws": 40000,
+      "replay_draws": 40000,
+      "first_loss": 0.4551198482513428,
+      "last_loss": 0.05575832724571228,
+      "checkpoint_sha256": "9dbf1e383884fb8be54d97c4b33893ef0b4886055fe3c2e69cc0c2d94b5441d7",
+      "batch_norm_buffers_unchanged": true
+    },
+    {
+      "study": "v6",
+      "name": "GPQuality_b2048_r0",
+      "schema_version": "ml-perception-adaptation-1",
+      "status": "complete",
+      "created_utc": "2026-12-02T07:00:47.313675+00:00",
+      "arm": "GPQuality",
+      "seed": 20261202,
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "new_rows": 2048,
+      "replacement_replay_rows": 0,
+      "replay_rows": 26001,
+      "steps": 10000,
+      "protocol_sha256": "48df1904c50d34bb2583d2aec9362891365371657f41f8b45c4b77df76165b55",
+      "source_sha256": {
+        "retrain_streaming.py": "dddc104cda8dcb73955c530b137865dce4abd73a02e6a79a5b9ef728b9d26947",
+        "adaptation_cache.py": "86b8004f50486ac8bf68c23208dc6bdeb7391e39c9c014ec4cfeb7303ec8ddc0"
+      },
+      "final_test_accessed": false,
+      "strict_bitwise_determinism": false,
+      "precision": "BF16",
+      "allowed_nondeterministic_operations": [
+        "adaptive_avg_pool2d_backward_cuda"
+      ],
+      "export_checkpoints_at": [],
+      "runtime_hardware": {
+        "torch": "2.7.1+cu128",
+        "numpy": "2.2.6",
+        "opencv": "5.1.0",
+        "cuda_runtime": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "gpu_memory_bytes": 17066360832
+      },
+      "elapsed_seconds": 1748.6646051979624,
+      "new_draws": 40000,
+      "replay_draws": 40000,
+      "first_loss": 0.683922529220581,
+      "last_loss": 0.068680539727211,
+      "checkpoint_sha256": "e89627497bf241d0f63579a3c551b11e6ee83cb7b88e64a0bec151958f22216a",
+      "batch_norm_buffers_unchanged": true
+    },
+    {
+      "study": "v6",
+      "name": "GPQuality_b512_r0",
+      "schema_version": "ml-perception-adaptation-1",
+      "status": "complete",
+      "created_utc": "2026-12-02T04:43:38.651861+00:00",
+      "arm": "GPQuality",
+      "seed": 20261202,
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "new_rows": 512,
+      "replacement_replay_rows": 0,
+      "replay_rows": 26001,
+      "steps": 10000,
+      "protocol_sha256": "48df1904c50d34bb2583d2aec9362891365371657f41f8b45c4b77df76165b55",
+      "source_sha256": {
+        "retrain_streaming.py": "dddc104cda8dcb73955c530b137865dce4abd73a02e6a79a5b9ef728b9d26947",
+        "adaptation_cache.py": "86b8004f50486ac8bf68c23208dc6bdeb7391e39c9c014ec4cfeb7303ec8ddc0"
+      },
+      "final_test_accessed": false,
+      "strict_bitwise_determinism": false,
+      "precision": "BF16",
+      "allowed_nondeterministic_operations": [
+        "adaptive_avg_pool2d_backward_cuda"
+      ],
+      "export_checkpoints_at": [],
+      "runtime_hardware": {
+        "torch": "2.7.1+cu128",
+        "numpy": "2.2.6",
+        "opencv": "5.1.0",
+        "cuda_runtime": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "gpu_memory_bytes": 17066360832
+      },
+      "elapsed_seconds": 1416.9260096630314,
+      "new_draws": 40000,
+      "replay_draws": 40000,
+      "first_loss": 0.7093158960342407,
+      "last_loss": 0.05376892909407616,
+      "checkpoint_sha256": "e9186dc3d0f7e1c1921e90bef4eb0129a79a1190c93aaee51aa6fa723694c5bf",
+      "batch_norm_buffers_unchanged": true
+    },
+    {
+      "study": "v6",
+      "name": "RGBBalancedRandom_b2048_r0",
+      "schema_version": "ml-perception-adaptation-1",
+      "status": "complete",
+      "created_utc": "2026-12-02T07:36:49.747532+00:00",
+      "arm": "RGBBalancedRandom",
+      "seed": 20261202,
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "new_rows": 2048,
+      "replacement_replay_rows": 0,
+      "replay_rows": 26001,
+      "steps": 10000,
+      "protocol_sha256": "48df1904c50d34bb2583d2aec9362891365371657f41f8b45c4b77df76165b55",
+      "source_sha256": {
+        "retrain_streaming.py": "dddc104cda8dcb73955c530b137865dce4abd73a02e6a79a5b9ef728b9d26947",
+        "adaptation_cache.py": "86b8004f50486ac8bf68c23208dc6bdeb7391e39c9c014ec4cfeb7303ec8ddc0"
+      },
+      "final_test_accessed": false,
+      "strict_bitwise_determinism": false,
+      "precision": "BF16",
+      "allowed_nondeterministic_operations": [
+        "adaptive_avg_pool2d_backward_cuda"
+      ],
+      "export_checkpoints_at": [],
+      "runtime_hardware": {
+        "torch": "2.7.1+cu128",
+        "numpy": "2.2.6",
+        "opencv": "5.1.0",
+        "cuda_runtime": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "gpu_memory_bytes": 17066360832
+      },
+      "elapsed_seconds": 1310.629978532088,
+      "new_draws": 40000,
+      "replay_draws": 40000,
+      "first_loss": 0.3140276372432709,
+      "last_loss": 0.05195030942559242,
+      "checkpoint_sha256": "a9c95d8c3b1acc5d15d400e143ee873566d2af9a425b94aaa2c98c88d5082b61",
+      "batch_norm_buffers_unchanged": true
+    },
+    {
+      "study": "v6",
+      "name": "RGBBalancedRandom_b512_r0",
+      "schema_version": "ml-perception-adaptation-1",
+      "status": "complete",
+      "created_utc": "2026-12-02T05:12:29.389854+00:00",
+      "arm": "RGBBalancedRandom",
+      "seed": 20261202,
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "new_rows": 512,
+      "replacement_replay_rows": 0,
+      "replay_rows": 26001,
+      "steps": 10000,
+      "protocol_sha256": "48df1904c50d34bb2583d2aec9362891365371657f41f8b45c4b77df76165b55",
+      "source_sha256": {
+        "retrain_streaming.py": "dddc104cda8dcb73955c530b137865dce4abd73a02e6a79a5b9ef728b9d26947",
+        "adaptation_cache.py": "86b8004f50486ac8bf68c23208dc6bdeb7391e39c9c014ec4cfeb7303ec8ddc0"
+      },
+      "final_test_accessed": false,
+      "strict_bitwise_determinism": false,
+      "precision": "BF16",
+      "allowed_nondeterministic_operations": [
+        "adaptive_avg_pool2d_backward_cuda"
+      ],
+      "export_checkpoints_at": [],
+      "runtime_hardware": {
+        "torch": "2.7.1+cu128",
+        "numpy": "2.2.6",
+        "opencv": "5.1.0",
+        "cuda_runtime": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "gpu_memory_bytes": 17066360832
+      },
+      "elapsed_seconds": 1701.2095305740368,
+      "new_draws": 40000,
+      "replay_draws": 40000,
+      "first_loss": 0.4206462502479553,
+      "last_loss": 0.04443974420428276,
+      "checkpoint_sha256": "71b176c2284a544b5a3cec02cc35d24d6acab7473c459d103c607c37ec0b8a0b",
+      "batch_norm_buffers_unchanged": true
+    },
+    {
+      "study": "v6",
+      "name": "UniformRandom_b2048_r0",
+      "schema_version": "ml-perception-adaptation-1",
+      "status": "complete",
+      "created_utc": "2026-12-02T06:25:08.734913+00:00",
+      "arm": "UniformRandom",
+      "seed": 20261202,
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "new_rows": 2048,
+      "replacement_replay_rows": 0,
+      "replay_rows": 26001,
+      "steps": 10000,
+      "protocol_sha256": "48df1904c50d34bb2583d2aec9362891365371657f41f8b45c4b77df76165b55",
+      "source_sha256": {
+        "retrain_streaming.py": "dddc104cda8dcb73955c530b137865dce4abd73a02e6a79a5b9ef728b9d26947",
+        "adaptation_cache.py": "86b8004f50486ac8bf68c23208dc6bdeb7391e39c9c014ec4cfeb7303ec8ddc0"
+      },
+      "final_test_accessed": false,
+      "strict_bitwise_determinism": false,
+      "precision": "BF16",
+      "allowed_nondeterministic_operations": [
+        "adaptive_avg_pool2d_backward_cuda"
+      ],
+      "export_checkpoints_at": [],
+      "runtime_hardware": {
+        "torch": "2.7.1+cu128",
+        "numpy": "2.2.6",
+        "opencv": "5.1.0",
+        "cuda_runtime": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "gpu_memory_bytes": 17066360832
+      },
+      "elapsed_seconds": 1706.8799026180059,
+      "new_draws": 40000,
+      "replay_draws": 40000,
+      "first_loss": 0.36965084075927734,
+      "last_loss": 0.06374306231737137,
+      "checkpoint_sha256": "2256125bcd6f1e77b17c4ddca8daea1687af726bb9dd1c453b040e3e2db6b907",
+      "batch_norm_buffers_unchanged": true
+    },
+    {
+      "study": "v6",
+      "name": "UniformRandom_b512_r0",
+      "schema_version": "ml-perception-adaptation-1",
+      "status": "complete",
+      "created_utc": "2026-12-02T04:16:33.088132+00:00",
+      "arm": "UniformRandom",
+      "seed": 20261202,
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "new_rows": 512,
+      "replacement_replay_rows": 0,
+      "replay_rows": 26001,
+      "steps": 10000,
+      "protocol_sha256": "48df1904c50d34bb2583d2aec9362891365371657f41f8b45c4b77df76165b55",
+      "source_sha256": {
+        "retrain_streaming.py": "dddc104cda8dcb73955c530b137865dce4abd73a02e6a79a5b9ef728b9d26947",
+        "adaptation_cache.py": "86b8004f50486ac8bf68c23208dc6bdeb7391e39c9c014ec4cfeb7303ec8ddc0"
+      },
+      "final_test_accessed": false,
+      "strict_bitwise_determinism": false,
+      "precision": "BF16",
+      "allowed_nondeterministic_operations": [
+        "adaptive_avg_pool2d_backward_cuda"
+      ],
+      "export_checkpoints_at": [],
+      "runtime_hardware": {
+        "torch": "2.7.1+cu128",
+        "numpy": "2.2.6",
+        "opencv": "5.1.0",
+        "cuda_runtime": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "gpu_memory_bytes": 17066360832
+      },
+      "elapsed_seconds": 1319.9077373510227,
+      "new_draws": 40000,
+      "replay_draws": 40000,
+      "first_loss": 0.5521296262741089,
+      "last_loss": 0.058320432901382446,
+      "checkpoint_sha256": "280822093fbc2f6c3be713f852c7e4d508b07c2fffe14a5b0e7d24b9a2c46c0d",
+      "batch_norm_buffers_unchanged": true
+    },
+    {
+      "study": "rare_stress",
+      "name": "RareGPQuality_r0",
+      "schema_version": "ml-perception-adaptation-1",
+      "status": "complete",
+      "created_utc": "2026-12-02T05:20:06.735056+00:00",
+      "arm": "RareGPQuality",
+      "seed": 20261205,
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "new_rows": 128,
+      "replacement_replay_rows": 0,
+      "replay_rows": 26001,
+      "steps": 8000,
+      "protocol_sha256": "b772922d69370b782045602ff1c3bcbfeaba3514cfb8f9080637901a6a0ce92f",
+      "source_sha256": {
+        "retrain_streaming.py": "dddc104cda8dcb73955c530b137865dce4abd73a02e6a79a5b9ef728b9d26947",
+        "adaptation_cache.py": "86b8004f50486ac8bf68c23208dc6bdeb7391e39c9c014ec4cfeb7303ec8ddc0"
+      },
+      "final_test_accessed": false,
+      "strict_bitwise_determinism": false,
+      "precision": "BF16",
+      "allowed_nondeterministic_operations": [
+        "adaptive_avg_pool2d_backward_cuda"
+      ],
+      "export_checkpoints_at": [],
+      "runtime_hardware": {
+        "torch": "2.7.1+cu128",
+        "numpy": "2.2.6",
+        "opencv": "5.1.0",
+        "cuda_runtime": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "gpu_memory_bytes": 17066360832
+      },
+      "elapsed_seconds": 1284.2000549599761,
+      "new_draws": 8000,
+      "replay_draws": 8000,
+      "first_loss": 0.3300755023956299,
+      "last_loss": 0.261500746011734,
+      "checkpoint_sha256": "df03f75de3989592debd10480d4eaa8c59063a7f9be497f9a1dc4cc7e2ea5f95",
+      "batch_norm_buffers_unchanged": true
+    },
+    {
+      "study": "rare_stress",
+      "name": "RareGPQuality_r1",
+      "schema_version": "ml-perception-adaptation-1",
+      "status": "complete",
+      "created_utc": "2026-12-02T06:18:52.054992+00:00",
+      "arm": "RareGPQuality",
+      "seed": 20261206,
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "new_rows": 128,
+      "replacement_replay_rows": 0,
+      "replay_rows": 26001,
+      "steps": 8000,
+      "protocol_sha256": "104ee88d1262007c665b59e4c072354f05abd5f55e27239629c20e4ed7d82d75",
+      "source_sha256": {
+        "retrain_streaming.py": "dddc104cda8dcb73955c530b137865dce4abd73a02e6a79a5b9ef728b9d26947",
+        "adaptation_cache.py": "86b8004f50486ac8bf68c23208dc6bdeb7391e39c9c014ec4cfeb7303ec8ddc0"
+      },
+      "final_test_accessed": false,
+      "strict_bitwise_determinism": false,
+      "precision": "BF16",
+      "allowed_nondeterministic_operations": [
+        "adaptive_avg_pool2d_backward_cuda"
+      ],
+      "export_checkpoints_at": [],
+      "runtime_hardware": {
+        "torch": "2.7.1+cu128",
+        "numpy": "2.2.6",
+        "opencv": "5.1.0",
+        "cuda_runtime": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "gpu_memory_bytes": 17066360832
+      },
+      "elapsed_seconds": 945.9242859219667,
+      "new_draws": 8000,
+      "replay_draws": 8000,
+      "first_loss": 0.26903849840164185,
+      "last_loss": 0.1542605459690094,
+      "checkpoint_sha256": "74b2f312b6ef56ad499acfc4f8313f7c30980f38f468d488a532015c3484be95",
+      "batch_norm_buffers_unchanged": true
+    },
+    {
+      "study": "rare_stress",
+      "name": "RareGPQuality_r2",
+      "schema_version": "ml-perception-adaptation-1",
+      "status": "complete",
+      "created_utc": "2026-12-02T07:05:25.807969+00:00",
+      "arm": "RareGPQuality",
+      "seed": 20261207,
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "new_rows": 128,
+      "replacement_replay_rows": 0,
+      "replay_rows": 26001,
+      "steps": 8000,
+      "protocol_sha256": "c8928bc5d64429ec129884a60bd7884282f73a5b1b1702e3d4404c40499a78de",
+      "source_sha256": {
+        "retrain_streaming.py": "dddc104cda8dcb73955c530b137865dce4abd73a02e6a79a5b9ef728b9d26947",
+        "adaptation_cache.py": "86b8004f50486ac8bf68c23208dc6bdeb7391e39c9c014ec4cfeb7303ec8ddc0"
+      },
+      "final_test_accessed": false,
+      "strict_bitwise_determinism": false,
+      "precision": "BF16",
+      "allowed_nondeterministic_operations": [
+        "adaptive_avg_pool2d_backward_cuda"
+      ],
+      "export_checkpoints_at": [],
+      "runtime_hardware": {
+        "torch": "2.7.1+cu128",
+        "numpy": "2.2.6",
+        "opencv": "5.1.0",
+        "cuda_runtime": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "gpu_memory_bytes": 17066360832
+      },
+      "elapsed_seconds": 1400.3434651270509,
+      "new_draws": 8000,
+      "replay_draws": 8000,
+      "first_loss": 0.32088038325309753,
+      "last_loss": 0.06526707857847214,
+      "checkpoint_sha256": "fb8f755962b6216fee4c3ab806550db4af8e11e27e3daff3cc564ac33825c154",
+      "batch_norm_buffers_unchanged": true
+    },
+    {
+      "study": "rare_stress",
+      "name": "RareUniform_r0",
+      "schema_version": "ml-perception-adaptation-1",
+      "status": "complete",
+      "created_utc": "2026-12-02T04:59:00.904114+00:00",
+      "arm": "RareUniform",
+      "seed": 20261205,
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "new_rows": 128,
+      "replacement_replay_rows": 0,
+      "replay_rows": 26001,
+      "steps": 8000,
+      "protocol_sha256": "b772922d69370b782045602ff1c3bcbfeaba3514cfb8f9080637901a6a0ce92f",
+      "source_sha256": {
+        "retrain_streaming.py": "dddc104cda8dcb73955c530b137865dce4abd73a02e6a79a5b9ef728b9d26947",
+        "adaptation_cache.py": "86b8004f50486ac8bf68c23208dc6bdeb7391e39c9c014ec4cfeb7303ec8ddc0"
+      },
+      "final_test_accessed": false,
+      "strict_bitwise_determinism": false,
+      "precision": "BF16",
+      "allowed_nondeterministic_operations": [
+        "adaptive_avg_pool2d_backward_cuda"
+      ],
+      "export_checkpoints_at": [],
+      "runtime_hardware": {
+        "torch": "2.7.1+cu128",
+        "numpy": "2.2.6",
+        "opencv": "5.1.0",
+        "cuda_runtime": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "gpu_memory_bytes": 17066360832
+      },
+      "elapsed_seconds": 847.780483325012,
+      "new_draws": 8000,
+      "replay_draws": 8000,
+      "first_loss": 0.33814555406570435,
+      "last_loss": 0.2633083164691925,
+      "checkpoint_sha256": "7266dd4b5eb7907a3abb95b653b7cb061089daad3189145ca26a6326428ef2dd",
+      "batch_norm_buffers_unchanged": true
+    },
+    {
+      "study": "rare_stress",
+      "name": "RareUniform_r1",
+      "schema_version": "ml-perception-adaptation-1",
+      "status": "complete",
+      "created_utc": "2026-12-02T05:48:44.435115+00:00",
+      "arm": "RareUniform",
+      "seed": 20261206,
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "new_rows": 128,
+      "replacement_replay_rows": 0,
+      "replay_rows": 26001,
+      "steps": 8000,
+      "protocol_sha256": "104ee88d1262007c665b59e4c072354f05abd5f55e27239629c20e4ed7d82d75",
+      "source_sha256": {
+        "retrain_streaming.py": "dddc104cda8dcb73955c530b137865dce4abd73a02e6a79a5b9ef728b9d26947",
+        "adaptation_cache.py": "86b8004f50486ac8bf68c23208dc6bdeb7391e39c9c014ec4cfeb7303ec8ddc0"
+      },
+      "final_test_accessed": false,
+      "strict_bitwise_determinism": false,
+      "precision": "BF16",
+      "allowed_nondeterministic_operations": [
+        "adaptive_avg_pool2d_backward_cuda"
+      ],
+      "export_checkpoints_at": [],
+      "runtime_hardware": {
+        "torch": "2.7.1+cu128",
+        "numpy": "2.2.6",
+        "opencv": "5.1.0",
+        "cuda_runtime": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "gpu_memory_bytes": 17066360832
+      },
+      "elapsed_seconds": 1403.1544203989906,
+      "new_draws": 8000,
+      "replay_draws": 8000,
+      "first_loss": 0.5084925889968872,
+      "last_loss": 0.26883864402770996,
+      "checkpoint_sha256": "6553437957894026eb8bccbd9160f9b0963d66785287bdfbbf3999e457cbc8f4",
+      "batch_norm_buffers_unchanged": true
+    },
+    {
+      "study": "rare_stress",
+      "name": "RareUniform_r2",
+      "schema_version": "ml-perception-adaptation-1",
+      "status": "complete",
+      "created_utc": "2026-12-02T06:41:18.110510+00:00",
+      "arm": "RareUniform",
+      "seed": 20261207,
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "new_rows": 128,
+      "replacement_replay_rows": 0,
+      "replay_rows": 26001,
+      "steps": 8000,
+      "protocol_sha256": "c8928bc5d64429ec129884a60bd7884282f73a5b1b1702e3d4404c40499a78de",
+      "source_sha256": {
+        "retrain_streaming.py": "dddc104cda8dcb73955c530b137865dce4abd73a02e6a79a5b9ef728b9d26947",
+        "adaptation_cache.py": "86b8004f50486ac8bf68c23208dc6bdeb7391e39c9c014ec4cfeb7303ec8ddc0"
+      },
+      "final_test_accessed": false,
+      "strict_bitwise_determinism": false,
+      "precision": "BF16",
+      "allowed_nondeterministic_operations": [
+        "adaptive_avg_pool2d_backward_cuda"
+      ],
+      "export_checkpoints_at": [],
+      "runtime_hardware": {
+        "torch": "2.7.1+cu128",
+        "numpy": "2.2.6",
+        "opencv": "5.1.0",
+        "cuda_runtime": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "gpu_memory_bytes": 17066360832
+      },
+      "elapsed_seconds": 1018.2051407109248,
+      "new_draws": 8000,
+      "replay_draws": 8000,
+      "first_loss": 0.6805746555328369,
+      "last_loss": 0.06253688782453537,
+      "checkpoint_sha256": "ee56db1bada81d8c47d35441dfb968c5a96a4a44edc1401d2233173697184cbe",
+      "batch_norm_buffers_unchanged": true
+    },
+    {
+      "study": "r3_objective",
+      "name": "GPWholeQualityR3_r0",
+      "schema_version": "ml-perception-adaptation-1",
+      "status": "complete",
+      "created_utc": "2026-12-02T08:37:56.448763+00:00",
+      "arm": "GPWholeQualityR3",
+      "seed": 20261201,
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "new_rows": 2560,
+      "replacement_replay_rows": 0,
+      "replay_rows": 34193,
+      "steps": 10000,
+      "protocol_sha256": "b7801a49db0dcbcf41ebc5cf1a2c8e9870b69081981382b4a4f48226cfd50ed7",
+      "source_sha256": {
+        "retrain_streaming.py": "46f0807d3c56bb2a0b94cca2ae5efb884aa297c9bbd87e3c05975bd9c9ffcc37",
+        "adaptation_cache.py": "86b8004f50486ac8bf68c23208dc6bdeb7391e39c9c014ec4cfeb7303ec8ddc0",
+        "optimizer_schedule.py": "962219a984d071cc1a618d6f71af7accd69de346f770d17b8735c86b5e07fbdc",
+        "adaptation_lineage.py": "2d9e59def7e50f842d251bcffcf70dd0a8888d247afa3eeb40d14b0d56901947"
+      },
+      "final_test_accessed": false,
+      "strict_bitwise_determinism": false,
+      "precision": "BF16",
+      "allowed_nondeterministic_operations": [
+        "adaptive_avg_pool2d_backward_cuda"
+      ],
+      "export_checkpoints_at": [],
+      "runtime_hardware": {
+        "torch": "2.7.1+cu128",
+        "numpy": "2.2.6",
+        "opencv": "5.1.0",
+        "cuda_runtime": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "gpu_memory_bytes": 17066360832
+      },
+      "elapsed_seconds": 1724.539903103956,
+      "new_draws": 40000,
+      "replay_draws": 40000,
+      "first_loss": 0.2614539861679077,
+      "last_loss": 0.23494380712509155,
+      "checkpoint_sha256": "1b32a94a39b623a3f4afa07a5b62c8d7552b8e42640f9aead66bb3172c511988",
+      "batch_norm_buffers_unchanged": true
+    },
+    {
+      "study": "headroom",
+      "name": "GPHeadroomCoverage",
+      "schema_version": "ml-perception-adaptation-1",
+      "status": "complete",
+      "created_utc": "2026-12-02T08:51:12.471425+00:00",
+      "arm": "GPHeadroomCoverage",
+      "seed": 20261208,
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "new_rows": 128,
+      "replacement_replay_rows": 0,
+      "replay_rows": 26001,
+      "steps": 8000,
+      "protocol_sha256": "7878748987f1894494f462a25837b1367c4a78f3e07d69d884d7676a8a8e0daf",
+      "source_sha256": {
+        "retrain_streaming.py": "dddc104cda8dcb73955c530b137865dce4abd73a02e6a79a5b9ef728b9d26947",
+        "adaptation_cache.py": "86b8004f50486ac8bf68c23208dc6bdeb7391e39c9c014ec4cfeb7303ec8ddc0"
+      },
+      "final_test_accessed": false,
+      "strict_bitwise_determinism": false,
+      "precision": "BF16",
+      "allowed_nondeterministic_operations": [
+        "adaptive_avg_pool2d_backward_cuda"
+      ],
+      "export_checkpoints_at": [],
+      "runtime_hardware": {
+        "torch": "2.7.1+cu128",
+        "numpy": "2.2.6",
+        "opencv": "5.1.0",
+        "cuda_runtime": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "gpu_memory_bytes": 17066360832
+      },
+      "elapsed_seconds": 1189.4233164109755,
+      "new_draws": 8000,
+      "replay_draws": 8000,
+      "first_loss": 0.92576003074646,
+      "last_loss": 0.5305091738700867,
+      "checkpoint_sha256": "e87d6a1c480d312ba4aa7457c364735c6a80edb43e861e6fb30a0880c24d52ca",
+      "batch_norm_buffers_unchanged": true
+    },
+    {
+      "study": "headroom",
+      "name": "WholeUniform128",
+      "schema_version": "ml-perception-adaptation-1",
+      "status": "complete",
+      "created_utc": "2026-12-02T08:31:48.788685+00:00",
+      "arm": "WholeUniform128",
+      "seed": 20261208,
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "new_rows": 128,
+      "replacement_replay_rows": 0,
+      "replay_rows": 26001,
+      "steps": 8000,
+      "protocol_sha256": "7878748987f1894494f462a25837b1367c4a78f3e07d69d884d7676a8a8e0daf",
+      "source_sha256": {
+        "retrain_streaming.py": "dddc104cda8dcb73955c530b137865dce4abd73a02e6a79a5b9ef728b9d26947",
+        "adaptation_cache.py": "86b8004f50486ac8bf68c23208dc6bdeb7391e39c9c014ec4cfeb7303ec8ddc0"
+      },
+      "final_test_accessed": false,
+      "strict_bitwise_determinism": false,
+      "precision": "BF16",
+      "allowed_nondeterministic_operations": [
+        "adaptive_avg_pool2d_backward_cuda"
+      ],
+      "export_checkpoints_at": [],
+      "runtime_hardware": {
+        "torch": "2.7.1+cu128",
+        "numpy": "2.2.6",
+        "opencv": "5.1.0",
+        "cuda_runtime": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "gpu_memory_bytes": 17066360832
+      },
+      "elapsed_seconds": 820.4457631499972,
+      "new_draws": 8000,
+      "replay_draws": 8000,
+      "first_loss": 0.7173635959625244,
+      "last_loss": 0.3809811472892761,
+      "checkpoint_sha256": "d97602edd074e7857ab06a36e504e4f1a0f85f4adb7fe11355c0676f555d437e",
+      "batch_norm_buffers_unchanged": true
+    }
+  ],
+  "scope": "Available rows, actual draws, optimizer steps and source execution are distinct; no raw membership or optimizer included."
+}

@@ -1,0 +1,140 @@
+{
+  "version": "original-GP-new-pose-quality-check-1",
+  "utc": "2026-12-02T08:38:41.153432+00:00",
+  "rows": 432,
+  "MAE": 0.07840243416593162,
+  "RMSE": 0.10763852840362771,
+  "rank_correlation": 0.932765725186268,
+  "by_weather": {
+    "0": {
+      "rows": 72,
+      "MAE": 0.0634228581926633
+    },
+    "1": {
+      "rows": 72,
+      "MAE": 0.0736839482042174
+    },
+    "2": {
+      "rows": 72,
+      "MAE": 0.07447986354281355
+    },
+    "3": {
+      "rows": 72,
+      "MAE": 0.08042411507882037
+    },
+    "4": {
+      "rows": 72,
+      "MAE": 0.08383140405421262
+    },
+    "5": {
+      "rows": 72,
+      "MAE": 0.09457241592286238
+    }
+  },
+  "by_hour": {
+    "0": {
+      "rows": 18,
+      "MAE": 0.09264391791487192
+    },
+    "1": {
+      "rows": 18,
+      "MAE": 0.0976499516004344
+    },
+    "2": {
+      "rows": 18,
+      "MAE": 0.09301368277209508
+    },
+    "3": {
+      "rows": 18,
+      "MAE": 0.10105336353830927
+    },
+    "4": {
+      "rows": 18,
+      "MAE": 0.094071603167778
+    },
+    "5": {
+      "rows": 18,
+      "MAE": 0.10538626975424387
+    },
+    "6": {
+      "rows": 18,
+      "MAE": 0.09117095811213799
+    },
+    "7": {
+      "rows": 18,
+      "MAE": 0.07795637473270206
+    },
+    "8": {
+      "rows": 18,
+      "MAE": 0.06289679104326239
+    },
+    "9": {
+      "rows": 18,
+      "MAE": 0.05962700702733454
+    },
+    "10": {
+      "rows": 18,
+      "MAE": 0.04682360206630325
+    },
+    "11": {
+      "rows": 18,
+      "MAE": 0.046583674960732124
+    },
+    "12": {
+      "rows": 18,
+      "MAE": 0.04277653882603129
+    },
+    "13": {
+      "rows": 18,
+      "MAE": 0.044544660038676596
+    },
+    "14": {
+      "rows": 18,
+      "MAE": 0.04758515776394394
+    },
+    "15": {
+      "rows": 18,
+      "MAE": 0.047949995181372204
+    },
+    "16": {
+      "rows": 18,
+      "MAE": 0.05520608864058037
+    },
+    "17": {
+      "rows": 18,
+      "MAE": 0.1086653460438221
+    },
+    "18": {
+      "rows": 18,
+      "MAE": 0.09877588977523905
+    },
+    "19": {
+      "rows": 18,
+      "MAE": 0.08872752421606246
+    },
+    "20": {
+      "rows": 18,
+      "MAE": 0.09488314140494926
+    },
+    "21": {
+      "rows": 18,
+      "MAE": 0.08775920641547044
+    },
+    "22": {
+      "rows": 18,
+      "MAE": 0.09582934213368866
+    },
+    "23": {
+      "rows": 18,
+      "MAE": 0.10007833285231718
+    }
+  },
+  "quality_columns": 28,
+  "ROI_regions": 9,
+  "environment_RGB_columns": 27,
+  "original_bundle_manifest_sha256": "f87ecf29bdeb97a6721273d96387a2443606e53617a36f4600d5411a7aa5af7d",
+  "fresh_prediction_sha256": "451ee89acfae68a5a1c6a25f58e81ead1e16d787a72896d824dce8be49df6140",
+  "parent_counts_sha256": "fe653ee6a62824e572b3a4b4c114edcf50d38a1c75c6ed5efde6846bcc545ebb",
+  "source_sha256": "24c7b80a7dc88bcd0741d9b0f29b5206aceb93b9a02d6b39e9d20c89e1d9a913",
+  "scope": "Frozen original-v6/GP28 check, same newly captured432-frame parked grid. No refit, policy tuning, current-r4 replacement or physical-failure/visibility guarantee. Parent NN batch4rawargmax versus GP batch4softmaxargmax can differ at ties; target counts remain the registered primary definition."
+}

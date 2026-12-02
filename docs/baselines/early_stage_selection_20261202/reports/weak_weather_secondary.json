@@ -1,0 +1,61 @@
+{
+  "version": "parent-defined-weak-weather-assessment-1",
+  "utc": "2026-12-02T08:37:51.919468+00:00",
+  "selected_policy": {
+    "arm": "GPBalanced",
+    "budget": 2048,
+    "controls": [
+      "UniformRandom",
+      "RGBBalancedRandom"
+    ],
+    "Dev_gains": {
+      "UniformRandom": -0.014498665863820981,
+      "RGBBalancedRandom": -0.0088206295973412
+    },
+    "minimum_Dev_gain": -0.014498665863820981
+  },
+  "contrasts": [
+    {
+      "control": "UniformRandom",
+      "weak_weather_ids": [
+        3,
+        4
+      ],
+      "mean_target_IoU_gain": -0.02476506658722455,
+      "per_seed_target_gain": [
+        -0.02476506658722455
+      ],
+      "crossed_seed_weather_hour_bootstrap95": [
+        -0.029199665218137164,
+        -0.020580541859642153
+      ],
+      "whole_grid_mean_IoU_delta": -0.021636099663097107,
+      "target_and_global_tradeoff_rule_pass": false
+    },
+    {
+      "control": "RGBBalancedRandom",
+      "weak_weather_ids": [
+        3,
+        4
+      ],
+      "mean_target_IoU_gain": -0.019042689781215417,
+      "per_seed_target_gain": [
+        -0.019042689781215417
+      ],
+      "crossed_seed_weather_hour_bootstrap95": [
+        -0.02275368001792296,
+        -0.015470287273432177
+      ],
+      "whole_grid_mean_IoU_delta": -0.017963802863546607,
+      "target_and_global_tradeoff_rule_pass": false
+    }
+  ],
+  "actual_replicates": 1,
+  "advanced_from_Dev": false,
+  "targeted_recovery_claim_passes": false,
+  "primary_claim_unchanged": false,
+  "plan_sha256": "1dfd02caa16ea49d4303c87396b2f308a9f545b7408d68738dc0b1b086e08ec4",
+  "fresh_report_sha256": "186d63221ecb5e3e31a69b1461b745629c15b482f310654a5e6fd649df4dfc5d",
+  "scope": "A targeted weak-weather recovery result only. It cannot be called overall superiority or replace a failed primary efficacy claim. Report all six weather states and24hours. Actual paired replicates:1; Dev-futility stop forbids a recovery claim when not advanced.",
+  "source_sha256": "cad4312d6788bf687bb0b92a33bd58d9c667f4330d289aed2f02149ae2658b0c"
+}

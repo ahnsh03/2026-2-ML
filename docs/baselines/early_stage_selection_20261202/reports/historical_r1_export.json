@@ -1,0 +1,12 @@
+{
+  "version": "historical-r1-scope-preserving-export-1",
+  "source_evidence_sha256": "5c7e9cf5d148ffcd43f6a9032be2bbcf9c5a5a5669e1c2ad84e792d19cad2515",
+  "source_sha256": "4e27e5bf4b51c6a8b41c1ea5efca957a891decc0a0983d145872cf8586e5bf2c",
+  "mean_lane_gain_pp": 0.493024570765769,
+  "all_three_seed_gains_positive": true,
+  "original_all_gate_verdict": "maintain",
+  "original_retention_ok": false,
+  "ranker": "RF74 supported-error mean +10%random audit; not GP-only",
+  "uses_new_confirmation_results": false,
+  "scope": "Retrospective source audit; same fixed banks and previously opened historical cohort. Never hide near-FP/stopline failure or use this as a latest-r4/GP-only superiority claim."
+}
