@@ -65,9 +65,15 @@ def main():
         for f in sorted(root.glob(pattern)):
             data=read(f)['metrics'];model=f.parent.parent.name if family in ['v6','rare_stress']else f.parent.name
             inputs[str(f.relative_to(p))]=sha(f)
+            per_frame=f.parent/'per_frame.jsonl'
+            measured=rows(per_frame)
+            inputs[str(per_frame.relative_to(p))]=sha(per_frame)
             for head in ['lane','drivable','white','yellow','stopline']:
                 met=data[head]
-                retention.append(dict(study=family,model=model,head=head,rows=met['rows'],supported_rows=met['supported_rows'],
+                supported=sum(int(r['counts'][head][0])+int(r['counts'][head][2])>=50 for r in measured)
+                if 'supported_rows'in met and supported!=met['supported_rows']:
+                    raise ValueError('Retention support count contradicts summary')
+                retention.append(dict(study=family,model=model,head=head,rows=met['rows'],supported_rows_GT50=supported,defined_rows=met['defined'],
                     pooled_pixel_IoU=met['pooled_pixel_iou'],mean_frame_IoU=met['mean_frame_iou'],tp=met['tp'],fp=met['fp'],fn=met['fn']))
     o.mkdir(parents=True)
     for name,data in [('all_studies_heads_sites_weather_hour.csv',output),('all_completed_legacy_retention.csv',retention)]:

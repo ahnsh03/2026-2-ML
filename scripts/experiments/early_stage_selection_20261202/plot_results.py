@@ -28,6 +28,12 @@ def main():
     plt.rcParams.update({'font.size': 10, 'axes.spines.top': False, 'axes.spines.right': False,
                          'savefig.facecolor': 'white', 'svg.fonttype': 'none'})
     def figure(fig, name):
+        notes = [text for text in fig.texts if text.get_position()[1] < .1]
+        if notes:
+            fig.subplots_adjust(bottom=.25)
+            for text in notes:
+                text.set_position((.5, .015))
+                text.set_verticalalignment('bottom')
         for extension in ['svg', 'png']:
             fig.savefig(O / 'figures' / (name + '.' + extension), dpi=180, bbox_inches='tight')
         plt.close(fig)
@@ -65,7 +71,7 @@ def main():
     if not advanced:
         ax.text(.02, .02, 'GP comparison did not advance from Dev; descriptive endpoints', transform=ax.transAxes, fontsize=8, color='#9b403b')
     fig.text(.5, -.015, 'Exploratory curves: seed0 only. One policy/budget was sealed on Dev before confirmation.\n'
-             'Shared 10k updates, batch8, full 26,001-image replay; three fixed parked poses,6weather×24hours.', ha='center', fontsize=8)
+             'Shared 10k updates, batch8, 26,001 original images available for replay; three parked poses, 6 weather × 24 hours.', ha='center', fontsize=8)
     figure(fig, '01_original_v6_budget_curves')
     fig, ax = plt.subplots(figsize=(8.4, 4.6))
     labels, effects, low, high = [], [], [], []
@@ -85,7 +91,7 @@ def main():
     ax.axvline(0, color='#526578', lw=1)
     ax.set(yticks=y, yticklabels=labels, xlabel='GP minus matched control (IoU percentage points)',
            title=f'Dev-sealed {policy}, {budget} additional masks; {replicates} paired replicate(s)')
-    fig.text(.5, -.015, f'Completed paired replicates:{replicates}; conditional hour/seed intervals, fixed sites.\n'
+    fig.text(.5, -.015, f'Completed paired replicates: {replicates}; conditional hour/seed intervals, fixed sites.\n'
              'Dev-futility stop means descriptive endpoints only; no primary efficacy claim.' if not advanced else 'Preset weak-weather analysis cannot replace a failed whole-grid primary claim.', ha='center', fontsize=8)
     figure(fig, '02_selected_contrasts')
     control = 'UniformRandom'
@@ -159,7 +165,7 @@ def main():
         ax.axvline(0, color='#344b62')
         ax.set(yticks=range(len(r3['contrasts'])), yticklabels=[f'Seed{i+1}' for i in range(len(r3['contrasts']))],
                xlabel='Pure-quality GP minus same-r3 uniform (IoU pp)', title='Additional r3 objective-alignment comparison')
-        fig.text(.5, -.015, 'Fixed2560-label bank; exact10k prefix of the old30k learning-rate schedule.\n'
+        fig.text(.5, -.015, 'Fixed 2,560-label bank; exact 10k prefix of the old 30k learning-rate schedule.\n'
                  '97.7% overlap with old common-cut admissions; limited seeds, not universal superiority.', ha='center', fontsize=8)
         figure(fig, '06_r3_objective_alignment')
     spatial_path = P / 'spatial_confirmation/reports/comparison_complete_v1.json'
@@ -186,8 +192,8 @@ def main():
         fig, ax = plt.subplots(figsize=(7, 4.3))
         records = headroom['models']
         ax.bar([0, 1], [r['condition']['primary_condition_macro_IoU'] for r in records], color=['#7a8995', '#168c85'])
-        ax.set(xticks=[0, 1], xticklabels=['Pool uniform', 'GP headroom + coverage'], ylim=(0, 1), ylabel='Equal-condition lane IoU', title='Additional128-mask exploratory pilot')
-        fig.text(.5, -.01, 'One paired seed, batch2/8k updates. Combined heuristic without component ablations;\n'
+        ax.set(xticks=[0, 1], xticklabels=['Pool uniform', 'GP headroom + coverage'], ylim=(0, 1), ylabel='Equal-condition lane IoU', title='Additional 128-mask exploratory pilot')
+        fig.text(.5, -.01, 'One paired seed, batch 2 / 8k updates. Combined heuristic without component ablations;\n'
                  'not multi-seed confirmation or evidence of universal annotation efficiency.', ha='center', fontsize=8)
         figure(fig, '08_headroom_coverage_pilot')
     import shutil

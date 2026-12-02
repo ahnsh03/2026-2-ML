@@ -40,7 +40,12 @@ def main():
         'fixed_pose_GT_stability.json':'reports/fixed_pose_GT_stability_v1.json',
         'original_train_membership.json':'reports/original_train_membership_check_v2.json',
         'rare_RGB_admissions.json':'rare_condition/protocol/admission_seal_v1.json',
-        'scientific_source_recheck.json':'reports/source_freezes_recheck_v1.json',
+        'scientific_source_recheck.json':'reports/source_freezes_recheck_final_v1.json',
+        'completed_training_ledger.json':'reports/completed_training_ledger_v1.json',
+        'r3_prefix_equivalence.json':'r3_quality_objective/reports/prefix_equivalence_v1.json',
+        'r3_Dev_repeat_decision.json':'r3_quality_objective/protocol/Dev_repeat_decision_sealed_v1.json',
+        'opened_moving_plan.json':'rare_opened_moving/protocol/plan_v2.json',
+        'opened_moving_training_overlap.json':'rare_opened_moving/reports/training_overlap_audit_v2.json',
         'primary.json':'reports/fresh_assessment_complete_v1.json',
         'weak_weather_secondary.json':'reports/weak_weather_secondary_complete_v1.json',
         'frozen_original_GP_quality.json':'reports/fresh_original_GP_quality_v1.json',
@@ -72,6 +77,7 @@ def main():
     # private capture names and must never be recursively copied.
     receipts=[];recipes=[]
     recipe_fields=['schema_version','selection_arms','seed','steps','new_per_batch','replay_per_batch','batch_size','learning_rate','learning_rate_horizon_steps','minimum_lr_factor','warmup_steps','weight_decay','gradient_clip_norm','precision','loss_precision','workers','checkpoint_every','replay_distillation_weight','distillation_temperature','augmentation','normalization','loss_kwargs','export_checkpoints_at','source_parent','parent_checkpoint_sha256','scope']
+    recipe_fields += ['parent_perception_identity','cumulative_replay_rows','new_rows','original_replay_rows','previous_admitted_replay_rows','source_git','source_implementation_sha256','selection_protocol_sha256','development_selection_steps']
     roots=[('v6',p/'runs'),('rare_stress',p/'rare_condition/runs'),('r3_objective',p/'r3_quality_objective/runs'),('headroom',p/'headroom_coverage/runs')]
     fields=['schema_version','status','created_utc','arm','seed','initial_checkpoint_sha256','target_policy_sha256','new_rows','replacement_replay_rows','replay_rows','steps','protocol_sha256','source_sha256','final_test_accessed','strict_bitwise_determinism','precision','allowed_nondeterministic_operations','export_checkpoints_at','runtime_hardware','elapsed_seconds','new_draws','replay_draws','first_loss','last_loss','checkpoint_sha256','batch_norm_buffers_unchanged']
     for family,root in roots:
