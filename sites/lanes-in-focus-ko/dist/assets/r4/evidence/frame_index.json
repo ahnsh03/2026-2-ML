@@ -1,0 +1,705 @@
+{
+  "version": "fixed-siteA-display-index-1",
+  "cases": [
+    {
+      "case": "SiteA_sunny_h13",
+      "site_alias": "A",
+      "weather": 0,
+      "hour": 13,
+      "comparison": "current_retraining",
+      "before_IoU": 0.8069686411149826,
+      "after_IoU": 0.8053691275167785,
+      "before_counts": [
+        4632,
+        291,
+        817
+      ],
+      "after_counts": [
+        4680,
+        362,
+        769
+      ],
+      "display_hw": [
+        360,
+        640
+      ],
+      "source_RGB_sha256": "7516a749b18c60f33ba577d6f3276476dd51c6a5d97b791fa4e334840090f25e",
+      "source_Semantic_sha256": "c96fb754a9adc0ec392120aa745fdb506c27706a3834014adbef639ff4e92303",
+      "native_JPEG90_input_pixel_sha256": "774783cd654b08c7aafcc39df0dcf4daf024675bcc21e4f8e13c928d6c66e7cf",
+      "component_sha256": {
+        "RGB.png": "90fd76d69848be36d1e74851cdfc5133893d87ab84a50d1820a880d1567ac6d4",
+        "GT_mask.png": "6117a536b7ba8aee2f2cb9e204142af5d14f778eb0ced3cdc5f74fa6fe16a966",
+        "GT_overlay.png": "1889f74b783739143c6ffc7f2f19313d284ecae26f091a9186095b17261613af",
+        "before_prediction_mask.png": "70bd55affcf9b769757425ab26bf103590100b6f1c6106fa294c2465c335e21a",
+        "after_prediction_mask.png": "68a4a619eba5d10bf77af0175067fbf9f5021fd7691fdf48216394c311af6048"
+      },
+      "derived_layer_sha256": {
+        "GT_lane_overlay.png": "6d4a638d5101dbc849526b25f825aabb2909e1fe6465a17776c0f6677941ea8b",
+        "before_lane_overlay.png": "5c6fb1fb8bb2b91a593481aa5ffbe159ef7acf98e933168aae93a59adc6b26c8",
+        "before_pixel_errors_overlay.png": "36584a82c08d13dffb96632cb2ded90cd847af1c129a8e9712be973e6d901e93",
+        "after_lane_overlay.png": "545e4b0a026836b94312ebd923330de1fe781b40775c2f681dbf76a23d0a9acc",
+        "after_pixel_errors_overlay.png": "5a69443027b041b6216ca0bb8be4300bcee9f9a46cef8d67b7789581891e0899"
+      },
+      "fixed_public_example_subset": true,
+      "selection": "Midpoint of the five predeclared uniformly sampled primary frames, for every weather and hours13/01 at every site.",
+      "files": {
+        "RGB.png": "frames/SiteA_sunny_h13/RGB.png",
+        "GT_mask.png": "frames/SiteA_sunny_h13/GT_mask.png",
+        "before_prediction_mask.png": "frames/SiteA_sunny_h13/before_prediction_mask.png",
+        "after_prediction_mask.png": "frames/SiteA_sunny_h13/after_prediction_mask.png",
+        "GT_lane_overlay.png": "frames/SiteA_sunny_h13/GT_lane_overlay.png",
+        "before_lane_overlay.png": "frames/SiteA_sunny_h13/before_lane_overlay.png",
+        "after_lane_overlay.png": "frames/SiteA_sunny_h13/after_lane_overlay.png",
+        "before_pixel_errors_overlay.png": "frames/SiteA_sunny_h13/before_pixel_errors_overlay.png",
+        "after_pixel_errors_overlay.png": "frames/SiteA_sunny_h13/after_pixel_errors_overlay.png"
+      },
+      "display_only": true,
+      "not_a_native_inference_input": true
+    },
+    {
+      "case": "SiteA_sunny_h01",
+      "site_alias": "A",
+      "weather": 0,
+      "hour": 1,
+      "comparison": "current_retraining",
+      "before_IoU": 0.6345648748030117,
+      "after_IoU": 0.6497155662816756,
+      "before_counts": [
+        3624,
+        371,
+        1716
+      ],
+      "after_counts": [
+        3769,
+        461,
+        1571
+      ],
+      "display_hw": [
+        360,
+        640
+      ],
+      "source_RGB_sha256": "d4ffe416bc6f0c433e4ec1a5d8af7dcf64c03330afe31ff9480119b6ad976539",
+      "source_Semantic_sha256": "e0c50e0087cd70eb00a14903f17e283438887d0c45fe5e47af00d9ac7168751c",
+      "native_JPEG90_input_pixel_sha256": "f1c1b8d6abe750683934e4b141c26099bb9b590aaca85416227f48e56942a65d",
+      "component_sha256": {
+        "RGB.png": "af815017d1828b6f2529e2f97c6befc2432e2ff23d72253e5fcc79ba110fd584",
+        "GT_mask.png": "aabcaab22d451aae9f6df72f40f24d9e93a60db27e381d7a21974b96f1b11df6",
+        "GT_overlay.png": "2418444eb86f37320b307195cfb91c7856a8daf58190d1869c910aebde71f7cf",
+        "before_prediction_mask.png": "86e7fae77a3bd81d2695d3b1603879b5123922635b1d31290c4d8c4e6088ae3f",
+        "after_prediction_mask.png": "803d56fc75ee8a9ce9ba98ae6bdd1505c2737186592bbf9fca69b5bfec705bfc"
+      },
+      "derived_layer_sha256": {
+        "GT_lane_overlay.png": "d78fa84058f7ffb0c7b0aa88f47884173214634bda4d0a1ad53e96a61148633e",
+        "before_lane_overlay.png": "969bf972e58b026d112ae970c5c57f08a2572716473b6b4e19cfc842e67e0060",
+        "before_pixel_errors_overlay.png": "5fc407019f639d87896f39233205b66900110379db53878da2d5edf358234860",
+        "after_lane_overlay.png": "56650197d1bc7d5d05cdb9dc2387025f830ca2579449e50e297b1ff80896ad7a",
+        "after_pixel_errors_overlay.png": "c90bd025fb84bafcf2a18eddf868ddbc30155d2a5063c159638e00daeefc687c"
+      },
+      "fixed_public_example_subset": true,
+      "selection": "Midpoint of the five predeclared uniformly sampled primary frames, for every weather and hours13/01 at every site.",
+      "files": {
+        "RGB.png": "frames/SiteA_sunny_h01/RGB.png",
+        "GT_mask.png": "frames/SiteA_sunny_h01/GT_mask.png",
+        "before_prediction_mask.png": "frames/SiteA_sunny_h01/before_prediction_mask.png",
+        "after_prediction_mask.png": "frames/SiteA_sunny_h01/after_prediction_mask.png",
+        "GT_lane_overlay.png": "frames/SiteA_sunny_h01/GT_lane_overlay.png",
+        "before_lane_overlay.png": "frames/SiteA_sunny_h01/before_lane_overlay.png",
+        "after_lane_overlay.png": "frames/SiteA_sunny_h01/after_lane_overlay.png",
+        "before_pixel_errors_overlay.png": "frames/SiteA_sunny_h01/before_pixel_errors_overlay.png",
+        "after_pixel_errors_overlay.png": "frames/SiteA_sunny_h01/after_pixel_errors_overlay.png"
+      },
+      "display_only": true,
+      "not_a_native_inference_input": true
+    },
+    {
+      "case": "SiteA_cloudy_h13",
+      "site_alias": "A",
+      "weather": 1,
+      "hour": 13,
+      "comparison": "current_retraining",
+      "before_IoU": 0.8104002859185132,
+      "after_IoU": 0.8096666078673488,
+      "before_counts": [
+        4535,
+        292,
+        769
+      ],
+      "after_counts": [
+        4590,
+        365,
+        714
+      ],
+      "display_hw": [
+        360,
+        640
+      ],
+      "source_RGB_sha256": "5c6e452d5684a5bf122d8a7bd5315a57c9f7de4dfc61d5ad7135cc1b59fd6022",
+      "source_Semantic_sha256": "18472c5f8d84f11b4cd54995c562945d615870026fbc0e4205b273dbad11d778",
+      "native_JPEG90_input_pixel_sha256": "da779c0713f21ed6302c5651a5b145e4b496240e649bf1bce50d04b4cdedbe62",
+      "component_sha256": {
+        "RGB.png": "059e195e7dabea256354b475caaa6e14710e75ac822ab735f25ca8b920bd3d1d",
+        "GT_mask.png": "cf4d8cb3b429903e00888903ef98e4155a21fc2f412a7fa76fee98428d79c116",
+        "GT_overlay.png": "7d127a7bac8ea1fd86eb501fd2114c0e0b7bbd61027da34f6457c09fe260d90b",
+        "before_prediction_mask.png": "c281e25002242026d0e357e1630b3f5d46afabe40e9ff4071f29487fab10c60e",
+        "after_prediction_mask.png": "bb7d0b9d311447120629290db7dd735cd0cd0a1fbc6c29963e875a912ae26cb1"
+      },
+      "derived_layer_sha256": {
+        "GT_lane_overlay.png": "939430e3cab4aaeaacf2996965614185827bd74cf744a3f9a804fbbd9a02406d",
+        "before_lane_overlay.png": "3c96c13fe511e3f617fffc0a36dbe8e95601e38c24927839e93620fd0da36134",
+        "before_pixel_errors_overlay.png": "bf1338ad8b56dccc25d8627787f158f44767d21490c1e1da6c9547fbf2d8c794",
+        "after_lane_overlay.png": "f48c5b5c1d5995b72dc88f8705298e819f73de5f73db9410e0874de6d36cc12e",
+        "after_pixel_errors_overlay.png": "bbc3a3647ed8176f52491750700651efccaca665b15c64d6c2c1954575075e2e"
+      },
+      "fixed_public_example_subset": true,
+      "selection": "Midpoint of the five predeclared uniformly sampled primary frames, for every weather and hours13/01 at every site.",
+      "files": {
+        "RGB.png": "frames/SiteA_cloudy_h13/RGB.png",
+        "GT_mask.png": "frames/SiteA_cloudy_h13/GT_mask.png",
+        "before_prediction_mask.png": "frames/SiteA_cloudy_h13/before_prediction_mask.png",
+        "after_prediction_mask.png": "frames/SiteA_cloudy_h13/after_prediction_mask.png",
+        "GT_lane_overlay.png": "frames/SiteA_cloudy_h13/GT_lane_overlay.png",
+        "before_lane_overlay.png": "frames/SiteA_cloudy_h13/before_lane_overlay.png",
+        "after_lane_overlay.png": "frames/SiteA_cloudy_h13/after_lane_overlay.png",
+        "before_pixel_errors_overlay.png": "frames/SiteA_cloudy_h13/before_pixel_errors_overlay.png",
+        "after_pixel_errors_overlay.png": "frames/SiteA_cloudy_h13/after_pixel_errors_overlay.png"
+      },
+      "display_only": true,
+      "not_a_native_inference_input": true
+    },
+    {
+      "case": "SiteA_cloudy_h01",
+      "site_alias": "A",
+      "weather": 1,
+      "hour": 1,
+      "comparison": "current_retraining",
+      "before_IoU": 0.6489473684210526,
+      "after_IoU": 0.6588438308886971,
+      "before_counts": [
+        3699,
+        377,
+        1624
+      ],
+      "after_counts": [
+        3818,
+        472,
+        1505
+      ],
+      "display_hw": [
+        360,
+        640
+      ],
+      "source_RGB_sha256": "66e4198990b31f6d5d1a57f21c62c0b350162a309a70a42629059328e581ea87",
+      "source_Semantic_sha256": "7c523002971a50bf3db48eb510acdadb4d998f04bdbececaadf8e6b0d05dfe0f",
+      "native_JPEG90_input_pixel_sha256": "16a0c4989c40e98e1ca5d14ddaabfeb2e49b4d89c90273f9236d04a4e922ef05",
+      "component_sha256": {
+        "RGB.png": "6a0bf098efc6019e358e966baab489a727b64b6b02bab94e59ea4780eed99771",
+        "GT_mask.png": "9bacfa620066291e1a3736ce470183145245432af5e0685d8ba4af36df86dfe9",
+        "GT_overlay.png": "c80fac1083988ed58e969d2de2f2463cf52a163be18c5500bde7702413c67a7e",
+        "before_prediction_mask.png": "6703d27fc5b8ecf0abef1433c0386bb78c659bfb1dfb6f9115fa91a6708e1c95",
+        "after_prediction_mask.png": "dbb15c44d5d25177afcfe4c2c055ea1c0ed9c8f8c59b8737ae4db58903773a13"
+      },
+      "derived_layer_sha256": {
+        "GT_lane_overlay.png": "eafedaa6434ac1a9b9f846e1fb4db6b3ff92e0c778f0a5916b6748f2a5657035",
+        "before_lane_overlay.png": "40b8c7d8a0ad57d9d43d4380b15fc079c6618cdb63231338490a9b290e6f7046",
+        "before_pixel_errors_overlay.png": "752833f5fa8c1d665d455ad5b32f69486ad39f7e5bd227e6c599fd74c339d334",
+        "after_lane_overlay.png": "790c325613f3b4d1260a8db5ff97170e2fcc87b080271d6effc01d7432479ce5",
+        "after_pixel_errors_overlay.png": "d4ed08e80d26f5bb94ea3e4c04fc8ae28edd3e786864cbbed6a7b61489fb9533"
+      },
+      "fixed_public_example_subset": true,
+      "selection": "Midpoint of the five predeclared uniformly sampled primary frames, for every weather and hours13/01 at every site.",
+      "files": {
+        "RGB.png": "frames/SiteA_cloudy_h01/RGB.png",
+        "GT_mask.png": "frames/SiteA_cloudy_h01/GT_mask.png",
+        "before_prediction_mask.png": "frames/SiteA_cloudy_h01/before_prediction_mask.png",
+        "after_prediction_mask.png": "frames/SiteA_cloudy_h01/after_prediction_mask.png",
+        "GT_lane_overlay.png": "frames/SiteA_cloudy_h01/GT_lane_overlay.png",
+        "before_lane_overlay.png": "frames/SiteA_cloudy_h01/before_lane_overlay.png",
+        "after_lane_overlay.png": "frames/SiteA_cloudy_h01/after_lane_overlay.png",
+        "before_pixel_errors_overlay.png": "frames/SiteA_cloudy_h01/before_pixel_errors_overlay.png",
+        "after_pixel_errors_overlay.png": "frames/SiteA_cloudy_h01/after_pixel_errors_overlay.png"
+      },
+      "display_only": true,
+      "not_a_native_inference_input": true
+    },
+    {
+      "case": "SiteA_foggy_h13",
+      "site_alias": "A",
+      "weather": 2,
+      "hour": 13,
+      "comparison": "current_retraining",
+      "before_IoU": 0.8123486682808717,
+      "after_IoU": 0.8088812980358668,
+      "before_counts": [
+        4697,
+        308,
+        777
+      ],
+      "after_counts": [
+        4736,
+        381,
+        738
+      ],
+      "display_hw": [
+        360,
+        640
+      ],
+      "source_RGB_sha256": "1e3dce3b3c53cc132c2be2979733b6748a76dedca3dad199475020c513289165",
+      "source_Semantic_sha256": "af7b33c84d9d49759c3a07a8947b11c8e83ead785d4f3c348eef01166d1ca066",
+      "native_JPEG90_input_pixel_sha256": "f50c28e7bf16fdfbb81db4110ff92204d613155cc97c4d52a1924b5c1f8372db",
+      "component_sha256": {
+        "RGB.png": "8d89878893ad6a2073bd344dd40f93d35db38408d08cdc7e87fb744b68fc3225",
+        "GT_mask.png": "060580af045bb051dd17b1be0ae4b36a2fe73ac2cd38093616b441bbfba6b94d",
+        "GT_overlay.png": "d0d6effd688a73d00f0ee17b24ef44f55a895810aca39a4069c8180bc8a068db",
+        "before_prediction_mask.png": "668fbe4b34eb3a2199998f487b666a3f1f3f873596c5382ec8773b0e3220ad4a",
+        "after_prediction_mask.png": "b0e395a2eb483f6a9fb0a979c665e65611188aa96521429406e70f567f9c0500"
+      },
+      "derived_layer_sha256": {
+        "GT_lane_overlay.png": "15624d9742eb3d13d550c4f078055d21b031b5742309a69a4acd1a7a473b2690",
+        "before_lane_overlay.png": "0ba3289d094487595736d6862e5523523801ccc679d65f7f12a3965a93d62aed",
+        "before_pixel_errors_overlay.png": "dec1ab590f4f58d0dd1db3cb1d0a00b0f82acfcbefa005ee559d313d7180f9b1",
+        "after_lane_overlay.png": "609cde4e0565f7b881a1229e3d7af1f0f7a9c3474abf6dadee2ca205a3043d13",
+        "after_pixel_errors_overlay.png": "dc8fe93b7ebd671c254b5d9d42d088a52db88fbdeea37591d15cd42fc51c468b"
+      },
+      "fixed_public_example_subset": true,
+      "selection": "Midpoint of the five predeclared uniformly sampled primary frames, for every weather and hours13/01 at every site.",
+      "files": {
+        "RGB.png": "frames/SiteA_foggy_h13/RGB.png",
+        "GT_mask.png": "frames/SiteA_foggy_h13/GT_mask.png",
+        "before_prediction_mask.png": "frames/SiteA_foggy_h13/before_prediction_mask.png",
+        "after_prediction_mask.png": "frames/SiteA_foggy_h13/after_prediction_mask.png",
+        "GT_lane_overlay.png": "frames/SiteA_foggy_h13/GT_lane_overlay.png",
+        "before_lane_overlay.png": "frames/SiteA_foggy_h13/before_lane_overlay.png",
+        "after_lane_overlay.png": "frames/SiteA_foggy_h13/after_lane_overlay.png",
+        "before_pixel_errors_overlay.png": "frames/SiteA_foggy_h13/before_pixel_errors_overlay.png",
+        "after_pixel_errors_overlay.png": "frames/SiteA_foggy_h13/after_pixel_errors_overlay.png"
+      },
+      "display_only": true,
+      "not_a_native_inference_input": true
+    },
+    {
+      "case": "SiteA_foggy_h01",
+      "site_alias": "A",
+      "weather": 2,
+      "hour": 1,
+      "comparison": "current_retraining",
+      "before_IoU": 0.5513464991023339,
+      "after_IoU": 0.5836879432624114,
+      "before_counts": [
+        3071,
+        221,
+        2278
+      ],
+      "after_counts": [
+        3292,
+        291,
+        2057
+      ],
+      "display_hw": [
+        360,
+        640
+      ],
+      "source_RGB_sha256": "fa0c450b144f69e0ad6fb701915024994069ce20df27bc0e6dad30cd94dcb3ae",
+      "source_Semantic_sha256": "1234cdc8266c11635055d99cce7130979981eb9d9c20f2890d8836e9b868f96b",
+      "native_JPEG90_input_pixel_sha256": "6538fd953d517e03130c57a261711101bb09b69253f77a1d709dcdd35268adcc",
+      "component_sha256": {
+        "RGB.png": "5e56c57408d882625753049b9a3eb4b1b3626b0228d5e32ac82c823ae8590ecc",
+        "GT_mask.png": "dc3bbd5f1351895e00783318114dc575d0393a66b5a4026d8adef9e5129691be",
+        "GT_overlay.png": "6a7236248a601fdffd48b6dbfbf0ccf6a49aed0e7d9d06d7248cbd48944e3a9f",
+        "before_prediction_mask.png": "8b1052562a7366b9665b25287f60c8b1ca94b530790b6d3c8887c6bd4e8adcd9",
+        "after_prediction_mask.png": "8fc01711b7da3a003d5cc5b8eeff75c2c79e24556b2b9f666c30e4937caa9e06"
+      },
+      "derived_layer_sha256": {
+        "GT_lane_overlay.png": "737a21b5dcde105923183bcec9ab6e5ba23a54a652441fa7051ef8bce9d84149",
+        "before_lane_overlay.png": "d067ac3a28d528301bdec41f04b26d51b78d56c90dbb3d196099b21aa4b67ee6",
+        "before_pixel_errors_overlay.png": "759298b1b5c29df60dbb0ab2620d32a5417785b62d2bd800035861502124aa80",
+        "after_lane_overlay.png": "0266d792881b0b98c9934a3002c6e359c6d6eeef3409df96dbd3ef8990767eef",
+        "after_pixel_errors_overlay.png": "f1d8c78f129520845bcc572a86c0f2a3477347e99f64ba49da661a21333327ea"
+      },
+      "fixed_public_example_subset": true,
+      "selection": "Midpoint of the five predeclared uniformly sampled primary frames, for every weather and hours13/01 at every site.",
+      "files": {
+        "RGB.png": "frames/SiteA_foggy_h01/RGB.png",
+        "GT_mask.png": "frames/SiteA_foggy_h01/GT_mask.png",
+        "before_prediction_mask.png": "frames/SiteA_foggy_h01/before_prediction_mask.png",
+        "after_prediction_mask.png": "frames/SiteA_foggy_h01/after_prediction_mask.png",
+        "GT_lane_overlay.png": "frames/SiteA_foggy_h01/GT_lane_overlay.png",
+        "before_lane_overlay.png": "frames/SiteA_foggy_h01/before_lane_overlay.png",
+        "after_lane_overlay.png": "frames/SiteA_foggy_h01/after_lane_overlay.png",
+        "before_pixel_errors_overlay.png": "frames/SiteA_foggy_h01/before_pixel_errors_overlay.png",
+        "after_pixel_errors_overlay.png": "frames/SiteA_foggy_h01/after_pixel_errors_overlay.png"
+      },
+      "display_only": true,
+      "not_a_native_inference_input": true
+    },
+    {
+      "case": "SiteA_storm_h13",
+      "site_alias": "A",
+      "weather": 3,
+      "hour": 13,
+      "comparison": "current_retraining",
+      "before_IoU": 0.7892535392535392,
+      "after_IoU": 0.7896075003972668,
+      "before_counts": [
+        4906,
+        492,
+        818
+      ],
+      "after_counts": [
+        4969,
+        569,
+        755
+      ],
+      "display_hw": [
+        360,
+        640
+      ],
+      "source_RGB_sha256": "6c6fcdf8b4ea2d3fc9c1589e4db11cf05669941183c86d331417dca756c332e0",
+      "source_Semantic_sha256": "14220d2b6feba3ced6473a0ffca05e2934f5d4cccea956e7d3a1ce41abfc2afe",
+      "native_JPEG90_input_pixel_sha256": "3d13971cdfdbc2c81da1b3a499dc7ad9e228df4d58517a1acc9fa2d8f28b1ad9",
+      "component_sha256": {
+        "RGB.png": "1676902509393a5ec6a193e9c259cd7dbcefc2de42045aba6b5e34bb29471ce2",
+        "GT_mask.png": "27e983e08311a2c1fdbb3704a8d49926be06cfea8efe5165db0c204e48f67099",
+        "GT_overlay.png": "f2d842bb12746a4c5026ce8493819cd7b3e4da3a85ad7fd9b0dceac3d3f4e735",
+        "before_prediction_mask.png": "2be1d835b1bb961bd56d7d96f517475ce32eb7195a40ad1fc1d59cd395adc600",
+        "after_prediction_mask.png": "dd292f318ace31db4391395ac40d7d4d10261cc7d9d9d8c3f2d83d29e0ef9ee6"
+      },
+      "derived_layer_sha256": {
+        "GT_lane_overlay.png": "534582fe95fe5a05a483952c7b2fc5aa36ca51e500a3012acfbfc178e7174f7d",
+        "before_lane_overlay.png": "9b188ca4e3247f338f8e22dd4e745da4b466892b4f6f9f7193c15156243b7e39",
+        "before_pixel_errors_overlay.png": "4cb76904dcbf8894ca72f075ee51a108d5fcddd099fdb6838fcd36e3eb4f6f60",
+        "after_lane_overlay.png": "7faa4b759ded4821219059253e57d5a4b282ed603438ab979e5622ae67b1e5d4",
+        "after_pixel_errors_overlay.png": "2e7c1784bbd579679448dab2a1f6439cc739cd8c089a9434597cefa11b802dd8"
+      },
+      "fixed_public_example_subset": true,
+      "selection": "Midpoint of the five predeclared uniformly sampled primary frames, for every weather and hours13/01 at every site.",
+      "files": {
+        "RGB.png": "frames/SiteA_storm_h13/RGB.png",
+        "GT_mask.png": "frames/SiteA_storm_h13/GT_mask.png",
+        "before_prediction_mask.png": "frames/SiteA_storm_h13/before_prediction_mask.png",
+        "after_prediction_mask.png": "frames/SiteA_storm_h13/after_prediction_mask.png",
+        "GT_lane_overlay.png": "frames/SiteA_storm_h13/GT_lane_overlay.png",
+        "before_lane_overlay.png": "frames/SiteA_storm_h13/before_lane_overlay.png",
+        "after_lane_overlay.png": "frames/SiteA_storm_h13/after_lane_overlay.png",
+        "before_pixel_errors_overlay.png": "frames/SiteA_storm_h13/before_pixel_errors_overlay.png",
+        "after_pixel_errors_overlay.png": "frames/SiteA_storm_h13/after_pixel_errors_overlay.png"
+      },
+      "display_only": true,
+      "not_a_native_inference_input": true
+    },
+    {
+      "case": "SiteA_storm_h01",
+      "site_alias": "A",
+      "weather": 3,
+      "hour": 1,
+      "comparison": "current_retraining",
+      "before_IoU": 0.6297255308130503,
+      "after_IoU": 0.6329156789705385,
+      "before_counts": [
+        3648,
+        344,
+        1801
+      ],
+      "after_counts": [
+        3738,
+        457,
+        1711
+      ],
+      "display_hw": [
+        360,
+        640
+      ],
+      "source_RGB_sha256": "8ef92e38c217310e7f1857fcc0573a53b525e853670bd9cd12d7b26458184dce",
+      "source_Semantic_sha256": "4121d4664849013c1111dda6a2a4865d14c65a1479ba2d49172f93efde3febe5",
+      "native_JPEG90_input_pixel_sha256": "5fca76028ca48a5d77079ee24424112702b4406716add5974f2b80245dd1d5d9",
+      "component_sha256": {
+        "RGB.png": "c6aa6255aa0af8af917c8d2b3247f8f4c86bbbb94fa29a1e5a6120c0f4eba1eb",
+        "GT_mask.png": "c231a3e416aa2a4e6386417b834836941f74575a14b1d64a22d1efa334f27a14",
+        "GT_overlay.png": "08de42b7d48141cfc24fd6443962efb5b52dd2889547d70cb2c196f18c747f1f",
+        "before_prediction_mask.png": "d31fb314e8a54a37f5e34a9c4295f156b11ffe76bd8d36699e33b2b9d4ca231c",
+        "after_prediction_mask.png": "17be61c0fb41a1588c71cafa2b91ad672648da879b6def6d2b4ba64c3b756541"
+      },
+      "derived_layer_sha256": {
+        "GT_lane_overlay.png": "6e460ae15938fd0463bdc6a5944f94b867876b4b742563cb663d8f986b43fe8d",
+        "before_lane_overlay.png": "54fe4b1258c3b7a0ae4cc50ff78f6e88651807a2b055b07e1a69ab8bab0cdbf6",
+        "before_pixel_errors_overlay.png": "2c312f8f713b8dc0a34a80bd5c0f1273ac60672355c2bcf77d551d8547816146",
+        "after_lane_overlay.png": "6f05440a277e69f044dd5b4ae0c3adeebb1c08c7ed6c117777b19d085267aa40",
+        "after_pixel_errors_overlay.png": "29d8709d71f13371ad9a1373d85debb68bb6d76927d085ce4c78b1c69c1444a3"
+      },
+      "fixed_public_example_subset": true,
+      "selection": "Midpoint of the five predeclared uniformly sampled primary frames, for every weather and hours13/01 at every site.",
+      "files": {
+        "RGB.png": "frames/SiteA_storm_h01/RGB.png",
+        "GT_mask.png": "frames/SiteA_storm_h01/GT_mask.png",
+        "before_prediction_mask.png": "frames/SiteA_storm_h01/before_prediction_mask.png",
+        "after_prediction_mask.png": "frames/SiteA_storm_h01/after_prediction_mask.png",
+        "GT_lane_overlay.png": "frames/SiteA_storm_h01/GT_lane_overlay.png",
+        "before_lane_overlay.png": "frames/SiteA_storm_h01/before_lane_overlay.png",
+        "after_lane_overlay.png": "frames/SiteA_storm_h01/after_lane_overlay.png",
+        "before_pixel_errors_overlay.png": "frames/SiteA_storm_h01/before_pixel_errors_overlay.png",
+        "after_pixel_errors_overlay.png": "frames/SiteA_storm_h01/after_pixel_errors_overlay.png"
+      },
+      "display_only": true,
+      "not_a_native_inference_input": true
+    },
+    {
+      "case": "SiteA_rainy_h13",
+      "site_alias": "A",
+      "weather": 4,
+      "hour": 13,
+      "comparison": "current_retraining",
+      "before_IoU": 0.8016145654414291,
+      "after_IoU": 0.8004062976130015,
+      "before_counts": [
+        4667,
+        324,
+        831
+      ],
+      "after_counts": [
+        4728,
+        409,
+        770
+      ],
+      "display_hw": [
+        360,
+        640
+      ],
+      "source_RGB_sha256": "ef65e1565b2346e31a6042ccace09da670d8819e77a91f518b653fb327f4187f",
+      "source_Semantic_sha256": "9c38b295346da94d713e1fd173661af3f765910b60f8e8d39de8ca84fb86e236",
+      "native_JPEG90_input_pixel_sha256": "18aa4718fd23649daa224fabe5d0f1d7d2d0c460cd1b4695e5123a86e0d63fcf",
+      "component_sha256": {
+        "RGB.png": "7320800c689c148abdcf5dda2dcf74534f3671ac05e7d77da8850f56fc71299e",
+        "GT_mask.png": "0ef1c63e6ff777ff1c8df405c95c20e5a33a74893f2c41b3eec2939ca4de21dd",
+        "GT_overlay.png": "488f851b6fd4178b84701befbf0f7df6293c34680c08775d2cc2cae57968a467",
+        "before_prediction_mask.png": "48efe5b317c868b8b4305a4d35cca90ae42eb76b9065b1061ec6e710e9cd78f7",
+        "after_prediction_mask.png": "2fb7a8977a543a4991e1ea10d4360a3c20a419d32aa5a83a176245486cde11c1"
+      },
+      "derived_layer_sha256": {
+        "GT_lane_overlay.png": "65358d4f9119205de73d920057f74101181434e860341e4d79d557078ac1160e",
+        "before_lane_overlay.png": "19bd4e4b7a45353eac75f50a97c885b8a166eea13ff1b9e45c795b81b4d4c6ed",
+        "before_pixel_errors_overlay.png": "55c50aaea514204fb56b31371b1ef55b12fdef8b75317cbccd8b78d8ab8f55f9",
+        "after_lane_overlay.png": "3da20fe15e98bcd1f9441b406956f13e7239ac85fd57827d6c6bf1376492bf54",
+        "after_pixel_errors_overlay.png": "b4d29ef324a6496f24d0aac5512e013a2b96d3cd87202b43f147e8994de2f74d"
+      },
+      "fixed_public_example_subset": true,
+      "selection": "Midpoint of the five predeclared uniformly sampled primary frames, for every weather and hours13/01 at every site.",
+      "files": {
+        "RGB.png": "frames/SiteA_rainy_h13/RGB.png",
+        "GT_mask.png": "frames/SiteA_rainy_h13/GT_mask.png",
+        "before_prediction_mask.png": "frames/SiteA_rainy_h13/before_prediction_mask.png",
+        "after_prediction_mask.png": "frames/SiteA_rainy_h13/after_prediction_mask.png",
+        "GT_lane_overlay.png": "frames/SiteA_rainy_h13/GT_lane_overlay.png",
+        "before_lane_overlay.png": "frames/SiteA_rainy_h13/before_lane_overlay.png",
+        "after_lane_overlay.png": "frames/SiteA_rainy_h13/after_lane_overlay.png",
+        "before_pixel_errors_overlay.png": "frames/SiteA_rainy_h13/before_pixel_errors_overlay.png",
+        "after_pixel_errors_overlay.png": "frames/SiteA_rainy_h13/after_pixel_errors_overlay.png"
+      },
+      "display_only": true,
+      "not_a_native_inference_input": true
+    },
+    {
+      "case": "SiteA_rainy_h01",
+      "site_alias": "A",
+      "weather": 4,
+      "hour": 1,
+      "comparison": "current_retraining",
+      "before_IoU": 0.6392947103274559,
+      "after_IoU": 0.6379564434255772,
+      "before_counts": [
+        3807,
+        405,
+        1743
+      ],
+      "after_counts": [
+        3896,
+        557,
+        1654
+      ],
+      "display_hw": [
+        360,
+        640
+      ],
+      "source_RGB_sha256": "a54ae079f80c53d40217089216b381b1ba5731b4abc696d7b13c424c438ea41c",
+      "source_Semantic_sha256": "ea505b75d589dfa56786ac6eaf709466ab2f3aa4f4306b65e35eb81c94957bbc",
+      "native_JPEG90_input_pixel_sha256": "f73308a0e793fd61fd340f2f64646f17fb94775731fafd9fc7773cda0de4eacf",
+      "component_sha256": {
+        "RGB.png": "3a133d004e597453730c3cfa6e9f54e9722d2e1bdcdf6a9faccb45f6b1ba1e2d",
+        "GT_mask.png": "176886988dba5a91e7cec30db1b8df7d575e91b0d1ae0c1dd2f5f9b818739a1f",
+        "GT_overlay.png": "bc4bea3b85c59dac7c4833220acb3a41c5603183b02f16ef920d9236fbd313c0",
+        "before_prediction_mask.png": "eb10cfff246b1b219ab312b8676d6ea61d0974e0538573749c70f78b8732b05c",
+        "after_prediction_mask.png": "d7b2df0943b6297ec2214c59d1096549b219809fe495fe55f5761567847fd06c"
+      },
+      "derived_layer_sha256": {
+        "GT_lane_overlay.png": "73f7c8f6142949eaafd888d5e45390c9d0267af4131e182fccf3aef8c82bc4ce",
+        "before_lane_overlay.png": "c820f34812345f77e8685d176e682b359099dbaebc92a581dd5fa1e8f8ee0d01",
+        "before_pixel_errors_overlay.png": "35e01a933e9805486926d7a1f6622d170aa9745aab5b9b68ec0f5f21ce7b8f92",
+        "after_lane_overlay.png": "58bf30eb19ec603f6d2a8534eac0045cd2946c45677b13d9300d858791a63814",
+        "after_pixel_errors_overlay.png": "0d1a9027b14c992224a160d6515054e642832998fd3e292e469e24682c628209"
+      },
+      "fixed_public_example_subset": true,
+      "selection": "Midpoint of the five predeclared uniformly sampled primary frames, for every weather and hours13/01 at every site.",
+      "files": {
+        "RGB.png": "frames/SiteA_rainy_h01/RGB.png",
+        "GT_mask.png": "frames/SiteA_rainy_h01/GT_mask.png",
+        "before_prediction_mask.png": "frames/SiteA_rainy_h01/before_prediction_mask.png",
+        "after_prediction_mask.png": "frames/SiteA_rainy_h01/after_prediction_mask.png",
+        "GT_lane_overlay.png": "frames/SiteA_rainy_h01/GT_lane_overlay.png",
+        "before_lane_overlay.png": "frames/SiteA_rainy_h01/before_lane_overlay.png",
+        "after_lane_overlay.png": "frames/SiteA_rainy_h01/after_lane_overlay.png",
+        "before_pixel_errors_overlay.png": "frames/SiteA_rainy_h01/before_pixel_errors_overlay.png",
+        "after_pixel_errors_overlay.png": "frames/SiteA_rainy_h01/after_pixel_errors_overlay.png"
+      },
+      "display_only": true,
+      "not_a_native_inference_input": true
+    },
+    {
+      "case": "SiteA_snowy_h13",
+      "site_alias": "A",
+      "weather": 5,
+      "hour": 13,
+      "comparison": "current_retraining",
+      "before_IoU": 0.7913223140495868,
+      "after_IoU": 0.7904140182099295,
+      "before_counts": [
+        4596,
+        451,
+        761
+      ],
+      "after_counts": [
+        4601,
+        464,
+        756
+      ],
+      "display_hw": [
+        360,
+        640
+      ],
+      "source_RGB_sha256": "22cac238b84d054200b34b5ec2a1c9bab8ea11a48152e38baac297f1bcc9b209",
+      "source_Semantic_sha256": "0f80077b0a0362e98cbec8e98dcd25689ca1048461afb506d9d2d1d23a342d20",
+      "native_JPEG90_input_pixel_sha256": "08d701c560c8d97f79a96b2b566c9d900ecd35aa12106c41b2766ac714cdda90",
+      "component_sha256": {
+        "RGB.png": "29c22e048b145fdfed720eabc1701937d62d0121b0c03570a157e4a43af98559",
+        "GT_mask.png": "4d49dd3072edc66c7f8054a75478ead706302ba583e4b6d26e59350ffd6e66b2",
+        "GT_overlay.png": "a552ec346e1b2b16b41fe9f233fd1158646ee391ce4099efffa39a1aa06d5096",
+        "before_prediction_mask.png": "9078766d79fabc992d3762c8a0e226d26e98f1db98d5a086de3a03c553f4f8b3",
+        "after_prediction_mask.png": "b79fdf47ba73a4f489ac2f5e1033ebbef9d68ae64a8256c034d295d07829fb63"
+      },
+      "derived_layer_sha256": {
+        "GT_lane_overlay.png": "ad3fd639239cdecb67c785772867ec07652f039ff0f779e6803a887ba3c75a65",
+        "before_lane_overlay.png": "28c8c044ee53f322ae6c027c972da7c9dc6fc754eeefdbf501ae503e1f534111",
+        "before_pixel_errors_overlay.png": "74df89b47ed39b00adef68ed3c3ed9c85df80d4be2b6a5fb652031718bbb52b1",
+        "after_lane_overlay.png": "c25e64a0fad6a741561134793173155f12fd32d3a7b90242b1aa2d64d650c829",
+        "after_pixel_errors_overlay.png": "c9589c172c87963ce815ea0436a4125e6110daa0240a45d6ddbb6157f0a0fbc5"
+      },
+      "fixed_public_example_subset": true,
+      "selection": "Midpoint of the five predeclared uniformly sampled primary frames, for every weather and hours13/01 at every site.",
+      "files": {
+        "RGB.png": "frames/SiteA_snowy_h13/RGB.png",
+        "GT_mask.png": "frames/SiteA_snowy_h13/GT_mask.png",
+        "before_prediction_mask.png": "frames/SiteA_snowy_h13/before_prediction_mask.png",
+        "after_prediction_mask.png": "frames/SiteA_snowy_h13/after_prediction_mask.png",
+        "GT_lane_overlay.png": "frames/SiteA_snowy_h13/GT_lane_overlay.png",
+        "before_lane_overlay.png": "frames/SiteA_snowy_h13/before_lane_overlay.png",
+        "after_lane_overlay.png": "frames/SiteA_snowy_h13/after_lane_overlay.png",
+        "before_pixel_errors_overlay.png": "frames/SiteA_snowy_h13/before_pixel_errors_overlay.png",
+        "after_pixel_errors_overlay.png": "frames/SiteA_snowy_h13/after_pixel_errors_overlay.png"
+      },
+      "display_only": true,
+      "not_a_native_inference_input": true
+    },
+    {
+      "case": "SiteA_snowy_h01",
+      "site_alias": "A",
+      "weather": 5,
+      "hour": 1,
+      "comparison": "current_retraining",
+      "before_IoU": 0.49093217265143274,
+      "after_IoU": 0.5332385353714895,
+      "before_counts": [
+        2707,
+        204,
+        2603
+      ],
+      "after_counts": [
+        3000,
+        316,
+        2310
+      ],
+      "display_hw": [
+        360,
+        640
+      ],
+      "source_RGB_sha256": "8e7c565fcfd760bfcbef5519b1b4f697c56c5ffb3e840637b8ebbd14a751f1cd",
+      "source_Semantic_sha256": "50a2d5b1f88c3d23db843665a99b9f635686bec136554000a6160535875d5b45",
+      "native_JPEG90_input_pixel_sha256": "1407f039af52a6d6643d4f05feb74883ae06b92b2469ed2d466e11f3b3f1dcbf",
+      "component_sha256": {
+        "RGB.png": "99cef1b4cbfdfd5158de6dcdd14729cfb11beb18eeffffd7df27a9828a391ae8",
+        "GT_mask.png": "b7ce4320bb747dc861f58d2f3d83641c5d9c2abae1eb2044969b2dbcecfbf1bf",
+        "GT_overlay.png": "773e9fdef2ec123398b2d522565cf01597a49ed719278731a1ba27ef0b004ec2",
+        "before_prediction_mask.png": "b11b673ee01ff3760465f6f710c344bb8e3453dd40c4a872d0b31ea6ffac0710",
+        "after_prediction_mask.png": "9a68549effc0500f07d0bac90ae6abaafc5acf8c30236238c77a20921ac05925"
+      },
+      "derived_layer_sha256": {
+        "GT_lane_overlay.png": "1bd0e5d79a6a5b2af6781de5b5446bd87d00b7f9a59a3f9990a46fd07aa9e283",
+        "before_lane_overlay.png": "23b37713cd03205fb5a9d12c96ec2ff9ee9a2af8347c9f0b6a57cc07baae994b",
+        "before_pixel_errors_overlay.png": "3fe5eade3ee21980fa43c2105cf1706dcb091d5b6dc206ba8d2f4e96c0cba185",
+        "after_lane_overlay.png": "9f35b638301b1612eabe6f103adb47c3bd4aed203947cdfe5db0ce7ae421a568",
+        "after_pixel_errors_overlay.png": "028f3e5af5e395e52ec8f75ebd3a85333bd98069fd6f43a997f56fec51222119"
+      },
+      "fixed_public_example_subset": true,
+      "selection": "Midpoint of the five predeclared uniformly sampled primary frames, for every weather and hours13/01 at every site.",
+      "files": {
+        "RGB.png": "frames/SiteA_snowy_h01/RGB.png",
+        "GT_mask.png": "frames/SiteA_snowy_h01/GT_mask.png",
+        "before_prediction_mask.png": "frames/SiteA_snowy_h01/before_prediction_mask.png",
+        "after_prediction_mask.png": "frames/SiteA_snowy_h01/after_prediction_mask.png",
+        "GT_lane_overlay.png": "frames/SiteA_snowy_h01/GT_lane_overlay.png",
+        "before_lane_overlay.png": "frames/SiteA_snowy_h01/before_lane_overlay.png",
+        "after_lane_overlay.png": "frames/SiteA_snowy_h01/after_lane_overlay.png",
+        "before_pixel_errors_overlay.png": "frames/SiteA_snowy_h01/before_pixel_errors_overlay.png",
+        "after_pixel_errors_overlay.png": "frames/SiteA_snowy_h01/after_pixel_errors_overlay.png"
+      },
+      "display_only": true,
+      "not_a_native_inference_input": true
+    }
+  ],
+  "cohort_frames": 2160,
+  "perception_identity": {
+    "parent": {
+      "schema_version": "ml-perception-identity-1",
+      "kind": "adaptation",
+      "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+    },
+    "UniformRandom": {
+      "schema_version": "ml-perception-identity-1",
+      "kind": "adaptation",
+      "checkpoint_sha256": "8875580401a1791d82bbaa65aba68b14e5b47d5dfe94400b34f859fc5fb77147",
+      "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+      "adaptation_run_sha256": "84a146b2b1529d08e90f3b2b544f4c112fae569d3408656da1ed952fe53be9d5"
+    }
+  },
+  "comparison": "current_retraining",
+  "colour_legend": {
+    "lane_or_TP": [
+      72,
+      220,
+      180
+    ],
+    "false_positive": [
+      255,
+      113,
+      61
+    ],
+    "false_negative": [
+      227,
+      135,
+      255
+    ]
+  },
+  "NN_adoption_and_online_deployment_are_separate": true,
+  "source_layer_evidence_sha256": "4945e580d0cfc0d6e781aafdd8a1ad0594ce0df01ad47ac72680ebeccf126bfb",
+  "scope": "Fixed SiteA subset:all6weather\u00d701/13h,condition midpoint. No best/worst case search. Images640\u00d7360 are display layers, not original native-resolution inference inputs. Source and transformed native input hashes remain separate from display-PNG hashes. Full36paired cases remain on the experiment volume."
+}

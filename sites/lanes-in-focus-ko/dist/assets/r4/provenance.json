@@ -1,0 +1,364 @@
+{
+  "version": "ko-site-r4-content-1",
+  "source_commit": "bd80c61a921d271d149e3d13aa9ab2de2554fd20",
+  "perception": "m-v6-r4-20261202",
+  "runtime": "gp-downstream-20261202",
+  "confirmation_frames": 2160,
+  "cases": 12,
+  "historical_controlled_study_frames": 432,
+  "assets": [
+    {
+      "path": "assets/r4/SiteA_sunny_h13/RGB.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_sunny_h13/RGB.png",
+      "sha256": "90fd76d69848be36d1e74851cdfc5133893d87ab84a50d1820a880d1567ac6d4"
+    },
+    {
+      "path": "assets/r4/SiteA_sunny_h13/before_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_sunny_h13/before_lane_overlay.png",
+      "sha256": "5c6fb1fb8bb2b91a593481aa5ffbe159ef7acf98e933168aae93a59adc6b26c8"
+    },
+    {
+      "path": "assets/r4/SiteA_sunny_h13/after_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_sunny_h13/after_lane_overlay.png",
+      "sha256": "545e4b0a026836b94312ebd923330de1fe781b40775c2f681dbf76a23d0a9acc"
+    },
+    {
+      "path": "assets/r4/SiteA_sunny_h13/GT_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_sunny_h13/GT_lane_overlay.png",
+      "sha256": "6d4a638d5101dbc849526b25f825aabb2909e1fe6465a17776c0f6677941ea8b"
+    },
+    {
+      "path": "assets/r4/SiteA_sunny_h13/after_pixel_errors_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_sunny_h13/after_pixel_errors_overlay.png",
+      "sha256": "5a69443027b041b6216ca0bb8be4300bcee9f9a46cef8d67b7789581891e0899"
+    },
+    {
+      "path": "assets/r4/SiteA_sunny_h01/RGB.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_sunny_h01/RGB.png",
+      "sha256": "af815017d1828b6f2529e2f97c6befc2432e2ff23d72253e5fcc79ba110fd584"
+    },
+    {
+      "path": "assets/r4/SiteA_sunny_h01/before_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_sunny_h01/before_lane_overlay.png",
+      "sha256": "969bf972e58b026d112ae970c5c57f08a2572716473b6b4e19cfc842e67e0060"
+    },
+    {
+      "path": "assets/r4/SiteA_sunny_h01/after_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_sunny_h01/after_lane_overlay.png",
+      "sha256": "56650197d1bc7d5d05cdb9dc2387025f830ca2579449e50e297b1ff80896ad7a"
+    },
+    {
+      "path": "assets/r4/SiteA_sunny_h01/GT_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_sunny_h01/GT_lane_overlay.png",
+      "sha256": "d78fa84058f7ffb0c7b0aa88f47884173214634bda4d0a1ad53e96a61148633e"
+    },
+    {
+      "path": "assets/r4/SiteA_sunny_h01/after_pixel_errors_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_sunny_h01/after_pixel_errors_overlay.png",
+      "sha256": "c90bd025fb84bafcf2a18eddf868ddbc30155d2a5063c159638e00daeefc687c"
+    },
+    {
+      "path": "assets/r4/SiteA_cloudy_h13/RGB.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_cloudy_h13/RGB.png",
+      "sha256": "059e195e7dabea256354b475caaa6e14710e75ac822ab735f25ca8b920bd3d1d"
+    },
+    {
+      "path": "assets/r4/SiteA_cloudy_h13/before_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_cloudy_h13/before_lane_overlay.png",
+      "sha256": "3c96c13fe511e3f617fffc0a36dbe8e95601e38c24927839e93620fd0da36134"
+    },
+    {
+      "path": "assets/r4/SiteA_cloudy_h13/after_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_cloudy_h13/after_lane_overlay.png",
+      "sha256": "f48c5b5c1d5995b72dc88f8705298e819f73de5f73db9410e0874de6d36cc12e"
+    },
+    {
+      "path": "assets/r4/SiteA_cloudy_h13/GT_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_cloudy_h13/GT_lane_overlay.png",
+      "sha256": "939430e3cab4aaeaacf2996965614185827bd74cf744a3f9a804fbbd9a02406d"
+    },
+    {
+      "path": "assets/r4/SiteA_cloudy_h13/after_pixel_errors_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_cloudy_h13/after_pixel_errors_overlay.png",
+      "sha256": "bbc3a3647ed8176f52491750700651efccaca665b15c64d6c2c1954575075e2e"
+    },
+    {
+      "path": "assets/r4/SiteA_cloudy_h01/RGB.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_cloudy_h01/RGB.png",
+      "sha256": "6a0bf098efc6019e358e966baab489a727b64b6b02bab94e59ea4780eed99771"
+    },
+    {
+      "path": "assets/r4/SiteA_cloudy_h01/before_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_cloudy_h01/before_lane_overlay.png",
+      "sha256": "40b8c7d8a0ad57d9d43d4380b15fc079c6618cdb63231338490a9b290e6f7046"
+    },
+    {
+      "path": "assets/r4/SiteA_cloudy_h01/after_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_cloudy_h01/after_lane_overlay.png",
+      "sha256": "790c325613f3b4d1260a8db5ff97170e2fcc87b080271d6effc01d7432479ce5"
+    },
+    {
+      "path": "assets/r4/SiteA_cloudy_h01/GT_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_cloudy_h01/GT_lane_overlay.png",
+      "sha256": "eafedaa6434ac1a9b9f846e1fb4db6b3ff92e0c778f0a5916b6748f2a5657035"
+    },
+    {
+      "path": "assets/r4/SiteA_cloudy_h01/after_pixel_errors_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_cloudy_h01/after_pixel_errors_overlay.png",
+      "sha256": "d4ed08e80d26f5bb94ea3e4c04fc8ae28edd3e786864cbbed6a7b61489fb9533"
+    },
+    {
+      "path": "assets/r4/SiteA_foggy_h13/RGB.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_foggy_h13/RGB.png",
+      "sha256": "8d89878893ad6a2073bd344dd40f93d35db38408d08cdc7e87fb744b68fc3225"
+    },
+    {
+      "path": "assets/r4/SiteA_foggy_h13/before_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_foggy_h13/before_lane_overlay.png",
+      "sha256": "0ba3289d094487595736d6862e5523523801ccc679d65f7f12a3965a93d62aed"
+    },
+    {
+      "path": "assets/r4/SiteA_foggy_h13/after_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_foggy_h13/after_lane_overlay.png",
+      "sha256": "609cde4e0565f7b881a1229e3d7af1f0f7a9c3474abf6dadee2ca205a3043d13"
+    },
+    {
+      "path": "assets/r4/SiteA_foggy_h13/GT_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_foggy_h13/GT_lane_overlay.png",
+      "sha256": "15624d9742eb3d13d550c4f078055d21b031b5742309a69a4acd1a7a473b2690"
+    },
+    {
+      "path": "assets/r4/SiteA_foggy_h13/after_pixel_errors_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_foggy_h13/after_pixel_errors_overlay.png",
+      "sha256": "dc8fe93b7ebd671c254b5d9d42d088a52db88fbdeea37591d15cd42fc51c468b"
+    },
+    {
+      "path": "assets/r4/SiteA_foggy_h01/RGB.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_foggy_h01/RGB.png",
+      "sha256": "5e56c57408d882625753049b9a3eb4b1b3626b0228d5e32ac82c823ae8590ecc"
+    },
+    {
+      "path": "assets/r4/SiteA_foggy_h01/before_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_foggy_h01/before_lane_overlay.png",
+      "sha256": "d067ac3a28d528301bdec41f04b26d51b78d56c90dbb3d196099b21aa4b67ee6"
+    },
+    {
+      "path": "assets/r4/SiteA_foggy_h01/after_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_foggy_h01/after_lane_overlay.png",
+      "sha256": "0266d792881b0b98c9934a3002c6e359c6d6eeef3409df96dbd3ef8990767eef"
+    },
+    {
+      "path": "assets/r4/SiteA_foggy_h01/GT_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_foggy_h01/GT_lane_overlay.png",
+      "sha256": "737a21b5dcde105923183bcec9ab6e5ba23a54a652441fa7051ef8bce9d84149"
+    },
+    {
+      "path": "assets/r4/SiteA_foggy_h01/after_pixel_errors_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_foggy_h01/after_pixel_errors_overlay.png",
+      "sha256": "f1d8c78f129520845bcc572a86c0f2a3477347e99f64ba49da661a21333327ea"
+    },
+    {
+      "path": "assets/r4/SiteA_storm_h13/RGB.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_storm_h13/RGB.png",
+      "sha256": "1676902509393a5ec6a193e9c259cd7dbcefc2de42045aba6b5e34bb29471ce2"
+    },
+    {
+      "path": "assets/r4/SiteA_storm_h13/before_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_storm_h13/before_lane_overlay.png",
+      "sha256": "9b188ca4e3247f338f8e22dd4e745da4b466892b4f6f9f7193c15156243b7e39"
+    },
+    {
+      "path": "assets/r4/SiteA_storm_h13/after_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_storm_h13/after_lane_overlay.png",
+      "sha256": "7faa4b759ded4821219059253e57d5a4b282ed603438ab979e5622ae67b1e5d4"
+    },
+    {
+      "path": "assets/r4/SiteA_storm_h13/GT_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_storm_h13/GT_lane_overlay.png",
+      "sha256": "534582fe95fe5a05a483952c7b2fc5aa36ca51e500a3012acfbfc178e7174f7d"
+    },
+    {
+      "path": "assets/r4/SiteA_storm_h13/after_pixel_errors_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_storm_h13/after_pixel_errors_overlay.png",
+      "sha256": "2e7c1784bbd579679448dab2a1f6439cc739cd8c089a9434597cefa11b802dd8"
+    },
+    {
+      "path": "assets/r4/SiteA_storm_h01/RGB.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_storm_h01/RGB.png",
+      "sha256": "c6aa6255aa0af8af917c8d2b3247f8f4c86bbbb94fa29a1e5a6120c0f4eba1eb"
+    },
+    {
+      "path": "assets/r4/SiteA_storm_h01/before_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_storm_h01/before_lane_overlay.png",
+      "sha256": "54fe4b1258c3b7a0ae4cc50ff78f6e88651807a2b055b07e1a69ab8bab0cdbf6"
+    },
+    {
+      "path": "assets/r4/SiteA_storm_h01/after_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_storm_h01/after_lane_overlay.png",
+      "sha256": "6f05440a277e69f044dd5b4ae0c3adeebb1c08c7ed6c117777b19d085267aa40"
+    },
+    {
+      "path": "assets/r4/SiteA_storm_h01/GT_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_storm_h01/GT_lane_overlay.png",
+      "sha256": "6e460ae15938fd0463bdc6a5944f94b867876b4b742563cb663d8f986b43fe8d"
+    },
+    {
+      "path": "assets/r4/SiteA_storm_h01/after_pixel_errors_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_storm_h01/after_pixel_errors_overlay.png",
+      "sha256": "29d8709d71f13371ad9a1373d85debb68bb6d76927d085ce4c78b1c69c1444a3"
+    },
+    {
+      "path": "assets/r4/SiteA_rainy_h13/RGB.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_rainy_h13/RGB.png",
+      "sha256": "7320800c689c148abdcf5dda2dcf74534f3671ac05e7d77da8850f56fc71299e"
+    },
+    {
+      "path": "assets/r4/SiteA_rainy_h13/before_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_rainy_h13/before_lane_overlay.png",
+      "sha256": "19bd4e4b7a45353eac75f50a97c885b8a166eea13ff1b9e45c795b81b4d4c6ed"
+    },
+    {
+      "path": "assets/r4/SiteA_rainy_h13/after_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_rainy_h13/after_lane_overlay.png",
+      "sha256": "3da20fe15e98bcd1f9441b406956f13e7239ac85fd57827d6c6bf1376492bf54"
+    },
+    {
+      "path": "assets/r4/SiteA_rainy_h13/GT_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_rainy_h13/GT_lane_overlay.png",
+      "sha256": "65358d4f9119205de73d920057f74101181434e860341e4d79d557078ac1160e"
+    },
+    {
+      "path": "assets/r4/SiteA_rainy_h13/after_pixel_errors_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_rainy_h13/after_pixel_errors_overlay.png",
+      "sha256": "b4d29ef324a6496f24d0aac5512e013a2b96d3cd87202b43f147e8994de2f74d"
+    },
+    {
+      "path": "assets/r4/SiteA_rainy_h01/RGB.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_rainy_h01/RGB.png",
+      "sha256": "3a133d004e597453730c3cfa6e9f54e9722d2e1bdcdf6a9faccb45f6b1ba1e2d"
+    },
+    {
+      "path": "assets/r4/SiteA_rainy_h01/before_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_rainy_h01/before_lane_overlay.png",
+      "sha256": "c820f34812345f77e8685d176e682b359099dbaebc92a581dd5fa1e8f8ee0d01"
+    },
+    {
+      "path": "assets/r4/SiteA_rainy_h01/after_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_rainy_h01/after_lane_overlay.png",
+      "sha256": "58bf30eb19ec603f6d2a8534eac0045cd2946c45677b13d9300d858791a63814"
+    },
+    {
+      "path": "assets/r4/SiteA_rainy_h01/GT_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_rainy_h01/GT_lane_overlay.png",
+      "sha256": "73f7c8f6142949eaafd888d5e45390c9d0267af4131e182fccf3aef8c82bc4ce"
+    },
+    {
+      "path": "assets/r4/SiteA_rainy_h01/after_pixel_errors_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_rainy_h01/after_pixel_errors_overlay.png",
+      "sha256": "0d1a9027b14c992224a160d6515054e642832998fd3e292e469e24682c628209"
+    },
+    {
+      "path": "assets/r4/SiteA_snowy_h13/RGB.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_snowy_h13/RGB.png",
+      "sha256": "29c22e048b145fdfed720eabc1701937d62d0121b0c03570a157e4a43af98559"
+    },
+    {
+      "path": "assets/r4/SiteA_snowy_h13/before_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_snowy_h13/before_lane_overlay.png",
+      "sha256": "28c8c044ee53f322ae6c027c972da7c9dc6fc754eeefdbf501ae503e1f534111"
+    },
+    {
+      "path": "assets/r4/SiteA_snowy_h13/after_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_snowy_h13/after_lane_overlay.png",
+      "sha256": "c25e64a0fad6a741561134793173155f12fd32d3a7b90242b1aa2d64d650c829"
+    },
+    {
+      "path": "assets/r4/SiteA_snowy_h13/GT_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_snowy_h13/GT_lane_overlay.png",
+      "sha256": "ad3fd639239cdecb67c785772867ec07652f039ff0f779e6803a887ba3c75a65"
+    },
+    {
+      "path": "assets/r4/SiteA_snowy_h13/after_pixel_errors_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_snowy_h13/after_pixel_errors_overlay.png",
+      "sha256": "c9589c172c87963ce815ea0436a4125e6110daa0240a45d6ddbb6157f0a0fbc5"
+    },
+    {
+      "path": "assets/r4/SiteA_snowy_h01/RGB.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_snowy_h01/RGB.png",
+      "sha256": "99cef1b4cbfdfd5158de6dcdd14729cfb11beb18eeffffd7df27a9828a391ae8"
+    },
+    {
+      "path": "assets/r4/SiteA_snowy_h01/before_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_snowy_h01/before_lane_overlay.png",
+      "sha256": "23b37713cd03205fb5a9d12c96ec2ff9ee9a2af8347c9f0b6a57cc07baae994b"
+    },
+    {
+      "path": "assets/r4/SiteA_snowy_h01/after_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_snowy_h01/after_lane_overlay.png",
+      "sha256": "9f35b638301b1612eabe6f103adb47c3bd4aed203947cdfe5db0ce7ae421a568"
+    },
+    {
+      "path": "assets/r4/SiteA_snowy_h01/GT_lane_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_snowy_h01/GT_lane_overlay.png",
+      "sha256": "1bd0e5d79a6a5b2af6781de5b5446bd87d00b7f9a59a3f9990a46fd07aa9e283"
+    },
+    {
+      "path": "assets/r4/SiteA_snowy_h01/after_pixel_errors_overlay.png",
+      "source": "docs/baselines/downstream_validation_20261202/frames/SiteA_snowy_h01/after_pixel_errors_overlay.png",
+      "sha256": "028f3e5af5e395e52ec8f75ebd3a85333bd98069fd6f43a997f56fec51222119"
+    },
+    {
+      "path": "assets/r4/evidence/frame_index.json",
+      "source": "docs/baselines/downstream_validation_20261202/frame_index.json",
+      "sha256": "6e10fe3cc7f48625ca0eb7b186ce01749ef73bb2b865e1f51c0d580f93548d36"
+    },
+    {
+      "path": "assets/r4/evidence/review_confirmation.json",
+      "source": "docs/baselines/downstream_validation_20261202/reports/review_confirmation.json",
+      "sha256": "ad05b2e2ce84d4bc2b6447f1fa93bef2445b371be6c6789018004f2698d981d8"
+    },
+    {
+      "path": "assets/r4/evidence/review_comparison.json",
+      "source": "docs/baselines/downstream_validation_20261202/reports/review_comparison.json",
+      "sha256": "ab4e9ec5174a85de11fa96826fd674732d56c3fd7ca51cf7417521bd128f9e0e"
+    },
+    {
+      "path": "assets/r4/evidence/perception_confirmation.json",
+      "source": "docs/baselines/downstream_validation_20261202/reports/perception_confirmation.json",
+      "sha256": "56b506dd3cabdec9d3bdf7cc112952fad76b1a0fe561a7539be7ae4b8669b1f2"
+    },
+    {
+      "path": "assets/r4/evidence/spatial_tradeoff.json",
+      "source": "docs/baselines/downstream_validation_20261202/reports/spatial_tradeoff.json",
+      "sha256": "cbb1c01b9cf8ecc4663591c9f80c96227c41d4e08d0e9c9d5181ac64a4e10cf3"
+    },
+    {
+      "path": "assets/r4/evidence/matched_results.csv",
+      "source": "docs/baselines/downstream_validation_20261202/tables/matched_results.csv",
+      "sha256": "159cf486d0588c1284e958ebee9e9a994890d980df1676b8c11310f85af7c725"
+    },
+    {
+      "path": "assets/r4/evidence/verification.json",
+      "source": "docs/baselines/downstream_validation_20261202/verification.json",
+      "sha256": "c3eee22682a1ff4eca062d4a96f1f6c9131206fc0786bb13cb1987769ff83e6d"
+    },
+    {
+      "path": "assets/r4/evidence/native_r4_HUD_stationary_60s.json",
+      "source": "docs/baselines/downstream_validation_20261202/videos/native_r4_HUD_stationary_60s.json",
+      "sha256": "53835e90425fd288fb40e43ed9622e1b72475089bc3eb49bbe5dcc0b297d17a7"
+    },
+    {
+      "path": "assets/r4/evidence/native_validation.json",
+      "source": "docs/baselines/downstream_validation_20261202/reports/native_validation.json",
+      "sha256": "8c83ef401b707a4fdd0bd614e7f8316e8e4e2bcc6a7f3929ce4f978e92dc254f"
+    },
+    {
+      "path": "assets/r4/monitoring.png",
+      "source": "docs/baselines/downstream_validation_20261202/videos/native_r4_monitoring.png",
+      "sha256": "584b03d6eead01976f679014ac756cfb749e98906c80c476c88b3a83f24682d4"
+    }
+  ],
+  "scope": "r4 accuracy comparisons and source-backed selection composition; no video section or appendix link",
+  "video_displayed": false,
+  "selection_composition_source": "6196312be4dad129d7efbaef9c15b0f25cafc07247005f5e27623a66fc6de9d1"
+}

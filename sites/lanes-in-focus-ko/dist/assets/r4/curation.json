@@ -1,0 +1,55 @@
+{
+  "version": "ko-curation-display-1",
+  "source": "docs/baselines/downstream_validation_20261202/results.json",
+  "source_sha256": "6196312be4dad129d7efbaef9c15b0f25cafc07247005f5e27623a66fc6de9d1",
+  "candidate_rows": 9402,
+  "new_rows_per_method": 2560,
+  "replay_rows": 34193,
+  "records": [
+    {
+      "arm": "UniformRandom",
+      "new_rows": 2560,
+      "hours_07_13_rows": 630,
+      "other_declared_hours_rows": 1930,
+      "whole_lane_iou": 0.7523283703638971,
+      "near_error_frames": 386
+    },
+    {
+      "arm": "LegacyGP",
+      "new_rows": 2560,
+      "hours_07_13_rows": 174,
+      "other_declared_hours_rows": 2386,
+      "whole_lane_iou": 0.7506391002367193,
+      "near_error_frames": 329
+    },
+    {
+      "arm": "RGBBalancedRandom",
+      "new_rows": 2560,
+      "hours_07_13_rows": 906,
+      "other_declared_hours_rows": 1654,
+      "whole_lane_iou": 0.7512545821454494,
+      "near_error_frames": 412
+    }
+  ],
+  "source_dark_hour_group": [
+    1,
+    3,
+    5,
+    17,
+    19,
+    23
+  ],
+  "complement_hour_group": [
+    7,
+    13
+  ],
+  "balanced_cluster_quota": {
+    "groups": 5,
+    "rows_per_group": 512
+  },
+  "scope": "newly selected images, not full training draws or measured brightness; three of seven arms; actual selected RGB examples were not available locally",
+  "supporting_sources": {
+    "docs/baselines/downstream_validation_20261202/METHOD.md": "a9c32da9b728e988f8db51f275b3867c8d243623bfa7e667418c992ac4a3b40f",
+    "docs/baselines/downstream_validation_20261202/reports/spatial_tradeoff.json": "cbb1c01b9cf8ecc4663591c9f80c96227c41d4e08d0e9c9d5181ac64a4e10cf3"
+  }
+}

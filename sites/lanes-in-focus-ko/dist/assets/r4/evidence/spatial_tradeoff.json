@@ -1,0 +1,245 @@
+{
+  "version": "post-confirmation-spatial-tradeoff-1",
+  "created_utc": "2026-12-01T21:21:06.412937+00:00",
+  "posthoc_descriptive": true,
+  "adoption_unchanged": true,
+  "rows": [
+    {
+      "model": "parent",
+      "equal_condition_lane_IoU": 0.7351398388850588,
+      "near_FN_frames": 347,
+      "near_FP_frames": 83,
+      "near_error_frames": 421,
+      "far_error_frames": 2160,
+      "upper_bonnet_FP_frames": 41,
+      "near_GT_supported_frames": 2160,
+      "frames": 2160
+    },
+    {
+      "model": "ReplayOnlyCumulative",
+      "equal_condition_lane_IoU": 0.7421989817834656,
+      "near_FN_frames": 214,
+      "near_FP_frames": 147,
+      "near_error_frames": 345,
+      "far_error_frames": 2160,
+      "upper_bonnet_FP_frames": 81,
+      "near_GT_supported_frames": 2160,
+      "frames": 2160
+    },
+    {
+      "model": "UniformRandom",
+      "equal_condition_lane_IoU": 0.7523283703638971,
+      "near_FN_frames": 314,
+      "near_FP_frames": 84,
+      "near_error_frames": 386,
+      "far_error_frames": 2160,
+      "upper_bonnet_FP_frames": 74,
+      "near_GT_supported_frames": 2160,
+      "frames": 2160
+    },
+    {
+      "model": "LegacyGP",
+      "equal_condition_lane_IoU": 0.7506391002367193,
+      "near_FN_frames": 270,
+      "near_FP_frames": 70,
+      "near_error_frames": 329,
+      "far_error_frames": 2160,
+      "upper_bonnet_FP_frames": 84,
+      "near_GT_supported_frames": 2160,
+      "frames": 2160
+    },
+    {
+      "model": "CommonIoU",
+      "equal_condition_lane_IoU": 0.7503470471780394,
+      "near_FN_frames": 239,
+      "near_FP_frames": 89,
+      "near_error_frames": 316,
+      "far_error_frames": 2160,
+      "upper_bonnet_FP_frames": 92,
+      "near_GT_supported_frames": 2160,
+      "frames": 2160
+    },
+    {
+      "model": "ClusterIoU",
+      "equal_condition_lane_IoU": 0.7497758605484892,
+      "near_FN_frames": 252,
+      "near_FP_frames": 77,
+      "near_error_frames": 318,
+      "far_error_frames": 2160,
+      "upper_bonnet_FP_frames": 85,
+      "near_GT_supported_frames": 2160,
+      "frames": 2160
+    },
+    {
+      "model": "RGBBalancedRandom",
+      "equal_condition_lane_IoU": 0.7512545821454494,
+      "near_FN_frames": 343,
+      "near_FP_frames": 85,
+      "near_error_frames": 412,
+      "far_error_frames": 2160,
+      "upper_bonnet_FP_frames": 69,
+      "near_GT_supported_frames": 2160,
+      "frames": 2160
+    },
+    {
+      "model": "RGBBalancedRisk",
+      "equal_condition_lane_IoU": 0.7488717458615276,
+      "near_FN_frames": 291,
+      "near_FP_frames": 77,
+      "near_error_frames": 352,
+      "far_error_frames": 2160,
+      "upper_bonnet_FP_frames": 78,
+      "near_GT_supported_frames": 2160,
+      "frames": 2160
+    }
+  ],
+  "far_band": {
+    "parent": {
+      "GT_support_minimum_pixels": 309,
+      "recall_quantiles": [
+        0.0,
+        0.1704499072356215,
+        0.33418321065726725,
+        0.51940485992992,
+        0.6718061674008811
+      ],
+      "precision_quantiles": [
+        0.0,
+        0.6621621621621622,
+        0.800839404497941,
+        0.9315185575459548,
+        1.0
+      ]
+    },
+    "ReplayOnlyCumulative": {
+      "GT_support_minimum_pixels": 309,
+      "recall_quantiles": [
+        0.0,
+        0.21903474903474904,
+        0.36619369520112444,
+        0.546911909704503,
+        0.6916299559471366
+      ],
+      "precision_quantiles": [
+        0.0,
+        0.5935771169160928,
+        0.7569313499546058,
+        0.91498320268757,
+        1.0
+      ]
+    },
+    "UniformRandom": {
+      "GT_support_minimum_pixels": 309,
+      "recall_quantiles": [
+        0.0,
+        0.2073561821842165,
+        0.3905782300947283,
+        0.5363431013431014,
+        0.7202643171806168
+      ],
+      "precision_quantiles": [
+        0.0,
+        0.64743789180404,
+        0.7896995708154506,
+        0.9218860815602837,
+        1.0
+      ]
+    },
+    "LegacyGP": {
+      "GT_support_minimum_pixels": 309,
+      "recall_quantiles": [
+        0.0,
+        0.2118644686831172,
+        0.36378354532435386,
+        0.5363395139978085,
+        0.7092511013215859
+      ],
+      "precision_quantiles": [
+        0.0,
+        0.6440549563430918,
+        0.7736534233668342,
+        0.9166666666666666,
+        1.0
+      ]
+    },
+    "CommonIoU": {
+      "GT_support_minimum_pixels": 309,
+      "recall_quantiles": [
+        0.0,
+        0.21148036253776434,
+        0.35508800274167096,
+        0.5369689521101636,
+        0.7136563876651982
+      ],
+      "precision_quantiles": [
+        0.0,
+        0.6476597061968818,
+        0.7727943148297131,
+        0.9090909090909091,
+        1.0
+      ]
+    },
+    "ClusterIoU": {
+      "GT_support_minimum_pixels": 309,
+      "recall_quantiles": [
+        0.0,
+        0.2127783862723622,
+        0.35626438085361506,
+        0.5353549837513781,
+        0.711453744493392
+      ],
+      "precision_quantiles": [
+        0.0,
+        0.6499521691917887,
+        0.7695700807314463,
+        0.9085229712322885,
+        1.0
+      ]
+    },
+    "RGBBalancedRandom": {
+      "GT_support_minimum_pixels": 309,
+      "recall_quantiles": [
+        0.0,
+        0.21071348774856632,
+        0.38043637385738793,
+        0.5367732852427524,
+        0.7158590308370044
+      ],
+      "precision_quantiles": [
+        0.0,
+        0.6532137320449443,
+        0.7926829268292683,
+        0.9231550175712614,
+        1.0
+      ]
+    },
+    "RGBBalancedRisk": {
+      "GT_support_minimum_pixels": 309,
+      "recall_quantiles": [
+        0.0,
+        0.20704471480748368,
+        0.3532110091743119,
+        0.5326830844646617,
+        0.7070484581497798
+      ],
+      "precision_quantiles": [
+        0.0,
+        0.6538948734587929,
+        0.7779617365710081,
+        0.9182790423861852,
+        1.0
+      ]
+    }
+  },
+  "selected_site_weather_hour_delta": {
+    "cells": 432,
+    "negative_cells": 74,
+    "minimum": -0.014510304157145826,
+    "maximum": 0.09975207696346411
+  },
+  "source_NN_assessment_sha256": "56b506dd3cabdec9d3bdf7cc112952fad76b1a0fe561a7539be7ae4b8669b1f2",
+  "source_condition_table_sha256": "83d93c9a4613a4934f7af7b87e34bd8e22f944ee116400e10fc309133c7e960b",
+  "error_target_definition_sha256": "d933497a920b7e54357b7b0dca19e900eec7448eefe9998fb6cdc95f70cf7207",
+  "source_sha256": "52f36261a402c4efbaf344eca5402fe3a801f6a9158657390e924d40a5ba01c8",
+  "scope": "One seed and three fixed same-map segments. Auxiliary raw-Semantic FN/FP outcomes do not replace the predeclared whole-IoU selection claim. All near GT supports exceed50pixels. Precision and recall below.8 define the frozen supported flags; FN/FP are not additive. The far binary target is saturated on this cohort; no post-test target change or new NN selection is performed."
+}

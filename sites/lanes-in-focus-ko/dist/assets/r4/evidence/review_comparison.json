@@ -1,0 +1,1468 @@
+{
+  "version": "review-comparison-and-oracle-headroom-1",
+  "created_utc": "2026-12-01T21:48:06.979536+00:00",
+  "rows": [
+    {
+      "name": "current_GP",
+      "quality_columns": 49,
+      "error_columns": 69,
+      "quality_condition_macro_MAE": 0.04427877602405832,
+      "quality_road_macro_MAE": 0.04427877602405831,
+      "interval90_road_macro_coverage": 0.9898148148148148,
+      "interval90_road_macro_mean_width": 0.4061862715113708,
+      "weighted_error_recall": 0.21141110545084055,
+      "random100_mean": 0.10001528273051452,
+      "oracle_weighted_error_recall": 0.25929699439633214,
+      "observed_over_random": 2.1137880099831916,
+      "oracle_over_random": 2.592573727907095,
+      "fraction_of_oracle_headroom": 0.6993635462308504,
+      "quality_supported_frames": 2160,
+      "review_slots": 216,
+      "total_frames": 2160,
+      "frozen_gates": {
+        "passes": true,
+        "failed_gates": []
+      },
+      "point_event": {
+        "normal_request_rate": null,
+        "critical_recall": 0.7995495495495496,
+        "scope": "Pointwise operational-entry diagnostic; temporal hysteresis and clip bytes tested separately."
+      },
+      "by_environment": {
+        "weather": {
+          "0": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.02832419312901025,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.7142857142857143,
+            "selected_rows": 6,
+            "point_normal_rows": 0,
+            "point_critical_rows": 28
+          },
+          "1": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.03479465846568161,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.6785714285714286,
+            "selected_rows": 5,
+            "point_normal_rows": 0,
+            "point_critical_rows": 28
+          },
+          "2": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.04006771275139809,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.875,
+            "selected_rows": 17,
+            "point_normal_rows": 0,
+            "point_critical_rows": 64
+          },
+          "3": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.04710876244008595,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.7628865979381443,
+            "selected_rows": 38,
+            "point_normal_rows": 0,
+            "point_critical_rows": 97
+          },
+          "4": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.04678535020248004,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.6707317073170732,
+            "selected_rows": 32,
+            "point_normal_rows": 0,
+            "point_critical_rows": 82
+          },
+          "5": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.06859197915569396,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.903448275862069,
+            "selected_rows": 118,
+            "point_normal_rows": 0,
+            "point_critical_rows": 145
+          }
+        },
+        "hour": {
+          "0": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04723831069199666,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.9565217391304348,
+            "selected_rows": 11,
+            "point_normal_rows": 0,
+            "point_critical_rows": 23
+          },
+          "1": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.042537889408656694,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 1.0,
+            "selected_rows": 14,
+            "point_normal_rows": 0,
+            "point_critical_rows": 28
+          },
+          "2": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.039416540537834895,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.9090909090909091,
+            "selected_rows": 13,
+            "point_normal_rows": 0,
+            "point_critical_rows": 22
+          },
+          "3": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.03815363138498845,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.8235294117647058,
+            "selected_rows": 14,
+            "point_normal_rows": 0,
+            "point_critical_rows": 17
+          },
+          "4": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.03478479362844454,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.95,
+            "selected_rows": 16,
+            "point_normal_rows": 0,
+            "point_critical_rows": 20
+          },
+          "5": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04815796431169229,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.9333333333333333,
+            "selected_rows": 12,
+            "point_normal_rows": 0,
+            "point_critical_rows": 15
+          },
+          "6": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04203122333920411,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.6206896551724138,
+            "selected_rows": 6,
+            "point_normal_rows": 0,
+            "point_critical_rows": 29
+          },
+          "7": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.0387983611167707,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.16666666666666666,
+            "selected_rows": 1,
+            "point_normal_rows": 0,
+            "point_critical_rows": 6
+          },
+          "8": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.03831958214065448,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.0,
+            "selected_rows": 0,
+            "point_normal_rows": 0,
+            "point_critical_rows": 4
+          },
+          "9": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.03720124378214611,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.3333333333333333,
+            "selected_rows": 3,
+            "point_normal_rows": 0,
+            "point_critical_rows": 6
+          },
+          "10": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.034933352605317894,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.0,
+            "selected_rows": 2,
+            "point_normal_rows": 0,
+            "point_critical_rows": 4
+          },
+          "11": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.03643093851919444,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.5,
+            "selected_rows": 3,
+            "point_normal_rows": 0,
+            "point_critical_rows": 10
+          },
+          "12": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.03809707126470873,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.0,
+            "selected_rows": 2,
+            "point_normal_rows": 0,
+            "point_critical_rows": 4
+          },
+          "13": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04064520239065526,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.0,
+            "selected_rows": 1,
+            "point_normal_rows": 0,
+            "point_critical_rows": 5
+          },
+          "14": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.035253885396697986,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.4,
+            "selected_rows": 3,
+            "point_normal_rows": 0,
+            "point_critical_rows": 5
+          },
+          "15": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04047939237842169,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.0,
+            "selected_rows": 1,
+            "point_normal_rows": 0,
+            "point_critical_rows": 6
+          },
+          "16": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04354085579532763,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.14285714285714285,
+            "selected_rows": 3,
+            "point_normal_rows": 0,
+            "point_critical_rows": 7
+          },
+          "17": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.05514864055583326,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.2857142857142857,
+            "selected_rows": 11,
+            "point_normal_rows": 0,
+            "point_critical_rows": 14
+          },
+          "18": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.06900289688187858,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.8431372549019608,
+            "selected_rows": 28,
+            "point_normal_rows": 0,
+            "point_critical_rows": 51
+          },
+          "19": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.05560077841460653,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 1.0,
+            "selected_rows": 17,
+            "point_normal_rows": 0,
+            "point_critical_rows": 36
+          },
+          "20": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.058919562222772934,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.9722222222222222,
+            "selected_rows": 12,
+            "point_normal_rows": 0,
+            "point_critical_rows": 36
+          },
+          "21": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.05494440178821227,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.9705882352941176,
+            "selected_rows": 19,
+            "point_normal_rows": 0,
+            "point_critical_rows": 34
+          },
+          "22": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04449359178455915,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.967741935483871,
+            "selected_rows": 15,
+            "point_normal_rows": 0,
+            "point_critical_rows": 31
+          },
+          "23": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04856051423682433,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.9032258064516129,
+            "selected_rows": 9,
+            "point_normal_rows": 0,
+            "point_critical_rows": 31
+          }
+        }
+      },
+      "uncertainty": {
+        "available": true,
+        "groups": {
+          "near_or_offroad_error": {
+            "rows": 444,
+            "mean_sd": 0.04409678569977181,
+            "median_sd": 0.04115670965218267
+          },
+          "retained_near_far_error": {
+            "rows": 1739,
+            "mean_sd": 0.036455359607843844,
+            "median_sd": 0.028980935684407124
+          },
+          "no_supported_error": {
+            "rows": 0,
+            "mean_sd": null,
+            "median_sd": null
+          }
+        },
+        "near_error_auc": 0.6226665337192451,
+        "scope": "Post-freeze diagnostic of latent utility SD. No new threshold, feature, probability calibration or selector is fitted on confirmation."
+      },
+      "raw_GT_proxy_populations": {
+        "normal_rows": 0,
+        "critical_rows": 444,
+        "error_target_rows": {
+          "near_supported_error": 421,
+          "far_supported_error": 2160,
+          "offroad_supported_fp": 41
+        }
+      },
+      "source_predictions_sha256": "454b95a78fce927bd62bdbb393cd2f3f1a8409cbd85c010df34e7cfe15af7370",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+      },
+      "bundle_manifest_sha256": "d2a5d6a4f52edb1b72557527b7e8cbf1f04f07fda1182e2a21e6b375b76cbfa1"
+    },
+    {
+      "name": "current_RF",
+      "quality_columns": 49,
+      "error_columns": 64,
+      "quality_condition_macro_MAE": 0.04072908062376084,
+      "quality_road_macro_MAE": 0.04072908062376085,
+      "interval90_road_macro_coverage": 0.9925925925925926,
+      "interval90_road_macro_mean_width": 0.42500678140461384,
+      "weighted_error_recall": 0.2109016811003566,
+      "random100_mean": 0.10001528273051452,
+      "oracle_weighted_error_recall": 0.25929699439633214,
+      "observed_over_random": 2.1086945448988947,
+      "oracle_over_random": 2.592573727907095,
+      "fraction_of_oracle_headroom": 0.6961652860843701,
+      "quality_supported_frames": 2160,
+      "review_slots": 216,
+      "total_frames": 2160,
+      "frozen_gates": {
+        "passes": true,
+        "failed_gates": []
+      },
+      "point_event": {
+        "normal_request_rate": null,
+        "critical_recall": null,
+        "scope": "Pointwise operational-entry diagnostic; temporal hysteresis and clip bytes tested separately."
+      },
+      "by_environment": {
+        "weather": {
+          "0": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.027552081401092075,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 12,
+            "point_normal_rows": 0,
+            "point_critical_rows": 28
+          },
+          "1": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.02696521113382709,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 8,
+            "point_normal_rows": 0,
+            "point_critical_rows": 28
+          },
+          "2": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.03822674616239177,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 26,
+            "point_normal_rows": 0,
+            "point_critical_rows": 64
+          },
+          "3": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.040267756204197556,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 39,
+            "point_normal_rows": 0,
+            "point_critical_rows": 97
+          },
+          "4": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.03588686370414472,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 30,
+            "point_normal_rows": 0,
+            "point_critical_rows": 82
+          },
+          "5": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.0754758251369119,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 101,
+            "point_normal_rows": 0,
+            "point_critical_rows": 145
+          }
+        },
+        "hour": {
+          "0": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.041468695239184325,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 8,
+            "point_normal_rows": 0,
+            "point_critical_rows": 23
+          },
+          "1": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04190137557107522,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 14,
+            "point_normal_rows": 0,
+            "point_critical_rows": 28
+          },
+          "2": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.045311698268678945,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 13,
+            "point_normal_rows": 0,
+            "point_critical_rows": 22
+          },
+          "3": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.03457189056941967,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 12,
+            "point_normal_rows": 0,
+            "point_critical_rows": 17
+          },
+          "4": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04570753273769747,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 16,
+            "point_normal_rows": 0,
+            "point_critical_rows": 20
+          },
+          "5": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.051827793184111105,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 11,
+            "point_normal_rows": 0,
+            "point_critical_rows": 15
+          },
+          "6": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.042342239526374385,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 15,
+            "point_normal_rows": 0,
+            "point_critical_rows": 29
+          },
+          "7": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.033669253004881716,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 1,
+            "point_normal_rows": 0,
+            "point_critical_rows": 6
+          },
+          "8": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.02912246379781712,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 0,
+            "point_normal_rows": 0,
+            "point_critical_rows": 4
+          },
+          "9": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.027201051498895578,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 2,
+            "point_normal_rows": 0,
+            "point_critical_rows": 6
+          },
+          "10": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.022788561587098063,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 2,
+            "point_normal_rows": 0,
+            "point_critical_rows": 4
+          },
+          "11": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.02575571484642196,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 1,
+            "point_normal_rows": 0,
+            "point_critical_rows": 10
+          },
+          "12": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.02565299444502224,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 2,
+            "point_normal_rows": 0,
+            "point_critical_rows": 4
+          },
+          "13": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.027088064138935497,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 1,
+            "point_normal_rows": 0,
+            "point_critical_rows": 5
+          },
+          "14": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.026637375455228634,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 3,
+            "point_normal_rows": 0,
+            "point_critical_rows": 5
+          },
+          "15": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.03186897306879967,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 1,
+            "point_normal_rows": 0,
+            "point_critical_rows": 6
+          },
+          "16": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.03599470956408638,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 2,
+            "point_normal_rows": 0,
+            "point_critical_rows": 7
+          },
+          "17": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04003793247696254,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 10,
+            "point_normal_rows": 0,
+            "point_critical_rows": 14
+          },
+          "18": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.06911887642401528,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 33,
+            "point_normal_rows": 0,
+            "point_critical_rows": 51
+          },
+          "19": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.062267562893584316,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 18,
+            "point_normal_rows": 0,
+            "point_critical_rows": 36
+          },
+          "20": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.062370818376976285,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 13,
+            "point_normal_rows": 0,
+            "point_critical_rows": 36
+          },
+          "21": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.06083786756427526,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 18,
+            "point_normal_rows": 0,
+            "point_critical_rows": 34
+          },
+          "22": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.052423254840656915,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 13,
+            "point_normal_rows": 0,
+            "point_critical_rows": 31
+          },
+          "23": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04153123589006182,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 7,
+            "point_normal_rows": 0,
+            "point_critical_rows": 31
+          }
+        }
+      },
+      "uncertainty": {
+        "available": false
+      },
+      "raw_GT_proxy_populations": {
+        "normal_rows": 0,
+        "critical_rows": 444,
+        "error_target_rows": {
+          "near_supported_error": 421,
+          "far_supported_error": 2160,
+          "offroad_supported_fp": 41
+        }
+      },
+      "source_predictions_sha256": "234a3c2c173323c9b1f36f02767fa0cc6728879d008164713ff96eb77b895c61",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+      },
+      "bundle_manifest_sha256": "db087bdc336b23ef1e2d3f5e4b33702f74a96a9665dbcb3070fb71d68dada8c1"
+    },
+    {
+      "name": "selected_GP",
+      "quality_columns": 49,
+      "error_columns": 69,
+      "quality_condition_macro_MAE": 0.04133075316370619,
+      "quality_road_macro_MAE": 0.041330753163706185,
+      "interval90_road_macro_coverage": 0.974074074074074,
+      "interval90_road_macro_mean_width": 0.3890162675612428,
+      "weighted_error_recall": 0.2071651090342679,
+      "random100_mean": 0.10037383177570094,
+      "oracle_weighted_error_recall": 0.2533748701973001,
+      "observed_over_random": 2.063935443823712,
+      "oracle_over_random": 2.524312021518725,
+      "fraction_of_oracle_headroom": 0.6979774670829374,
+      "quality_supported_frames": 2160,
+      "review_slots": 216,
+      "total_frames": 2160,
+      "frozen_gates": {
+        "passes": true,
+        "failed_gates": []
+      },
+      "point_event": {
+        "normal_request_rate": null,
+        "critical_recall": 0.5846501128668171,
+        "scope": "Pointwise operational-entry diagnostic; temporal hysteresis and clip bytes tested separately."
+      },
+      "by_environment": {
+        "weather": {
+          "0": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.029517593520315556,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.3125,
+            "selected_rows": 9,
+            "point_normal_rows": 0,
+            "point_critical_rows": 32
+          },
+          "1": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.030754174156833104,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.23333333333333334,
+            "selected_rows": 5,
+            "point_normal_rows": 0,
+            "point_critical_rows": 30
+          },
+          "2": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.034565172197906335,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.35384615384615387,
+            "selected_rows": 11,
+            "point_normal_rows": 0,
+            "point_critical_rows": 65
+          },
+          "3": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.04829302134270157,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.6597938144329897,
+            "selected_rows": 47,
+            "point_normal_rows": 0,
+            "point_critical_rows": 97
+          },
+          "4": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.04491276057264352,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.5421686746987951,
+            "selected_rows": 34,
+            "point_normal_rows": 0,
+            "point_critical_rows": 83
+          },
+          "5": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.05994179719183707,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.8088235294117647,
+            "selected_rows": 110,
+            "point_normal_rows": 0,
+            "point_critical_rows": 136
+          }
+        },
+        "hour": {
+          "0": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.047572558095211166,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.6296296296296297,
+            "selected_rows": 13,
+            "point_normal_rows": 0,
+            "point_critical_rows": 27
+          },
+          "1": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04643387135811887,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.5,
+            "selected_rows": 13,
+            "point_normal_rows": 0,
+            "point_critical_rows": 28
+          },
+          "2": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.040645963585982624,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.5652173913043478,
+            "selected_rows": 15,
+            "point_normal_rows": 0,
+            "point_critical_rows": 23
+          },
+          "3": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.03424540946468552,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.5882352941176471,
+            "selected_rows": 10,
+            "point_normal_rows": 0,
+            "point_critical_rows": 17
+          },
+          "4": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.03376753347235228,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.8421052631578947,
+            "selected_rows": 17,
+            "point_normal_rows": 0,
+            "point_critical_rows": 19
+          },
+          "5": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.048244743835608554,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.7647058823529411,
+            "selected_rows": 13,
+            "point_normal_rows": 0,
+            "point_critical_rows": 17
+          },
+          "6": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04286540587788637,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.36666666666666664,
+            "selected_rows": 10,
+            "point_normal_rows": 0,
+            "point_critical_rows": 30
+          },
+          "7": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.034898565084421955,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.2,
+            "selected_rows": 1,
+            "point_normal_rows": 0,
+            "point_critical_rows": 5
+          },
+          "8": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.031901531797418566,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.0,
+            "selected_rows": 0,
+            "point_normal_rows": 0,
+            "point_critical_rows": 5
+          },
+          "9": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.034333149088086774,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.5714285714285714,
+            "selected_rows": 5,
+            "point_normal_rows": 0,
+            "point_critical_rows": 7
+          },
+          "10": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.030061522346665093,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.3333333333333333,
+            "selected_rows": 4,
+            "point_normal_rows": 0,
+            "point_critical_rows": 6
+          },
+          "11": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.02878561061660601,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.6666666666666666,
+            "selected_rows": 3,
+            "point_normal_rows": 0,
+            "point_critical_rows": 9
+          },
+          "12": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.03087630295877746,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.0,
+            "selected_rows": 2,
+            "point_normal_rows": 0,
+            "point_critical_rows": 5
+          },
+          "13": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.0326184390093091,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.0,
+            "selected_rows": 1,
+            "point_normal_rows": 0,
+            "point_critical_rows": 4
+          },
+          "14": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.030576092831547177,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.6,
+            "selected_rows": 3,
+            "point_normal_rows": 0,
+            "point_critical_rows": 5
+          },
+          "15": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.03363214520985966,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.0,
+            "selected_rows": 1,
+            "point_normal_rows": 0,
+            "point_critical_rows": 5
+          },
+          "16": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.03867868312288403,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.2222222222222222,
+            "selected_rows": 2,
+            "point_normal_rows": 0,
+            "point_critical_rows": 9
+          },
+          "17": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.05280334441313491,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.14285714285714285,
+            "selected_rows": 9,
+            "point_normal_rows": 0,
+            "point_critical_rows": 7
+          },
+          "18": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.06745229420209736,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.6216216216216216,
+            "selected_rows": 19,
+            "point_normal_rows": 0,
+            "point_critical_rows": 37
+          },
+          "19": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.05608667775581177,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.7105263157894737,
+            "selected_rows": 19,
+            "point_normal_rows": 0,
+            "point_critical_rows": 38
+          },
+          "20": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.056003010729155873,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.6410256410256411,
+            "selected_rows": 9,
+            "point_normal_rows": 0,
+            "point_critical_rows": 39
+          },
+          "21": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04829884701263983,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.7027027027027027,
+            "selected_rows": 20,
+            "point_normal_rows": 0,
+            "point_critical_rows": 37
+          },
+          "22": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.043329950021493535,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.65625,
+            "selected_rows": 15,
+            "point_normal_rows": 0,
+            "point_critical_rows": 32
+          },
+          "23": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04782642403919403,
+            "point_normal_request_rate": null,
+            "point_critical_recall": 0.75,
+            "selected_rows": 12,
+            "point_normal_rows": 0,
+            "point_critical_rows": 32
+          }
+        }
+      },
+      "uncertainty": {
+        "available": true,
+        "groups": {
+          "near_or_offroad_error": {
+            "rows": 443,
+            "mean_sd": 0.0425343014556586,
+            "median_sd": 0.0401350295153806
+          },
+          "retained_near_far_error": {
+            "rows": 1774,
+            "mean_sd": 0.035256763450913685,
+            "median_sd": 0.02902963777752334
+          },
+          "no_supported_error": {
+            "rows": 0,
+            "mean_sd": null,
+            "median_sd": null
+          }
+        },
+        "near_error_auc": 0.6133704458762435,
+        "scope": "Post-freeze diagnostic of latent utility SD. No new threshold, feature, probability calibration or selector is fitted on confirmation."
+      },
+      "raw_GT_proxy_populations": {
+        "normal_rows": 0,
+        "critical_rows": 443,
+        "error_target_rows": {
+          "near_supported_error": 386,
+          "far_supported_error": 2160,
+          "offroad_supported_fp": 74
+        }
+      },
+      "source_predictions_sha256": "7a00c962a7aeb9038a2b0d5c93046df18e78a0ebe77dc50318d972d9c240e60b",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "8875580401a1791d82bbaa65aba68b14e5b47d5dfe94400b34f859fc5fb77147",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "84a146b2b1529d08e90f3b2b544f4c112fae569d3408656da1ed952fe53be9d5"
+      },
+      "bundle_manifest_sha256": "0b6f31a8b10b4f558cd71237ba98ccb4099049713035e119ce8d42a75c9b54f3"
+    },
+    {
+      "name": "selected_RF",
+      "quality_columns": 49,
+      "error_columns": 49,
+      "quality_condition_macro_MAE": 0.04253314054324111,
+      "quality_road_macro_MAE": 0.04253314054324111,
+      "interval90_road_macro_coverage": 0.9939814814814815,
+      "interval90_road_macro_mean_width": 0.41260335824026223,
+      "weighted_error_recall": 0.1967808930425753,
+      "random100_mean": 0.10037383177570094,
+      "oracle_weighted_error_recall": 0.2533748701973001,
+      "observed_over_random": 1.9604800331057313,
+      "oracle_over_random": 2.524312021518725,
+      "fraction_of_oracle_headroom": 0.6301072349667436,
+      "quality_supported_frames": 2160,
+      "review_slots": 216,
+      "total_frames": 2160,
+      "frozen_gates": {
+        "passes": true,
+        "failed_gates": []
+      },
+      "point_event": {
+        "normal_request_rate": null,
+        "critical_recall": null,
+        "scope": "Pointwise operational-entry diagnostic; temporal hysteresis and clip bytes tested separately."
+      },
+      "by_environment": {
+        "weather": {
+          "0": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.029196919701707562,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 17,
+            "point_normal_rows": 0,
+            "point_critical_rows": 32
+          },
+          "1": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.028445436242458984,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 15,
+            "point_normal_rows": 0,
+            "point_critical_rows": 30
+          },
+          "2": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.036712418885696714,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 17,
+            "point_normal_rows": 0,
+            "point_critical_rows": 65
+          },
+          "3": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.04754963329652525,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 34,
+            "point_normal_rows": 0,
+            "point_critical_rows": 97
+          },
+          "4": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.04354530805239985,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 39,
+            "point_normal_rows": 0,
+            "point_critical_rows": 83
+          },
+          "5": {
+            "rows": 360,
+            "supported_rows": 360,
+            "MAE": 0.06974912708065827,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 94,
+            "point_normal_rows": 0,
+            "point_critical_rows": 136
+          }
+        },
+        "hour": {
+          "0": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.0474425321372947,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 10,
+            "point_normal_rows": 0,
+            "point_critical_rows": 27
+          },
+          "1": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04766484227432697,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 12,
+            "point_normal_rows": 0,
+            "point_critical_rows": 28
+          },
+          "2": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04668063636014894,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 13,
+            "point_normal_rows": 0,
+            "point_critical_rows": 23
+          },
+          "3": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.034468012832469724,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 12,
+            "point_normal_rows": 0,
+            "point_critical_rows": 17
+          },
+          "4": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04153167251618639,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 14,
+            "point_normal_rows": 0,
+            "point_critical_rows": 19
+          },
+          "5": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.05528753602951633,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 13,
+            "point_normal_rows": 0,
+            "point_critical_rows": 17
+          },
+          "6": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04756874877757848,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 20,
+            "point_normal_rows": 0,
+            "point_critical_rows": 30
+          },
+          "7": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.03188564558374823,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 3,
+            "point_normal_rows": 0,
+            "point_critical_rows": 5
+          },
+          "8": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.03043837214479317,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 0,
+            "point_normal_rows": 0,
+            "point_critical_rows": 5
+          },
+          "9": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.02870257920568579,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 2,
+            "point_normal_rows": 0,
+            "point_critical_rows": 7
+          },
+          "10": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.025700758899381813,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 2,
+            "point_normal_rows": 0,
+            "point_critical_rows": 6
+          },
+          "11": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.0276371484547632,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 0,
+            "point_normal_rows": 0,
+            "point_critical_rows": 9
+          },
+          "12": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.02841569608776004,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 2,
+            "point_normal_rows": 0,
+            "point_critical_rows": 5
+          },
+          "13": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.029023218311852582,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 1,
+            "point_normal_rows": 0,
+            "point_critical_rows": 4
+          },
+          "14": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.028765595899380037,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 3,
+            "point_normal_rows": 0,
+            "point_critical_rows": 5
+          },
+          "15": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.03230148726319301,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 1,
+            "point_normal_rows": 0,
+            "point_critical_rows": 5
+          },
+          "16": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.03434991465351837,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 2,
+            "point_normal_rows": 0,
+            "point_critical_rows": 9
+          },
+          "17": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.03370552047889859,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 19,
+            "point_normal_rows": 0,
+            "point_critical_rows": 7
+          },
+          "18": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.06869897489068323,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 26,
+            "point_normal_rows": 0,
+            "point_critical_rows": 37
+          },
+          "19": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.07157081295351152,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 12,
+            "point_normal_rows": 0,
+            "point_critical_rows": 38
+          },
+          "20": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.06811040408979292,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 13,
+            "point_normal_rows": 0,
+            "point_critical_rows": 39
+          },
+          "21": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.06360334581219093,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 16,
+            "point_normal_rows": 0,
+            "point_critical_rows": 37
+          },
+          "22": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04906723120120709,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 12,
+            "point_normal_rows": 0,
+            "point_critical_rows": 32
+          },
+          "23": {
+            "rows": 90,
+            "supported_rows": 90,
+            "MAE": 0.04817468617990447,
+            "point_normal_request_rate": null,
+            "point_critical_recall": null,
+            "selected_rows": 8,
+            "point_normal_rows": 0,
+            "point_critical_rows": 32
+          }
+        }
+      },
+      "uncertainty": {
+        "available": false
+      },
+      "raw_GT_proxy_populations": {
+        "normal_rows": 0,
+        "critical_rows": 443,
+        "error_target_rows": {
+          "near_supported_error": 386,
+          "far_supported_error": 2160,
+          "offroad_supported_fp": 74
+        }
+      },
+      "source_predictions_sha256": "cb363f637801c16c51af8b4b1991e1b212ff62842a3162086a459add4dfca301",
+      "perception_identity": {
+        "schema_version": "ml-perception-identity-1",
+        "kind": "adaptation",
+        "checkpoint_sha256": "8875580401a1791d82bbaa65aba68b14e5b47d5dfe94400b34f859fc5fb77147",
+        "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+        "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+        "adaptation_run_sha256": "84a146b2b1529d08e90f3b2b544f4c112fae569d3408656da1ed952fe53be9d5"
+      },
+      "bundle_manifest_sha256": "f4c5c834627bb0f9a457ae6420cc074478bc28467099e1e374daa9066eb0e474"
+    }
+  ],
+  "gate_changed": false,
+  "source_assessment_sha256": "ad05b2e2ce84d4bc2b6447f1fa93bef2445b371be6c6789018004f2698d981d8",
+  "renderer_sha256": "a47ccea06c4409a94df95f62c5bc8e14cf1aed2e71351638cafeccea399c96cb",
+  "scope": "Descriptive postconfirmation diagnostics. Same2160 frames, window100 and ceiling-rounded10% slots. Oracle maximizes pooled supported-error utility in each fixed window, ignoring policy-reserved random-audit slots and other ranking constraints; it is not an achievable learned-selector score, human value or road-macro recall. No ranking, thresholds, features, checkpoints or adoption gates are tuned with these results."
+}

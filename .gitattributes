@@ -15,3 +15,6 @@ docs/archive/인지모델_재학습_r3_20261202_보존.md -text
 # Preserve generated SVG spacing and RFC-style CSV CRLF without changing bytes.
 docs/baselines/downstream_validation_20261202/**/*.svg -whitespace linguist-generated
 docs/baselines/downstream_validation_20261202/**/*.csv whitespace=trailing-space,space-before-tab,cr-at-eol
+# Preserve published Korean-site evidence bytes and source hashes across checkouts.
+sites/lanes-in-focus-ko/dist/assets/** -text
+sites/lanes-in-focus-ko/dist/assets/**/*.csv whitespace=trailing-space,space-before-tab,cr-at-eol

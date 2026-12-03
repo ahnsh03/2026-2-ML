@@ -8,6 +8,8 @@
 
 [영어 프로젝트 페이지 · Lanes in Focus](https://lanes-in-focus-inha.minicargo4.chatgpt.site) · [사이트 소스](sites/lanes-in-focus/README.md)
 
+[한국어 프로젝트 페이지 · r4](https://lanes-in-focus-inha-ko.onete2580.chatgpt.site) · [한국어 사이트 소스·실행 안내](sites/lanes-in-focus-ko/README.md)
+
 ## 목표와 현재 상태
 
 **12월2일 갱신: 인지 `m-v6-r4-20261202`, 품질 GP49·검수 GP69, 실행 `gp-downstream-20261202`를 채택했다.** 9영역과 입력 열 순서는 유지하고 새 인지에 맞춰 GP·RF·Cal을 다시 검증했다. [결과와 한계](docs/experiments/환경균형_선별과_동일예산_재학습_20261202.md) · [수치·그림·GT 사례](docs/baselines/downstream_validation_20261202/START_HERE.md) · [실행 안내](docs/guides/온라인_녹화_실행.md)

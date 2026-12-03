@@ -1,0 +1,127 @@
+{
+  "version": "NN-GP-native-acceptance-1",
+  "utc": "2026-12-01T21:53:27.908912+00:00",
+  "passed": true,
+  "runtime_version": "gp-downstream-20261202",
+  "runtime_manifest_sha256": "a38e8b1045ae2b50ec8a25d7746ebebb42151d0d7077fbd25183011b1a4b5cf8",
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "8875580401a1791d82bbaa65aba68b14e5b47d5dfe94400b34f859fc5fb77147",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "84a146b2b1529d08e90f3b2b544f4c112fae569d3408656da1ed952fe53be9d5"
+  },
+  "bundle_manifest_sha256": "0b6f31a8b10b4f558cd71237ba98ccb4099049713035e119ce8d42a75c9b54f3",
+  "recording_policy_sha256": "b62a565f9bbfea6d8d4116760d3e701ae6ef813d5f2ede18449137310a730cad",
+  "quality_columns": 49,
+  "review_columns": 69,
+  "actual_native_ROS_RGB": true,
+  "simulator_release": "26R1",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "stationary_camera_weather_time_QA": true,
+  "actual_vehicle_motion": false,
+  "actual_human_wheel_test": false,
+  "actual_40_series_GPU_test": false,
+  "scored_frames": 943,
+  "realized_inference_hz": 1.9971088680277027,
+  "accepted_receiver_to_prediction_latency_seconds": {
+    "samples": 943,
+    "maximum_retained_samples": 2000,
+    "scope": "Last accepted predictions; receiver arrival to result acceptance, excludes camera exposure and rejected/stale requests.",
+    "percentile_estimator": "lower order statistic at floor((n-1)*q)",
+    "p50": 0.1646691740024835,
+    "p95": 0.2383864710573107,
+    "maximum": 0.31673732202034444
+  },
+  "idle_RGB_files_written": 0,
+  "unexpected_idle_image_files": 0,
+  "base_review_requests": 3,
+  "bounded_segments": 9,
+  "continuation_segments": 6,
+  "segments": [
+    {
+      "segment": "episode_00001",
+      "frames": 240,
+      "duration_seconds": 30.005209317081608,
+      "ongoing_episode_segment": false
+    },
+    {
+      "segment": "episode_00002",
+      "frames": 241,
+      "duration_seconds": 29.842124777962454,
+      "ongoing_episode_segment": true
+    },
+    {
+      "segment": "episode_00003",
+      "frames": 243,
+      "duration_seconds": 30.015773665974848,
+      "ongoing_episode_segment": true
+    },
+    {
+      "segment": "episode_00004",
+      "frames": 239,
+      "duration_seconds": 29.886117019923404,
+      "ongoing_episode_segment": true
+    },
+    {
+      "segment": "episode_00005",
+      "frames": 239,
+      "duration_seconds": 29.962251576944254,
+      "ongoing_episode_segment": false
+    },
+    {
+      "segment": "episode_00006",
+      "frames": 239,
+      "duration_seconds": 30.064349545980804,
+      "ongoing_episode_segment": false
+    },
+    {
+      "segment": "episode_00007",
+      "frames": 236,
+      "duration_seconds": 29.94620181794744,
+      "ongoing_episode_segment": true
+    },
+    {
+      "segment": "episode_00008",
+      "frames": 239,
+      "duration_seconds": 29.737016933970153,
+      "ongoing_episode_segment": true
+    },
+    {
+      "segment": "episode_00009",
+      "frames": 162,
+      "duration_seconds": 20.426130363950506,
+      "ongoing_episode_segment": true
+    }
+  ],
+  "minimum_continuation_context_overlap_seconds": 4.738717103027739,
+  "dataset_image_files_verified": 2078,
+  "unique_original_JPEGs": 1836,
+  "overlapping_clip_duplicate_files": 242,
+  "physical_JPEG_bytes_verified": 137192559,
+  "RGB_bytes_copied_for_corpus": 0,
+  "GT_available": false,
+  "GT_audit_recording_enabled": false,
+  "automatic_training_admission": false,
+  "emits_vehicle_commands": false,
+  "recovered_to_monitoring": true,
+  "simulator_weather_restored": "Sunny13",
+  "anchor_replay": {
+    "anchors": 9,
+    "maximum_absolute_differences": {
+      "features": 0.0,
+      "predictions": 0.0,
+      "acquisition": 0.0
+    },
+    "absolute_tolerance": 1e-10,
+    "verified": true
+  },
+  "source_final_status_sha256": "0e6341d4b6de87f417ae318026f21bed9de475e894bd63efa20507434ced1763",
+  "source_context_sha256": "7ad861bc01c5a3ec9956edc4be92d065e68d0ec79ce4f86f274af69a1c921b70",
+  "source_anchor_replay_sha256": "de63c937dfaf74af445494a3c303271bfd3074f2584e8b2f1d772a3e8d4624fa",
+  "source_corpus_receipt_sha256": "3434ce548eea0262a9b584d5fe6c249450ecb714ec2772d3225b911875c053bb",
+  "source_native_worker_sha256": "ed51409a0de7cb59353a0226be9686b5ebc5470cbc1d56733db9cd7fe5029364",
+  "source_finalizer_sha256": "4a13492895e124788d7cf20a467fdb71992c1fc20b5022a347fdf157c908a9cb",
+  "scope": "Native functional acceptance only. Fixed model/policy, parked vehicle, all6weather represented by illustrative phases. No GT/actuation, human-wheel or40hardware claim. Event JPEGs remain GT-pending. Approximately30s segment caps have callback-scale timing overshoot; maximum observed duration is explicitly listed. Replays cover retained anchors, not unlogged idle frames. Physical normal-scene false-alarm accuracy is not measured here."
+}

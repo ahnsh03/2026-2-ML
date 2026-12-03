@@ -1,0 +1,41 @@
+{
+  "version": "r4-native-stationary-demo-1",
+  "utc": "2026-12-01T21:51:23.932286+00:00",
+  "video": "native_r4_HUD_stationary_60s.mp4",
+  "video_sha256": "34e63c648c9698d8f654a6c0a09a93c8dc027563d2f998f83dcd35bd79cfe5e4",
+  "source_video_sha256": "4ad8a623bde1d5803a42cdb8df6eea615c04f4dce18cc6e41d68202e29c1b802",
+  "source_full_recording_receipt_sha256": "520bed62355099fd7052e6d6428cab43b2cef4f35c53aea005ac9d16520ffab3",
+  "source_interval_seconds": [
+    0,
+    60
+  ],
+  "playback_speed": 1.0,
+  "original_wall_seconds": 110.81211146502756,
+  "original_encoded_seconds": 110.5,
+  "QA": {
+    "frames": 480,
+    "fps": 8.0,
+    "hw": [
+      720,
+      1280
+    ],
+    "encoded_duration_seconds": 60.0,
+    "main_RGB_changed_frame_fraction": 0.9979123173277662,
+    "main_RGB_mean_absolute_frame_delta": 2.998415866066136,
+    "scope": "Display-refresh diagnostic only. Motion/standstills are measured independently from actual vehicle telemetry."
+  },
+  "subtitle_sha256": "a52fd6cabfddd71a0dcb4d3996ba36028d5bfd6115636166c0572991a29d181c",
+  "poster_sha256": {
+    "recording": "3e72572879c8ab06fafec3aeec51a4a1da42b906f6f07e71146d37c6f23caca9",
+    "monitoring": "584b03d6eead01976f679014ac756cfb749e98906c80c476c88b3a83f24682d4"
+  },
+  "perception_release": "m-v6-r4-20261202",
+  "runtime_version": "gp-downstream-20261202",
+  "actual_native_ROS_RGB": true,
+  "actual_vehicle_motion": false,
+  "actual_human_wheel_test": false,
+  "actual40series_test": false,
+  "intentional_presentation_recording": true,
+  "idle_raw_RGB_dataset_logging_enabled": false,
+  "scope": "First60s of the real-time HUD recording during a parked Rainy18\u2192Storm01 weather transition. Monitoring periods are intentionally captured for presentation, separately from the event-only raw dataset logger. No GT accuracy, vehicle control or driving claim."
+}
