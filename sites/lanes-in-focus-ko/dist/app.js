@@ -4,7 +4,11 @@ const scenes = studyCases.map(record => ({ title: record.title, weather: record.
 const get = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
 const framePath = (index, layer) => studyCases[index].layers[layer];
-const hour = index => String(studyCases[index].hour).padStart(2, '0') + ':00';
+function hour(index) {
+  const time = studyCases[index].hour;
+  const period = time < 12 ? 'AM' : 'PM';
+  return period + ' ' + String(time % 12 || 12).padStart(2, '0') + ':00';
+}
 const press = (buttons, active) => buttons.forEach(button => button.setAttribute('aria-pressed', String(button === active)));
 
 const heroButtons = all('[data-hero]');
@@ -13,6 +17,8 @@ heroButtons.forEach(button => button.addEventListener('click', () => {
   const name = scenes[index].title;
   const img = get('hero-image');
   img.src = framePath(index, 'child');
+  get('hero-rgb').src = framePath(index, 'rgb');
+  get('hero-rgb').alt = name + '의 원본 전방 영상';
   img.alt = name + ' 시뮬레이터 장면. r4가 예측한 차선을 표시했습니다.';
   get('hero-name').textContent = name;
   get('hero-time').textContent = hour(index) + ' · r4 성능 평가용 장면';
@@ -54,11 +60,22 @@ function updateFrame() {
   get('compare-overlay').alt = name + ' · 같은 장면에 표시한 ' + label;
   get('layer-name').textContent = label;
   get('frame-time').textContent = hour(index) + ' · ' + scenes[index].weather;
-  get('parent-iou').textContent = (record.parent_iou * 100).toFixed(2);
-  get('child-iou').textContent = (record.child_iou * 100).toFixed(2);
-  get('case-caption').textContent = '위치 A의 미리 정한 낮·밤 예시. ' +
-    record.lane_GT_pixels.toLocaleString('en-US') + '개의 정답 차선 픽셀. 학습 전 r3와 학습 후 r4의 IoU를 100점 척도로 비교합니다.';
-  const items = mode === 'errors' ? [['teal','정확히 찾은 차선'],['violet','놓친 차선'],['orange','잘못 찾은 차선']] : [['teal','차선 픽셀']];
+  get('parent-iou').textContent = (record.pair.v6.iou * 100).toFixed(2) + ' / 100';
+  get('child-iou').textContent = (record.pair.r3.iou * 100).toFixed(2) + ' / 100';
+  const before = record.pair.v6;
+  const after = record.pair.r3;
+  const increase = (after.tp - before.tp) / before.tp * 100;
+  const caption = get('case-caption');
+  if (before.tp > 0) {
+    const percent = document.createElement('strong');
+    percent.className = 'case-increase';
+    percent.classList.toggle('case-increase-high', increase >= 40);
+    percent.textContent = increase.toLocaleString('ko-KR', {maximumFractionDigits: 1}) + '%';
+    caption.replaceChildren(name + ' 장면에서 r3는 초기 v6보다 정답과 일치하는 차선을 ', percent, ' 더 찾았습니다.');
+  } else {
+    caption.textContent = name + ' 장면에서 초기 v6가 맞게 찾은 차선이 없어 증가율을 계산할 수 없습니다.';
+  }
+  const items = mode === 'r3errors' ? [['teal','정확히 찾은 차선'],['violet','놓친 차선'],['orange','잘못 찾은 차선']] : [['teal','표시한 차선']];
   get('legend').replaceChildren(...items.map(([color, text]) => {
     const span = document.createElement('span');
     const key = document.createElement('i');
@@ -78,13 +95,30 @@ divider.addEventListener('input', () => {
   divider.setAttribute('aria-valuetext', divider.value + '% 왼쪽 화면');
 });
 
-const resultButtons = all('[data-result]');
-function showResult(button) {
-  press(resultButtons, button);
-  for (const control of resultButtons) get('result-' + control.dataset.result).hidden = control !== button;
+function textElement(tag, value) {
+  const element = document.createElement(tag);
+  element.textContent = value;
+  return element;
 }
-resultButtons.forEach(button => {
-  button.setAttribute('aria-controls','result-' + button.dataset.result);
-  button.addEventListener('click', () => showResult(button));
-});
-showResult(resultButtons.find(b => '#result-' + b.dataset.result === location.hash) || resultButtons[0]);
+for (const [version, dataset] of Object.entries(experimentDatasets)) {
+  const article = document.createElement('article');
+  article.append(textElement('h4', version));
+  for (const [label, description] of [['학습', dataset.training], ['평가', dataset.evaluation]]) {
+    article.append(textElement('strong', label), textElement('p', description));
+  }
+  if (dataset.conditions.length) {
+    const table = document.createElement('table');
+    table.append(textElement('caption', version + ' 날씨·시각별 영상 수'));
+    const head = table.createTHead().insertRow();
+    for (const label of ['날씨', '시각', '자료 구분', '장수']) head.append(textElement('th', label));
+    const body = table.createTBody();
+    for (const condition of dataset.conditions) {
+      const row = body.insertRow();
+      for (const value of [condition.weather, condition.time, condition.split, condition.count]) {
+        row.append(textElement('td', value));
+      }
+    }
+    article.append(table);
+  }
+  get('dataset-versions').append(article);
+}

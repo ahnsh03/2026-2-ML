@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전체 구조도 · Lanes in Focus</title><style>
+*{box-sizing:border-box}html{color-scheme:light;scroll-padding-top:70px}body{margin:0;background:#f6f8f7;color:#142a29;font:16px/1.65 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;--ink:#122e2a;--green:#157358;--lime:#cafa75;--quiet:#556b64;--line:#d1ddd6;--paper:#fff}button,select{font:inherit;color:inherit}button,a,select,summary{-webkit-tap-highlight-color:transparent}button,select,summary{cursor:pointer}a{color:inherit;text-underline-offset:4px}button{border:0;background:none}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d4820b;outline-offset:3px}button:disabled{cursor:default}.wrap{width:min(1370px,92%);margin:0 auto}
+.eyebrow{color:var(--green)}
+.rule{display:inline-block;width:25px;height:3px;background:var(--green);vertical-align:middle;margin-right:6px}
+.eyebrow{margin-bottom:4px}
+.sources{margin-top:5px}
+.sources{display:flex;gap:5px 17px;flex-wrap:wrap;margin:15px 0 0}
+.source{font-size:13px;color:#315e4e;text-decoration:underline;text-decoration-color:#abc4b6;line-height:1.65}
+.source:hover{text-decoration-color:currentColor}
+.eyebrow{font-size:12px}
+.sources{margin:5px 0}
+.map-heading{margin:0 0 22px}.map-heading h1{font-size:clamp(32px,3.2vw,50px);letter-spacing:-.055em;margin:0;line-height:1.25}.map-heading>p:last-child{color:var(--quiet);margin:10px 0 0;font-size:17px}.map-heading .eyebrow{margin-bottom:7px}.map-grid{display:grid;grid-template-columns:minmax(0,2.9fr) minmax(265px,.96fr);gap:17px;align-items:start}.map-sheet{background:white;border:1px solid #cbdad0;border-radius:12px;overflow:hidden}.map-canvas{position:relative;aspect-ratio:1060 / 625;container-type:inline-size}.map-canvas svg,.map-nodeboard{position:absolute;inset:0;width:100%;height:100%}.map-nodeboard{pointer-events:none}.map-node{pointer-events:auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;line-height:1.3;gap:4px;background:#fff;border:1px solid #8da799;border-radius:7px;color:#1c382a;padding:4px 8px;box-shadow:0 1px 0 #162b2012}.map-nodeboard button{position:absolute;white-space:nowrap;font-size:clamp(12px,1.61cqw,18px);padding-left:1.1cqw}.map-node small{font-size:.77em;color:#526c5b}.map-node.off{border-color:#aea8bf;color:#3e3a55}.map-node.off small{color:#68617a}.map-node:hover,.map-node.neighbour{border-color:#4d906a}.map-node[aria-pressed="true"]{background:#ccefaf;border:2px solid #34774f;box-shadow:0 0 0 2px #d3e9c7}.map-node.off[aria-pressed="true"]{color:#253c2c}.map-node:focus-visible{outline-offset:1px}.map-area-label{font-size:21px;font-weight:800;fill:#263c31}.map-line-label,.map-return-label,.map-bottom-label{font-size:14px;font-weight:600;fill:#536a5d}.map-return-label{fill:#695e83}.map-bottom-label{fill:#4f6254;font-weight:450}.wire{stroke:#789388;stroke-width:1.7}.wire.conditional{stroke:#927448;stroke-dasharray:6 4}.wire.return{stroke:#80749d}.wire.lit{stroke:#177356;stroke-width:3}.map-key{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:9px 15px;border-top:1px solid #d6ded7;color:#52675a;font-size:13px}.map-key span{display:inline-flex;align-items:center;gap:7px}.map-key i{width:20px;border-top:2px solid #789388}.map-key i.dashed{border-color:#927448;border-top-style:dashed}.map-key i.return{border-color:#80749d}
+.map-inspector{background:#fbfdf9;border:1px solid #bdd0c0;border-top:4px solid #37784f;border-radius:10px;padding:16px 18px}.inspect-top{display:flex;justify-content:space-between;align-items:center;color:var(--green);font-size:13px;font-weight:750}.map-inspector h3{font-size:24px;margin:6px 0;letter-spacing:-.055em}.map-inspector .map-deck{font-size:15px;margin:0;padding:0 0 12px;border-bottom:1px solid #cfdbd1;color:#50655a}.map-inspector dl{font-size:15px;line-height:1.55}.map-inspector dt{color:#39704f;font-size:13px}.map-where{border-top:1px solid #d2dcd3;margin-top:15px;padding-top:10px}.map-where>b{font-size:13px;color:#415a49}.map-where>div{font-size:14px;display:flex;gap:5px;flex-wrap:wrap}.map-where button{background:#edf4e8;border:1px solid #b2c7b4;border-radius:5px;font-size:13px;padding:4px 8px}.map-where button:hover{background:#dcebd5}.map-inspector .sources{margin-top:12px;gap:3px 8px}.map-reading{padding:11px 15px;background:#edf3ec;border-left:3px solid #77a16d;margin:16px 0;font-size:15px}.map-reading>b{color:#2c5a3a}.map-mobile,#map-close,.map-print-notes{display:none}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#map-dialog{border:0;border-radius:12px;padding:0;width:min(475px,92vw);max-height:84dvh;overscroll-behavior:contain}#map-dialog::backdrop{background:#0d281e86}#map-dialog .map-inspector{border:0;border-top:4px solid #37784f}#map-dialog #map-close{display:inline-block;font-size:14px;padding:5px 12px;border:1px solid #a5b9a8;border-radius:5px;background:#fff}
+@media(max-width:1150px){.map-grid{display:block}.inspect-host{display:none}.map-canvas{max-width:1000px;margin:auto}}
+@media(max-width:800px){.map-canvas{display:none}.map-mobile{display:block;padding:13px}.map-mobile-title{display:flex;align-items:center;gap:12px;border-bottom:1px solid #c6d7c9;padding-bottom:7px;margin:0 0 12px}.map-mobile-title b{color:#1c6344;font-size:18px}.map-mobile-title span{font-size:13px;color:#54695a}.map-mobile-title.offline b{color:#575074}.mobile-common{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.map-mobile .map-node{width:100%;position:relative;min-height:57px;padding:7px 6px;font-size:15px;align-items:center;text-align:center;white-space:normal}.map-mobile .map-node small{font-size:12px}.mobile-common .map-node+.map-node:before{content:"›";position:absolute;left:-11px;top:50%;transform:translateY(-50%);color:#537d61}.mobile-fork,.mobile-bridge,.mobile-return{text-align:center;font-size:13px;color:#44604e;margin:10px 0}.mobile-fork:before,.mobile-bridge:before{content:"↓";margin-right:6px}.mobile-forks{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mobile-forks>div{display:grid;grid-template-columns:1fr;gap:13px}.mobile-forks .map-node+.map-node:before{content:"↓";position:absolute;top:-16px;font-size:13px;color:#5c8167}.mobile-bridge{border:1px dashed #ab9267;border-radius:4px;padding:5px}.mobile-return{text-align:left;color:#665b7a;margin-bottom:0}#mobile-offline{grid-template-columns:repeat(2,minmax(0,1fr));background:#f1eff6;padding:9px;border-radius:6px}.mobile-common#mobile-offline .map-node:before{content:none}.map-mobile-title.offline{margin-top:16px}.map-key{gap:4px 10px;font-size:12px}.map-entry{margin-top:12px}}
+@media print{.map-entry,.inspect-host,#map-dialog,.map-mobile,.map-reading,.map-inspector,.visually-hidden{display:none!important}.map-grid{display:block}.map-canvas{display:block!important}.map-heading{margin-bottom:7px}.map-heading h1{font-size:24px}.map-heading>p:last-child{font-size:10pt}.map-nodeboard button{font-size:10pt}.map-key{font-size:8pt}.map-print-notes{display:block;columns:2;column-gap:18px;margin-top:12px;font-size:9pt}.map-print-notes h3{column-span:all;font-size:13pt}.map-print-notes>div{break-inside:avoid;padding:4px;border-top:1px solid #d3dfd4}.map-print-notes p{margin:1px 0}}
+
+@media screen and (max-width:800px){
+#mobile-offline{grid-template-columns:1fr;gap:13px}
+#mobile-offline .map-node{min-height:42px;flex-direction:row;justify-content:space-between;text-align:left;padding:7px 10px}
+.mobile-common#mobile-offline .map-node+.map-node:before{content:"↓";position:absolute;left:50%;top:-9px;font-size:13px}
+}
+
+main { padding-block: 1.4rem 2.5rem; }
+.back { display: inline-block; color: var(--green); margin-bottom: 1.4rem; font-weight: 700; }
+.map-heading .eyebrow { font-size: .85rem; font-weight: 700; }
+@media print { .back { display: none; } }
+</style></head><body><main class="wrap"><a class="back" href="index.html#method">← 프로세스로 돌아가기</a>
+<section id="map" class="chapter map-chapter" aria-labelledby="map-heading">
+<div class="map-heading"><p class="eyebrow"><span class="rule"></span> 전체 구조도</p><h1 id="map-heading">카메라 한 장에서 다음 모델까지</h1><p>블록을 눌러 들어오는 값과 나가는 값을 확인하세요. 연결선은 자료나 모델이 다음 단계로 전달되는 방향입니다.</p></div>
+<div class="map-grid"><div class="map-sheet">
+<div class="map-canvas" id="map-canvas" aria-label="온라인 관찰과 오프라인 재학습의 연결 구조">
+<svg id="map-wires" viewBox="0 0 1060 625" aria-hidden="true" focusable="false"></svg>
+<div id="map-desktop-nodes" class="map-nodeboard"></div>
+</div>
+<div class="map-mobile" id="map-mobile">
+<div class="map-mobile-title"><b>온라인 관찰</b><span>전방 RGB로 추론</span></div><div class="mobile-common" id="mobile-online"></div>
+<p class="mobile-fork">원본 RGB도 특징 추출에 들어갑니다.<br>특징표에서 두 경로로 나뉩니다</p><div class="mobile-forks"><div id="mobile-quality"></div><div id="mobile-review"></div></div>
+<p class="mobile-bridge">녹화 원본은 GT 연결·검수 후 편입 가능</p>
+<div class="map-mobile-title offline"><b>오프라인 학습</b><span>픽셀 정답으로 검증</span></div><div class="mobile-common" id="mobile-offline"></div><p class="mobile-return">↺ &nbsp; 검증한 버전 쌍을 다음 온라인 관찰에 적용</p></div>
+<div class="map-key"><span><i></i> 실제 처리·검증 흐름</span><span><i class="dashed"></i> GT 확보·승인이 필요한 경로</span><span><i class="return"></i> 검증된 버전으로 복귀</span></div>
+</div><div class="inspect-host" id="inspect-host"><aside class="map-inspector" aria-label="선택한 블록의 설명"><div class="inspect-top"><span id="map-zone"></span><button type="button" id="map-close">닫기</button></div><h3 id="map-title"></h3><p class="map-deck" id="map-role"></p><dl><dt>받는 값</dt><dd id="map-input"></dd><dt>하는 일</dt><dd id="map-action"></dd><dt>내보내는 값</dt><dd id="map-output"></dd></dl><div class="map-where"><b>이어지는 곳</b><div id="map-links"></div></div><p class="sources" id="map-refs"></p></aside></div>
+</div><dialog id="map-dialog" aria-labelledby="map-title"></dialog><p id="map-status" class="visually-hidden" aria-live="polite"></p>
+<p class="map-reading"><b>피드백의 의미</b> &nbsp; 온라인 점수는 검수할 영상을 고릅니다. 오프라인에서는 승인한 영상과 정답 마스크로 인지를 다시 학습합니다. 최종 r4의 학습 자료는 아래쪽의 <strong>통제 수집 후보 풀</strong>에서 왔습니다.</p>
+<div class="sources"><a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/baselines/downstream_validation_20261202/METHOD.md" target="_blank" rel="noopener noreferrer">전체 설계<span aria-hidden="true"> ↗</span></a> <a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/models/online/current.json" target="_blank" rel="noopener noreferrer">운영 버전 쌍<span aria-hidden="true"> ↗</span></a> <a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/experiments/%ED%99%98%EA%B2%BD%EA%B7%A0%ED%98%95_%EC%84%A0%EB%B3%84%EA%B3%BC_%EB%8F%99%EC%9D%BC%EC%98%88%EC%82%B0_%EC%9E%AC%ED%95%99%EC%8A%B5_20261202.md" target="_blank" rel="noopener noreferrer">r4 재학습과 검증<span aria-hidden="true"> ↗</span></a> <a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/guides/%EC%98%A8%EB%9D%BC%EC%9D%B8_%EB%85%B9%ED%99%94_%EC%8B%A4%ED%96%89.md" target="_blank" rel="noopener noreferrer">녹화 원본의 GT 대기 절차<span aria-hidden="true"> ↗</span></a></div>
+<div class="map-print-notes" id="map-print-notes"></div>
+</section>
+</main><script>
+const $ = selector => document.querySelector(selector);
+(()=>{
+  const nodeList=[
+    {id:'camera',zone:'온라인 관찰',group:'online',pos:[48,139,157,60],title:'전방 영상',sub:'ROS 카메라 · RGB',role:'한 장의 카메라 영상이 두 경로로 복사되는 출발점입니다.',input:'MORAI 26R1의 전방 카메라가 ROS로 보내는 압축 영상.',action:'수신한 JPEG를 한 번 디코딩합니다. 한쪽은 인지 모델로 보내고, 다른 쪽은 밝기·색 같은 원본 영상 특징을 구하는 데 씁니다.',output:'같은 프레임의 전방 RGB. 이 시점에는 정답 마스크가 없습니다.',refs:'<a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/guides/%EB%8D%B0%EC%9D%B4%ED%84%B0_%EB%93%B1%EB%A1%9D%EA%B3%BC_%ED%8A%B9%EC%A7%95%EC%A0%95%EB%8B%B5.md" target="_blank" rel="noopener noreferrer">수집 채널<span aria-hidden="true"> ↗</span></a> <a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/guides/%EC%98%A8%EB%9D%BC%EC%9D%B8_%EB%85%B9%ED%99%94_%EC%8B%A4%ED%96%89.md" target="_blank" rel="noopener noreferrer">온라인 실행<span aria-hidden="true"> ↗</span></a>'},
+    {id:'perception',zone:'온라인 관찰',group:'online',pos:[245,139,157,60],title:'차선 인지 모델',sub:'TwinLiteNet+ · r4',role:'도로 사진 위에 픽셀 단위로 차선과 주행 영역을 그립니다.',input:'전방 RGB와 검증된 r4 인지 가중치.',action:'한 출력은 주행 가능 영역을 구분합니다. 다른 출력은 각 픽셀을 배경·흰 차선·노란 차선·정지선 중 하나로 분류합니다.',output:'두 출력의 클래스 확률과 예측 마스크. 흰색·노란색을 합친 마스크가 전체 차선 품질의 평가 대상입니다.',refs:'<a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/config/perception_target_policy_v3_actor_negative.json" target="_blank" rel="noopener noreferrer">출력 클래스<span aria-hidden="true"> ↗</span></a> <a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/baselines/medium_v6_baseline_evidence.json" target="_blank" rel="noopener noreferrer">원래 v6 학습 자료<span aria-hidden="true"> ↗</span></a> <a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/models/online/current.json" target="_blank" rel="noopener noreferrer">운영 r4<span aria-hidden="true"> ↗</span></a>'},
+    {id:'features',zone:'온라인 관찰',group:'online',pos:[442,139,158,60],title:'9영역 특징 추출',sub:'원본 RGB + 인지 출력',role:'사진과 예측을 회귀 모델이 읽을 수 있는 특징표 한 줄로 바꿉니다.',input:'같은 시점의 원본 RGB, 예측 마스크, 픽셀별 클래스 확률.',action:'상부·원거리·근거리·보닛을 나누어 밝기, 차선 비율, 확률의 퍼짐과 가까운 곳·먼 곳의 차이 등을 계산합니다. 전체 화면 요약도 더합니다.',output:'품질 GP에 들어갈 특징 49개와, 그 49개를 포함한 검수 GP용 특징 69개. 실제 IoU나 날씨 정답은 입력에 쓰지 않습니다.',refs:'<a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/guides/ROI%EC%99%80_%ED%8A%B9%EC%A7%95%EC%B6%94%EC%B6%9C.md" target="_blank" rel="noopener noreferrer">ROI 정의<span aria-hidden="true"> ↗</span></a> <a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/baselines/downstream_validation_20261202/feature_binding.csv" target="_blank" rel="noopener noreferrer">실제 입력 열<span aria-hidden="true"> ↗</span></a>'},
+    {id:'quality',zone:'온라인 · 품질 경로',group:'quality',pos:[643,75,163,58],title:'품질 GP',sub:'전체 IoU 회귀',role:'현재 영상의 차선 마스크가 GT와 얼마나 겹칠지 추정합니다.',input:'품질용 특징 49개. 오프라인에서 같은 인지 버전의 실제 전체 차선 IoU로 학습한 GP를 씁니다.',action:'특징을 표준화하고 Matérn 커널로 학습 장면들과의 유사도를 계산합니다. 관측한 학습 정답으로 조건을 건 사후분포에서 평균과 불확실성을 구합니다.',output:'화면 전체의 예상 차선 IoU 한 값과 보정된 예측구간. 아홉 영역은 특징을 뽑는 위치입니다.',refs:'<a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/src/quality_estimation/spatial_gp.py" target="_blank" rel="noopener noreferrer">GP 계산 코드<span aria-hidden="true"> ↗</span></a> <a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/baselines/downstream_validation_20261202/METHOD.md" target="_blank" rel="noopener noreferrer">품질 목표<span aria-hidden="true"> ↗</span></a>'},
+    {id:'display',zone:'온라인 · 품질 경로',group:'quality',pos:[850,75,165,58],title:'품질 표시',sub:'예상 IoU · 예측구간',role:'운전 관찰 화면에서 현재 인지 품질 추정치를 읽는 곳입니다.',input:'품질 GP의 예상 IoU와 보정된 예측구간.',action:'HUD에 현재 값과 예측구간을 표시합니다. 이 값이 실제로 얼마나 맞았는지는 이후 GT를 연결한 자료에서 평가합니다.',output:'사람이 읽는 품질 정보. 기본 녹화를 결정하는 값은 아래 검수 경로의 점수입니다.',refs:'<a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/guides/%EC%98%A8%EB%9D%BC%EC%9D%B8_%EB%85%B9%ED%99%94_%EC%8B%A4%ED%96%89.md" target="_blank" rel="noopener noreferrer">HUD 표시 항목<span aria-hidden="true"> ↗</span></a> <a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/baselines/downstream_validation_20261202/videos/native_r4_monitoring.png" target="_blank" rel="noopener noreferrer">실제 r4 화면<span aria-hidden="true"> ↗</span></a>'},
+    {id:'reviewgp',zone:'온라인 · 검수 경로',group:'review',pos:[643,193,163,58],title:'검수 GP',sub:'세 오류 지표 추정',role:'한정된 검수 시간에 어느 장면을 먼저 볼지 점수를 냅니다.',input:'검수용 특징 69개. 오프라인 정답은 근거리 오류, 원거리 오류, 상부·보닛 오탐의 발생 여부입니다.',action:'세 지표의 추정 평균에 각각 1, 0.25, 0.5를 곱해 더합니다. 기본 정책은 이 평균 점수만 사용합니다.',output:'검수 우선순위 점수. 가중치가 들어간 이 값을 실패 확률이나 IoU로 해석할 수 없습니다.',refs:'<a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/src/quality_estimation/review_targets.py" target="_blank" rel="noopener noreferrer">오류 정답 계산<span aria-hidden="true"> ↗</span></a> <a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/models/review/gp-downstream-20261202/primary/policy.json" target="_blank" rel="noopener noreferrer">현재 가중치<span aria-hidden="true"> ↗</span></a>'},
+    {id:'event',zone:'온라인 · 검수 경로',group:'review',pos:[850,193,165,58],title:'이벤트 녹화',sub:'검수 점수의 연속 판정',role:'검수 요청이 이어지는 구간과 앞뒤 문맥을 원본 영상으로 남깁니다.',input:'시간 순서대로 들어오는 검수 점수와 최근 RGB 원본 버퍼.',action:'점수가 진입 경계 이상으로 연속 두 번이면 기록합니다. 더 낮은 이탈 경계 미만으로 연속 세 번이면 후행 문맥을 저장하고 관찰로 복귀합니다.',output:'원본 JPEG 클립과 트리거·모델 버전 기록. 내보낸 RGB 목록에는 GT 대기 상태가 붙습니다.',refs:'<a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/models/review/gp-downstream-20261202/recording_policy.json" target="_blank" rel="noopener noreferrer">녹화 기준<span aria-hidden="true"> ↗</span></a> <a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/baselines/downstream_validation_20261202/reports/native_validation.json" target="_blank" rel="noopener noreferrer">실제 정차 검증<span aria-hidden="true"> ↗</span></a>'},
+    {id:'pool',zone:'오프라인 학습',group:'offline',pos:[48,385,182,60],title:'통제 수집 후보 풀',sub:'MORAI · RGB와 대응 GT',role:'실제 r4 선별·재학습 실험에 사용한 전방 영상의 출처입니다.',input:'시뮬레이터의 날씨·시각을 설정해 수집한 RGB와 대응 Semantic 정답. 이전 실험의 후보 자료를 재사용했습니다.',action:'학습 후보 풀을 구성하고 고를 때에는 GT를 가립니다. 시뮬레이터 태그는 수집·평가 조건을 확인하는 데 사용합니다.',output:'목록을 먼저 선택하고 나중에 GT를 연결할 수 있는 후보 장면들.',refs:'<a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/guides/%EB%8D%B0%EC%9D%B4%ED%84%B0_%EB%93%B1%EB%A1%9D%EA%B3%BC_%ED%8A%B9%EC%A7%95%EC%A0%95%EB%8B%B5.md" target="_blank" rel="noopener noreferrer">수집 방식<span aria-hidden="true"> ↗</span></a> <a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/experiments/%ED%99%98%EA%B2%BD%EA%B7%A0%ED%98%95_%EC%84%A0%EB%B3%84%EA%B3%BC_%EB%8F%99%EC%9D%BC%EC%98%88%EC%82%B0_%EC%9E%AC%ED%95%99%EC%8A%B5_20261202.md" target="_blank" rel="noopener noreferrer">실제 후보 풀<span aria-hidden="true"> ↗</span></a>'},
+    {id:'admit',zone:'오프라인 학습',group:'offline',pos:[302,385,182,60],title:'선별·GT 연결',sub:'자료 검수와 학습 편입',role:'무엇을 더 학습할지 정하고 그 장면에 사용할 정답을 확인합니다.',input:'실제 비교에 쓴 통제 후보 풀. 온라인 이벤트를 재사용하려면 별도 GT와 검수가 필요합니다.',action:'같은 예산에서 GP 검수순·무작위·환경 균형 등으로 신규 목록을 먼저 고정하고 해당 RGB에 GT를 연결합니다. 데이터 역할과 중복도 검사합니다.',output:'학습에 쓸 RGB·정답 마스크 쌍. 최종 r4에 편입된 2,560장은 후보 풀에서 균등 무작위로 선택했습니다.',refs:'<a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/experiments/%ED%99%98%EA%B2%BD%EA%B7%A0%ED%98%95_%EC%84%A0%EB%B3%84%EA%B3%BC_%EB%8F%99%EC%9D%BC%EC%98%88%EC%82%B0_%EC%9E%AC%ED%95%99%EC%8A%B5_20261202.md" target="_blank" rel="noopener noreferrer">선별과 편입 설계<span aria-hidden="true"> ↗</span></a> <a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/guides/%EC%98%A8%EB%9D%BC%EC%9D%B8_%EB%85%B9%ED%99%94_%EC%8B%A4%ED%96%89.md" target="_blank" rel="noopener noreferrer">이벤트 자료의 편입 조건<span aria-hidden="true"> ↗</span></a>'},
+    {id:'retrain',zone:'오프라인 학습',group:'offline',pos:[555,385,182,60],title:'인지 재학습',sub:'신규 정답 + 기존 자료',role:'여기서 카메라 인지 모델의 가중치가 실제로 바뀝니다.',input:'공통 r3 부모 모델, 선별·검수한 새 RGB·GT, 누적된 기존 학습 자료.',action:'새 자료와 기존 자료를 함께 넣어 예측 픽셀과 정답 마스크의 손실을 줄입니다. 기존 자료에서는 부모의 출력도 따르도록 증류 손실을 더합니다.',output:'같은 부모와 학습 예산에서 나온 선별 방식별 자식 인지 모델 후보.',refs:'<a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/baselines/downstream_validation_20261202/protocol/training_recipe.json" target="_blank" rel="noopener noreferrer">학습 레시피<span aria-hidden="true"> ↗</span></a> <a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/src/quality_estimation/retrain_streaming.py" target="_blank" rel="noopener noreferrer">역전파 구현<span aria-hidden="true"> ↗</span></a>'},
+    {id:'gate',zone:'오프라인 검증',group:'offline',pos:[820,385,195,60],title:'인지 후보 검증',sub:'새 조건 · 기존 성능 유지',role:'새 모델의 평균 성능과 기존에 잘하던 능력을 함께 확인합니다.',input:'개발 자료로 미리 고정한 후보, 새 조건 확인 자료, 기존 성능 유지 평가 자료.',action:'같은 날씨·시각·구간 비중으로 전체 차선 IoU를 비교하고, 기존 클래스별 성능 하락이 허용 범위 안인지 점검합니다.',output:'기준을 통과한 인지 r4. 이 비교에서는 무작위 편입 자식이 채택됐고, GP 검수순 자식은 근거리 오류가 더 적었습니다.',refs:'<a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/baselines/downstream_validation_20261202/protocol/perception_gates.json" target="_blank" rel="noopener noreferrer">채택 기준<span aria-hidden="true"> ↗</span></a> <a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/baselines/downstream_validation_20261202/tables/matched_results.csv" target="_blank" rel="noopener noreferrer">같은 예산의 결과<span aria-hidden="true"> ↗</span></a>'},
+    {id:'refit',zone:'오프라인 검증',group:'offline',pos:[555,495,182,60],title:'GP 재학습·보정',sub:'새 인지에 맞춰 X·y 갱신',role:'인지가 달라지면 같은 장면의 성적도 달라져 두 GP를 다시 맞춥니다.',input:'채택한 r4, 역할을 나눠 둔 적합·개발·보정 자료와 GT.',action:'r4로 새 마스크와 특징을 뽑고, GT와 비교해 전체 IoU와 영역 오류 정답을 다시 만듭니다. GP·RF를 검증하고 별도 보정 자료로 예측구간과 녹화 경계를 정합니다.',output:'r4에 대응하는 품질·검수 GP와 보정된 정책. 같은 2,160장 확인 자료에서 품질 오차와 검수 회수를 평가했습니다.',refs:'<a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/baselines/downstream_validation_20261202/METHOD.md" target="_blank" rel="noopener noreferrer">GP 갱신 순서<span aria-hidden="true"> ↗</span></a> <a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/baselines/downstream_validation_20261202/reports/review_confirmation.json" target="_blank" rel="noopener noreferrer">r4의 품질·검수 검증<span aria-hidden="true"> ↗</span></a>'},
+    {id:'release',zone:'다음 관찰로 복귀',group:'offline',pos:[302,495,182,60],title:'검증된 버전 묶음',sub:'r4 + 두 GP + 기록 정책',role:'확인한 인지·품질·검수·기록 설정을 한 버전으로 고정합니다.',input:'검증된 r4 가중치, 버전이 일치하는 GP 두 개, 보정·이벤트 기록 정책.',action:'실행 포인터로 조합을 고정하고 실제 MORAI ROS에서 기록·복귀·재생을 확인했습니다. 다음 관찰은 이 조합을 사용합니다.',output:'운영 실행 gp-downstream-20261202. 다음 전방 프레임의 인지, 품질 추정, 검수, 녹화에 이 버전이 적용됩니다.',refs:'<a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/models/online/current.json" target="_blank" rel="noopener noreferrer">운영 포인터<span aria-hidden="true"> ↗</span></a> <a class="source" href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/baselines/downstream_validation_20261202/reports/native_validation.json" target="_blank" rel="noopener noreferrer">버전 쌍의 기능 검증<span aria-hidden="true"> ↗</span></a>'}
+  ];
+  const edges=[
+    ['camera','perception','M205 169H241'],['camera','features','M126 139V96H521V135'],
+    ['perception','features','M402 169H438'],['features','quality','M600 169H621V104H639'],
+    ['features','reviewgp','M600 169H621V222H639'],['quality','display','M806 104H846'],
+    ['reviewgp','event','M806 222H846'],['event','admit','M932 251V299H393V381','conditional'],
+    ['pool','admit','M230 415H298'],['admit','retrain','M484 415H551'],
+    ['retrain','gate','M737 415H816'],['gate','refit','M918 445V525H741'],
+    ['refit','release','M555 525H488'],['release','runtime','M302 525H15V47H40','return']
+  ];
+  const nodes=new Map(nodeList.map(n=>[n.id,n]));
+  const drawing=$('#map-wires'), xmlns='http://www.w3.org/2000/svg';
+  function svg(tag,attrs,parent=drawing,words){
+    const el=document.createElementNS(xmlns,tag);
+    for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value);
+    if(words)el.textContent=words;parent.append(el);return el;
+  }
+  const defs=svg('defs',{});
+  for(const [id,colour] of [['normal','#789388'],['conditional','#927448'],['return','#80749d'],['hot','#177356']]){
+    const marker=svg('marker',{id:'tip-'+id,viewBox:'0 0 8 8',refX:7,refY:4,markerWidth:6,markerHeight:6,orient:'auto'},defs);
+    svg('path',{d:'M0 0 8 4 0 8Z',fill:colour},marker);
+  }
+  svg('rect',{x:28,y:12,width:1013,height:257,rx:12,fill:'#eef5ef'});
+  svg('rect',{x:28,y:330,width:1013,height:251,rx:12,fill:'#f0eff6'});
+  function label(x,y,words,cls='map-line-label'){return svg('text',{x,y,class:cls},drawing,words)}
+  label(50,52,'온라인 관찰','map-area-label');label(174,51,'전방 RGB · GT 없이 추론');
+  label(50,366,'오프라인 학습','map-area-label');label(193,365,'정답 연결 · 버전 검증');
+  const paths=edges.map(([from,to,d,kind='normal'])=>({from,to,kind,el:svg('path',{d,fill:'none',class:'wire '+kind,'marker-end':'url(#tip-'+kind+')'})}));
+  label(245,86,'원본 RGB도 입력');label(505,291,'저장된 이벤트는 GT 확보·승인 후에만 편입');
+  label(759,506,'인지 확인 통과');label(55,574,'↺  다음 관찰에 적용','map-return-label');
+  label(51,615,'온라인에서는 점수로 관찰하고, 오프라인에서는 정답으로 학습합니다.','map-bottom-label');
+  const allNodeButtons=[];
+  function nodeButton(n){
+    const b=document.createElement('button');b.type='button';b.className='map-node '+(n.group==='offline'?'off':'on');b.dataset.node=n.id;
+    const h=document.createElement('strong'),s=document.createElement('small');h.textContent=n.title;s.textContent=n.sub;
+    b.append(h,s);b.addEventListener('click',()=>pick(n.id,true));allNodeButtons.push(b);return b;
+  }
+  nodeList.forEach(n=>{
+    const desk=nodeButton(n),[x,y,w,h]=n.pos;
+    for(const [key,value] of Object.entries({left:x/1060*100,top:y/625*100,width:w/1060*100,height:h/625*100}))desk.style[key]=value+'%';
+    $('#map-desktop-nodes').append(desk);
+    $('#mobile-'+n.group).append(nodeButton(n));
+  });
+  const inspector=$('.map-inspector'),host=$('#inspect-host'),modal=$('#map-dialog');
+  const narrow=window.matchMedia('(max-width:1150px)');
+  modal.addEventListener('close',()=>{if(!modal.open)host.append(inspector)});
+  function closeInspector(){modal.close();host.append(inspector)}
+  $('#map-close').addEventListener('click',closeInspector);
+  narrow.addEventListener('change',()=>{if(!narrow.matches && modal.open)closeInspector()});
+  window.addEventListener('hashchange',()=>{if(location.hash!=='#map'&&modal.open)modal.close()});
+  function showInspector(){
+    if(!narrow.matches){if(modal.open)closeInspector();else if(inspector.parentElement!==host)host.append(inspector);return}
+    if(narrow.matches&&!modal.open){modal.append(inspector);modal.showModal();$('#map-close').focus()}
+  }
+  function pick(id,open){
+    const n=nodes.get(id);
+    const relevant=paths.filter(e=>e.from===id||e.to===id);
+    const connected=new Set(relevant.flatMap(e=>[e.from,e.to]));
+    allNodeButtons.forEach(b=>{
+      const selected=b.dataset.node===id;b.setAttribute('aria-pressed',String(selected));
+      b.classList.toggle('neighbour',!selected&&connected.has(b.dataset.node));
+    });
+    paths.forEach(e=>{
+      const active=relevant.includes(e);e.el.classList.toggle('lit',active);
+      e.el.setAttribute('marker-end','url(#tip-'+(active?'hot':e.kind)+')');
+    });
+    for(const [key,value] of Object.entries({zone:n.zone,title:n.title,role:n.role,input:n.input,action:n.action,output:n.output}))$('#map-'+key).textContent=value;
+    $('#map-refs').innerHTML=n.refs;
+    const links=$('#map-links');links.replaceChildren();
+    function related(target,label){
+      const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>pick(target,true));links.append(b);
+    }
+    for(const edge of relevant.filter(e=>e.from===id)){
+      if(edge.to==='runtime'){related('perception','다음 관찰의 인지 모델');related('quality','대응 품질 GP');related('reviewgp','대응 검수 GP')}
+      else related(edge.to,nodes.get(edge.to).title+(edge.kind==='conditional'?' · 조건부':''));
+    }
+    if(!links.children.length)links.textContent='HUD에서 사람이 품질을 확인하면 이 경로가 끝납니다.';
+    if(open){showInspector();$('#map-status').textContent=n.title+' 블록의 입력·처리·출력을 표시합니다.'}
+  }
+  const printList=$('#map-print-notes');const ph=document.createElement('h3');ph.textContent='블록별 입력과 출력';printList.append(ph);
+  nodeList.forEach(n=>{const item=document.createElement('div');const title=document.createElement('b');title.textContent=n.title;const desc=document.createElement('p');desc.textContent=n.input+' → '+n.output;item.append(title,desc);printList.append(item)});
+  pick('camera',false);
+})();
+</script></body></html>
