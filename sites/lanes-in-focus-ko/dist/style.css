@@ -93,6 +93,7 @@ h2,h3,h4,.aside-detail summary{word-break:keep-all;overflow-wrap:normal;text-wra
 .paper-abstract { max-width: 49rem; margin: 0 auto; padding: 2.2rem 0 clamp(2.8rem,5vw,4.5rem); }
 .paper-abstract h2 { font-size: 1.65rem; margin-bottom: .85rem; }
 .paper-abstract p,.dataset-lead,.data-note,.data-takeaway { line-height: 1.75; word-break: keep-all; }
+.paper-abstract p { font-size: 1.4em; }
 .paper-abstract p+p { margin-top: .7rem; }
 .section-index { font-size: clamp(1.15rem,1.7vw,1.5rem); padding-block: 1.6rem; }
 .process-flow .process-copy p { font-size: 1.4rem; line-height: 1.65; word-break: keep-all; }
