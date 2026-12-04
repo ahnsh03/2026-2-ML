@@ -27,7 +27,51 @@ main { padding-block: 1.4rem 2.5rem; }
 .back { display: inline-block; color: var(--green); margin-bottom: 1.4rem; font-weight: 700; }
 .map-heading .eyebrow { font-size: .85rem; font-weight: 700; }
 @media print { .back { display: none; } }
-</style></head><body><main class="wrap"><a class="back" href="index.html#method">← 프로세스로 돌아가기</a>
+</style><script id="main-version">
+(async () => {
+  const folder = '/ahnsh03/2026-2-ML/main/sites/lanes-in-focus-ko/dist/';
+  if (location.hostname !== 'raw.githack.com' || !location.pathname.startsWith(folder)) return;
+  try {
+    const api = 'https://api.github.com/repos/ahnsh03/2026-2-ML/commits?sha=main&path=sites/lanes-in-focus-ko/dist&per_page=1';
+    const result = await fetch(api, {cache: 'no-store'});
+    if (!result.ok) throw Error('version');
+    const [latest] = await result.json();
+    if (!/^[0-9a-f]{40}$/.test(latest.sha)) throw Error('revision');
+    const path = location.pathname.replace('/main/sites/', '/' + latest.sha + '/sites/');
+    const pinned = new URL(path, location.origin);
+    const response = await fetch(pinned);
+    if (!response.ok) throw Error('page');
+    const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+    if (!page.querySelector('main')) throw Error('content');
+    page.querySelector('#main-version')?.remove();
+    const base = page.createElement('base');
+    base.href = pinned.href;
+    page.head.prepend(base);
+    for (const link of page.querySelectorAll('a[href]')) {
+      const href = link.getAttribute('href');
+      if (href.startsWith('#') || /^(index|pipeline)\.html(?:#|$)/.test(href)) {
+        link.href = new URL(href, location.href).href;
+      }
+    }
+    page.documentElement.dataset.siteRevision = latest.sha;
+    const markup = '<!doctype html>' + page.documentElement.outerHTML;
+    document.open();
+    document.write(markup);
+    document.close();
+    const anchor = document.getElementById(location.hash.slice(1));
+    if (anchor) window.addEventListener('load', () => anchor.scrollIntoView(), {once: true});
+  } catch {
+    const showNotice = () => {
+      const note = document.createElement('p');
+      note.textContent = 'GitHub 최신 버전을 확인할 수 없어 저장된 화면을 표시합니다. 잠시 후 새로고침해 주세요.';
+      document.body.prepend(note);
+    };
+    if (document.body) showNotice();
+    else document.addEventListener('DOMContentLoaded', showNotice, {once: true});
+  }
+})();
+</script>
+</head><body><main class="wrap"><a class="back" href="index.html#method">← 프로세스로 돌아가기</a>
 <section id="map" class="chapter map-chapter" aria-labelledby="map-heading">
 <div class="map-heading"><p class="eyebrow"><span class="rule"></span> 전체 구조도</p><h1 id="map-heading">카메라 한 장에서 다음 모델까지</h1><p>블록을 눌러 들어오는 값과 나가는 값을 확인하세요. 연결선은 자료나 모델이 다음 단계로 전달되는 방향입니다.</p></div>
 <div class="map-grid"><div class="map-sheet">
