@@ -32,7 +32,7 @@
 ```text
 docs/        guides · experiments · archive · baselines · contracts
 config/      환경변수 예시·데이터 정책·센서·BEV 설정
-docker/      수집 컨테이너 정의
+docker/      GPU 프로필·ROS 관찰기·수집 및 CPU 실험 이미지
 tests/       데이터·모델 신원·학습/평가 누수·경보·선별의 회귀 검증
 ros/         데이터 수집·UDP 브리지·메시지 서브모듈
 scripts/     컨테이너 실행·동기화·감사·선별·가공
@@ -42,7 +42,14 @@ third_party/ TwinLiteNet+ 서브모듈
 
 ## 준비된 환경에서 수동 주행 관찰 시작
 
-호스트에서 `docker exec -it ml-quality-ros bash`로 컨테이너에 들어간 뒤 실행한다.
+팀 레포에서 GPU 서비스와 ROS를 켜고 ROS 셸에 들어간다. RTX 40 PC는 `rtx40` 프로필을 선택한다.
+
+```bash
+docker compose --env-file config/local.env -f docker/compose.online.yaml --profile rtx50 --profile ros up -d
+docker exec -it data-flywheel-monitor bash
+```
+
+ROS 셸에서 관찰기를 실행한다.
 
 ```bash
 roslaunch ml_quality_monitor online.launch

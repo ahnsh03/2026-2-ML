@@ -19,7 +19,7 @@ PYTHONPATH=src python3 -m quality_estimation.active_perception
 roslaunch ml_quality_monitor online.launch
 ```
 
-코드/모델을 pull했다면 관찰기 종료 후 `docker restart ml-quality-gpu`로 GPU 서비스를 다시 읽힌다. 브리지까지 재시작하지 않았다면 카메라 ROS 연결은 유지된다. 새 모델과 오래 실행 중인 다른 버전 GP를 섞으면 런치가 거절한다.
+코드/모델을 pull했다면 관찰기 종료 후 `docker restart data-flywheel-inference`로 GPU 서비스를 다시 읽힌다. 브리지까지 재시작하지 않았다면 카메라 ROS 연결은 유지된다. 새 모델과 오래 실행 중인 다른 버전 GP를 섞으면 런치가 거절한다.
 
 새 쌍은 실제5070Ti/26R1 ROS의 정차·날씨 전환에서1.997Hz, 수신→수락 P95 0.2384초, 평상시 원본 저장0·정상 복귀·9anchor 재생 오차0을 확인했다. [native 영수증](review/gp-downstream-20261202/native_acceptance.json)을 따른다. 기록 진입/이탈은 **0.767046/0.690342**이며 IoU가 아닌 GP 효용 단위다. 실제 사람이 휠을 조작한 시험과40실기는 별도다.
 

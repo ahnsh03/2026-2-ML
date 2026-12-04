@@ -10,7 +10,7 @@ class LiveSourcePinTest(unittest.TestCase):
             context=dict(implementation_sha256={'inference.py':hashlib.sha256(p.read_bytes()).hexdigest()})
             verify_service_source(context,root)
             p.write_text('updated code')
-            with self.assertRaisesRegex(ValueError,'restart ml-quality-gpu'):
+            with self.assertRaisesRegex(ValueError,'restart data-flywheel-inference'):
                 verify_service_source(context,root)
 
     def test_missing_or_escaped_source_inventory_is_rejected(self):
@@ -18,7 +18,7 @@ class LiveSourcePinTest(unittest.TestCase):
             root=Path(directory)
             with self.assertRaises(ValueError):verify_service_source({},root)
             with self.assertRaises(ValueError):verify_service_source(dict(implementation_sha256={'../escaped.py':'a'*64}),root)
-            with self.assertRaisesRegex(ValueError,'restart ml-quality-gpu'):
+            with self.assertRaisesRegex(ValueError,'restart data-flywheel-inference'):
                 verify_service_source(dict(implementation_sha256={'missing.py':'a'*64}),root)
 
 

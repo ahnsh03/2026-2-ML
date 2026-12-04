@@ -36,7 +36,7 @@ def verify_service_source(context,repo_root):
     for relative,digest in files.items():
         path=(root/relative).resolve();path.relative_to(root)
         if not path.is_file()or sha256_file(path)!=digest:
-            raise ValueError('GPU inference code changed after startup; restart ml-quality-gpu before launching the observer')
+            raise ValueError('GPU inference code changed after startup; restart data-flywheel-inference before launching the observer')
 
 
 def render_hud(source,response,status,image_mode='paired_prediction'):
@@ -155,7 +155,7 @@ def main():
     from std_msgs.msg import String
     rospy.init_node('ml_quality_monitor')
     cv2.setNumThreads(1)
-    server=rospy.get_param('~server_url','http://ml-quality-gpu:8081').rstrip('/')
+    server=rospy.get_param('~server_url','http://data-flywheel-inference:8081').rstrip('/')
     timeout=float(rospy.get_param('~service_timeout',2.))
     hz=float(rospy.get_param('~inference_hz',2.))
     seconds=float(rospy.get_param('~maximum_seconds',14400.))
