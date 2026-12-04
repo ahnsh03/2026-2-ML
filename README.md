@@ -8,7 +8,7 @@
 
 [영어 프로젝트 페이지 · Lanes in Focus](https://lanes-in-focus-inha.minicargo4.chatgpt.site) · [사이트 소스](sites/lanes-in-focus/README.md)
 
-[한국어 프로젝트 페이지 · r4](https://lanes-in-focus-inha-ko.onete2580.chatgpt.site) · [한국어 사이트 소스·실행 안내](sites/lanes-in-focus-ko/README.md)
+[한국어 프로젝트 페이지 · r4](https://raw.githack.com/ahnsh03/2026-2-ML/main/sites/lanes-in-focus-ko/dist/index.html) · [한국어 사이트 소스·실행 안내](sites/lanes-in-focus-ko/README.md)
 
 ## 목표와 현재 상태
 
