@@ -10,37 +10,38 @@
 <script defer src="datasets.js"></script><script defer src="cases.js"></script><script defer src="app.js"></script>
 <script id="main-version">
 (async () => {
-  const folder = '/ahnsh03/2026-2-ML/main/sites/lanes-in-focus-ko/dist/';
-  if (location.hostname !== 'raw.githack.com' || !location.pathname.startsWith(folder)) return;
+  if (location.hostname !== 'raw.githack.com') return;
+  const repo = '/ahnsh03/2026-2-ML/';
+  const dir = 'sites/lanes-in-focus-ko/dist/';
+  const path = location.pathname;
+  const stableDir = repo + 'main/' + dir;
+  const revision = path.slice(repo.length).split('/')[0];
+  if (new URLSearchParams(location.search).get('live') === '1' &&
+      /^[0-9a-f]{40}$/.test(revision) && path.startsWith(repo + revision + '/' + dir)) {
+    const base = document.createElement('base');
+    base.href = new URL('.', location.href).href;
+    document.head.prepend(base);
+    history.replaceState(null, '', path.replace(repo + revision + '/', repo + 'main/') + location.hash);
+    document.documentElement.dataset.siteRevision = revision;
+    document.addEventListener('DOMContentLoaded', () => {
+      for (const link of document.querySelectorAll('a[href]')) {
+        const href = link.getAttribute('href');
+        if (href.startsWith('#') || /^(index|pipeline)\.html(?:#|$)/.test(href)) {
+          link.href = new URL(href, location.href).href;
+        }
+      }
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    });
+    return;
+  }
+  if (!path.startsWith(stableDir)) return;
   try {
     const api = 'https://api.github.com/repos/ahnsh03/2026-2-ML/commits?sha=main&path=sites/lanes-in-focus-ko/dist&per_page=1';
-    const result = await fetch(api, {cache: 'no-store'});
-    if (!result.ok) throw Error('version');
-    const [latest] = await result.json();
+    const response = await fetch(api, {cache: 'no-store'});
+    if (!response.ok) throw Error('version');
+    const [latest] = await response.json();
     if (!/^[0-9a-f]{40}$/.test(latest.sha)) throw Error('revision');
-    const path = location.pathname.replace('/main/sites/', '/' + latest.sha + '/sites/');
-    const pinned = new URL(path, location.origin);
-    const response = await fetch(pinned);
-    if (!response.ok) throw Error('page');
-    const page = new DOMParser().parseFromString(await response.text(), 'text/html');
-    if (!page.querySelector('main')) throw Error('content');
-    page.querySelector('#main-version')?.remove();
-    const base = page.createElement('base');
-    base.href = pinned.href;
-    page.head.prepend(base);
-    for (const link of page.querySelectorAll('a[href]')) {
-      const href = link.getAttribute('href');
-      if (href.startsWith('#') || /^(index|pipeline)\.html(?:#|$)/.test(href)) {
-        link.href = new URL(href, location.href).href;
-      }
-    }
-    page.documentElement.dataset.siteRevision = latest.sha;
-    const markup = '<!doctype html>' + page.documentElement.outerHTML;
-    document.open();
-    document.write(markup);
-    document.close();
-    const anchor = document.getElementById(location.hash.slice(1));
-    if (anchor) window.addEventListener('load', () => anchor.scrollIntoView(), {once: true});
+    location.replace(path.replace(stableDir, repo + latest.sha + '/' + dir) + '?live=1' + location.hash);
   } catch {
     const showNotice = () => {
       const note = document.createElement('p');
