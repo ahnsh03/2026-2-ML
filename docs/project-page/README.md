@@ -1,6 +1,6 @@
 # CURVE 프로젝트 페이지 준비
 
-**CURVE — Curating Unlabeled Road Video for Error Analysis and Retraining**
+**CURVE — Curating Unlabeled Road Video for Evaluation**
 
 처음 방문한 사람이 답할 질문은 “모아 둔 주행 영상 중 어느 장면에 먼저 정답을 붙일까?”다. 연구 대상은 전방 카메라 영상의 흰색·노란색 차선 인식이다. 목표는 정답 없이 검수 후보를 고르고, 나중에 정답을 연결해 모델을 재학습하고, 별도 도로에서 얻은 결과로 다음 갱신을 결정하는 데이터 플라이휠이다.
 
@@ -8,6 +8,7 @@
 
 | 할 일 | 사용할 위치 |
 |---|---|
+| 첫 화면의 연구 질문과 논문형 목차 검토 | [레퍼런스 3개와 목차 초안](outline.md) |
 | 검수·라벨링 부담, 검수 수율, 재학습 효과를 설명할 자료 찾기 | [실험별 수치와 자료 원본](evidence.md) |
 | 현재 개발 범위, 결과와 한계 확인 | [팀 문서 시작점](../README.md) · [실험 목차](../experiments/README.md) |
 | CURVE 웹 파일을 둘 위치와 초안 편집 경로 확인 | [CURVE 웹 디렉터리](../../sites/curve/README.md) |
