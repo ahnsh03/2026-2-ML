@@ -83,8 +83,10 @@ a:hover { text-decoration-thickness: 2px; }
 .selection-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
 .selection-pair figcaption { color: var(--secondary); font-size: .9rem; line-height: 1.4; margin-bottom: .3rem; }
 .selection-pair img { display: block; width: 100%; height: auto; }
-.selection-photo .with-regions, .selection-photo:has(input:checked) .without-regions { display: none; }
-.selection-photo:has(input:checked) .with-regions { display: block; }
+.selection-photo .with-regions, .selection-photo .region-key,
+.selection-photo:has(input:checked) .without-regions { display: none; }
+.selection-photo:has(input:checked) .with-regions,
+.selection-photo:has(input:checked) .region-key { display: block; }
 .selection-photo > p { font-size: .96rem; margin-top: .6rem; }
 .review-figure img { display: block; width: 100%; height: auto; }
 .review-figure figcaption { color: var(--secondary); font-size: .94rem; line-height: 1.5; }
