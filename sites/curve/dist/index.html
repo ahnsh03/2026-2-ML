@@ -95,7 +95,7 @@
           <p class="scene-note">Rain darkens the approach. The model still traces the yellow markings near the hood and the white line on the right. The simulator labels extend farther toward the entrance. <span class="scene-score"><a href="#iou-definition">Frame IoU</a> 0.885</span></p>
         </div>
       </fieldset>
-      <figcaption class="figure-caption">The model follows the lanes even in the storm. At the sunny junction, the labels themselves deserved a second look.</figcaption>
+      <figcaption class="figure-caption">We chose these examples to show why a scene may deserve review. The model follows the lanes even in the storm. At the sunny junction the labels needed a second look.</figcaption>
     </figure>
 
     <article class="paper">
@@ -120,11 +120,24 @@
 
       <section id="method">
         <h2>How does CURVE choose a scene?</h2>
-        <p>Start with the sunny junction above. The lane model marks the dashes in front of the car. A second model estimates how well that prediction would match the lane labels, using patterns learned from earlier labeled drives.</p>
-        <figure class="region-figure">
-          <a href="assets/review-regions.png"><img src="assets/review-regions.png" width="640" height="360" loading="lazy" alt="The sunny junction prediction divided into nine regions. Upper, far-road and near-road areas are split left and right, with one hood region. Green shows the predicted lanes."></a>
-          <figcaption><strong>Where the monitor looks.</strong> White boundaries mark nine fixed regions of the front-camera image. A predicted lane on the hood and a missing line just ahead of the car can both matter, even if most of the image looks ordinary.</figcaption>
+        <p>A lane model marks the paint it sees. Using patterns learned from earlier labeled drives, a second model estimates where those marks may disagree with a future label.</p>
+        <!-- BEGIN example results -->
+        <figure class="selection-photo">
+          <figcaption><strong>Rain at a crosswalk at 13:00.</strong> This frame was selected for review in Round 1 · development.</figcaption>
+          <label class="audit-toggle"><input type="checkbox" aria-controls="selected-prediction"> Show the nine monitor regions</label>
+          <div class="selection-pair">
+            <figure id="selected-prediction"><figcaption>m-v6 prediction</figcaption>
+              <a class="without-regions" href="assets/round-1/selected-prediction.webp"><img src="assets/round-1/selected-prediction.webp" width="640" height="360" alt="Green lane markings predicted by the starting model." loading="lazy"></a>
+              <a class="with-regions" href="assets/round-1/selected-regions.webp"><img src="assets/round-1/selected-regions.webp" width="640" height="360" alt="The same prediction with white boundaries around the nine fixed camera regions." loading="lazy"></a>
+            </figure>
+            <figure><figcaption>Simulator label</figcaption>
+              <a href="assets/round-1/selected-label.webp"><img src="assets/round-1/selected-label.webp" width="640" height="360" alt="Reference lane markings in green on the same frame." loading="lazy"></a>
+            </figure>
+          </div>
+          <p>Follow the bright green line along the curb on the right. The starting model called it lane paint. The simulator lane label omits that stretch of curb.</p>
+          <p><strong>Before labeling</strong> the GP estimated lane IoU at 0.208. <strong>After selection</strong> the mask gave a measured <a href="#iou-definition">frame IoU</a> of 0.135.</p>
         </figure>
+        <!-- END example results -->
         <ol class="method-steps">
           <li><strong>Observe.</strong> The lane model marks white and yellow lane paint. The monitor summarizes the image and prediction, including brightness, the fraction marked as lane and the confidence of those predictions.</li>
           <li><strong>Choose before labeling.</strong> In the offline pilot, a Gaussian process (GP) used 28 features to estimate lane overlap and likely errors. CURVE screened for low estimated quality within similar-looking scenes, then ranked frames by predicted errors near the vehicle, farther ahead and in the upper image or hood.</li>

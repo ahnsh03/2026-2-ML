@@ -239,5 +239,37 @@
     ],
     "title": "Compare predictions on the same road at midnight and noon",
     "observation": "At midnight, follow the centre line toward the hood. Both retrained models trace more of it than the starting model. At noon their overlays nearly coincide."
+  },
+  "selected_example": {
+    "rgb_sha256": "fa8b309c8b987ae39845ad908259325744bf1069921f0108323995027561247f",
+    "semantic_sha256": "4500441aee723accff009ec8bea90e9bb378fcddab116a2162ef803f75f6e804",
+    "checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "road": "A2256W000392",
+    "hour": 13,
+    "weather": "Rainy",
+    "estimated_iou": 0.20817407711159008,
+    "critical_targets": {
+      "near_fn": false,
+      "near_fp": true,
+      "off_fp": false
+    },
+    "selection_position": 10,
+    "subgroup_count": 18,
+    "source_sha256": {
+      "predictions.npz": "80fd0933df06d924d8d0ffedb4877044d64f8319b5f369dd2222a993c4de133f",
+      "targets.npz": "09f7af4ba45df3467fca5671b5361503857c0c6adf7f4138049a8d4a52a8a659",
+      "new_manifest.jsonl": "9363cb396334fc2e2619d01a78db0b163776ceab11557956dc69038248466762"
+    },
+    "tp": 74,
+    "fp": 277,
+    "fn": 197,
+    "scene": "Rain at a crosswalk",
+    "observation": "Follow the bright green line along the curb on the right. The starting model called it lane paint. The simulator lane label omits that stretch of curb.",
+    "selection_rule": "Among the 18 GP-selected daytime precipitation frames that met the review criteria, sort by predicted review score and take number 10.",
+    "images": {
+      "prediction": "assets/round-1/selected-prediction.webp",
+      "regions": "assets/round-1/selected-regions.webp",
+      "label": "assets/round-1/selected-label.webp"
+    }
   }
 }

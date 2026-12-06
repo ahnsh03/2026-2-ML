@@ -23,7 +23,7 @@
 | 기존 환경 유지 | `nonjunction_cycle/round01_review.json`의 `arms.parent.retention.heads.lane`과 `nonjunction_cycle/duration_18k/results.json`의 두 모델 `t18000.retention.heads.lane`을 쓴다. 원래 전·좌·우 카메라 검증의 합산 IoU는 m-v6 0.89546, 무작위 0.88924, GP 0.88702다. |
 | 후속 회차 | `nonjunction_cycle/frozen_validation_v1/offline_cycle_policy.json`과 팀 작업 디렉터리의 `outputs/three_round_capture_20261206/README.md`에서 회차 예산, 신규 세션, 수집 목표를 확인한다. 기존 1,260장 검증과 3개 새 도로의 2,160장 최종 확인 계획을 구분한다. |
 
-방법 그림은 첫 화면의 [교차로 m-v6 표시본](../../sites/curve/dist/assets/sunny-junction/m-v6.png)에 [고정 영역 마스크](../../config/roi9_front_v1/regions.png)를 최근접 보간으로 640×360에 맞추고 경계를 그린 것이다. 흰 선은 카메라 좌표계의 고정 분할이며, 녹색은 해당 프레임의 차선 예측이다.
+방법 절의 비 오는 횡단보도는 실제 GP 선별 목록에서 가져왔다. `Cycle1/model/new_manifest.jsonl`의 4,096개 RGB 해시 중 주간 강수이며 원래 마스크 기준 중요 오류가 확인된 장면은 18장이다. `nonjunction_cycle/gp/predictions.npz`의 `joint28_review`를 오름차순으로 정렬해 10번째를 골랐다. 도로 `A2256W000392`, 13시, RGB `fa8b309c8b987ae39845ad908259325744bf1069921f0108323995027561247f`다. 선별 당시 추정 IoU는 0.20817이고, 고정 m-v6 예측을 원 마스크에 대조한 TP/FP/FN은 74/277/197로 IoU는 0.13504다. 원장의 근거리 오검출 판정과 특징 샤드의 픽셀 수도 대조했다. 첫 화면의 세 예시는 GP·무작위 각각의 4,096장 편입 목록 밖에 있다. 해당 기록 및 원자료 해시는 [회차 집계](../../sites/curve/dist/results/round-1.json)의 `selected_example`에 있다. 흰 경계는 [고정 9영역 분할](../../config/roi9_front_v1/regions.png)을 최근접 보간해 얻었다.
 
 ## 첫 화면의 13시 비교 장면
 

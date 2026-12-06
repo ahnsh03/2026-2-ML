@@ -77,9 +77,17 @@ a:hover { text-decoration-thickness: 2px; }
 .paper p, .study-design dd { color: #3d4447; }
 .paper p + p, .paper .source { margin-top: .8rem; }
 .paper strong, figcaption strong { font-weight: 650; color: var(--ink); }
-.region-figure { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; gap: 1.25rem; margin: 1.35rem 0; }
-.region-figure img, .review-figure img { display: block; width: 100%; height: auto; }
-.region-figure figcaption, .review-figure figcaption { color: var(--secondary); font-size: .94rem; line-height: 1.5; }
+.selection-photo { padding: 1rem 0; margin: 1.15rem 0; border-block: 1px solid var(--rule); }
+.selection-photo > figcaption { margin-bottom: .2rem; }
+.selection-photo .audit-toggle { font-size: .93rem; }
+.selection-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.selection-pair figcaption { color: var(--secondary); font-size: .9rem; line-height: 1.4; margin-bottom: .3rem; }
+.selection-pair img { display: block; width: 100%; height: auto; }
+.selection-photo .with-regions, .selection-photo:has(input:checked) .without-regions { display: none; }
+.selection-photo:has(input:checked) .with-regions { display: block; }
+.selection-photo > p { font-size: .96rem; margin-top: .6rem; }
+.review-figure img { display: block; width: 100%; height: auto; }
+.review-figure figcaption { color: var(--secondary); font-size: .94rem; line-height: 1.5; }
 .method-steps { padding-left: 1.65rem; margin: 1.2rem 0; }
 .method-steps li { margin-top: .6rem; padding-left: .25rem; }
 .method-steps li::marker { color: var(--secondary); }
@@ -154,7 +162,6 @@ a:hover { text-decoration-thickness: 2px; }
   .scene-picker > label[for] { margin: 0; padding: .55rem .2rem; font-size: .85rem; text-align: center; }
   .zoom-control { grid-column: 1 / -1; margin: .15rem 0 0; min-height: 2rem; }
   .scene { grid-column: 1 / -1; column-gap: .35rem; }
-  .region-figure { grid-template-columns: 1fr; gap: .6rem; }
   .study-design { display: block; }
   .study-design dt:not(:first-child) { margin-top: .8rem; }
   .paper th, .paper td { padding: .52rem .25rem; }

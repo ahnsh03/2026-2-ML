@@ -22,6 +22,7 @@ class RoundPublicationTests(unittest.TestCase):
             report["review"] = {m: report["review"][m] for m in controls[1:]}
             (results / "round-1.json").write_text(json.dumps(report))
             report["title"] = "Round 2 · replication"
+            report.pop("selected_example", None)
             report.pop("frame_examples", None)
             report.pop("clock_hourly_lane_iou", None)
             scores = report["condition_balanced_lane_iou"]
@@ -44,6 +45,8 @@ class RoundPublicationTests(unittest.TestCase):
             self.assertIn('href="#round-2-retraining"', overview)
             self.assertIn("Round 2 · replication", overview)
             self.assertNotIn("Round 1", overview)
+            example = page.split("<!-- BEGIN example results -->")[1].split("<!-- END example results -->")[0]
+            self.assertNotIn("Round 2", example)
             self.assertEqual(page.count('id="round-2-retraining"'), 1)
             self.assertEqual('id="round-1-examples"' in page, "frame_examples" in json.loads((results / "round-1.json").read_text()))
             self.assertNotIn('id="round-2-examples"', page)

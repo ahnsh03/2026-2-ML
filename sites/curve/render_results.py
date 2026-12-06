@@ -71,6 +71,28 @@ def overview_block(report, prefix):
 </aside>'''
 
 
+def selected_example(report):
+    scene = report["selected_example"]
+    images = {name: escape(path) for name, path in scene["images"].items()}
+    total = scene["tp"] + scene["fp"] + scene["fn"]
+    measured = scene["tp"] / total
+    return f'''<figure class="selection-photo">
+  <figcaption><strong>{escape(scene["scene"])} at {scene["hour"]:02}:00.</strong> This frame was selected for review in {escape(report["title"])}.</figcaption>
+  <label class="audit-toggle"><input type="checkbox" aria-controls="selected-prediction"> Show the nine monitor regions</label>
+  <div class="selection-pair">
+    <figure id="selected-prediction"><figcaption>m-v6 prediction</figcaption>
+      <a class="without-regions" href="{images["prediction"]}"><img src="{images["prediction"]}" width="640" height="360" alt="Green lane markings predicted by the starting model." loading="lazy"></a>
+      <a class="with-regions" href="{images["regions"]}"><img src="{images["regions"]}" width="640" height="360" alt="The same prediction with white boundaries around the nine fixed camera regions." loading="lazy"></a>
+    </figure>
+    <figure><figcaption>Simulator label</figcaption>
+      <a href="{images["label"]}"><img src="{images["label"]}" width="640" height="360" alt="Reference lane markings in green on the same frame." loading="lazy"></a>
+    </figure>
+  </div>
+  <p>{escape(scene["observation"])}</p>
+  <p><strong>Before labeling</strong> the GP estimated lane IoU at {scene["estimated_iou"]:.3f}. <strong>After selection</strong> the mask gave a measured <a href="#iou-definition">frame IoU</a> of {measured:.3f}.</p>
+</figure>'''
+
+
 def mix_figure(report):
     groups = {"Candidate pool": report["candidate_mix"]}
     groups.update({name: data["selected_mix"] for name, data in report["review"].items()})
@@ -300,7 +322,10 @@ def main():
     largest = max(abs(value) for report in reports for method in retrained_methods(report)
                   for _, value in comparison_rows(report, method))
     scale = max(1, math.ceil(largest * 100)) / 100
-    blocks = {"overview": [overview_block(reports[-1], sources[-1].stem)], "review": [], "retraining": []}
+    blocks = {"overview": [overview_block(reports[-1], sources[-1].stem)], "example": [], "review": [], "retraining": []}
+    example = next((report for report in reversed(reports) if "selected_example" in report), None)
+    if example is not None:
+        blocks["example"].append(selected_example(example))
     if len(sources) > 1:
         for section in ("review", "retraining"):
             links = [f'<a href="#{source.stem}-{section}">{escape(report["title"])}</a>'
