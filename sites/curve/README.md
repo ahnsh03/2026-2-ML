@@ -18,4 +18,17 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory sites/curve/dist
 
 GitHub Pages의 배포 원본은 `gh-pages` 브랜치의 루트다. 공개할 버전을 커밋한 뒤 저장소 루트에서 `git subtree push --prefix=sites/curve/dist origin gh-pages`를 실행하면 정적 사이트 파일만 갱신된다.
 
-첫 그림은 13시에 촬영한 맑은 교차로, 맑은 진입로, 같은 진입로의 폭풍우 장면을 비교한다. 선택한 장면마다 원본 카메라 영상, 기본 m-v6 추론, 시뮬레이터 정답을 순서대로 표시한다. 원본 식별자와 재현 방법은 [근거 색인](../../docs/project-page/evidence.md)에 있다. 상단 Dataset samples 링크는 별도로 공개한 12장 고정 샘플을 가리킨다.
+첫 그림은 13시에 촬영한 맑은 교차로, 맑은 진입로, 같은 진입로의 폭풍우 장면을 비교한다. 선택한 장면마다 원본 카메라 영상, 기본 m-v6 추론, 시뮬레이터 정답을 순서대로 표시한다. 교차로의 세 번째 열에서 유도 점선을 다시 분류한 검수 라벨로 전환할 수 있다. 원본 식별자와 재현 방법은 [근거 색인](../../docs/project-page/evidence.md)에 있다. 상단 Dataset samples 링크는 별도로 공개한 12장 고정 샘플을 가리킨다.
+
+## 실험 수치 갱신
+
+공개 [1회차 집계](dist/results/round-1.json)는 검수 장수 막대그래프, 24시간 IoU 그래프와 표를 만드는 숫자 원본이다. 방문자는 각 회차의 결과 표 아래에서 이 JSON을 받을 수 있다. 팀 원자료와 집계 필드는 [근거 색인](../../docs/project-page/evidence.md)에서 대응시킨다.
+
+1. 다음 회차가 확정되면 같은 구조의 `dist/results/round-2.json`, `round-3.json`에 실제 장수·예산·방법별 결과와 원자료 해시를 넣는다. `title`에 개발 또는 재현 회차를 적고 `interpretation`에는 그 회차의 관찰과 한계를 적는다. 새 비교 방법은 `review`와 `condition_balanced_lane_iou`에 원자료와 같은 키 순서로 추가한다. 기존 환경 성능은 `historical_retention.pooled_lane_iou`에 기록한다. 같은 검증 도로의 시각별 값이 있으면 `clock_hourly_lane_iou.scores`에 0시부터 23시까지 순서대로 넣고, 없으면 이 항목은 생략한다. 프레임 단위 장면 예시와 데이터 수집 목표는 결과와 분리해 관리한다.
+2. 저장소 루트에서 아래 명령을 실행한다. Python과 Matplotlib가 필요하다. 스크립트는 공개 집계만 읽어 회차별 SVG를 생성하고 `index.html`의 결과 표시 영역 두 곳을 채운다. 웹 브라우저와 배포 서버에는 별도 빌드 도구가 필요 없다.
+
+   ```bash
+   python3 sites/curve/render_results.py
+   ```
+
+3. 재현 회차의 해석, 표본과 시드, 연구 상태, 최종 시험 여부에 맞춰 생성 영역 밖의 본문을 편집한다. 프레임 IoU는 개별 장면 또는 라벨이 바뀔 때 해당 마스크로 재계산한다. 교차로는 원본과 검수본의 수치를 모두 기록한다. 로컬에서 장면 선택, 표와 집계 링크를 확인한 뒤 위의 Pages 배포 명령을 사용한다.
