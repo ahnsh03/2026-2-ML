@@ -6,12 +6,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Noto Sans KR Authors";
-  src: url("assets/noto-sans-kr-authors.ttf") format("truetype");
-  font-weight: 400;
-  font-display: swap;
-}
 :root {
   color-scheme: light;
   --ink: #20262a;
@@ -37,9 +31,7 @@ a:hover { text-decoration-thickness: 2px; }
 .short-title { display: block; font-size: clamp(3.9rem, 6.7vw, 6.05rem); line-height: .98; font-weight: 700; letter-spacing: -.035em; }
 .full-title { display: block; max-width: 56rem; margin: .75rem auto 0; font-weight: 500; font-size: clamp(1.65rem, 3.25vw, 2.85rem); line-height: 1.12; text-wrap: balance; letter-spacing: -.025em; }
 .authors { display: flex; flex-wrap: wrap; justify-content: center; gap: .85rem clamp(1.4rem, 4vw, 3rem); padding: 0; margin: 1.8rem 0 .8rem; list-style: none; }
-.authors li { display: grid; gap: .18rem; font-size: 1.125rem; font-weight: 550; }
-.authors small { font-size: .84rem; font-weight: 400; color: var(--secondary); }
-.authors [lang="ko"] { font-family: "Noto Sans KR Authors", system-ui, sans-serif; }
+.authors li { font-size: 1.125rem; font-weight: 550; }
 .affiliation { font-size: 1.02rem; color: var(--secondary); }
 .resources { display: flex; justify-content: center; flex-wrap: wrap; gap: .55rem; margin-top: 1.25rem; }
 .resources a { display: inline-flex; align-items: center; gap: .48rem; border-radius: 2rem; padding: .57rem 1.05rem; background: var(--ink); color: white; text-decoration: none; font-size: .96rem; font-weight: 550; }
