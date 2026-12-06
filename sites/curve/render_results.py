@@ -86,7 +86,7 @@ def mix_figure(report):
     return f'''<figure class="mix-figure">
   <ul class="mix-legend" aria-label="Time of day">{legend}</ul>
   <ul class="mix-rows">{''.join(lines)}</ul>
-  <figcaption>Each bar represents 100% of its group. See exact counts in the table below.</figcaption>
+  <figcaption>Percentages use the total for each group. See exact counts in the table below.</figcaption>
 </figure>'''
 
 

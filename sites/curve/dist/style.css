@@ -166,3 +166,18 @@ a:hover { text-decoration-thickness: 2px; }
   .delta-axis { margin-inline: 0; }
   .frame-pair { grid-template-columns: 1fr; }
 }
+
+@media (forced-colors: active) {
+  .scene-picker > input:checked + label,
+  .review-views > input:checked + label,
+  .frame-examples input:checked + label,
+  .delta-views input:checked + label { text-decoration: underline; font-weight: 650; }
+  .mix-legend, .mix-bar > span { display: none; }
+  .mix-bar { display: block; height: auto; border: 0; }
+  .mix-bar::after { content: attr(aria-label); }
+  .delta-track {
+    forced-color-adjust: none;
+    background: linear-gradient(to right, transparent calc(50% - .5px), CanvasText calc(50% - .5px), CanvasText calc(50% + .5px), transparent calc(50% + .5px));
+  }
+  .delta-track .positive, .delta-track .negative { background: CanvasText; }
+}
