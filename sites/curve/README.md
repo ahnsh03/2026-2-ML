@@ -18,7 +18,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory sites/curve/dist
 
 GitHub Pages의 배포 원본은 `gh-pages` 브랜치의 루트다. 공개할 버전을 커밋한 뒤 저장소 루트에서 `git subtree push --prefix=sites/curve/dist origin gh-pages`를 실행하면 정적 사이트 파일만 갱신된다.
 
-첫 그림은 13시에 촬영한 맑은 교차로, 맑은 진입로, 같은 진입로의 폭풍우 장면을 비교한다. 선택한 장면마다 원본 카메라 영상, 기본 m-v6 추론, 시뮬레이터 정답을 순서대로 표시한다. 교차로의 세 번째 열에서 유도 점선을 다시 분류한 검수 라벨로 전환할 수 있다. 원본 식별자와 재현 방법은 [근거 색인](../../docs/project-page/evidence.md)에 있다. 상단 Dataset samples 링크는 별도로 공개한 12장 고정 샘플을 가리킨다.
+첫 그림은 13시에 촬영한 맑은 교차로, 맑은 진입로, 같은 진입로의 폭풍우 장면을 비교한다. 선택한 장면마다 원본 카메라 영상, 기본 m-v6 추론, 시뮬레이터 정답을 순서대로 표시한다. 교차로의 세 번째 열에서 유도 점선을 다시 분류한 검수 라벨로 전환할 수 있다. 원본 식별자와 재현 방법은 [근거 색인](../../docs/project-page/evidence.md)에 있다. 첫 그림을 교체한 뒤에는 `python3 sites/curve/prepare_scene_previews.py`를 실행한다(Pillow 필요). 미리보기는 장면당 원본을 한 번 받고 차선이 달라진 픽셀만 덧그린다. 스크립트는 합성 결과가 원본 PNG와 픽셀 단위로 일치하는지 확인한다. 사진을 누르면 원래 PNG가 열린다. 상단 Dataset samples 링크는 별도로 공개한 12장 고정 샘플을 가리킨다.
 
 ## 실험 수치 갱신
 

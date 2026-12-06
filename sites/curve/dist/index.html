@@ -48,16 +48,16 @@
         <div class="scene" id="sunny-junction-frames">
           <figure>
             <figcaption>Camera image</figcaption>
-            <a href="assets/sunny-junction/RGB.png"><img width="640" height="360" src="assets/sunny-junction/RGB.png" alt="Two rows of white dashes fork ahead of the hood at a sunlit intersection."></a>
+            <a href="assets/sunny-junction/RGB.png"><img width="640" height="360" src="assets/sunny-junction/camera.webp" alt="Two rows of white dashes fork ahead of the hood at a sunlit intersection."></a>
           </figure>
           <figure>
             <figcaption>m-v6 prediction</figcaption>
-            <a href="assets/sunny-junction/m-v6.png"><img width="640" height="360" src="assets/sunny-junction/m-v6.png" alt="Green predictions follow the two rows of dashes in the foreground."></a>
+            <a href="assets/sunny-junction/m-v6.png"><img class="lane-layer" width="640" height="360" src="assets/sunny-junction/prediction.webp" alt="Green predictions follow the two rows of dashes in the foreground."></a>
           </figure>
           <figure id="junction-reference">
             <figcaption><span class="as-recorded">Simulator label</span><span class="after-review">Reviewed label</span></figcaption>
-            <a class="as-recorded" href="assets/sunny-junction/GT_lane_overlay.png"><img width="640" height="360" src="assets/sunny-junction/GT_lane_overlay.png" alt="The simulator labels the lane edges farther ahead and leaves the two rows of foreground dashes out of its lane mask."></a>
-            <a class="after-review" href="assets/sunny-junction/reviewed-lanes.png"><img loading="lazy" width="640" height="360" src="assets/sunny-junction/reviewed-lanes.png" alt="The reviewed lane mask includes the forked white dashes in front of the hood."></a>
+            <a class="as-recorded" href="assets/sunny-junction/GT_lane_overlay.png"><img class="lane-layer" width="640" height="360" src="assets/sunny-junction/simulator.webp" alt="The simulator labels the lane edges farther ahead and leaves the two rows of foreground dashes out of its lane mask."></a>
+            <a class="after-review" href="assets/sunny-junction/reviewed-lanes.png"><img class="lane-layer" loading="lazy" width="640" height="360" src="assets/sunny-junction/reviewed.webp" alt="The reviewed lane mask includes the forked white dashes in front of the hood."></a>
           </figure>
           <div class="scene-note">
             <label class="audit-toggle"><input type="checkbox" aria-controls="junction-reference"> Show reviewed label</label>
@@ -67,30 +67,30 @@
         <div class="scene" id="sunny-approach-frames">
           <figure>
             <figcaption>Camera image</figcaption>
-            <a href="assets/sunny-approach/RGB.png"><img loading="lazy" width="640" height="360" src="assets/sunny-approach/RGB.png" alt="Yellow and white lines curve toward the entrance to a covered section of road under a clear sky."></a>
+            <a href="assets/sunny-approach/RGB.png"><img loading="lazy" width="640" height="360" src="assets/sunny-approach/camera.webp" alt="Yellow and white lines curve toward the entrance to a covered section of road under a clear sky."></a>
           </figure>
           <figure>
             <figcaption>m-v6 prediction</figcaption>
-            <a href="assets/sunny-approach/m-v6.png"><img loading="lazy" width="640" height="360" src="assets/sunny-approach/m-v6.png" alt="The prediction traces the yellow lines and the white line curving along the right edge."></a>
+            <a href="assets/sunny-approach/m-v6.png"><img class="lane-layer" loading="lazy" width="640" height="360" src="assets/sunny-approach/prediction.webp" alt="The prediction traces the yellow lines and the white line curving along the right edge."></a>
           </figure>
           <figure>
             <figcaption>Ground truth</figcaption>
-            <a href="assets/sunny-approach/GT_lane_overlay.png"><img loading="lazy" width="640" height="360" src="assets/sunny-approach/GT_lane_overlay.png" alt="The simulator labels follow the same lines into the covered section."></a>
+            <a href="assets/sunny-approach/GT_lane_overlay.png"><img class="lane-layer" loading="lazy" width="640" height="360" src="assets/sunny-approach/simulator.webp" alt="The simulator labels follow the same lines into the covered section."></a>
           </figure>
           <p class="scene-note">Follow the yellow lines and the white line on the right toward the covered road. The model traces them closely, even where they curve. <span class="scene-score"><a href="#iou-definition">Frame IoU</a> 0.930</span></p>
         </div>
         <div class="scene" id="storm-approach-frames">
           <figure>
             <figcaption>Camera image</figcaption>
-            <a href="assets/storm-approach/RGB.png"><img loading="lazy" width="640" height="360" src="assets/storm-approach/RGB.png" alt="Rain streaks cross the dark road. A yellow line and a white edge line curve toward the covered section."></a>
+            <a href="assets/storm-approach/RGB.png"><img loading="lazy" width="640" height="360" src="assets/storm-approach/camera.webp" alt="Rain streaks cross the dark road. A yellow line and a white edge line curve toward the covered section."></a>
           </figure>
           <figure>
             <figcaption>m-v6 prediction</figcaption>
-            <a href="assets/storm-approach/m-v6.png"><img loading="lazy" width="640" height="360" src="assets/storm-approach/m-v6.png" alt="The model picks up the yellow lines near the hood and follows the white line on the right through the curve."></a>
+            <a href="assets/storm-approach/m-v6.png"><img class="lane-layer" loading="lazy" width="640" height="360" src="assets/storm-approach/prediction.webp" alt="The model picks up the yellow lines near the hood and follows the white line on the right through the curve."></a>
           </figure>
           <figure>
             <figcaption>Ground truth</figcaption>
-            <a href="assets/storm-approach/GT_lane_overlay.png"><img loading="lazy" width="640" height="360" src="assets/storm-approach/GT_lane_overlay.png" alt="The simulator labels trace the same curve and lane edges toward the entrance."></a>
+            <a href="assets/storm-approach/GT_lane_overlay.png"><img class="lane-layer" loading="lazy" width="640" height="360" src="assets/storm-approach/simulator.webp" alt="The simulator labels trace the same curve and lane edges toward the entrance."></a>
           </figure>
           <p class="scene-note">Rain darkens the approach. The model still traces the yellow markings near the hood and the white line on the right. The simulator labels extend farther toward the entrance. <span class="scene-score"><a href="#iou-definition">Frame IoU</a> 0.885</span></p>
         </div>
