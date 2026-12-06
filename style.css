@@ -122,7 +122,7 @@ a:hover { text-decoration-thickness: 2px; }
 .paired-figure { margin: 1.3rem 0 1rem; font-size: .95rem; }
 .paired-figure ul { margin: .6rem 0 .15rem; }
 .paired-figure li { display: grid; grid-template-columns: minmax(9rem,1fr) minmax(5rem,1.4fr) 4.5rem; align-items: center; gap: .6rem; padding: .44rem 0; }
-.paired-figure li:last-child { border-top: 1px dashed var(--rule); margin-top: .35rem; }
+.paired-figure li.historical { border-top: 1px dashed var(--rule); margin-top: .35rem; }
 .paired-figure li strong { text-align: right; font-variant-numeric: tabular-nums; }
 .delta-track { position: relative; height: 1.5rem; background: linear-gradient(to right, transparent calc(50% - .5px), #727f81 calc(50% - .5px), #727f81 calc(50% + .5px), transparent calc(50% + .5px)); }
 .delta-track i { position: absolute; top: .42rem; height: .66rem; }
@@ -130,12 +130,16 @@ a:hover { text-decoration-thickness: 2px; }
 .delta-track .negative { background: #8e5737; }
 .delta-axis { margin-left: calc((100% - 5.7rem) / 2.4 + .6rem); margin-right: 5.1rem; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; font-size: .82rem; color: var(--secondary); }
 [id] { scroll-margin-top: 1rem; }
-.frame-examples fieldset { display: flex; flex-wrap: wrap; gap: .3rem; border: 0; padding: 0; min-width: 0; margin: .8rem 0; }
-.frame-examples label { border: 1px solid var(--rule); padding: .34rem .65rem; border-radius: 2rem; font-size: .9rem; cursor: pointer; }
-.frame-examples input:checked + label { background: var(--ink); border-color: var(--ink); color: white; }
-.frame-examples input:focus-visible + label { outline: 3px solid #197fbe; outline-offset: 2px; }
+.frame-examples fieldset, .delta-views { display: flex; flex-wrap: wrap; gap: .3rem; border: 0; padding: 0; min-width: 0; margin: .8rem 0; }
+.frame-examples label, .delta-views label { border: 1px solid var(--rule); padding: .34rem .65rem; border-radius: 2rem; font-size: .9rem; cursor: pointer; }
+.frame-examples input:checked + label, .delta-views input:checked + label { background: var(--ink); border-color: var(--ink); color: white; }
+.frame-examples input:focus-visible + label, .delta-views input:focus-visible + label { outline: 3px solid #197fbe; outline-offset: 2px; }
 .frame-pair { order: 1; display: none; flex: 0 0 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: .45rem; }
 .frame-examples input:checked + label + .frame-pair { display: grid; }
+.delta-views legend { margin-bottom: .4rem; font-size: .94rem; }
+.delta-panel { display: none; flex: 0 0 100%; order: 1; }
+.delta-views input:checked + label + .delta-panel { display: block; }
+.round-nav { display: flex; flex-wrap: wrap; gap: .25rem .5rem; margin: .8rem 0; font-size: .92rem; }
 .frame-pair img { display: block; width: 100%; height: auto; }
 .frame-pair figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .15rem .5rem; font-size: .87rem; margin: .28rem 0; font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {

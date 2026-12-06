@@ -113,7 +113,7 @@
         <!-- BEGIN overview results -->
         <aside class="overview" aria-label="Measured result">
           <p><strong>Round 1 · development</strong> · 4,096 review slots per method.</p>
-          <p><a href="#review">Of every 100 frames selected, about 93 matched the error criteria with CURVE and 39 with random sampling.</a> <a href="#retraining">See what changed after retraining.</a></p>
+          <p>Of every 100 frames selected, about 93 matched the error criteria with CURVE and 39 with random sampling. <a href="#round-1-review">Review counts</a> · <a href="#round-1-retraining">Retraining results</a></p>
         </aside>
         <!-- END overview results -->
       </section>
@@ -145,9 +145,9 @@
 
       <section id="results" aria-labelledby="review">
         <h2 id="review">Which selection finds more errors?</h2>
-        <p>Both methods get the same review budget. We count a frame once if it has a missed or extra lane near the car, or a false lane in the upper image or on the hood. This pilot scores predictions against the original simulator masks. As the sunny junction illustrates, a disagreement can also reveal a labeling problem.</p>
+        <p>Each method gets the same review budget. We count a frame once if it has a missed or extra lane near the car, or a false lane in the upper image or on the hood. This pilot scores predictions against the original simulator masks. As the sunny junction illustrates, a disagreement can also reveal a labeling problem.</p>
         <!-- BEGIN review results -->
-        <h3>Round 1 · development</h3>
+        <h3 id="round-1-review">Round 1 · development</h3>
         <p>Each method selected <strong>4,096 of 20,480 frames</strong> for review (20%). The simulator masks identified 7,754 qualifying frames in the full pool.</p>
         <fieldset class="review-views">
           <legend class="visually-hidden">Choose a view of the Round 1 · development selection</legend>
@@ -193,21 +193,21 @@
         <h2>Do those frames improve the next model?</h2>
         <p>We change which new frames enter training and test the resulting models on the same validation images. <span id="iou-definition">Lane intersection over union (IoU) divides the area where prediction and label overlap by the area covered by either.</span> A perfect match scores 1.</p>
         <!-- BEGIN retraining results -->
-        <h3>Round 1 · development</h3>
+        <h3 id="round-1-retraining">Round 1 · development</h3>
         <p>The retrained models each used 4,096 selected images, the same 26,001-image replay pool and 18,000 optimizer steps with one training seed.</p>
         <figure class="paired-figure">
-          <figcaption><strong>Change in lane IoU with GP selection compared with random selection</strong></figcaption>
+          <figcaption><strong>Change in lane IoU for CURVE (GP) compared with random selection</strong></figcaption>
           <ul><li><span>4 development roads</span>
             <span class="delta-track" aria-hidden="true"><i class="positive" style="left:50.000000%;width:42.789105%"></i></span>
             <strong>+0.0171</strong></li><li><span>2 additional roads</span>
             <span class="delta-track" aria-hidden="true"><i class="positive" style="left:50.000000%;width:40.400973%"></i></span>
             <strong>+0.0162</strong></li><li><span>1 road over 24 hours</span>
             <span class="delta-track" aria-hidden="true"><i class="positive" style="left:50.000000%;width:48.138678%"></i></span>
-            <strong>+0.0193</strong></li><li><span>Historical cameras · pooled</span>
+            <strong>+0.0193</strong></li><li class="historical"><span>Historical cameras · pooled</span>
             <span class="delta-track" aria-hidden="true"><i class="negative" style="left:44.437602%;width:5.562398%"></i></span>
             <strong>−0.0022</strong></li></ul>
           <div class="delta-axis" aria-hidden="true"><span>−0.02</span><span>0</span><span>+0.02</span></div>
-          <p>Zero means both retrained models scored equally. The historical row uses pooled pixels across three camera views.</p>
+          <p>Zero means both retrained models scored equally.</p>
         </figure>
         <p>GP selection gave higher lane IoU than uniform random selection on all three road panels in Round 1. These archived roads also informed policy choice. The two replication rounds will test whether this ordering holds.</p>
         <details class="result-detail"><summary>Lane IoU for each model and road group</summary>
