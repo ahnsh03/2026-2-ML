@@ -8,7 +8,7 @@
   <meta property="og:title" content="CURVE — Curating Unlabeled Road Video for Evaluation">
   <meta property="og:description" content="Which driving scenes are worth labeling? A study of scene review and lane-model retraining at Inha University.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/assets/SiteA_cloudy_h13/before_lane_overlay.png">
+  <meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/assets/SiteA_cloudy_h13/m-v6.png">
   <title>CURVE — Curating Unlabeled Road Video for Evaluation</title>
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -30,33 +30,43 @@
       </nav>
     </header>
 
-    <figure class="teaser" aria-labelledby="teaser-title">
-      <div class="figure-head">
-        <h2 id="teaser-title">Which driving scenes are worth labeling?</h2>
-        <fieldset class="selector">
-          <legend class="sr-only">Choose a simulator scene</legend>
-          <input type="radio" name="scene" id="day" checked><label for="day">Cloudy day</label>
-          <input type="radio" name="scene" id="night"><label for="night">Snowy night</label>
-        </fieldset>
+    <figure class="teaser" id="scene-comparison" aria-labelledby="teaser-title">
+      <h2 id="teaser-title">Which driving scenes are worth labeling?</h2>
+      <p class="figure-intro">The same road and the same cloudy weather, twelve hours apart. Green highlights the painted markings in each image. Compare what the baseline m-v6 lane model detects with what the simulator labels.</p>
+      <div class="scenes">
+        <section class="scene" aria-labelledby="scene-day">
+          <h3 id="scene-day">13:00 · Most markings detected</h3>
+          <figure>
+            <figcaption>m-v6 prediction</figcaption>
+            <a href="assets/SiteA_cloudy_h13/m-v6.png"><img width="640" height="360" src="assets/SiteA_cloudy_h13/m-v6.png" alt="Green predictions trace both sides of the lane and stripes beside the orange barrels in daylight."></a>
+          </figure>
+          <figure>
+            <figcaption>Simulator ground truth</figcaption>
+            <a href="assets/SiteA_cloudy_h13/GT_lane_overlay.png"><img width="640" height="360" src="assets/SiteA_cloudy_h13/GT_lane_overlay.png" alt="The daytime labels follow the lane edges and the painted stripes between the barrels."></a>
+          </figure>
+          <a class="camera-link" href="assets/SiteA_cloudy_h13/RGB.png">View daytime camera image</a>
+        </section>
+        <section class="scene" aria-labelledby="scene-night">
+          <h3 id="scene-night">01:00 · Most markings missed</h3>
+          <figure>
+            <figcaption>m-v6 prediction</figcaption>
+            <a href="assets/SiteA_cloudy_h01/m-v6.png"><img width="640" height="360" src="assets/SiteA_cloudy_h01/m-v6.png" alt="Only short stretches of the lane edges turn green in the headlights. The stripes beside the barrels are missing from the prediction."></a>
+          </figure>
+          <figure>
+            <figcaption>Simulator ground truth</figcaption>
+            <a href="assets/SiteA_cloudy_h01/GT_lane_overlay.png"><img width="640" height="360" src="assets/SiteA_cloudy_h01/GT_lane_overlay.png" alt="The night labels reveal longer lane edges and a striped area extending past the barrels on the right."></a>
+          </figure>
+          <a class="camera-link" href="assets/SiteA_cloudy_h01/RGB.png">View nighttime camera image</a>
+        </section>
       </div>
-      <div class="frames day">
-        <figure><figcaption>Camera image</figcaption><a href="assets/SiteA_cloudy_h13/RGB.png"><img width="640" height="360" src="assets/SiteA_cloudy_h13/RGB.png" alt="Daytime simulator road with white lane markings and orange barrels."></a></figure>
-        <figure><figcaption>Model prediction</figcaption><a href="assets/SiteA_cloudy_h13/before_lane_overlay.png"><img width="640" height="360" src="assets/SiteA_cloudy_h13/before_lane_overlay.png" alt="The r3 model highlights predicted lane markings in mint on the daytime road."></a></figure>
-        <figure><figcaption>Ground truth</figcaption><a href="assets/SiteA_cloudy_h13/GT_lane_overlay.png"><img width="640" height="360" src="assets/SiteA_cloudy_h13/GT_lane_overlay.png" alt="Simulator lane labels overlaid in mint on the same daytime image."></a></figure>
-      </div>
-      <div class="frames night">
-        <figure><figcaption>Camera image</figcaption><a href="assets/SiteA_snowy_h01/RGB.png"><img width="640" height="360" src="assets/SiteA_snowy_h01/RGB.png" alt="The same road in snow at night, illuminated by headlights."></a></figure>
-        <figure><figcaption>Model prediction</figcaption><a href="assets/SiteA_snowy_h01/before_lane_overlay.png"><img width="640" height="360" src="assets/SiteA_snowy_h01/before_lane_overlay.png" alt="The r3 prediction misses several markings to the right of the barrels."></a></figure>
-        <figure><figcaption>Ground truth</figcaption><a href="assets/SiteA_snowy_h01/GT_lane_overlay.png"><img width="640" height="360" src="assets/SiteA_snowy_h01/GT_lane_overlay.png" alt="Simulator labels reveal a series of markings continuing beyond the barrels."></a></figure>
-      </div>
-      <figcaption class="figure-caption"><strong>Before the labels arrive.</strong> CURVE can use the camera image and the model’s prediction while driving. The simulator’s lane labels are revealed later to check what the model missed. Both examples come from the fixed evaluation set.</figcaption>
+      <figcaption class="figure-caption">Look at the stripes beside the orange barrels. The model picks them up in daylight and misses them at night. CURVE aims to flag scenes like the nighttime frame for review using only the camera image and model output. The simulator labels let us check those choices afterward.</figcaption>
     </figure>
 
     <article class="paper">
       <section id="abstract">
         <h2>Abstract</h2>
         <p>An hour of driving video at 30 frames per second contains 108,000 images. Many consecutive frames look alike, yet a short stretch of faded paint or poor visibility can expose a weakness in a lane model. Which frames deserve a closer look when only a fraction can be reviewed?</p>
-        <p>CURVE estimates lane-segmentation quality from images and model predictions before ground truth is available. We test two questions separately in simulation. Can the system direct reviewers toward more lane errors? And does training on those scenes improve the next model? Error-guided selection concentrated more errors in a fixed review budget. For retraining, uniform random selection gave the highest overall lane overlap in our matched comparison.</p>
+        <p>CURVE estimates lane-segmentation quality from images and model predictions before ground truth is available. We ask two questions in simulation. Can the system help reviewers find more missed or spurious markings within a fixed review budget? Does training on the selected scenes improve the next model on a separate set of drives?</p>
       </section>
       <section id="method">
         <h2>Method</h2>
@@ -67,27 +77,13 @@
         </dl>
       </section>
       <section id="results">
-        <h2>Results</h2>
-        <p>The December 2 evaluation covered <strong>2,160 frames</strong> from three short road segments on one simulator map, spanning six weather conditions and all 24 hours.</p>
-        <h3>How much error did the review set capture?</h3>
-        <p>With 216 review slots, the Gaussian process ranking captured <strong>20.72%</strong> of the total weighted error score. Random selection captured <strong>10.04%</strong> on average with the same budget. This measures how much error was concentrated in the selected frames. Human annotation time was not measured.</p>
-        <h3>Which selection strategy improved the next model?</h3>
-        <p>We compared seven ways of retraining the same starting model for 10,000 updates. The table shows the starting point and three comparisons. Lane IoU measures the overlap between predicted and labeled lane pixels, with 1 indicating a perfect match.</p>
-        <table>
-          <caption>Condition-balanced lane IoU on the same evaluation set</caption>
-          <thead><tr><th scope="col">Training condition</th><th scope="col">Lane IoU</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Starting model (r3)</th><td>0.73514</td></tr>
-            <tr><th scope="row">Existing data only</th><td>0.74220</td></tr>
-            <tr><th scope="row">New data, GP-ranked selection</th><td>0.75064</td></tr>
-            <tr class="selected"><th scope="row">New data, uniform random selection (r4)</th><td>0.75233</td></tr>
-          </tbody>
-        </table>
-        <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/blob/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/tables/matched_results.csv">All seven retraining conditions</a> · <a href="https://github.com/ahnsh03/2026-2-ML/blob/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/reports/review_comparison.json">Review results</a></p>
+        <h2>Evaluation in progress</h2>
+        <p>We are collecting more drives in underrepresented conditions and balancing the dataset across weather and time of day. Once the dataset and system are fixed, we will report how many errors reviewers find at the same review budget and how well the retrained models recover lane markings on held-out drives.</p>
+        <p class="source">Earlier pilot experiments (December 2) · <a href="https://github.com/ahnsh03/2026-2-ML/blob/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/reports/review_comparison.json">Review results</a> · <a href="https://github.com/ahnsh03/2026-2-ML/blob/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/tables/matched_results.csv">Retraining results</a></p>
       </section>
       <section id="scope">
         <h2>Scope &amp; data</h2>
-        <p>This study uses one simulator map and one training seed. Some individual road and weather combinations regressed even as average IoU improved. Extending this selection process to other segmentation tasks or end-to-end driving requires separate validation.</p>
+        <p>The December 2 pilot used one simulator map and one training seed. The current task is lane segmentation. Extending the selection process to other segmentation tasks or end-to-end driving requires separate validation.</p>
         <p>The public sample contains 12 fixed frames from one site, with camera images, lane labels, and predictions before and after retraining. The frame index records file hashes and per-frame scores. <a href="https://github.com/ahnsh03/2026-2-ML/blob/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/frame_index.json">View the sample index</a>.</p>
       </section>
     </article>

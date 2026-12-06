@@ -15,6 +15,7 @@
 
 | 자료 | 사용할 수 있는 범위 |
 |---|---|
+| 첫 화면의 [m-v6 장면별 기록](../../sites/lanes-in-focus-ko/dist/cases.js)과 [예측 오버레이](../../sites/lanes-in-focus-ko/dist/assets/v6-r3/) | 같은 Site A의 흐린 날 13시와 01시를 설명용으로 골랐다. 기록의 `pair.v6` 기준 낮은 TP 4,250, FP 85, FN 1,054이고, 밤은 TP 586, FP 7, FN 4,737이다. 각 예측·정답 오버레이에서 RGB 원본과 다른 픽셀을 마스크로 삼아 교집합과 합집합을 세면 단일 프레임 차선 IoU는 각각 0.78864와 0.10994다. 환경별 성능은 데이터셋 구성을 마친 뒤 별도 평가한다. |
 | [프레임 색인](../baselines/downstream_validation_20261202/frame_index.json)과 [이미지 원본](../baselines/downstream_validation_20261202/frames/) | 같은 지점에서 6개 날씨 × 2개 시각에 고정한 12장이다. 각 항목의 `files`에서 RGB, 차선 GT 마스크, r3/r4 예측 마스크 및 오버레이 경로를 얻는다. 장면별 IoU와 해시도 있다. 이 파일은 표시용이며 주행 동영상이나 학습 후보에서 실제 선별된 12장의 표본으로 해석할 수 없다. |
 | [r4 ROS 시연 자료](../baselines/downstream_validation_20261202/videos/)와 [이전 영상 색인](../baselines/downstream_validation_20261202/existing_media_index.json) | r4 60초 영상은 정차 상태에서 환경을 바꿔 기록 상태 전이를 확인한 자료다. 연속 주행 영상은 별도 r3 기록이다. 두 영상은 같은 경로의 전후 비교 쌍으로 편집할 수 없다. |
 | [12월 2일 실험 인계](../baselines/downstream_validation_20261202/PROJECT_PAGE_HANDOFF.md) · [초기 모델의 희소 환경 실험](../baselines/early_stage_selection_20261202/PROJECT_PAGE_HANDOFF.md) | 수치·그림·기존 영어 설명의 출처다. 희소 환경 실험은 별도 후보 풀과 모델을 사용했다. 새 결과가 들어오면 회차와 비교 대상을 명시해 추가한다. |
