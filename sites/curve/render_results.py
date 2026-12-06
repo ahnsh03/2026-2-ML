@@ -60,14 +60,14 @@ def table(caption, columns, rows):
     ])
 
 
-def overview_block(report):
+def overview_block(report, prefix):
     review = report["review"]
     budget = report["budget"]
     gp = review["CURVE (GP)"]["errors_found"] / budget
     random = review["Uniform random"]["errors_found"] / budget
     return f'''<aside class="overview" aria-label="Measured result">
   <p><strong>{escape(report['title'])}</strong> · {budget:,} review slots per method.</p>
-  <p><a href="#review">Of every 100 frames selected, about {gp * 100:.0f} matched the error criteria with CURVE and {random * 100:.0f} with random sampling.</a> <a href="#retraining">See what changed after retraining.</a></p>
+  <p>Of every 100 frames selected, about {gp * 100:.0f} matched the error criteria with CURVE and {random * 100:.0f} with random sampling. <a href="#{prefix}-review">Review counts</a> · <a href="#{prefix}-retraining">Retraining results</a></p>
 </aside>'''
 
 
@@ -124,33 +124,54 @@ def hourly_figure(data, output):
 </details>'''
 
 
-def comparison_rows(report):
+def retrained_methods(report):
+    return [method for method in report["condition_balanced_lane_iou"]
+            if method not in ("Starting m-v6", "Uniform random")]
+
+
+def comparison_rows(report, method):
     scores = report["condition_balanced_lane_iou"]
     rows = []
     for key, panel in report["panels"].items():
-        rows.append((panel["name"], scores["CURVE (GP)"][key] - scores["Uniform random"][key]))
+        rows.append((panel["name"], scores[method][key] - scores["Uniform random"][key]))
     prior = report["historical_retention"]["pooled_lane_iou"]
-    rows.append(("Historical cameras · pooled", prior["CURVE (GP)"] - prior["Uniform random"]))
+    if method in prior:
+        rows.append(("Historical cameras · pooled", prior[method] - prior["Uniform random"]))
     return rows
 
 
-def paired_figure(report, scale):
+def paired_figure(report, method, scale):
     rows = []
-    for name, difference in comparison_rows(report):
+    for name, difference in comparison_rows(report, method):
         share = abs(difference) / (2 * scale)
         left = .5 - share if difference < 0 else .5
         direction = "negative" if difference < 0 else "positive"
         value = f"{difference:+.4f}".replace("-", "−") if difference else "0.0000"
-        rows.append(f'''<li><span>{escape(name)}</span>
+        row_class = ' class="historical"' if name == "Historical cameras · pooled" else ""
+        rows.append(f'''<li{row_class}><span>{escape(name)}</span>
     <span class="delta-track" aria-hidden="true"><i class="{direction}" style="left:{left:.6%};width:{share:.6%}"></i></span>
     <strong>{value}</strong></li>''')
     marks = f'<span>−{scale:.2f}</span><span>0</span><span>+{scale:.2f}</span>'
     return f'''<figure class="paired-figure">
-  <figcaption><strong>Change in lane IoU with GP selection compared with random selection</strong></figcaption>
+  <figcaption><strong>Change in lane IoU for {escape(method)} compared with random selection</strong></figcaption>
   <ul>{''.join(rows)}</ul>
   <div class="delta-axis" aria-hidden="true">{marks}</div>
-  <p>Zero means both retrained models scored equally. The historical row uses pooled pixels across three camera views.</p>
+  <p>Zero means both retrained models scored equally.</p>
 </figure>'''
+
+
+def paired_views(report, prefix, scale):
+    methods = retrained_methods(report)
+    if len(methods) == 1:
+        return paired_figure(report, methods[0], scale)
+    views = []
+    for index, method in enumerate(methods):
+        key = f"{prefix}-delta-{index}"
+        checked = " checked" if method == "CURVE (GP)" else ""
+        views.append(f'''<input type="radio" class="visually-hidden" name="{prefix}-delta" id="{key}"{checked}>
+  <label for="{key}">{escape(method)}</label>
+  <div class="delta-panel">{paired_figure(report, method, scale)}</div>''')
+    return '<fieldset class="delta-views"><legend>Compare a selector with random sampling</legend>\n' + "\n".join(views) + "\n</fieldset>"
 
 
 def frame_comparison(examples, prefix):
@@ -202,7 +223,8 @@ def review_block(report, source):
         hits, unknown = data["errors_found"], data["undetermined"]
         if sum(data["selected_mix"].values()) != budget or not (0 <= hits <= min(errors, budget - unknown)):
             raise ValueError(f"Inconsistent review counts for {method} in {source.name}")
-        rows.append([method, f"{hits:,}", f"{hits / budget:.1%}", f"{hits / errors:.1%}", f"{unknown:,}"])
+        recall = f"{hits / errors:.1%}" if errors else "N/A"
+        rows.append([method, f"{hits:,}", f"{hits / budget:.1%}", recall, f"{unknown:,}"])
     review_chart(report, chart)
     alt = "Frames with a qualifying error. " + ". ".join(f"{k}, {v['errors_found']:,}" for k, v in review.items()) + "."
     gp_mix = review["CURVE (GP)"]["selected_mix"]
@@ -215,7 +237,7 @@ def review_block(report, source):
                    ["Selector", "Found", "Yield", "Recall", "Unresolved"], rows)
     coverage = table("Frames by simulator time of day", ["Group", *mix], mix_rows)
     prefix = source.stem
-    return f'''<h3>{title}</h3>
+    return f'''<h3 id="{prefix}-review">{title}</h3>
 <p>Each method selected <strong>{budget:,} of {n:,} frames</strong> for review ({budget / n:.0%}). The simulator masks identified {errors:,} qualifying frames in the full pool.</p>
 <fieldset class="review-views">
   <legend class="visually-hidden">Choose a view of the {escape(report['title'])} selection</legend>
@@ -256,9 +278,9 @@ def retraining_block(report, source, scale):
     if "clock_hourly_lane_iou" in report:
         hourly = hourly_figure(report["clock_hourly_lane_iou"], source.with_name(f"{source.stem}-hours.svg"))
     examples = frame_comparison(report["frame_examples"], source.stem) if "frame_examples" in report else ""
-    return f'''<h3>{escape(report["title"])}</h3>
+    return f'''<h3 id="{source.stem}-retraining">{escape(report["title"])}</h3>
 <p>The retrained models each used {train['new_frames']:,} selected images, the same {train['replay_pool']:,}-image replay pool and {train['optimizer_steps']:,} optimizer steps with one training seed.</p>
-{paired_figure(report, scale)}
+{paired_views(report, source.stem, scale)}
 <p>{escape(report["interpretation"])}</p>
 <details class="result-detail"><summary>Lane IoU for each model and road group</summary>
 {summary}
@@ -275,9 +297,15 @@ def main():
     if not sources:
         raise ValueError("No round summaries found")
     reports = [json.loads(source.read_text()) for source in sources]
-    largest = max(abs(value) for report in reports for _, value in comparison_rows(report))
+    largest = max(abs(value) for report in reports for method in retrained_methods(report)
+                  for _, value in comparison_rows(report, method))
     scale = max(1, math.ceil(largest * 100)) / 100
-    blocks = {"overview": [overview_block(reports[-1])], "review": [], "retraining": []}
+    blocks = {"overview": [overview_block(reports[-1], sources[-1].stem)], "review": [], "retraining": []}
+    if len(sources) > 1:
+        for section in ("review", "retraining"):
+            links = [f'<a href="#{source.stem}-{section}">{escape(report["title"])}</a>'
+                     for source, report in zip(sources, reports)]
+            blocks[section].append(f'<nav class="round-nav" aria-label="{section.title()} rounds">' + " · ".join(links) + "</nav>")
     for source, report in zip(sources, reports):
         blocks["review"].append(review_block(report, source))
         blocks["retraining"].append(retraining_block(report, source, scale))
