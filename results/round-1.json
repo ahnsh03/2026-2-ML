@@ -1,0 +1,175 @@
+{
+  "title": "Round 1 · development",
+  "date": "2026-12-05",
+  "candidate_mix": {
+    "Daylight": 10240,
+    "Dawn / dusk": 5120,
+    "Night": 5120
+  },
+  "budget": 4096,
+  "qualifying_in_pool": 7754,
+  "review": {
+    "Uniform random": {
+      "errors_found": 1594,
+      "undetermined": 90,
+      "selected_mix": {
+        "Daylight": 2048,
+        "Dawn / dusk": 1007,
+        "Night": 1041
+      }
+    },
+    "CURVE (GP)": {
+      "errors_found": 3812,
+      "undetermined": 164,
+      "selected_mix": {
+        "Daylight": 40,
+        "Dawn / dusk": 1260,
+        "Night": 2796
+      }
+    }
+  },
+  "training": {
+    "starting_model": "m-v6",
+    "new_frames": 4096,
+    "replay_pool": 26001,
+    "optimizer_steps": 18000,
+    "seed": 20261205,
+    "per_batch_new": 4,
+    "per_batch_replay": 4
+  },
+  "panels": {
+    "development": {
+      "name": "4 development roads",
+      "frames": 360
+    },
+    "confirmation": {
+      "name": "2 additional roads",
+      "frames": 180
+    },
+    "clock": {
+      "name": "1 road over 24 hours",
+      "frames": 720
+    }
+  },
+  "condition_balanced_lane_iou": {
+    "Starting m-v6": {
+      "development": 0.6283421907032567,
+      "confirmation": 0.6007669606517416,
+      "clock": 0.5740537056951565
+    },
+    "Uniform random": {
+      "development": 0.7428136120842795,
+      "confirmation": 0.7167272901735976,
+      "clock": 0.7424349445077058
+    },
+    "CURVE (GP)": {
+      "development": 0.7599292541665951,
+      "confirmation": 0.732887679508136,
+      "clock": 0.7616904157428009
+    }
+  },
+  "historical_retention": {
+    "frames": 1404,
+    "pooled_lane_iou": {
+      "Starting m-v6": 0.8954648287945199,
+      "Uniform random": 0.8892425241968461,
+      "CURVE (GP)": 0.88701756508324
+    }
+  },
+  "validation_manifest_sha256": "16816f85f5f740ef59c5217cf27d49856a742ab1c2d24a9374559a228b9d7ada",
+  "source_file_sha256": {
+    "nonjunction_cycle/admission_truth.json": "d8838150a3edc8f7c5d677c7097a9c1f11d612305794fdc64f04d3e738011056",
+    "nonjunction_cycle/gp/metrics.json": "481926a0118fe0e3b3f798cf320501393b9a7e4e0c654ba4704bcf2c291d3ecd",
+    "nonjunction_cycle/frozen_validation_v1/metrics.json": "97bc203c6d89b7155f7d833ba9ea84525f5e266af85c1e798637ddf34fbf81ab",
+    "nonjunction_cycle/duration_18k/results.json": "1066964657c5d2c7b0b1934cedd6de7a2521444e9de00d1995aab10cb8fd59be",
+    "nonjunction_cycle/round01_review.json": "fa4f496c7687d4f4b6d1103ba0d8bd416fe27218a32ec5c5c94b34e3f7f050c3",
+    "evaluation_join.jsonl": "bd7436d66e500d4be7db1c40e15f7a7440c6dff0498c05cb990968c9e841b7be",
+    "nonjunction_cycle/frozen_validation_v1/cells.csv": "87147c69585c1f848a22d73101baca7f245bf2c40eb90570514012be9089f2ba",
+    "nonjunction_cycle/frozen_validation_v1/offline_cycle_policy.json": "04621aa68e75b2620a88435088e9b661cf80856c5a48744a72adf2d9a1862048"
+  },
+  "interpretation": "GP selection gave higher lane IoU than uniform random selection on all three road panels in Round 1. These archived roads also informed policy choice. The two replication rounds will test whether this ordering holds.",
+  "clock_hourly_lane_iou": {
+    "frames_per_hour": 30,
+    "scores": {
+      "Starting m-v6": [
+        0.3168283540994881,
+        0.3072288188407188,
+        0.31547276271608915,
+        0.5156597023514953,
+        0.6022042010353517,
+        0.6709819440070206,
+        0.3635211748694889,
+        0.7753515852849419,
+        0.7903983373137726,
+        0.8164909109033431,
+        0.8373466368463631,
+        0.844111864812343,
+        0.8457075669403898,
+        0.8413721234695993,
+        0.8090641121222358,
+        0.832877627137534,
+        0.7879120988409529,
+        0.5642828795152549,
+        0.360915535808552,
+        0.3085604390647372,
+        0.30421935621576407,
+        0.31746204328671856,
+        0.32540575687805207,
+        0.3239131043235481
+      ],
+      "Uniform random": [
+        0.7005913323183366,
+        0.6933636429947078,
+        0.7320733754317763,
+        0.7302976828576355,
+        0.7321358553546811,
+        0.7409353196586032,
+        0.7265656756430559,
+        0.8086738437176951,
+        0.792957197910751,
+        0.8102356243269447,
+        0.8308552474255618,
+        0.8359228877217669,
+        0.8377852059598659,
+        0.8346072042372823,
+        0.8042407086584722,
+        0.8254067334981771,
+        0.7819343160140587,
+        0.6526376114496346,
+        0.5931054416813272,
+        0.6700982070548999,
+        0.6670441119961174,
+        0.660239302973294,
+        0.664193947777431,
+        0.6925381915228616
+      ],
+      "CURVE (GP)": [
+        0.7412070547721552,
+        0.7346616556513976,
+        0.755144685199301,
+        0.74725403064761,
+        0.7401215190898056,
+        0.7431497007359655,
+        0.7519939780346139,
+        0.8141599306540216,
+        0.8022562209123374,
+        0.8165772056737959,
+        0.8350732320716716,
+        0.8400956609796644,
+        0.8423721838603849,
+        0.8387031242374279,
+        0.8087357087796649,
+        0.828927174804384,
+        0.7826777089492076,
+        0.6609404815660356,
+        0.6417064734681927,
+        0.704520199812616,
+        0.7010878828126472,
+        0.7007493800727813,
+        0.7119760806349165,
+        0.7364787044066249
+      ]
+    }
+  },
+  "review_reference": "Original MORAI lane masks. The illustrative junction label audit is reported separately and is not applied to the round aggregates."
+}
