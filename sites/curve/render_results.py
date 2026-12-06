@@ -1,5 +1,6 @@
 """Build the static CURVE figures and result tables from the public round summaries."""
 import json
+import math
 from html import escape
 from io import StringIO
 from pathlib import Path
@@ -59,6 +60,36 @@ def table(caption, columns, rows):
     ])
 
 
+def overview_block(report):
+    review = report["review"]
+    budget = report["budget"]
+    gp = review["CURVE (GP)"]["errors_found"] / budget
+    random = review["Uniform random"]["errors_found"] / budget
+    return f'''<aside class="overview" aria-label="Measured result">
+  <p><strong>{escape(report['title'])}</strong> · {budget:,} review slots per method.</p>
+  <p><a href="#review">Of every 100 frames selected, about {gp * 100:.0f} matched the error criteria with CURVE and {random * 100:.0f} with random sampling.</a> <a href="#retraining">See what changed after retraining.</a></p>
+</aside>'''
+
+
+def mix_figure(report):
+    groups = {"Candidate pool": report["candidate_mix"]}
+    groups.update({name: data["selected_mix"] for name, data in report["review"].items()})
+    labels = list(report["candidate_mix"])
+    lines = []
+    for name, counts in groups.items():
+        total = sum(counts.values())
+        shares = [counts[label] / total for label in labels]
+        bars = "".join(f'<span style="width:{share:.6%}"></span>' for share in shares)
+        description = ", ".join(f"{label} {share:.1%}" for label, share in zip(labels, shares))
+        lines.append(f'<li><span>{escape(name)}</span><span class="mix-bar" role="img" aria-label="{escape(description)}">{bars}</span></li>')
+    legend = "".join(f"<li>{escape(label)}</li>" for label in labels)
+    return f'''<figure class="mix-figure">
+  <ul class="mix-legend" aria-label="Time of day">{legend}</ul>
+  <ul class="mix-rows">{''.join(lines)}</ul>
+  <figcaption>Each bar represents 100% of its group. See exact counts in the table below.</figcaption>
+</figure>'''
+
+
 def hourly_figure(data, output):
     scores = data["scores"]
     figure = Figure(figsize=(5, 3.2))
@@ -93,6 +124,73 @@ def hourly_figure(data, output):
 </details>'''
 
 
+def comparison_rows(report):
+    scores = report["condition_balanced_lane_iou"]
+    rows = []
+    for key, panel in report["panels"].items():
+        rows.append((panel["name"], scores["CURVE (GP)"][key] - scores["Uniform random"][key]))
+    prior = report["historical_retention"]["pooled_lane_iou"]
+    rows.append(("Historical cameras · pooled", prior["CURVE (GP)"] - prior["Uniform random"]))
+    return rows
+
+
+def paired_figure(report, scale):
+    rows = []
+    for name, difference in comparison_rows(report):
+        share = abs(difference) / (2 * scale)
+        left = .5 - share if difference < 0 else .5
+        direction = "negative" if difference < 0 else "positive"
+        value = f"{difference:+.4f}".replace("-", "−") if difference else "0.0000"
+        rows.append(f'''<li><span>{escape(name)}</span>
+    <span class="delta-track" aria-hidden="true"><i class="{direction}" style="left:{left:.6%};width:{share:.6%}"></i></span>
+    <strong>{value}</strong></li>''')
+    marks = f'<span>−{scale:.2f}</span><span>0</span><span>+{scale:.2f}</span>'
+    return f'''<figure class="paired-figure">
+  <figcaption><strong>Change in lane IoU with GP selection compared with random selection</strong></figcaption>
+  <ul>{''.join(rows)}</ul>
+  <div class="delta-axis" aria-hidden="true">{marks}</div>
+  <p>Zero means both retrained models scored equally. The historical row uses pooled pixels across three camera views.</p>
+</figure>'''
+
+
+def frame_comparison(examples, prefix):
+    frames = examples["frames"]
+    methods = [*examples["checkpoint_sha256"], "Simulator label"]
+    choices = []
+    for index, method in enumerate(methods):
+        pictures = []
+        for frame in frames:
+            description = f"{frame['hour']:02}:00 · {frame['weather'].lower()} weather"
+            if method == "Simulator label":
+                path = frame["simulator_label"]
+                score = "Reference mask"
+            else:
+                result = frame["predictions"][method]
+                path = result["overlay"]
+                total = sum(result[key] for key in ("tp", "fp", "fn"))
+                score = f"Frame IoU {result['tp'] / total:.3f}" if total else "No lane pixels"
+            text = f"{method} overlay on the validation road at {frame['hour']:02}:00. {score}."
+            pictures.append(f'''<figure>
+      <a href="{escape(path)}"><img src="{escape(path)}" width="640" height="360" alt="{escape(text)}" loading="lazy"></a>
+      <figcaption>{escape(description)} <strong>{score}</strong></figcaption>
+    </figure>''')
+        key = f"{prefix}-frame-{index}"
+        checked = " checked" if index == 0 else ""
+        choices.append(f'''<input type="radio" class="visually-hidden" name="{prefix}-frame-layer" id="{key}"{checked}>
+    <label for="{key}">{escape(method)}</label>
+    <div class="frame-pair">{''.join(pictures)}</div>''')
+    observation = escape(examples.get("observation", ""))
+    note = f'<p class="source">{observation}</p>' if observation else ""
+    return f'''<details class="result-detail frame-examples" id="{prefix}-examples">
+  <summary>{escape(examples["title"])}</summary>
+  <p>Switch the green overlay to see what each model marked as lane. {escape(examples["selection"])}</p>
+  <fieldset><legend class="visually-hidden">Lane overlay for both frames</legend>
+    {''.join(choices)}
+  </fieldset>
+  {note}
+</details>'''
+
+
 def review_block(report, source):
     review = report["review"]
     mix = report["candidate_mix"]
@@ -116,12 +214,21 @@ def review_block(report, source):
     yields = table("Error retrieval at the same review budget",
                    ["Selector", "Found", "Yield", "Recall", "Unresolved"], rows)
     coverage = table("Frames by simulator time of day", ["Group", *mix], mix_rows)
+    prefix = source.stem
     return f'''<h3>{title}</h3>
 <p>Each method selected <strong>{budget:,} of {n:,} frames</strong> for review ({budget / n:.0%}). The simulator masks identified {errors:,} qualifying frames in the full pool.</p>
+<fieldset class="review-views">
+  <legend class="visually-hidden">Choose a view of the {escape(report['title'])} selection</legend>
+  <input type="radio" name="{prefix}-view" id="{prefix}-yield" class="view-yield visually-hidden" checked><label for="{prefix}-yield">Errors found</label>
+  <input type="radio" name="{prefix}-view" id="{prefix}-mix" class="view-mix visually-hidden"><label for="{prefix}-mix">Time of day</label>
+  <div class="yield-panel">
 <figure class="review-figure">
   <a href="results/{chart.name}"><img src="results/{chart.name}" alt="{escape(alt, quote=True)}"></a>
   <figcaption>Frames with a qualifying error among {budget:,} review slots. About {gp_per_100} of every 100 GP selections and {random_per_100} of every 100 random selections contained a qualifying error.</figcaption>
 </figure>
+  </div>
+  <div class="mix-panel">{mix_figure(report)}</div>
+</fieldset>
 <p>Daylight made up {mix['Daylight'] / n:.0%} of the pool. The GP selected {gp_mix['Daylight']:,} daylight frames and {gp_mix['Night']:,} night frames. This shift in coverage matters when the same selection becomes training data.</p>
 <details class="result-detail"><summary>Review counts and scene coverage</summary>
 {yields}
@@ -130,7 +237,7 @@ def review_block(report, source):
 </details>'''
 
 
-def retraining_block(report, source):
+def retraining_block(report, source, scale):
     scores = report["condition_balanced_lane_iou"]
     panels = report["panels"]
     train = report["training"]
@@ -148,13 +255,18 @@ def retraining_block(report, source):
     hourly = ""
     if "clock_hourly_lane_iou" in report:
         hourly = hourly_figure(report["clock_hourly_lane_iou"], source.with_name(f"{source.stem}-hours.svg"))
+    examples = frame_comparison(report["frame_examples"], source.stem) if "frame_examples" in report else ""
     return f'''<h3>{escape(report["title"])}</h3>
 <p>The retrained models each used {train['new_frames']:,} selected images, the same {train['replay_pool']:,}-image replay pool and {train['optimizer_steps']:,} optimizer steps with one training seed.</p>
-{summary}
+{paired_figure(report, scale)}
 <p>{escape(report["interpretation"])}</p>
+<details class="result-detail"><summary>Lane IoU for each model and road group</summary>
+{summary}
 <p>For each road, weather and hour, we pool the lane pixels in five frames before calculating IoU. Each combination has equal weight within its panel. The 24-hour road is reported separately so its many observations do not dominate the comparison.</p>
-{hourly}
 <p><strong>Did earlier performance hold up?</strong> On {retention['frames']:,} historical front, left and right camera images, the starting model scored {original['Starting m-v6']:.4f} pooled lane IoU. After retraining the scores were {retention_scores}.</p>
+</details>
+{examples}
+{hourly}
 <p class="source"><a href="results/{source.name}">Download the round summary and source hashes (JSON)</a></p>'''
 
 
@@ -162,11 +274,13 @@ def main():
     sources = sorted((SITE / "results").glob("round-*.json"), key=lambda p: int(p.stem.split("-")[-1]))
     if not sources:
         raise ValueError("No round summaries found")
-    blocks = {"review": [], "retraining": []}
-    for source in sources:
-        report = json.loads(source.read_text())
+    reports = [json.loads(source.read_text()) for source in sources]
+    largest = max(abs(value) for report in reports for _, value in comparison_rows(report))
+    scale = max(1, math.ceil(largest * 100)) / 100
+    blocks = {"overview": [overview_block(reports[-1])], "review": [], "retraining": []}
+    for source, report in zip(sources, reports):
         blocks["review"].append(review_block(report, source))
-        blocks["retraining"].append(retraining_block(report, source))
+        blocks["retraining"].append(retraining_block(report, source, scale))
     index = SITE / "index.html"
     page = index.read_text()
     for name, parts in blocks.items():

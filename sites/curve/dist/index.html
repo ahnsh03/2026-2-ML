@@ -24,15 +24,17 @@
         <li>Wontae Jang</li>
       </ul>
       <p class="affiliation">Smart Mobility Engineering, Inha University</p>
+      <p class="project-lead">CURVE ranks unlabeled road video so a team can choose what to label and test whether those choices improve lane detection on other roads.</p>
       <nav class="resources" aria-label="Project resources">
         <a href="https://github.com/ahnsh03/2026-2-ML"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg>GitHub</a>
         <a href="https://github.com/ahnsh03/2026-2-ML/tree/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/frames"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v13c0 4 16 4 16 0V5M4 11c0 4 16 4 16 0"/></svg>Dataset samples</a>
+        <a href="#recorder-video"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Recorder video</a>
       </nav>
     </header>
 
     <figure class="teaser" id="scene-comparison" aria-labelledby="teaser-title">
       <h2 id="teaser-title">Which driving scenes are worth labeling?</h2>
-      <p class="figure-intro">All three scenes were captured at 13:00. Compare the junction and the approach in sunshine, then switch to the same approach during a storm. Green shows which pixels the model or the reference label identifies as lanes.</p>
+      <p class="figure-intro">Three scenes at 13:00. Compare two locations in sunshine, then revisit the same approach in a storm. Green marks the pixels identified as lanes.</p>
       <fieldset class="scene-picker">
         <legend class="visually-hidden">Choose a scene to compare</legend>
         <input type="radio" name="scene" id="sunny-junction" aria-controls="sunny-junction-frames" checked>
@@ -41,6 +43,7 @@
         <label for="sunny-approach">Sunny approach</label>
         <input type="radio" name="scene" id="storm-approach" aria-controls="storm-approach-frames">
         <label for="storm-approach">Stormy approach</label>
+        <label class="zoom-control"><input type="checkbox" id="scene-zoom"> Enlarge lane detail</label>
 
         <div class="scene" id="sunny-junction-frames">
           <figure>
@@ -54,7 +57,7 @@
           <figure id="junction-reference">
             <figcaption><span class="as-recorded">Simulator label</span><span class="after-review">Reviewed label</span></figcaption>
             <a class="as-recorded" href="assets/sunny-junction/GT_lane_overlay.png"><img width="640" height="360" src="assets/sunny-junction/GT_lane_overlay.png" alt="The simulator labels the lane edges farther ahead and leaves the two rows of foreground dashes out of its lane mask."></a>
-            <a class="after-review" href="assets/sunny-junction/reviewed-lanes.png"><img width="640" height="360" src="assets/sunny-junction/reviewed-lanes.png" alt="The reviewed lane mask includes the forked white dashes in front of the hood."></a>
+            <a class="after-review" href="assets/sunny-junction/reviewed-lanes.png"><img loading="lazy" width="640" height="360" src="assets/sunny-junction/reviewed-lanes.png" alt="The reviewed lane mask includes the forked white dashes in front of the hood."></a>
           </figure>
           <div class="scene-note">
             <label class="audit-toggle"><input type="checkbox" aria-controls="junction-reference"> Show reviewed label</label>
@@ -64,35 +67,35 @@
         <div class="scene" id="sunny-approach-frames">
           <figure>
             <figcaption>Camera image</figcaption>
-            <a href="assets/sunny-approach/RGB.png"><img width="640" height="360" src="assets/sunny-approach/RGB.png" alt="Yellow and white lines curve toward the entrance to a covered section of road under a clear sky."></a>
+            <a href="assets/sunny-approach/RGB.png"><img loading="lazy" width="640" height="360" src="assets/sunny-approach/RGB.png" alt="Yellow and white lines curve toward the entrance to a covered section of road under a clear sky."></a>
           </figure>
           <figure>
             <figcaption>m-v6 prediction</figcaption>
-            <a href="assets/sunny-approach/m-v6.png"><img width="640" height="360" src="assets/sunny-approach/m-v6.png" alt="The prediction traces the yellow lines and the white line curving along the right edge."></a>
+            <a href="assets/sunny-approach/m-v6.png"><img loading="lazy" width="640" height="360" src="assets/sunny-approach/m-v6.png" alt="The prediction traces the yellow lines and the white line curving along the right edge."></a>
           </figure>
           <figure>
             <figcaption>Ground truth</figcaption>
-            <a href="assets/sunny-approach/GT_lane_overlay.png"><img width="640" height="360" src="assets/sunny-approach/GT_lane_overlay.png" alt="The simulator labels follow the same lines into the covered section."></a>
+            <a href="assets/sunny-approach/GT_lane_overlay.png"><img loading="lazy" width="640" height="360" src="assets/sunny-approach/GT_lane_overlay.png" alt="The simulator labels follow the same lines into the covered section."></a>
           </figure>
           <p class="scene-note">Follow the yellow lines and the white line on the right toward the covered road. The model traces them closely, even where they curve. <span class="scene-score"><a href="#iou-definition">Frame IoU</a> 0.930</span></p>
         </div>
         <div class="scene" id="storm-approach-frames">
           <figure>
             <figcaption>Camera image</figcaption>
-            <a href="assets/storm-approach/RGB.png"><img width="640" height="360" src="assets/storm-approach/RGB.png" alt="Rain streaks cross the dark road. A yellow line and a white edge line curve toward the covered section."></a>
+            <a href="assets/storm-approach/RGB.png"><img loading="lazy" width="640" height="360" src="assets/storm-approach/RGB.png" alt="Rain streaks cross the dark road. A yellow line and a white edge line curve toward the covered section."></a>
           </figure>
           <figure>
             <figcaption>m-v6 prediction</figcaption>
-            <a href="assets/storm-approach/m-v6.png"><img width="640" height="360" src="assets/storm-approach/m-v6.png" alt="The model picks up the yellow lines near the hood and follows the white line on the right through the curve."></a>
+            <a href="assets/storm-approach/m-v6.png"><img loading="lazy" width="640" height="360" src="assets/storm-approach/m-v6.png" alt="The model picks up the yellow lines near the hood and follows the white line on the right through the curve."></a>
           </figure>
           <figure>
             <figcaption>Ground truth</figcaption>
-            <a href="assets/storm-approach/GT_lane_overlay.png"><img width="640" height="360" src="assets/storm-approach/GT_lane_overlay.png" alt="The simulator labels trace the same curve and lane edges toward the entrance."></a>
+            <a href="assets/storm-approach/GT_lane_overlay.png"><img loading="lazy" width="640" height="360" src="assets/storm-approach/GT_lane_overlay.png" alt="The simulator labels trace the same curve and lane edges toward the entrance."></a>
           </figure>
           <p class="scene-note">Rain darkens the approach. The model still traces the yellow markings near the hood and the white line on the right. The simulator labels extend farther toward the entrance. <span class="scene-score"><a href="#iou-definition">Frame IoU</a> 0.885</span></p>
         </div>
       </fieldset>
-      <figcaption class="figure-caption">The model follows the lanes even in the storm. At the sunny junction, the lane labels themselves deserved a second look. CURVE uses the camera image and model output to decide which scenes to review first.</figcaption>
+      <figcaption class="figure-caption">The model follows the lanes even in the storm. At the sunny junction, the labels themselves deserved a second look.</figcaption>
     </figure>
 
     <article class="paper">
@@ -105,8 +108,14 @@
 
       <section id="abstract">
         <h2>Abstract</h2>
-        <p>One hour of driving at 30 frames per second produces 108,000 images. A person labeling lanes has to trace the paint on the road, often across many nearly identical frames. Which images deserve that work first?</p>
-        <p>CURVE ranks unlabeled driving scenes using a front-camera image and a lane model’s prediction. In simulation we can hide the lane labels while choosing frames, then reveal them to check the choices. We test whether ranking finds more errors within a fixed review budget and whether training on the chosen frames helps the next model on other roads. The results below come from the first development round of a planned three-round study.</p>
+        <p>One hour of driving at 30 frames per second produces 108,000 images. Labeling a lane means tracing its pixels, often in frames that look nearly identical. CURVE uses the camera image and a lane model’s prediction to choose frames before anyone labels them.</p>
+        <p>In simulation, we can hide the labels during selection and reveal them afterward. We ask how many errors reviewers would find with a fixed budget, then train on the selected frames and measure accuracy on other roads.</p>
+        <!-- BEGIN overview results -->
+        <aside class="overview" aria-label="Measured result">
+          <p><strong>Round 1 · development</strong> · 4,096 review slots per method.</p>
+          <p><a href="#review">Of every 100 frames selected, about 93 matched the error criteria with CURVE and 39 with random sampling.</a> <a href="#retraining">See what changed after retraining.</a></p>
+        </aside>
+        <!-- END overview results -->
       </section>
 
       <section id="method">
@@ -121,7 +130,17 @@
           <li><strong>Choose before labeling.</strong> In the offline pilot, a Gaussian process (GP) used 28 features to estimate lane overlap and likely errors. CURVE screened for low estimated quality within similar-looking scenes, then ranked frames by predicted errors near the vehicle, farther ahead and in the upper image or hood.</li>
           <li><strong>Reveal and test.</strong> Once the selection is fixed, simulator masks show which errors it contains. We train a fresh copy of the starting lane model on the selected frames alongside earlier data, then evaluate it on separate roads.</li>
         </ol>
-        <p class="source">During live driving, a separate event recorder can save clips around sustained review requests. The pilot below ranks a recorded pool of still frames. <a href="https://github.com/ahnsh03/2026-2-ML/tree/bd87f3c8ef35b76c00ec87992d8599d88c032787/config/roi9_front_v1">Camera region definitions</a></p>
+        <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/tree/bd87f3c8ef35b76c00ec87992d8599d88c032787/config/roi9_front_v1">Camera region definitions</a></p>
+        <details class="result-detail recorder" id="recorder">
+          <summary>Watch the event recorder in MORAI <span>· 1 minute</span></summary>
+          <p>The car is parked as rain gives way to a nighttime storm. An earlier model (r4) runs on the live camera feed. Watch the status change from recording a review clip to monitoring again.</p>
+          <video id="recorder-video" controls playsinline preload="none" width="1280" height="720" poster="assets/recorder/recording.jpg" aria-label="Earlier r4 demonstration of the MORAI event recorder">
+            <source src="assets/recorder/native_r4_HUD_stationary_60s.mp4" type="video/mp4">
+            <track kind="captions" srclang="en" label="English" src="assets/recorder/native_r4_HUD_stationary_60s.vtt">
+          </video>
+          <p class="source">At 0:06 the recorder saves the end of a clip. By 0:12 the clip has closed and monitoring resumes. The IoU on the dashboard is an estimate. The pilot below measures accuracy offline using simulator labels.</p>
+          <p class="source"><a href="assets/recorder/native_r4_HUD_stationary_60s.mp4">Open video file</a> · <a href="https://github.com/ahnsh03/2026-2-ML/blob/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/videos/native_r4_HUD_stationary_60s.json">Recording details</a></p>
+        </details>
       </section>
 
       <section id="results" aria-labelledby="review">
@@ -130,10 +149,22 @@
         <!-- BEGIN review results -->
         <h3>Round 1 · development</h3>
         <p>Each method selected <strong>4,096 of 20,480 frames</strong> for review (20%). The simulator masks identified 7,754 qualifying frames in the full pool.</p>
+        <fieldset class="review-views">
+          <legend class="visually-hidden">Choose a view of the Round 1 · development selection</legend>
+          <input type="radio" name="round-1-view" id="round-1-yield" class="view-yield visually-hidden" checked><label for="round-1-yield">Errors found</label>
+          <input type="radio" name="round-1-view" id="round-1-mix" class="view-mix visually-hidden"><label for="round-1-mix">Time of day</label>
+          <div class="yield-panel">
         <figure class="review-figure">
           <a href="results/round-1.svg"><img src="results/round-1.svg" alt="Frames with a qualifying error. Uniform random, 1,594. CURVE (GP), 3,812."></a>
           <figcaption>Frames with a qualifying error among 4,096 review slots. About 93 of every 100 GP selections and 39 of every 100 random selections contained a qualifying error.</figcaption>
         </figure>
+          </div>
+          <div class="mix-panel"><figure class="mix-figure">
+          <ul class="mix-legend" aria-label="Time of day"><li>Daylight</li><li>Dawn / dusk</li><li>Night</li></ul>
+          <ul class="mix-rows"><li><span>Candidate pool</span><span class="mix-bar" role="img" aria-label="Daylight 50.0%, Dawn / dusk 25.0%, Night 25.0%"><span style="width:50.000000%"></span><span style="width:25.000000%"></span><span style="width:25.000000%"></span></span></li><li><span>Uniform random</span><span class="mix-bar" role="img" aria-label="Daylight 50.0%, Dawn / dusk 24.6%, Night 25.4%"><span style="width:50.000000%"></span><span style="width:24.584961%"></span><span style="width:25.415039%"></span></span></li><li><span>CURVE (GP)</span><span class="mix-bar" role="img" aria-label="Daylight 1.0%, Dawn / dusk 30.8%, Night 68.3%"><span style="width:0.976562%"></span><span style="width:30.761719%"></span><span style="width:68.261719%"></span></span></li></ul>
+          <figcaption>Each bar represents 100% of its group. See exact counts in the table below.</figcaption>
+        </figure></div>
+        </fieldset>
         <p>Daylight made up 50% of the pool. The GP selected 40 daylight frames and 2,796 night frames. This shift in coverage matters when the same selection becomes training data.</p>
         <details class="result-detail"><summary>Review counts and scene coverage</summary>
         <div class="table-wrap"><table>
@@ -164,6 +195,22 @@
         <!-- BEGIN retraining results -->
         <h3>Round 1 · development</h3>
         <p>The retrained models each used 4,096 selected images, the same 26,001-image replay pool and 18,000 optimizer steps with one training seed.</p>
+        <figure class="paired-figure">
+          <figcaption><strong>Change in lane IoU with GP selection compared with random selection</strong></figcaption>
+          <ul><li><span>4 development roads</span>
+            <span class="delta-track" aria-hidden="true"><i class="positive" style="left:50.000000%;width:42.789105%"></i></span>
+            <strong>+0.0171</strong></li><li><span>2 additional roads</span>
+            <span class="delta-track" aria-hidden="true"><i class="positive" style="left:50.000000%;width:40.400973%"></i></span>
+            <strong>+0.0162</strong></li><li><span>1 road over 24 hours</span>
+            <span class="delta-track" aria-hidden="true"><i class="positive" style="left:50.000000%;width:48.138678%"></i></span>
+            <strong>+0.0193</strong></li><li><span>Historical cameras · pooled</span>
+            <span class="delta-track" aria-hidden="true"><i class="negative" style="left:44.437602%;width:5.562398%"></i></span>
+            <strong>−0.0022</strong></li></ul>
+          <div class="delta-axis" aria-hidden="true"><span>−0.02</span><span>0</span><span>+0.02</span></div>
+          <p>Zero means both retrained models scored equally. The historical row uses pooled pixels across three camera views.</p>
+        </figure>
+        <p>GP selection gave higher lane IoU than uniform random selection on all three road panels in Round 1. These archived roads also informed policy choice. The two replication rounds will test whether this ordering holds.</p>
+        <details class="result-detail"><summary>Lane IoU for each model and road group</summary>
         <div class="table-wrap"><table>
           <caption>Condition-balanced lane IoU on the fixed validation frames</caption>
           <thead><tr><th scope="col">Roads (frames)</th><th scope="col">Starting m-v6</th><th scope="col">Uniform random</th><th scope="col">CURVE (GP)</th></tr></thead>
@@ -173,15 +220,55 @@
             <tr><th scope="row">1 road over 24 hours (720)</th><td>0.5741</td><td>0.7424</td><td>0.7617</td></tr>
           </tbody>
         </table></div>
-        <p>GP selection gave higher lane IoU than uniform random selection on all three road panels in Round 1. These archived roads also informed policy choice. The two replication rounds will test whether this ordering holds.</p>
         <p>For each road, weather and hour, we pool the lane pixels in five frames before calculating IoU. Each combination has equal weight within its panel. The 24-hour road is reported separately so its many observations do not dominate the comparison.</p>
+        <p><strong>Did earlier performance hold up?</strong> On 1,404 historical front, left and right camera images, the starting model scored 0.8955 pooled lane IoU. After retraining the scores were 0.8892 for Uniform random and 0.8870 for CURVE (GP).</p>
+        </details>
+        <details class="result-detail frame-examples" id="round-1-examples">
+          <summary>Compare predictions on the same road at midnight and noon</summary>
+          <p>Switch the green overlay to see what each model marked as lane. Both images come from the same road position, within two centimetres. We took the third of five frames in each time slot under the clear weather preset.</p>
+          <fieldset><legend class="visually-hidden">Lane overlay for both frames</legend>
+            <input type="radio" class="visually-hidden" name="round-1-frame-layer" id="round-1-frame-0" checked>
+            <label for="round-1-frame-0">Starting m-v6</label>
+            <div class="frame-pair"><figure>
+              <a href="assets/round-1/h00-start.webp"><img src="assets/round-1/h00-start.webp" width="640" height="360" alt="Starting m-v6 overlay on the validation road at 00:00. Frame IoU 0.334." loading="lazy"></a>
+              <figcaption>00:00 · clear weather <strong>Frame IoU 0.334</strong></figcaption>
+            </figure><figure>
+              <a href="assets/round-1/h12-start.webp"><img src="assets/round-1/h12-start.webp" width="640" height="360" alt="Starting m-v6 overlay on the validation road at 12:00. Frame IoU 0.865." loading="lazy"></a>
+              <figcaption>12:00 · clear weather <strong>Frame IoU 0.865</strong></figcaption>
+            </figure></div><input type="radio" class="visually-hidden" name="round-1-frame-layer" id="round-1-frame-1">
+            <label for="round-1-frame-1">Uniform random</label>
+            <div class="frame-pair"><figure>
+              <a href="assets/round-1/h00-random.webp"><img src="assets/round-1/h00-random.webp" width="640" height="360" alt="Uniform random overlay on the validation road at 00:00. Frame IoU 0.728." loading="lazy"></a>
+              <figcaption>00:00 · clear weather <strong>Frame IoU 0.728</strong></figcaption>
+            </figure><figure>
+              <a href="assets/round-1/h12-random.webp"><img src="assets/round-1/h12-random.webp" width="640" height="360" alt="Uniform random overlay on the validation road at 12:00. Frame IoU 0.863." loading="lazy"></a>
+              <figcaption>12:00 · clear weather <strong>Frame IoU 0.863</strong></figcaption>
+            </figure></div><input type="radio" class="visually-hidden" name="round-1-frame-layer" id="round-1-frame-2">
+            <label for="round-1-frame-2">CURVE (GP)</label>
+            <div class="frame-pair"><figure>
+              <a href="assets/round-1/h00-gp.webp"><img src="assets/round-1/h00-gp.webp" width="640" height="360" alt="CURVE (GP) overlay on the validation road at 00:00. Frame IoU 0.771." loading="lazy"></a>
+              <figcaption>00:00 · clear weather <strong>Frame IoU 0.771</strong></figcaption>
+            </figure><figure>
+              <a href="assets/round-1/h12-gp.webp"><img src="assets/round-1/h12-gp.webp" width="640" height="360" alt="CURVE (GP) overlay on the validation road at 12:00. Frame IoU 0.865." loading="lazy"></a>
+              <figcaption>12:00 · clear weather <strong>Frame IoU 0.865</strong></figcaption>
+            </figure></div><input type="radio" class="visually-hidden" name="round-1-frame-layer" id="round-1-frame-3">
+            <label for="round-1-frame-3">Simulator label</label>
+            <div class="frame-pair"><figure>
+              <a href="assets/round-1/h00-label.webp"><img src="assets/round-1/h00-label.webp" width="640" height="360" alt="Simulator label overlay on the validation road at 00:00. Reference mask." loading="lazy"></a>
+              <figcaption>00:00 · clear weather <strong>Reference mask</strong></figcaption>
+            </figure><figure>
+              <a href="assets/round-1/h12-label.webp"><img src="assets/round-1/h12-label.webp" width="640" height="360" alt="Simulator label overlay on the validation road at 12:00. Reference mask." loading="lazy"></a>
+              <figcaption>12:00 · clear weather <strong>Reference mask</strong></figcaption>
+            </figure></div>
+          </fieldset>
+          <p class="source">At midnight, follow the centre line toward the hood. Both retrained models trace more of it than the starting model. At noon their overlays nearly coincide.</p>
+        </details>
         <details class="result-detail"><summary>How did lane IoU change across 24 hours on one road?</summary>
         <figure class="review-figure">
           <a href="results/round-1-hours.svg"><img src="results/round-1-hours.svg" loading="lazy" alt="Hourly lane IoU for all models on the 24-hour road. At midnight the starting model scores 0.317 and GP scores 0.741. At noon they score 0.846 and 0.842."></a>
           <figcaption>Each hour covers 30 images across six weather conditions on the same road. At midnight, lane IoU was 0.317 for the starting model, 0.701 after random selection and 0.741 after GP selection. At noon all models scored between 0.838 and 0.846.</figcaption>
         </figure>
         </details>
-        <p><strong>Did earlier performance hold up?</strong> On 1,404 historical front, left and right camera images, the starting model scored 0.8955 pooled lane IoU. After retraining the scores were 0.8892 for Uniform random and 0.8870 for CURVE (GP).</p>
         <p class="source"><a href="results/round-1.json">Download the round summary and source hashes (JSON)</a></p>
         <!-- END retraining results -->
         <p class="source">An earlier pilot with a different starting model (r3) gave uniform random selection the highest overall lane IoU. <a href="https://github.com/ahnsh03/2026-2-ML/blob/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/tables/matched_results.csv">December 2 comparison</a></p>

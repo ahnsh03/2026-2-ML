@@ -171,5 +171,73 @@
       ]
     }
   },
-  "review_reference": "Original MORAI lane masks. The illustrative junction label audit is reported separately and is not applied to the round aggregates."
+  "review_reference": "Original MORAI lane masks. The illustrative junction label audit is reported separately and is not applied to the round aggregates.",
+  "frame_examples": {
+    "selection": "Both images come from the same road position, within two centimetres. We took the third of five frames in each time slot under the clear weather preset.",
+    "checkpoint_sha256": {
+      "Starting m-v6": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "Uniform random": "5f3708c9c2f44a85b28fe044ada017adcfdd764f9f3114600b1a4006002a3f98",
+      "CURVE (GP)": "100b1d253ce6b9db2a7be3d477acc6a7f480ef3aa4e9ab40b28912f81ef9ba84"
+    },
+    "frames": [
+      {
+        "hour": 0,
+        "weather": "Clear",
+        "road": "A2256W000334",
+        "rgb_sha256": "acd18e0a78e6b0fb70e11775a103e75d8c7744428a112fba28d7963fa6a098f9",
+        "semantic_sha256": "dc845e2bd79c8a384f431ef3f5b5c2198aa11875d499ce52b869f26f392ce038",
+        "simulator_label": "assets/round-1/h00-label.webp",
+        "predictions": {
+          "Starting m-v6": {
+            "overlay": "assets/round-1/h00-start.webp",
+            "tp": 725,
+            "fp": 28,
+            "fn": 1416
+          },
+          "Uniform random": {
+            "overlay": "assets/round-1/h00-random.webp",
+            "tp": 1566,
+            "fp": 9,
+            "fn": 575
+          },
+          "CURVE (GP)": {
+            "overlay": "assets/round-1/h00-gp.webp",
+            "tp": 1656,
+            "fp": 6,
+            "fn": 485
+          }
+        }
+      },
+      {
+        "hour": 12,
+        "weather": "Clear",
+        "road": "A2256W000334",
+        "rgb_sha256": "5743ea855225f457815e8dc442aaccbc538108d888b3570b987265967de1fb0b",
+        "semantic_sha256": "4e502db705b9f0b073111c6533722db8f148cc1a63b520baff6f93ed453c96b5",
+        "simulator_label": "assets/round-1/h12-label.webp",
+        "predictions": {
+          "Starting m-v6": {
+            "overlay": "assets/round-1/h12-start.webp",
+            "tp": 1877,
+            "fp": 21,
+            "fn": 273
+          },
+          "Uniform random": {
+            "overlay": "assets/round-1/h12-random.webp",
+            "tp": 1871,
+            "fp": 17,
+            "fn": 279
+          },
+          "CURVE (GP)": {
+            "overlay": "assets/round-1/h12-gp.webp",
+            "tp": 1876,
+            "fp": 18,
+            "fn": 274
+          }
+        }
+      }
+    ],
+    "title": "Compare predictions on the same road at midnight and noon",
+    "observation": "At midnight, follow the centre line toward the hood. Both retrained models trace more of it than the starting model. At noon their overlays nearly coincide."
+  }
 }
