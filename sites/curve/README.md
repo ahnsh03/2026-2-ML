@@ -18,4 +18,4 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory sites/curve/dist
 
 GitHub Pages의 배포 원본은 `gh-pages` 브랜치의 루트다. 공개할 버전을 커밋한 뒤 저장소 루트에서 `git subtree push --prefix=sites/curve/dist origin gh-pages`를 실행하면 정적 사이트 파일만 갱신된다.
 
-첫 그림은 같은 위치에서 촬영한 `SiteA_cloudy_h13`과 `SiteA_cloudy_h01`을 비교한다. `m-v6.png`는 팀의 [기본 모델 오버레이](../lanes-in-focus-ko/dist/assets/v6-r3/)에서 각 장면의 `v6.png`를 복사한 파일이다. 카메라 원본과 정답은 [12장 고정 샘플](../../docs/baselines/downstream_validation_20261202/frames/)에서 가져왔다. 장면별 검증 값과 재현 방법은 [근거 색인](../../docs/project-page/evidence.md)에 있다. 상단 Dataset samples 링크는 공개 12장 묶음을 가리킨다.
+첫 그림은 13시에 촬영한 맑은 교차로, 맑은 진입로, 같은 진입로의 안개 장면을 비교한다. 선택한 장면마다 원본 카메라 영상, 기본 m-v6 추론, 시뮬레이터 정답을 순서대로 표시한다. 원본 식별자와 재현 방법은 [근거 색인](../../docs/project-page/evidence.md)에 있다. 상단 Dataset samples 링크는 별도로 공개한 12장 고정 샘플을 가리킨다.
