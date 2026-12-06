@@ -79,8 +79,8 @@ def selected_example(report):
     total = scene["tp"] + scene["fp"] + scene["fn"]
     measured = scene["tp"] / total
     return f'''<figure class="selection-photo">
-  <figcaption><strong>{escape(scene["scene"])} at {scene["hour"]:02}:00.</strong> This frame was selected for review in {escape(report["title"])}.</figcaption>
-  <label class="audit-toggle"><input type="checkbox" aria-controls="selected-prediction"> Show the nine monitor regions</label>
+  <figcaption><strong>{escape(scene["scene"])} at {scene["hour"]:02}:00.</strong> A frame from the GP review list ({escape(report["title"])}).</figcaption>
+  <label class="audit-toggle"><input type="checkbox" aria-controls="selected-prediction region-key"> Show the nine monitor regions</label>
   <div class="selection-pair">
     <figure id="selected-prediction"><figcaption>m-v6 prediction</figcaption>
       <a class="without-regions" href="{images["prediction"]}"><img src="{images["prediction"]}" width="640" height="360" alt="Green lane markings predicted by the starting model." loading="lazy"></a>
@@ -90,6 +90,7 @@ def selected_example(report):
       <a href="{images["label"]}"><img src="{images["label"]}" width="640" height="360" alt="Reference lane markings in green on the same frame." loading="lazy"></a>
     </figure>
   </div>
+  <p class="region-key" id="region-key">Four regions cover the upper image. The far and near road each have a left and right region. The ninth covers the hood.</p>
   <p>{escape(scene["observation"])}</p>
   <p><strong>Before labeling</strong> the GP estimated lane IoU at {scene["estimated_iou"]:.3f}. <strong>After selection</strong> the mask gave a measured <a href="#iou-definition">frame IoU</a> of {measured:.3f}.</p>
 </figure>'''

@@ -123,8 +123,8 @@
         <p>A lane model marks the paint it sees. Using patterns learned from earlier labeled drives, a second model estimates where those marks may disagree with a future label.</p>
         <!-- BEGIN example results -->
         <figure class="selection-photo">
-          <figcaption><strong>Rain at a crosswalk at 13:00.</strong> This frame was selected for review in Round 1 · development.</figcaption>
-          <label class="audit-toggle"><input type="checkbox" aria-controls="selected-prediction"> Show the nine monitor regions</label>
+          <figcaption><strong>Rain at a crosswalk at 13:00.</strong> A frame from the GP review list (Round 1 · development).</figcaption>
+          <label class="audit-toggle"><input type="checkbox" aria-controls="selected-prediction region-key"> Show the nine monitor regions</label>
           <div class="selection-pair">
             <figure id="selected-prediction"><figcaption>m-v6 prediction</figcaption>
               <a class="without-regions" href="assets/round-1/selected-prediction.webp"><img src="assets/round-1/selected-prediction.webp" width="640" height="360" alt="Green lane markings predicted by the starting model." loading="lazy"></a>
@@ -134,6 +134,7 @@
               <a href="assets/round-1/selected-label.webp"><img src="assets/round-1/selected-label.webp" width="640" height="360" alt="Reference lane markings in green on the same frame." loading="lazy"></a>
             </figure>
           </div>
+          <p class="region-key" id="region-key">Four regions cover the upper image. The far and near road each have a left and right region. The ninth covers the hood.</p>
           <p>Follow the bright green line along the curb on the right. The starting model called it lane paint. The simulator lane label omits that stretch of curb.</p>
           <p><strong>Before labeling</strong> the GP estimated lane IoU at 0.208. <strong>After selection</strong> the mask gave a measured <a href="#iou-definition">frame IoU</a> of 0.135.</p>
         </figure>
