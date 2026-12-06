@@ -1,4 +1,5 @@
 """Build the static CURVE figures and result tables from the public round summaries."""
+import csv
 import json
 import math
 from html import escape
@@ -196,6 +197,26 @@ def paired_views(report, prefix, scale):
     return '<fieldset class="delta-views"><legend>Compare a selector with random sampling</legend>\n' + "\n".join(views) + "\n</fieldset>"
 
 
+def write_validation_csv(report, output):
+    """Export measured scores with the evaluation unit and denominator attached."""
+    with output.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(("round", "validation_set", "hour", "aggregation", "frames", "model", "lane_iou"))
+        title = report["title"]
+        for key, panel in report["panels"].items():
+            for model, scores in report["condition_balanced_lane_iou"].items():
+                writer.writerow((title, panel["name"], "", "equal road-weather-hour cells", panel["frames"], model, scores[key]))
+        prior = report["historical_retention"]
+        for model, score in prior["pooled_lane_iou"].items():
+            writer.writerow((title, "Historical cameras", "", "pooled pixels", prior["frames"], model, score))
+        if "clock_hourly_lane_iou" in report:
+            clock = report["clock_hourly_lane_iou"]
+            for model, scores in clock["scores"].items():
+                for hour, score in enumerate(scores):
+                    writer.writerow((title, report["panels"]["clock"]["name"], hour, "equal weather cells at this hour",
+                                     clock["frames_per_hour"], model, score))
+
+
 def frame_comparison(examples, prefix):
     frames = examples["frames"]
     methods = [*examples["checkpoint_sha256"], "Simulator label"]
@@ -300,6 +321,8 @@ def retraining_block(report, source, scale):
     if "clock_hourly_lane_iou" in report:
         hourly = hourly_figure(report["clock_hourly_lane_iou"], source.with_name(f"{source.stem}-hours.svg"))
     examples = frame_comparison(report["frame_examples"], source.stem) if "frame_examples" in report else ""
+    csv_path = source.with_name(f"{source.stem}-validation.csv")
+    write_validation_csv(report, csv_path)
     return f'''<h3 id="{source.stem}-retraining">{escape(report["title"])}</h3>
 <p>The retrained models each used {train['new_frames']:,} selected images, the same {train['replay_pool']:,}-image replay pool and {train['optimizer_steps']:,} optimizer steps with one training seed.</p>
 {paired_views(report, source.stem, scale)}
@@ -311,7 +334,7 @@ def retraining_block(report, source, scale):
 </details>
 {examples}
 {hourly}
-<p class="source"><a href="results/{source.name}">Download the round summary and source hashes (JSON)</a></p>'''
+<p class="source"><a href="results/{csv_path.name}" download>Validation scores (CSV)</a> · <a href="results/{source.name}">Round summary and source hashes (JSON)</a></p>'''
 
 
 def main():

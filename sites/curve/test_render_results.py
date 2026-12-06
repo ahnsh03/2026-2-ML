@@ -1,4 +1,5 @@
 """Regression checks for publishing the next CURVE study round."""
+import csv
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -58,6 +59,13 @@ class RoundPublicationTests(unittest.TestCase):
             axes = [line.strip() for line in page.splitlines() if 'class="delta-axis"' in line]
             self.assertEqual(len(axes), 3)
             self.assertEqual(len(set(axes)), 1)
+            with (results / "round-2-validation.csv").open(newline="") as stream:
+                rows = list(csv.DictReader(stream))
+            self.assertTrue(all(row["round"] == report["title"] and not row["hour"] for row in rows))
+            panel = report["panels"]["development"]
+            score = next(row for row in rows if row["model"] == "Random forest" and row["validation_set"] == panel["name"])
+            self.assertEqual(int(score["frames"]), panel["frames"])
+            self.assertEqual(float(score["lane_iou"]), scores["Random forest"]["development"])
 
 
 if __name__ == "__main__":

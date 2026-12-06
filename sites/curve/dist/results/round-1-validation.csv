@@ -1,0 +1,85 @@
+round,validation_set,hour,aggregation,frames,model,lane_iou
+Round 1 · development,4 development roads,,equal road-weather-hour cells,360,Starting m-v6,0.6283421907032567
+Round 1 · development,4 development roads,,equal road-weather-hour cells,360,Uniform random,0.7428136120842795
+Round 1 · development,4 development roads,,equal road-weather-hour cells,360,CURVE (GP),0.7599292541665951
+Round 1 · development,2 additional roads,,equal road-weather-hour cells,180,Starting m-v6,0.6007669606517416
+Round 1 · development,2 additional roads,,equal road-weather-hour cells,180,Uniform random,0.7167272901735976
+Round 1 · development,2 additional roads,,equal road-weather-hour cells,180,CURVE (GP),0.732887679508136
+Round 1 · development,1 road over 24 hours,,equal road-weather-hour cells,720,Starting m-v6,0.5740537056951565
+Round 1 · development,1 road over 24 hours,,equal road-weather-hour cells,720,Uniform random,0.7424349445077058
+Round 1 · development,1 road over 24 hours,,equal road-weather-hour cells,720,CURVE (GP),0.7616904157428009
+Round 1 · development,Historical cameras,,pooled pixels,1404,Starting m-v6,0.8954648287945199
+Round 1 · development,Historical cameras,,pooled pixels,1404,Uniform random,0.8892425241968461
+Round 1 · development,Historical cameras,,pooled pixels,1404,CURVE (GP),0.88701756508324
+Round 1 · development,1 road over 24 hours,0,equal weather cells at this hour,30,Starting m-v6,0.3168283540994881
+Round 1 · development,1 road over 24 hours,1,equal weather cells at this hour,30,Starting m-v6,0.3072288188407188
+Round 1 · development,1 road over 24 hours,2,equal weather cells at this hour,30,Starting m-v6,0.31547276271608915
+Round 1 · development,1 road over 24 hours,3,equal weather cells at this hour,30,Starting m-v6,0.5156597023514953
+Round 1 · development,1 road over 24 hours,4,equal weather cells at this hour,30,Starting m-v6,0.6022042010353517
+Round 1 · development,1 road over 24 hours,5,equal weather cells at this hour,30,Starting m-v6,0.6709819440070206
+Round 1 · development,1 road over 24 hours,6,equal weather cells at this hour,30,Starting m-v6,0.3635211748694889
+Round 1 · development,1 road over 24 hours,7,equal weather cells at this hour,30,Starting m-v6,0.7753515852849419
+Round 1 · development,1 road over 24 hours,8,equal weather cells at this hour,30,Starting m-v6,0.7903983373137726
+Round 1 · development,1 road over 24 hours,9,equal weather cells at this hour,30,Starting m-v6,0.8164909109033431
+Round 1 · development,1 road over 24 hours,10,equal weather cells at this hour,30,Starting m-v6,0.8373466368463631
+Round 1 · development,1 road over 24 hours,11,equal weather cells at this hour,30,Starting m-v6,0.844111864812343
+Round 1 · development,1 road over 24 hours,12,equal weather cells at this hour,30,Starting m-v6,0.8457075669403898
+Round 1 · development,1 road over 24 hours,13,equal weather cells at this hour,30,Starting m-v6,0.8413721234695993
+Round 1 · development,1 road over 24 hours,14,equal weather cells at this hour,30,Starting m-v6,0.8090641121222358
+Round 1 · development,1 road over 24 hours,15,equal weather cells at this hour,30,Starting m-v6,0.832877627137534
+Round 1 · development,1 road over 24 hours,16,equal weather cells at this hour,30,Starting m-v6,0.7879120988409529
+Round 1 · development,1 road over 24 hours,17,equal weather cells at this hour,30,Starting m-v6,0.5642828795152549
+Round 1 · development,1 road over 24 hours,18,equal weather cells at this hour,30,Starting m-v6,0.360915535808552
+Round 1 · development,1 road over 24 hours,19,equal weather cells at this hour,30,Starting m-v6,0.3085604390647372
+Round 1 · development,1 road over 24 hours,20,equal weather cells at this hour,30,Starting m-v6,0.30421935621576407
+Round 1 · development,1 road over 24 hours,21,equal weather cells at this hour,30,Starting m-v6,0.31746204328671856
+Round 1 · development,1 road over 24 hours,22,equal weather cells at this hour,30,Starting m-v6,0.32540575687805207
+Round 1 · development,1 road over 24 hours,23,equal weather cells at this hour,30,Starting m-v6,0.3239131043235481
+Round 1 · development,1 road over 24 hours,0,equal weather cells at this hour,30,Uniform random,0.7005913323183366
+Round 1 · development,1 road over 24 hours,1,equal weather cells at this hour,30,Uniform random,0.6933636429947078
+Round 1 · development,1 road over 24 hours,2,equal weather cells at this hour,30,Uniform random,0.7320733754317763
+Round 1 · development,1 road over 24 hours,3,equal weather cells at this hour,30,Uniform random,0.7302976828576355
+Round 1 · development,1 road over 24 hours,4,equal weather cells at this hour,30,Uniform random,0.7321358553546811
+Round 1 · development,1 road over 24 hours,5,equal weather cells at this hour,30,Uniform random,0.7409353196586032
+Round 1 · development,1 road over 24 hours,6,equal weather cells at this hour,30,Uniform random,0.7265656756430559
+Round 1 · development,1 road over 24 hours,7,equal weather cells at this hour,30,Uniform random,0.8086738437176951
+Round 1 · development,1 road over 24 hours,8,equal weather cells at this hour,30,Uniform random,0.792957197910751
+Round 1 · development,1 road over 24 hours,9,equal weather cells at this hour,30,Uniform random,0.8102356243269447
+Round 1 · development,1 road over 24 hours,10,equal weather cells at this hour,30,Uniform random,0.8308552474255618
+Round 1 · development,1 road over 24 hours,11,equal weather cells at this hour,30,Uniform random,0.8359228877217669
+Round 1 · development,1 road over 24 hours,12,equal weather cells at this hour,30,Uniform random,0.8377852059598659
+Round 1 · development,1 road over 24 hours,13,equal weather cells at this hour,30,Uniform random,0.8346072042372823
+Round 1 · development,1 road over 24 hours,14,equal weather cells at this hour,30,Uniform random,0.8042407086584722
+Round 1 · development,1 road over 24 hours,15,equal weather cells at this hour,30,Uniform random,0.8254067334981771
+Round 1 · development,1 road over 24 hours,16,equal weather cells at this hour,30,Uniform random,0.7819343160140587
+Round 1 · development,1 road over 24 hours,17,equal weather cells at this hour,30,Uniform random,0.6526376114496346
+Round 1 · development,1 road over 24 hours,18,equal weather cells at this hour,30,Uniform random,0.5931054416813272
+Round 1 · development,1 road over 24 hours,19,equal weather cells at this hour,30,Uniform random,0.6700982070548999
+Round 1 · development,1 road over 24 hours,20,equal weather cells at this hour,30,Uniform random,0.6670441119961174
+Round 1 · development,1 road over 24 hours,21,equal weather cells at this hour,30,Uniform random,0.660239302973294
+Round 1 · development,1 road over 24 hours,22,equal weather cells at this hour,30,Uniform random,0.664193947777431
+Round 1 · development,1 road over 24 hours,23,equal weather cells at this hour,30,Uniform random,0.6925381915228616
+Round 1 · development,1 road over 24 hours,0,equal weather cells at this hour,30,CURVE (GP),0.7412070547721552
+Round 1 · development,1 road over 24 hours,1,equal weather cells at this hour,30,CURVE (GP),0.7346616556513976
+Round 1 · development,1 road over 24 hours,2,equal weather cells at this hour,30,CURVE (GP),0.755144685199301
+Round 1 · development,1 road over 24 hours,3,equal weather cells at this hour,30,CURVE (GP),0.74725403064761
+Round 1 · development,1 road over 24 hours,4,equal weather cells at this hour,30,CURVE (GP),0.7401215190898056
+Round 1 · development,1 road over 24 hours,5,equal weather cells at this hour,30,CURVE (GP),0.7431497007359655
+Round 1 · development,1 road over 24 hours,6,equal weather cells at this hour,30,CURVE (GP),0.7519939780346139
+Round 1 · development,1 road over 24 hours,7,equal weather cells at this hour,30,CURVE (GP),0.8141599306540216
+Round 1 · development,1 road over 24 hours,8,equal weather cells at this hour,30,CURVE (GP),0.8022562209123374
+Round 1 · development,1 road over 24 hours,9,equal weather cells at this hour,30,CURVE (GP),0.8165772056737959
+Round 1 · development,1 road over 24 hours,10,equal weather cells at this hour,30,CURVE (GP),0.8350732320716716
+Round 1 · development,1 road over 24 hours,11,equal weather cells at this hour,30,CURVE (GP),0.8400956609796644
+Round 1 · development,1 road over 24 hours,12,equal weather cells at this hour,30,CURVE (GP),0.8423721838603849
+Round 1 · development,1 road over 24 hours,13,equal weather cells at this hour,30,CURVE (GP),0.8387031242374279
+Round 1 · development,1 road over 24 hours,14,equal weather cells at this hour,30,CURVE (GP),0.8087357087796649
+Round 1 · development,1 road over 24 hours,15,equal weather cells at this hour,30,CURVE (GP),0.828927174804384
+Round 1 · development,1 road over 24 hours,16,equal weather cells at this hour,30,CURVE (GP),0.7826777089492076
+Round 1 · development,1 road over 24 hours,17,equal weather cells at this hour,30,CURVE (GP),0.6609404815660356
+Round 1 · development,1 road over 24 hours,18,equal weather cells at this hour,30,CURVE (GP),0.6417064734681927
+Round 1 · development,1 road over 24 hours,19,equal weather cells at this hour,30,CURVE (GP),0.704520199812616
+Round 1 · development,1 road over 24 hours,20,equal weather cells at this hour,30,CURVE (GP),0.7010878828126472
+Round 1 · development,1 road over 24 hours,21,equal weather cells at this hour,30,CURVE (GP),0.7007493800727813
+Round 1 · development,1 road over 24 hours,22,equal weather cells at this hour,30,CURVE (GP),0.7119760806349165
+Round 1 · development,1 road over 24 hours,23,equal weather cells at this hour,30,CURVE (GP),0.7364787044066249
