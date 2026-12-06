@@ -55,6 +55,9 @@ class RoundPublicationTests(unittest.TestCase):
             self.assertIn("<td>N/A</td>", page)
             self.assertIn(">−0.1200</strong>", page)
             self.assertIn("Change in lane IoU for Random forest", page)
+            exported = results / "round-2-random-forest-vs-random.svg"
+            self.assertIn(f'href="results/{exported.name}"', page)
+            self.assertIn("−0.1200", exported.read_text())
             self.assertEqual(page.count('name="round-2-delta"'), 2)
             axes = [line.strip() for line in page.splitlines() if 'class="delta-axis"' in line]
             self.assertEqual(len(axes), 3)

@@ -2,6 +2,7 @@
 import csv
 import json
 import math
+import re
 from html import escape
 from io import StringIO
 from pathlib import Path
@@ -163,9 +164,33 @@ def comparison_rows(report, method):
     return rows
 
 
-def paired_figure(report, method, scale):
+def export_comparison(report, method, rows, scale, output):
+    figure = Figure(figsize=(7.2, 1.25 + .43 * len(rows)))
+    ax = figure.subplots()
+    figure.subplots_adjust(left=.30, right=.85, top=.79, bottom=.23)
+    ax.set(xlim=(-scale, scale), ylim=(len(rows) - .5, -.5), xlabel="Change in lane IoU")
+    ax.set_yticks(range(len(rows)), [name for name, _ in rows])
+    ax.set_xticks([-scale, 0, scale], [f"−{scale:.2f}", "0", f"+{scale:.2f}"])
+    ax.axvline(0, color="#5d6b6a", linewidth=.8)
+    for index, (label, value) in enumerate(rows):
+        ax.barh(index, value, height=.32, color="#176c5e" if value >= 0 else "#8e5737")
+        ax.text(1.04, index, f"{value:+.4f}".replace("-", "−"), va="center", transform=ax.get_yaxis_transform())
+        if label == "Historical cameras · pooled":
+            ax.axhline(index - .5, color="#9aa6a8", linestyle="--", linewidth=.65)
+    ax.spines[["top", "left", "right"]].set_visible(False)
+    ax.spines["bottom"].set_color("#8d9999")
+    ax.tick_params(axis="y", length=0, pad=8, labelsize=10)
+    figure.suptitle(f"{report['title']}  ·  {method} vs. uniform random", fontsize=13)
+    save_svg(figure, output, bbox_inches="tight", pad_inches=.17)
+
+
+def paired_figure(report, method, scale, source):
+    slug = re.sub(r"[^a-z0-9]+", "-", method.lower()).strip("-")
+    output = source.with_name(f"{source.stem}-{slug}-vs-random.svg")
+    values = comparison_rows(report, method)
+    export_comparison(report, method, values, scale, output)
     rows = []
-    for name, difference in comparison_rows(report, method):
+    for name, difference in values:
         share = abs(difference) / (2 * scale)
         left = .5 - share if difference < 0 else .5
         direction = "negative" if difference < 0 else "positive"
@@ -179,21 +204,22 @@ def paired_figure(report, method, scale):
   <figcaption><strong>Change in lane IoU for {escape(method)} compared with random selection</strong></figcaption>
   <ul>{''.join(rows)}</ul>
   <div class="delta-axis" aria-hidden="true">{marks}</div>
-  <p>Zero means both retrained models scored equally.</p>
+  <p>Zero means both retrained models scored equally. <a href="results/{output.name}" download>Download figure (SVG)</a></p>
 </figure>'''
 
 
-def paired_views(report, prefix, scale):
+def paired_views(report, source, scale):
     methods = retrained_methods(report)
     if len(methods) == 1:
-        return paired_figure(report, methods[0], scale)
+        return paired_figure(report, methods[0], scale, source)
+    prefix = source.stem
     views = []
     for index, method in enumerate(methods):
         key = f"{prefix}-delta-{index}"
         checked = " checked" if method == "CURVE (GP)" else ""
         views.append(f'''<input type="radio" class="visually-hidden" name="{prefix}-delta" id="{key}"{checked}>
   <label for="{key}">{escape(method)}</label>
-  <div class="delta-panel">{paired_figure(report, method, scale)}</div>''')
+  <div class="delta-panel">{paired_figure(report, method, scale, source)}</div>''')
     return '<fieldset class="delta-views"><legend>Compare a selector with random sampling</legend>\n' + "\n".join(views) + "\n</fieldset>"
 
 
@@ -325,7 +351,7 @@ def retraining_block(report, source, scale):
     write_validation_csv(report, csv_path)
     return f'''<h3 id="{source.stem}-retraining">{escape(report["title"])}</h3>
 <p>The retrained models each used {train['new_frames']:,} selected images, the same {train['replay_pool']:,}-image replay pool and {train['optimizer_steps']:,} optimizer steps with one training seed.</p>
-{paired_views(report, source.stem, scale)}
+{paired_views(report, source, scale)}
 <p>{escape(report["interpretation"])}</p>
 <details class="result-detail"><summary>Lane IoU for each model and road group</summary>
 {summary}
