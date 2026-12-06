@@ -32,34 +32,46 @@
 
     <figure class="teaser" id="scene-comparison" aria-labelledby="teaser-title">
       <h2 id="teaser-title">Which driving scenes are worth labeling?</h2>
-      <p class="figure-intro">The same road and the same cloudy weather, twelve hours apart. Green highlights the painted markings in each image. Compare what the baseline m-v6 lane model detects with what the simulator labels.</p>
-      <div class="scenes">
-        <section class="scene" aria-labelledby="scene-day">
-          <h3 id="scene-day">13:00 · Most markings detected</h3>
+      <p class="figure-intro">The same road in cloudy weather, twelve hours apart. Look for the painted stripes beside the orange barrels. Green shows the markings in the model prediction and the simulator labels.</p>
+      <fieldset class="scene-picker">
+        <legend class="visually-hidden">Choose a scene to compare</legend>
+        <input type="radio" name="scene" id="day" aria-controls="day-frames" checked>
+        <label for="day">Day · Strong detection</label>
+        <input type="radio" name="scene" id="night" aria-controls="night-frames">
+        <label for="night">Night · Weak detection</label>
+
+        <div class="scene" id="day-frames">
+          <figure>
+            <figcaption>Camera image</figcaption>
+            <a href="assets/SiteA_cloudy_h13/RGB.png"><img width="640" height="360" src="assets/SiteA_cloudy_h13/RGB.png" alt="In daylight, white lane edges and a striped area run alongside rows of orange barrels."></a>
+          </figure>
           <figure>
             <figcaption>m-v6 prediction</figcaption>
             <a href="assets/SiteA_cloudy_h13/m-v6.png"><img width="640" height="360" src="assets/SiteA_cloudy_h13/m-v6.png" alt="Green predictions trace both sides of the lane and stripes beside the orange barrels in daylight."></a>
           </figure>
           <figure>
-            <figcaption>Simulator ground truth</figcaption>
+            <figcaption>Ground truth</figcaption>
             <a href="assets/SiteA_cloudy_h13/GT_lane_overlay.png"><img width="640" height="360" src="assets/SiteA_cloudy_h13/GT_lane_overlay.png" alt="The daytime labels follow the lane edges and the painted stripes between the barrels."></a>
           </figure>
-          <a class="camera-link" href="assets/SiteA_cloudy_h13/RGB.png">View daytime camera image</a>
-        </section>
-        <section class="scene" aria-labelledby="scene-night">
-          <h3 id="scene-night">01:00 · Most markings missed</h3>
+          <p class="scene-note"><strong>13:00.</strong> The model traces both lane edges and most of the stripes beside the barrels.</p>
+        </div>
+        <div class="scene" id="night-frames">
+          <figure>
+            <figcaption>Camera image</figcaption>
+            <a href="assets/SiteA_cloudy_h01/RGB.png"><img width="640" height="360" src="assets/SiteA_cloudy_h01/RGB.png" alt="At night, headlights light the road ahead. The stripes beside the barrels are difficult to see."></a>
+          </figure>
           <figure>
             <figcaption>m-v6 prediction</figcaption>
             <a href="assets/SiteA_cloudy_h01/m-v6.png"><img width="640" height="360" src="assets/SiteA_cloudy_h01/m-v6.png" alt="Only short stretches of the lane edges turn green in the headlights. The stripes beside the barrels are missing from the prediction."></a>
           </figure>
           <figure>
-            <figcaption>Simulator ground truth</figcaption>
+            <figcaption>Ground truth</figcaption>
             <a href="assets/SiteA_cloudy_h01/GT_lane_overlay.png"><img width="640" height="360" src="assets/SiteA_cloudy_h01/GT_lane_overlay.png" alt="The night labels reveal longer lane edges and a striped area extending past the barrels on the right."></a>
           </figure>
-          <a class="camera-link" href="assets/SiteA_cloudy_h01/RGB.png">View nighttime camera image</a>
-        </section>
-      </div>
-      <figcaption class="figure-caption">Look at the stripes beside the orange barrels. The model picks them up in daylight and misses them at night. CURVE aims to flag scenes like the nighttime frame for review using only the camera image and model output. The simulator labels let us check those choices afterward.</figcaption>
+          <p class="scene-note"><strong>01:00.</strong> The model picks up short stretches in the headlights. The simulator labels reveal the stripes it missed beside the barrels.</p>
+        </div>
+      </fieldset>
+      <figcaption class="figure-caption">CURVE uses the camera image and model output to prioritize scenes for review. The simulator labels let us check those choices afterward.</figcaption>
     </figure>
 
     <article class="paper">
