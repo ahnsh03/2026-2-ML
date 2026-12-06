@@ -48,7 +48,7 @@ a:hover { text-decoration-thickness: 2px; }
 .scene { display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-top: .9rem; }
 #sunny-junction:checked ~ #sunny-junction-frames,
 #sunny-approach:checked ~ #sunny-approach-frames,
-#foggy-approach:checked ~ #foggy-approach-frames { display: grid; }
+#storm-approach:checked ~ #storm-approach-frames { display: grid; }
 .scene figure { display: flex; flex-direction: column; justify-content: space-between; }
 .scene figcaption { color: var(--secondary); font-size: .875rem; margin-bottom: .3rem; }
 .scene figure a, .scene img { display: block; width: 100%; height: auto; }

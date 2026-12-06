@@ -32,15 +32,15 @@
 
     <figure class="teaser" id="scene-comparison" aria-labelledby="teaser-title">
       <h2 id="teaser-title">Which driving scenes are worth labeling?</h2>
-      <p class="figure-intro">All three scenes were captured at 13:00. Compare the junction and the approach in sunshine, then switch to the same approach in fog. Green highlights the lanes in the model prediction and the simulator’s ground truth.</p>
+      <p class="figure-intro">All three scenes were captured at 13:00. Compare the junction and the approach in sunshine, then switch to the same approach during a storm. Green highlights the lanes in the model prediction and the simulator’s ground truth.</p>
       <fieldset class="scene-picker">
         <legend class="visually-hidden">Choose a scene to compare</legend>
         <input type="radio" name="scene" id="sunny-junction" aria-controls="sunny-junction-frames" checked>
         <label for="sunny-junction">Sunny junction</label>
         <input type="radio" name="scene" id="sunny-approach" aria-controls="sunny-approach-frames">
         <label for="sunny-approach">Sunny approach</label>
-        <input type="radio" name="scene" id="foggy-approach" aria-controls="foggy-approach-frames">
-        <label for="foggy-approach">Foggy approach</label>
+        <input type="radio" name="scene" id="storm-approach" aria-controls="storm-approach-frames">
+        <label for="storm-approach">Stormy approach</label>
 
         <div class="scene" id="sunny-junction-frames">
           <figure>
@@ -72,23 +72,23 @@
           </figure>
           <p class="scene-note">Follow the yellow lines and the white line on the right toward the covered road. The model traces them closely, even where they curve.</p>
         </div>
-        <div class="scene" id="foggy-approach-frames">
+        <div class="scene" id="storm-approach-frames">
           <figure>
             <figcaption>Camera image</figcaption>
-            <a href="assets/foggy-approach/RGB.png"><img width="640" height="360" src="assets/foggy-approach/RGB.png" alt="Fog softens the outline of the covered road ahead. Yellow and white lines are visible in the foreground."></a>
+            <a href="assets/storm-approach/RGB.png"><img width="640" height="360" src="assets/storm-approach/RGB.png" alt="Rain streaks cross the dark road. A yellow line and a white edge line curve toward the covered section."></a>
           </figure>
           <figure>
             <figcaption>m-v6 prediction</figcaption>
-            <a href="assets/foggy-approach/m-v6.png"><img width="640" height="360" src="assets/foggy-approach/m-v6.png" alt="The model follows the yellow and white lines through the curve in the fog."></a>
+            <a href="assets/storm-approach/m-v6.png"><img width="640" height="360" src="assets/storm-approach/m-v6.png" alt="The model picks up the yellow lines near the hood and follows the white line on the right through the curve."></a>
           </figure>
           <figure>
             <figcaption>Ground truth</figcaption>
-            <a href="assets/foggy-approach/GT_lane_overlay.png"><img width="640" height="360" src="assets/foggy-approach/GT_lane_overlay.png" alt="The simulator labels trace the same curve and lane edges toward the entrance."></a>
+            <a href="assets/storm-approach/GT_lane_overlay.png"><img width="640" height="360" src="assets/storm-approach/GT_lane_overlay.png" alt="The simulator labels trace the same curve and lane edges toward the entrance."></a>
           </figure>
-          <p class="scene-note">Fog obscures the far end of the same approach. The prediction still follows the lane markings closely, including the white line along the right edge.</p>
+          <p class="scene-note">Rain darkens the approach. The model still traces the yellow markings near the hood and the white line on the right. The simulator labels extend farther toward the entrance.</p>
         </div>
       </fieldset>
-      <figcaption class="figure-caption">Choosing only the foggy scene for review would miss the error at the sunny junction. CURVE uses the camera image and model output to prioritize scenes before labels are available.</figcaption>
+      <figcaption class="figure-caption">Choosing only the stormy scene for review would miss the error at the sunny junction. CURVE uses the camera image and model output to prioritize scenes before labels are available.</figcaption>
     </figure>
 
     <article class="paper">
