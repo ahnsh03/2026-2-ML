@@ -56,6 +56,10 @@ a:hover { text-decoration-thickness: 2px; }
 .scene figcaption { color: var(--secondary); font-size: .875rem; margin-bottom: .3rem; }
 .scene figure a, .scene img { display: block; width: 100%; height: auto; }
 .scene figure a { overflow: hidden; }
+#sunny-junction-frames { --camera: url("assets/sunny-junction/camera.webp"); }
+#sunny-approach-frames { --camera: url("assets/sunny-approach/camera.webp"); }
+#storm-approach-frames { --camera: url("assets/storm-approach/camera.webp"); }
+.scene .lane-layer { background: var(--camera) center / 100% 100% no-repeat; }
 .scene-picker:has(#scene-zoom:checked) .scene img { transform: scale(2); transform-origin: 52% 64%; }
 .scene-picker:has(#scene-zoom:checked) #sunny-junction-frames img { transform-origin: 54% 72%; }
 .scene-note { grid-column: 1 / -1; line-height: 1.5; }
