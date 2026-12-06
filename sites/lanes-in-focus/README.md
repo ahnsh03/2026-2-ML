@@ -1,5 +1,7 @@
 # Lanes in Focus
 
+This directory on `main` preserves the English draft. To edit either draft, open the [draft branch editing guide](https://github.com/ahnsh03/2026-2-ML/blob/lanes-in-focus-draft/sites/README.md). The new main project page is [CURVE](../curve/README.md).
+
 [Public project page](https://lanes-in-focus-inha.minicargo4.chatgpt.site)
 
 The static site in `dist/` includes the English project report, interactive lane-mask comparisons, frozen evaluation evidence and the captioned simulator demo. It needs no build step.

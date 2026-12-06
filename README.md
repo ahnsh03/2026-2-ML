@@ -6,9 +6,9 @@
 기계학습 팀원은 안승현·손재호·장원태, 캡스톤 팀원은 안승현·장원태다.
 이 저장소는 공통 코드·개발 환경·설계·입출력 규약·베이스라인을 관리한다.
 
-[영어 프로젝트 페이지 · Lanes in Focus](https://lanes-in-focus-inha.minicargo4.chatgpt.site) · [사이트 소스](sites/lanes-in-focus/README.md)
+**메인 프로젝트 페이지는 CURVE다.** [연구 질문과 제작 순서](docs/project-page/README.md) · [주장별 실험 근거](docs/project-page/evidence.md) · [웹 작업 디렉터리](sites/curve/README.md)
 
-[한국어 프로젝트 페이지 · r4](https://raw.githack.com/ahnsh03/2026-2-ML/main/sites/lanes-in-focus-ko/dist/index.html) · [한국어 사이트 소스·실행 안내](sites/lanes-in-focus-ko/README.md)
+기존 *Lanes in Focus*를 수정할 팀원은 [초안 전용 브랜치의 편집 안내](https://github.com/ahnsh03/2026-2-ML/blob/lanes-in-focus-draft/sites/README.md)에서 시작한다. 기존 공개본은 [영어](https://lanes-in-focus-inha.minicargo4.chatgpt.site) · [한국어 r4](https://raw.githack.com/ahnsh03/2026-2-ML/main/sites/lanes-in-focus-ko/dist/index.html)에서 확인할 수 있다.
 
 ## 목표와 현재 상태
 
@@ -25,12 +25,13 @@
 
 이전 [r3·576장 확인](docs/baselines/gp_event_20261130/START_HERE.md), [가시성 QA](docs/baselines/visibility_QA_20261130/README.md), [간소 환경군집 미채택](docs/baselines/compact_environment_20261201/START_HERE.md)은 당시 버전의 이력으로 보존한다. 야간0.5나 군집별 IoU 컷을 새 운영 기본으로 강제하지 않았다. BO·GT 정보량 탐색의 추가 성능 이득도 미확정이다.
 
-**웹사이트 파일은 이번 단위에서 수정·게시하지 않았다.** [영어 페이지 인계와 검증한 영상·그림](docs/baselines/downstream_validation_20261202/PROJECT_PAGE_HANDOFF.md)을 다음 작업에 사용한다. 내부 완료12/4, 영어8분 발표12/9, 영어 public 페이지 제출12/13 일정은 유지한다.
+[12월 2일 영어 페이지 인계](docs/baselines/downstream_validation_20261202/PROJECT_PAGE_HANDOFF.md)에는 당시 검증한 영상·그림이 있다. 영어 8분 발표는 12월 9일, 영어 공개 페이지 제출은 12월 13일이다.
 
 ## 저장소 구성
 
 ```text
-docs/        guides · experiments · archive · baselines · contracts
+docs/        guides · experiments · archive · baselines · contracts · project-page
+sites/       CURVE 웹 작업 디렉터리와 Lanes in Focus 영어·한국어 초안
 config/      환경변수 예시·데이터 정책·센서·BEV 설정
 docker/      GPU 프로필·ROS 관찰기·수집 및 CPU 실험 이미지
 tests/       데이터·모델 신원·학습/평가 누수·경보·선별의 회귀 검증

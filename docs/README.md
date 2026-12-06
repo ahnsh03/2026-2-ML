@@ -2,6 +2,8 @@
 
 목표는 **기계학습 기반 인지 품질 추정을 통한 딥러닝 인지모델 개선 데이터 플라이휠 구축**이다. 기계학습·캡스톤은 같은 개발 결과를 공유한다. 내부 완료일 **12월4일**, 공식 영어8분 발표 **12월9일**, 영어 프로젝트 페이지 제출 **12월13일**이다.
 
+영어 프로젝트 페이지를 준비할 때는 [CURVE 제작 시작점](project-page/README.md)에서 실험 근거와 웹 작업 디렉터리로 이동한다.
+
 ## 현재 채택 상태
 
 **12월2일 갱신: 인지 `m-v6-r4-20261202`, 품질 GP49·검수 GP69, 실행 `gp-downstream-20261202`를 채택했다.** 9영역과 입력 열 순서는 유지하고 새 인지에 맞춰 GP·RF·Cal을 다시 검증했다. [결과와 한계](experiments/환경균형_선별과_동일예산_재학습_20261202.md) · [수치·그림·GT 사례](baselines/downstream_validation_20261202/START_HERE.md) · [실행 안내](guides/온라인_녹화_실행.md)
@@ -17,7 +19,7 @@
 
 이전 [r3·576장 확인](baselines/gp_event_20261130/START_HERE.md), [가시성 QA](baselines/visibility_QA_20261130/README.md), [간소 환경군집 미채택](baselines/compact_environment_20261201/START_HERE.md)은 당시 버전의 이력으로 보존한다. 야간0.5나 군집별 IoU 컷을 새 운영 기본으로 강제하지 않았다. BO·GT 정보량 탐색의 추가 성능 이득도 미확정이다.
 
-**웹사이트 파일은 이번 단위에서 수정·게시하지 않았다.** [영어 페이지 인계와 검증한 영상·그림](baselines/downstream_validation_20261202/PROJECT_PAGE_HANDOFF.md)을 다음 작업에 사용한다. 내부 완료12/4, 영어8분 발표12/9, 영어 public 페이지 제출12/13 일정은 유지한다.
+[12월 2일 영어 페이지 인계](baselines/downstream_validation_20261202/PROJECT_PAGE_HANDOFF.md)는 당시 실험의 영상·그림과 설명 범위를 보존한다.
 
 ## 담당별 시작점과 산출물
 

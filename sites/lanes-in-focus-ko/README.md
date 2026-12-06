@@ -1,5 +1,7 @@
 # Lanes in Focus · 한국어 r4
 
+`main`의 이 디렉터리는 기존 공개본의 경로다. 초안을 수정할 때는 [팀원용 초안 브랜치](https://github.com/ahnsh03/2026-2-ML/blob/lanes-in-focus-draft/sites/README.md)를 사용한다. 메인 프로젝트 페이지는 [CURVE](../curve/README.md)에서 준비한다.
+
 [공개 한국어 사이트](https://raw.githack.com/ahnsh03/2026-2-ML/main/sites/lanes-in-focus-ko/dist/index.html)
 
 현재 한국어판은 r4·2,160장 평가와 대응하는 GP/RF 검증을 설명합니다.
