@@ -184,7 +184,21 @@
             <tr><th scope="row">3 · new drive</th><td>20,469</td><td>8,172</td><td>1,674</td><td>4,059</td><td>4,092</td><td>4,064</td></tr>
           </tbody>
         </table></div>
-        <p>Across 61,417 candidates, 23,803 had a confirmed error. The three learned methods each recovered 50.0–50.2% of them, using about one fifth of the pool. Random sampling recovered 20.3%.</p></details>
+        <p>Across 61,417 candidates, 23,803 had a confirmed error. The three learned methods each recovered 50.0–50.2% of them, using about one fifth of the pool. Random sampling recovered 20.3%.</p></details><details class="result-detail" id="within-time"><summary>Would choosing night scenes alone explain the review yield?</summary>
+        <p>On the two new drives, nearly every night frame already contained an error. Dawn and dusk gave a more informative comparison. About 56% of all twilight candidates contained an error, compared with 98–99% of the twilight frames each learned selector chose.</p>
+        <div class="table-wrap"><table>
+          <caption>Confirmed error frames / frames in each time band, collections 2 and 3</caption>
+          <thead><tr><th scope="col">Frames examined</th><th scope="col">Dawn / dusk</th><th scope="col">Night</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">All candidates</th><td>5,700 / 10,240 (55.7%)</td><td>10,207 / 10,235 (99.7%)</td></tr>
+            <tr><th scope="row">Random</th><td>1,193 / 2,112 (56.5%)</td><td>2,041 / 2,047 (99.7%)</td></tr>
+            <tr><th scope="row">OLS</th><td>2,347 / 2,388 (98.3%)</td><td>5,733 / 5,745 (99.8%)</td></tr>
+            <tr><th scope="row">RF</th><td>2,627 / 2,643 (99.4%)</td><td>5,526 / 5,540 (99.7%)</td></tr>
+            <tr><th scope="row">GP</th><td>2,347 / 2,384 (98.4%)</td><td>5,767 / 5,783 (99.7%)</td></tr>
+          </tbody>
+        </table></div>
+        <p>These counts compare frames within the same broad time band. The selectors used image and model features. Time labels were joined afterward for this breakdown.</p>
+        <p class="source"><a href="results/independent/stratum-review.csv" download>Counts for all five collection conditions (CSV)</a></p></details>
         <!-- END review results -->
       </section>
 
