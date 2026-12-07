@@ -29,6 +29,7 @@ GitHub Pages의 배포 원본은 `gh-pages` 브랜치의 루트다. 공개할 �
 
    ```bash
    python3 sites/curve/render_results.py
+   python3 -m unittest discover -s sites/curve -p 'test_render_results.py'
    ```
 
 3. 재현 회차의 해석, 표본과 시드, 연구 상태, 최종 시험 여부에 맞춰 생성 영역 밖의 본문을 편집한다. 프레임 IoU는 개별 장면 또는 라벨이 바뀔 때 해당 마스크로 재계산한다. 교차로는 원본과 검수본의 수치를 모두 기록한다. 로컬에서 장면 선택, 표와 집계 링크를 확인한 뒤 위의 Pages 배포 명령을 사용한다.
