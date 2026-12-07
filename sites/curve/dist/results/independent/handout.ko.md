@@ -38,6 +38,12 @@
 
 도로와 세 회차의 짝지은 IoU 차이를 평균 내면, 각 방법에서 날씨 6개 × 야간 시각 10개의 **60개 조합 모두** 양수였다. 주간에는 차이가 작거나 음수인 조합도 있다. 이 표의 한 칸은 날씨·시각이 같은 실제 시험 이미지 15장(세 도로에서 5장씩)에 대해 세 독립 회차의 모델을 비교한 값이다. [날씨×시각 그림](https://ahnsh03.github.io/2026-2-ML/#weather-hour) · [432개 방식별 차이](https://ahnsh03.github.io/2026-2-ML/results/independent/weather-hour.csv)
 
+## 발표 질의응답
+
+**“25%p 정도 개선됐으면 전부 선별 덕분인가?”** m-v6 출발값은 41.74%이고 무작위로 장면을 추가해도 평균 64.82%가 됐다. 어떤 장면을 골랐는지의 효과는 같은 양을 추가로 학습한 무작위와 비교한다. 예를 들어 GP의 66.93%는 무작위보다 +2.11%p다.
+
+**“GP가 제일 안정적이었나?”** 모니터의 예상 IoU는 세 회차 모두 GP가 가장 정확했다. 재학습 후 회차 간 시험 IoU의 최고–최저 폭은 RF 1.77%p, OLS 2.53%p, GP 2.76%p, 무작위 4.08%p였다. 근거리 차선 누락률은 RF가 10.65%로 가장 낮았고, 근거리 오검출률은 OLS가 6.13%로 가장 낮았다. GP는 각각 11.30%, 6.44%였다. 무엇을 안정성으로 부르는지 먼저 지표를 명시한다. 실제 차량의 안전 성능은 측정 범위 밖이다.
+
 ## 영어 발표에서 읽을 문장
 
 > With the same review budget, our three learned selectors found about 97 error frames per 100 reviewed. Random sampling found 39. We then retrained the lane models and tested all of them on the same three held-out simulator roads. All three selectors beat random sampling in every collection. Random forest had the highest average lane IoU after retraining, while the Gaussian process gave the most accurate frame-level quality estimates before labeling.
