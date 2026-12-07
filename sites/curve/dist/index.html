@@ -27,8 +27,8 @@
       <p class="project-lead">CURVE ranks unlabeled road video so a team can choose what to label and test whether those choices improve lane detection on other roads.</p>
       <nav class="resources" aria-label="Project resources">
         <a href="https://github.com/ahnsh03/2026-2-ML"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg>GitHub</a>
-        <a href="https://github.com/ahnsh03/2026-2-ML/tree/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/frames"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v13c0 4 16 4 16 0V5M4 11c0 4 16 4 16 0"/></svg>Dataset samples</a>
-        <a href="#recorder-video"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Driving video</a>
+        <a href="#dataset"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v13c0 4 16 4 16 0V5M4 11c0 4 16 4 16 0"/></svg>Dataset</a>
+        <a href="#recorder-video"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Online monitor</a>
       </nav>
     </header>
 
@@ -145,17 +145,16 @@
           <li><strong>Reveal and test.</strong> Once the selection is fixed, simulator masks show which errors it contains. We train a fresh copy of the starting lane model on the selected frames alongside earlier data, then evaluate it on separate roads.</li>
         </ol>
         <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/tree/bd87f3c8ef35b76c00ec87992d8599d88c032787/config/roi9_front_v1">Camera region definitions</a></p>
-        <details class="result-detail recorder" id="recorder">
-          <summary>Watch one lane through changing conditions <span>· 1 minute</span></summary>
-          <p>Follow the yellow centerline and white edge line on a winding K-City road. The simulator car steers with pure pursuit and uses a speed PID controller with a 20 km/h cruise target.</p>
-          <video id="recorder-video" controls playsinline preload="none" width="1280" height="720" poster="assets/recorder/pid-drive-poster.jpg" aria-label="Continuous K-City drive in daylight and evening rain, with sampled front-camera images and m-v6 lane predictions">
-            <source src="assets/recorder/pid-drive.mp4" type="video/mp4">
-            <track kind="captions" srclang="en" label="English" src="assets/recorder/pid-drive.vtt">
+        <figure class="recorder" id="recorder" aria-labelledby="monitor-title">
+          <h3 id="monitor-title">When does CURVE save a clip?</h3>
+          <p>Watch the lane markings and the large <strong>EST.</strong> number on the right. On this PID-controlled K-City drive, the online model estimates how closely its predicted lanes would overlap a reference mask. The status bar shows when a separate review score triggers recording.</p>
+          <video id="recorder-video" controls playsinline preload="none" width="1280" height="720" poster="assets/monitor/online-pid-poster.jpg" aria-label="One minute of the live r4 monitor during a PID-controlled drive, showing paired lane predictions, estimated IoU and automatic clip recording">
+            <source src="assets/monitor/online-pid.mp4" type="video/mp4">
+            <track kind="captions" srclang="en" label="English" src="assets/monitor/online-pid.vtt">
           </video>
-          <p>The left view follows the car for 60 uninterrupted seconds. The right panels pair each front-camera sample with its m-v6 prediction, drawn in green after the drive. Watch how far the painted lines remain visible as the light changes.</p>
-          <p class="source">0:00 · Clear at 13:00. 0:25 · Rain begins with the clock still at 13:00. 0:46 · The clock changes to 18:00 while rain continues.</p>
-          <p class="source"><a href="assets/recorder/pid-drive.mp4">Open video file</a> · <a href="assets/recorder/pid-drive.json">Route, timing and recording data</a></p>
-        </details>
+          <figcaption><p>At <strong>0:33.5</strong>, estimated IoU is 0.830. At <strong>0:40</strong>, as the rainy scene darkens, it reads 0.423 and the review score reaches 0.962. The monitor stores the buffered approach and the event. At <strong>0:51</strong>, the clip closes and monitoring resumes.</p>
+          <p class="source">The r4 lane model and GP ran during the drive using only the front camera. <a href="assets/monitor/online-pid.mp4">Open the 1-minute video</a> · <a href="assets/monitor/online-pid.json">Timing and recording data</a> · <a href="assets/recorder/pid-drive.mp4">Earlier exterior driving view</a></p></figcaption>
+        </figure>
       </section>
 
       <section id="results" aria-labelledby="review">
@@ -293,15 +292,15 @@
         <h2>The three-round study</h2>
         <p>Round 1 was used to choose the scoring policy. Rounds 2 and 3 will test the fixed policy on new drives. The study is in progress.</p>
         <dl class="study-design">
-          <dt>Candidate pools</dt><dd>Each round targets 20,480 distinct frames. The planned mix is 50% daylight, 25% dawn or dusk and 25% night. New sessions supply the two replication rounds.</dd>
+          <dt>Candidate pools</dt><dd>Each round contains 20,480 distinct frames, with 50% daylight, 25% dawn or dusk and 25% night. New sessions supplied the two replication rounds.</dd>
           <dt>Four selectors</dt><dd>Uniform random sampling, ordinary least squares, random forest and Gaussian process ranking each select 4,096 frames from the same pool. Each training run starts from m-v6 and uses the same replay data, training seed and 18,000 updates.</dd>
           <dt>Two outcomes</dt><dd>After the lists are frozen, we count the fraction of selected frames with a qualifying error and the fraction of all such frames recovered. For retraining, we compare condition-balanced lane IoU against random selection within each round.</dd>
           <dt>Final test</dt><dd>After model and policy decisions are complete, we plan to evaluate on three new roads, in six weather conditions, at every hour of the day. Five frames per combination give a target of 2,160 frames.</dd>
         </dl>
         <details class="result-detail">
-          <summary>Target composition of each new candidate pool</summary>
+          <summary>Composition of each candidate pool</summary>
           <div class="table-wrap"><table>
-            <caption>Planned frames per replication round</caption>
+            <caption>Collected frames per round</caption>
             <thead><tr><th scope="col">Collection condition</th><th scope="col">Target frames</th></tr></thead>
             <tbody>
               <tr><th scope="row">Daylight · clear or cloudy</th><td>4,608</td></tr>
@@ -315,8 +314,10 @@
       </section>
 
       <section id="scope">
-        <h2>Data &amp; scope</h2>
-        <p>The experiments use MORAI simulation and white and yellow lane markings. The three opening scenes illustrate individual predictions. The separate public sample contains 12 fixed frames from one site, with camera images, simulator masks and predictions from the earlier r3 and r4 models. <a href="https://github.com/ahnsh03/2026-2-ML/blob/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/frame_index.json">Sample index and file hashes</a></p>
+        <h2 id="dataset">CURVE Dataset</h2>
+        <p><strong>Public sample.</strong> Explore 12 fixed MORAI camera frames from one site with simulator masks and predictions from the earlier r3 and r4 models. The experiments focus on white and yellow lane markings.</p>
+        <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/tree/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/frames">Browse the 12 frames</a> · <a href="https://github.com/ahnsh03/2026-2-ML/blob/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/frame_index.json">Sample index and file hashes</a></p>
+        <p><strong>Full release in preparation.</strong> The three rounds contain 61,440 candidate frames in total. A separate final test contains 2,160 frames. The planned Google Drive release will list candidate RGB images separately from the simulator labels so others can repeat selection before revealing the answers.</p>
         <p>The development results measure error retrieval and segmentation accuracy. Human annotation time, performance on real roads and transfer to other perception or end-to-end driving models remain open questions.</p>
       </section>
     </article>
