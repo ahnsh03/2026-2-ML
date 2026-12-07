@@ -115,7 +115,7 @@ a:hover { text-decoration-thickness: 2px; }
 .overview p:first-child { font-size: .93rem; }
 .overview p + p { margin-top: .2rem; }
 .recorder video { display: block; width: 100%; height: auto; background: #14181b; margin: .7rem 0; }
-.recorder summary span { color: var(--secondary); font-weight: 400; }
+.recorder figcaption { font-size: 1rem; color: var(--secondary); }
 .review-views { border: 0; padding: 0; margin: 1rem 0; min-width: 0; }
 .review-views > label { display: inline-block; cursor: pointer; font-size: .94rem; color: var(--secondary); padding: .46rem .15rem; margin-right: 1.1rem; border-bottom: 2px solid transparent; }
 .review-views > input:checked + label { color: var(--ink); font-weight: 650; border-color: var(--link); }
