@@ -1,0 +1,70 @@
+﻿특징 이름,영상 영역,계산하는 값,통합 28열 위치 (1부터),품질 49열 위치 (1부터),오류 69열 위치 (1부터)
+near_left.chroma,근거리 왼쪽,RGB 최댓값과 최솟값 차이의 평균,1,1,1
+near_left.blue_minus_red,근거리 왼쪽,파랑과 빨강 채널 차이의 평균,2,2,2
+near_left.edge_density,근거리 왼쪽,경계로 검출된 픽셀 비율,3,3,3
+near_right.median_residual,근거리 오른쪽,중앙값 필터 적용 전후 밝기의 평균 절대 차이,4,4,4
+hood.intensity,보닛,평균 밝기,5,5,5
+hood.dark_channel,보닛,주변의 최소 RGB 강도에 대한 중앙값,6,6,6
+hood.dark_fraction,보닛,회색값 40 미만인 픽셀 비율,7,7,7
+hood.intensity_median,보닛,밝기 중앙값,8,8,8
+hood.blue_minus_red,보닛,파랑과 빨강 채널 차이의 평균,9,9,9
+hood.edge_density,보닛,경계로 검출된 픽셀 비율,10,10,10
+near_left.drivable_fraction,근거리 왼쪽,주행 가능으로 예측된 면적 비율,11,11,11
+near_left.lane_fraction,근거리 왼쪽,흰색 또는 노란색 차선으로 예측된 면적 비율,12,12,12
+near_left.lane_probability,근거리 왼쪽,흰색과 노란색 차선 예측 확률 합의 평균,13,13,13
+near_left.lane_weighted_entropy,근거리 왼쪽,차선 예측 면적으로 가중한 도로표시 클래스 엔트로피,14,14,14
+near_left.lane_weighted_probability,근거리 왼쪽,차선 예측 면적으로 가중한 차선 확률,15,15,15
+near_right.drivable_fraction,근거리 오른쪽,주행 가능으로 예측된 면적 비율,16,16,16
+near_right.lane_fraction,근거리 오른쪽,흰색 또는 노란색 차선으로 예측된 면적 비율,17,17,17
+near_right.lane_probability,근거리 오른쪽,흰색과 노란색 차선 예측 확률 합의 평균,18,18,18
+near_right.lane_weighted_entropy,근거리 오른쪽,차선 예측 면적으로 가중한 도로표시 클래스 엔트로피,19,19,19
+near_right.lane_weighted_probability,근거리 오른쪽,차선 예측 면적으로 가중한 차선 확률,20,20,20
+global.lane_fraction,화면 전체,흰색 또는 노란색 차선으로 예측된 면적 비율,21,21,21
+global.lane_probability,화면 전체,흰색과 노란색 차선 예측 확률 합의 평균,22,22,22
+global.lane_weighted_entropy,화면 전체,차선 예측 면적으로 가중한 도로표시 클래스 엔트로피,23,23,23
+global.lane_weighted_probability,화면 전체,차선 예측 면적으로 가중한 차선 확률,24,24,24
+global.top_entropy,화면 전체,도로표시 분류 엔트로피가 높은 상위 10% 픽셀의 평균,25,25,25
+near_minus_far.lane_fraction,근거리 값에서 원거리 값을 뺀 차이,흰색 또는 노란색 차선으로 예측된 면적 비율,26,26,26
+near_minus_far.lane_probability,근거리 값에서 원거리 값을 뺀 차이,흰색과 노란색 차선 예측 확률 합의 평균,27,27,27
+near_minus_far.lane_drivable_disagreement,근거리 값에서 원거리 값을 뺀 차이,차선 예측과 비주행영역 예측의 중첩 지표,28,28,28
+upper_top_left.intensity,상부 윗단 왼쪽,평균 밝기,,29,29
+upper_top_left.intensity_std,상부 윗단 왼쪽,밝기 표준편차,,30,30
+upper_top_left.dark_fraction,상부 윗단 왼쪽,회색값 40 미만인 픽셀 비율,,31,31
+upper_top_left.intensity_p90_minus_p10,상부 윗단 왼쪽,밝기 90분위수에서 10분위수를 뺀 값,,32,32
+upper_top_left.saturation_median,상부 윗단 왼쪽,채도 중앙값,,33,33
+upper_top_left.blue_minus_red,상부 윗단 왼쪽,파랑과 빨강 채널 차이의 평균,,34,34
+upper_top_left.hue_cos,상부 윗단 왼쪽,채도로 가중한 색상각 코사인의 평균,,35,35
+upper_top_left.hue_sin,상부 윗단 왼쪽,채도로 가중한 색상각 사인의 평균,,36,36
+upper_top_right.intensity,상부 윗단 오른쪽,평균 밝기,,37,37
+upper_top_right.intensity_std,상부 윗단 오른쪽,밝기 표준편차,,38,38
+upper_top_right.dark_fraction,상부 윗단 오른쪽,회색값 40 미만인 픽셀 비율,,39,39
+upper_top_right.intensity_p90_minus_p10,상부 윗단 오른쪽,밝기 90분위수에서 10분위수를 뺀 값,,40,40
+upper_top_right.saturation_median,상부 윗단 오른쪽,채도 중앙값,,41,41
+upper_top_right.blue_minus_red,상부 윗단 오른쪽,파랑과 빨강 채널 차이의 평균,,42,42
+upper_top_right.hue_cos,상부 윗단 오른쪽,채도로 가중한 색상각 코사인의 평균,,43,43
+upper_top_right.hue_sin,상부 윗단 오른쪽,채도로 가중한 색상각 사인의 평균,,44,44
+hood.intensity_std,보닛,밝기 표준편차,,45,45
+hood.intensity_p90_minus_p10,보닛,밝기 90분위수에서 10분위수를 뺀 값,,46,46
+hood.saturation_median,보닛,채도 중앙값,,47,47
+hood.hue_cos,보닛,채도로 가중한 색상각 코사인의 평균,,48,48
+hood.hue_sin,보닛,채도로 가중한 색상각 사인의 평균,,49,49
+upper_top_left.lane_fraction,상부 윗단 왼쪽,흰색 또는 노란색 차선으로 예측된 면적 비율,,,50
+upper_top_left.lane_weighted_probability,상부 윗단 왼쪽,차선 예측 면적으로 가중한 차선 확률,,,51
+upper_top_right.lane_fraction,상부 윗단 오른쪽,흰색 또는 노란색 차선으로 예측된 면적 비율,,,52
+upper_top_right.lane_weighted_probability,상부 윗단 오른쪽,차선 예측 면적으로 가중한 차선 확률,,,53
+upper_bottom_left.lane_fraction,상부 아랫단 왼쪽,흰색 또는 노란색 차선으로 예측된 면적 비율,,,54
+upper_bottom_left.lane_weighted_probability,상부 아랫단 왼쪽,차선 예측 면적으로 가중한 차선 확률,,,55
+hood.lane_fraction,보닛,흰색 또는 노란색 차선으로 예측된 면적 비율,,,56
+hood.lane_weighted_probability,보닛,차선 예측 면적으로 가중한 차선 확률,,,57
+far_left.lane_fraction,원거리 왼쪽,흰색 또는 노란색 차선으로 예측된 면적 비율,,,58
+far_left.lane_weighted_entropy,원거리 왼쪽,차선 예측 면적으로 가중한 도로표시 클래스 엔트로피,,,59
+far_left.lane_weighted_probability,원거리 왼쪽,차선 예측 면적으로 가중한 차선 확률,,,60
+far_right.lane_fraction,원거리 오른쪽,흰색 또는 노란색 차선으로 예측된 면적 비율,,,61
+far_right.lane_weighted_entropy,원거리 오른쪽,차선 예측 면적으로 가중한 도로표시 클래스 엔트로피,,,62
+far_right.lane_weighted_probability,원거리 오른쪽,차선 예측 면적으로 가중한 차선 확률,,,63
+near_left.lane_drivable_disagreement,근거리 왼쪽,차선 예측과 비주행영역 예측의 중첩 지표,,,64
+near_right.lane_drivable_disagreement,근거리 오른쪽,차선 예측과 비주행영역 예측의 중첩 지표,,,65
+global.lane_drivable_disagreement,화면 전체,차선 예측과 비주행영역 예측의 중첩 지표,,,66
+near.internal_gap,근거리,차선이 나타난 행들 사이 최대 빈 구간을 영역의 세로 행 수로 정규화한 값,,,67
+far.internal_gap,원거리,차선이 나타난 행들 사이 최대 빈 구간을 영역의 세로 행 수로 정규화한 값,,,68
+near.soft_outside,근거리,최종 분류가 차선 외 클래스인 픽셀 중 차선 확률 합 0.20 이상인 픽셀이 영역 전체에서 차지하는 비율,,,69

@@ -1,0 +1,8 @@
+{
+  "general_front_1260_exact": true,
+  "retention_1404_aggregate_exact": true,
+  "retention_rows_with_any_rounding_difference": 2,
+  "retention_largest_count_difference": 1,
+  "retention_note": "Current batch 8 softmax+argmax FP32; historical batch 4 direct argmax. Same archived GT, aggregate TP/FP/FN.",
+  "source_parent": "28c09aa75c4cb83d0774d84ffef9da96db495cbbbe830234dcd912efb1eba384"
+}

@@ -1,6 +1,6 @@
 # ROS1 수집 컨테이너 정의 (Ubuntu 20.04 + ROS Noetic).
 # 이관: 인지 코드 레포 d0922bb `docker/ros-noetic/Dockerfile`. 참고·재현용 정의다.
-# 평소에는 새로 빌드하지 않고 기존 이미지를 config/local.env 의 ROS_IMAGE 로 지정해 쓴다.
+# 현재 ML 수집·온라인 ROS 이미지는 docker/online-ros/Dockerfile로 빌드한다.
 # 빌드한다면 기존 이미지와 다른 태그를 붙인다 (같은 태그로 빌드하면 기존 이미지를 덮어쓴다).
 FROM ros:noetic
 

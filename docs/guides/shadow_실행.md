@@ -46,7 +46,7 @@ ML_GPU_PROFILE=rtx40 ./scripts/shadow.sh replay "$SHADOW_SESSION" --processed-on
 ./scripts/shadow.sh bridge
 ```
 
-이 명령은 전용 ROS bridge 컨테이너를 준비한다. 최초 실행은 `docker/shadow-ros/Dockerfile` 빌드가 필요할 수 있다. 무거운 인지 학습 환경과 ROS1 Python 환경은 별도 프로세스로 실행한다.
+이 명령은 전용 ROS bridge 컨테이너를 준비한다. 온라인 관찰기와 같은 `docker/online-ros/Dockerfile` 이미지를 사용한다. 세션이 끝나면 워커는 자동 제거되며 로그는 세션의 `worker.log`에 남는다. 무거운 인지 학습 환경과 ROS1 Python 환경은 별도 프로세스로 실행한다.
 
 시뮬레이터 전방 카메라 설정을 확인한다.
 

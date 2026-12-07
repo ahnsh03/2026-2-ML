@@ -1,0 +1,33 @@
+# CURVE 실험과 가중치
+
+동료가 같은 결과를 확인하는 가장 짧은 경로는 **독립 실험의 선별 원장 → 가중치 → 발표 자료** 순이다. 각 독립 회차는 같은 m-v6에서 시작한다. 각 누적 회차는 같은 방식의 직전 모델에서 이어간다. 온라인 모니터의 배포 모델과 연구용 체크포인트는 각각 모델 신원과 입력 정의를 따른다.
+
+| 확인할 자료 | 위치 |
+|---|---|
+| 교정 GT 독립 12건, 선별·시험 점수와 해시 | [공식 결과 원장](../../../scripts/experiments/three_round_corrected_20261207/results/), [공개 결과 페이지](https://ahnsh03.github.io/2026-2-ML/#quality) |
+| m-v6 원본, 12개 최종본, 12개 10k 중간본 | [인지 가중치 ZIP](https://github.com/ahnsh03/2026-2-ML/releases/download/curve-independent-20261208/independent-perception.zip), [모델별 SHA-256와 ZIP 안의 경로](independent-weights.csv) |
+| 도로 5분할 × OLS·RF·GP, 학습 및 보정 ID, 순위 보정값 | [선별기 ZIP](https://github.com/ahnsh03/2026-2-ML/releases/download/curve-independent-20261208/independent-selectors.zip) |
+| 61,417프레임의 예측·사후 정답·선택 ID, 특징, 체크포인트별 시험값 | [독립 실험 수치 ZIP](https://github.com/ahnsh03/2026-2-ML/releases/download/curve-independent-20261208/independent-evidence.zip) |
+| 고정 입력 목록과 실험 당시 공개 가능한 소스 사본 | [프로토콜 ZIP](https://github.com/ahnsh03/2026-2-ML/releases/download/curve-independent-20261208/independent-protocol.zip), [고정 조건](../../../scripts/experiments/three_round_corrected_20261207/locked/experiment.json) |
+| 후보 IoU 추정·선별·학습·평가 소스 | [독립 실행](../../../scripts/experiments/three_round_corrected_20261207/), [누적 실행](../../../scripts/experiments/cumulative_corrected_20261208/), [특징 수 개발 비교](../../../scripts/experiments/curve_feature_width_20261207/) |
+| 온라인 시연에 쓰는 모델 | [모델 카탈로그](../../../models/catalog.json), [온라인 모니터 버전과 용도](../../project-page/monitor.md) |
+
+독립 실험 파일 네 개는 같은 저장소의 [GitHub Release](https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208)에 있다. 발표에 필요한 집계는 일반 `git clone`으로도 볼 수 있다. 릴리스에는 원본 주행 영상 대신 해시로 식별한 표본과 파생 수치를 담았다. m-v6 원본 체크포인트와 각 10k·18k 인지 모델은 같은 ZIP에 있다. ZIP마다 내부 파일의 SHA-256을 실었다. 원본 절대 경로가 적힌 실행 기록은 당시의 마운트 구성을 나타낸다. 학습용 마운트와 로컬 환경 변수는 연구자의 환경에서 설정한다.
+
+### GPU 없이 발표 수치 확인하기
+
+저장소 루트에서 실행한다. 품질 재집계에는 Python, NumPy와 SciPy가 필요하다.
+
+```bash
+mkdir -p curve-artifacts
+gh release download curve-independent-20261208 --repo ahnsh03/2026-2-ML --dir curve-artifacts
+(cd curve-artifacts && sha256sum -c independent-SHA256SUMS.txt)
+python3 scripts/experiments/curve_release/analyze_quality.py \
+  --evidence curve-artifacts/independent-evidence.zip \
+  --selectors curve-artifacts/independent-selectors.zip \
+  --selection-csv sites/curve/dist/results/independent/selection.csv \
+  --out curve-artifacts/quality
+diff -u sites/curve/dist/results/independent/quality-diagnostics.csv curve-artifacts/quality/quality-diagnostics.csv
+```
+
+각 ZIP을 별도 디렉터리에 풀면 그 안에서도 `sha256sum -c SHA256SUMS`로 내부 파일을 확인할 수 있다. 선별 목록 확정 시점의 점수와 나중에 연결한 정답은 별도 NPZ로 보존했다. 특징 수 개발 비교에는 교정 이전 라벨을 사용했다. 최종 성능 표에는 교정 GT로 재평가한 독립 실험을 사용한다.

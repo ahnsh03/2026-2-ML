@@ -16,6 +16,7 @@ import torch
 from torch.utils.data import DataLoader,Sampler
 
 from common.bridge import DEFAULT_CHECKPOINT_SHA256,load_target_model,resolve_checkpoint,sha256_file
+from common.input_paths import experiment_path
 from twinlite_morai import MaskedTwinLiteLoss,ROAD_MARKING_TASK,adapt_twinlite_outputs
 from .adaptation_cache import CachedAdaptationSamples
 from .artifacts import write_json
@@ -66,14 +67,17 @@ def adaptation_criterion(protocol):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    for name in ['new-manifest','replay-manifest','protocol','cache','output-dir']:p.add_argument('--'+name,type=Path,required=True)
+    for name in ['new-manifest','replay-manifest','protocol','output-dir']:p.add_argument('--'+name,type=Path,required=True)
+    storage=p.add_mutually_exclusive_group(required=True)
+    storage.add_argument('--cache',type=Path)
+    storage.add_argument('--archive-root',type=Path,help='Read portable G archive manifests and cache objects')
     p.add_argument('--checkpoint');p.add_argument('--parent-adaptation-run',type=Path)
     p.add_argument('--arm',required=True);p.add_argument('--resume',action='store_true')
-    a=p.parse_args();protocol=json.loads(a.protocol.read_text());out=a.output_dir
+    a=p.parse_args();protocol=json.loads(experiment_path(a.protocol).read_text());out=a.output_dir
     schedule_progress(1,protocol['steps'],protocol.get('learning_rate_horizon_steps'))
     if out.exists() and not a.resume:raise ValueError('training output exists')
-    new=[json.loads(s) for s in a.new_manifest.read_text().splitlines() if s.strip()]
-    replay=[json.loads(s) for s in a.replay_manifest.read_text().splitlines() if s.strip()];rows=new+replay
+    new=[json.loads(s) for s in experiment_path(a.new_manifest).read_text().splitlines() if s.strip()]
+    replay=[json.loads(s) for s in experiment_path(a.replay_manifest).read_text().splitlines() if s.strip()];rows=new+replay
     if len({r['pixel_sha256'] for r in rows})!=len(rows):raise ValueError('duplicate training pixels')
     if {r['sample_id'] for r in new}&{r['sample_id'] for r in replay}:raise ValueError('overlapping admissions')
     control=a.arm=='ReplayOnly'
@@ -166,7 +170,7 @@ def main():
         model.load_state_dict(saved['model_state_dict']);optimizer.load_state_dict(saved['optimizer']);start=saved['step'];prior_seconds=saved['elapsed_seconds']
         torch.set_rng_state(saved['torch_rng'].cpu());torch.cuda.set_rng_state_all([s.cpu() for s in saved['cuda_rng']])
     sampler=BalancedBatches(len(new),len(replay),protocol['new_per_batch'],protocol['replay_per_batch'],protocol['steps'],protocol['seed'],start)
-    loader=DataLoader(CachedAdaptationSamples(a.cache,rows,verify=True),batch_sampler=sampler,num_workers=protocol.get('workers',4),pin_memory=True,prefetch_factor=2)
+    loader=DataLoader(CachedAdaptationSamples(a.cache,rows,verify=True,archive_root=a.archive_root),batch_sampler=sampler,num_workers=protocol.get('workers',4),pin_memory=True,prefetch_factor=2)
     amp=protocol['precision']=='BF16';began=time.monotonic();history=[]
     def save_progress(step):
         state=dict(model_state_dict=model.state_dict(),optimizer=optimizer.state_dict(),step=step,elapsed_seconds=prior_seconds+time.monotonic()-began,

@@ -7,11 +7,13 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from common.input_paths import experiment_path
+
 
 def resolve_input(root: Path, relative: str) -> Path:
     if Path(relative).is_absolute():
         raise ValueError("input manifest paths must be relative")
-    path = (root / relative).resolve()
+    path = experiment_path(root / relative)
     try:
         path.relative_to(root.resolve())
     except ValueError as exc:

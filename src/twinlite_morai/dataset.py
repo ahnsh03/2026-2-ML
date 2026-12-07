@@ -13,6 +13,8 @@ import numpy as np
 import torch
 from torch.utils.data import Dataset
 
+from common.input_paths import experiment_path
+
 from .tasks import ROAD_MARKING_CLASS_VALUES, task_from_training_heads
 
 
@@ -58,12 +60,12 @@ def _load_jsonl(path: Path) -> List[Dict[str, Any]]:
 
 
 def _resolve_under_root(data_root: Path, relative: str) -> Path:
-    candidate = (data_root / relative).resolve()
     try:
+        candidate = experiment_path(data_root / relative)
         candidate.relative_to(data_root)
     except ValueError as exc:
         raise MoraiDatasetError(
-            f"manifest path escapes data root: {relative}"
+            f"invalid manifest path under data root: {relative} ({exc})"
         ) from exc
     return candidate
 
@@ -158,16 +160,28 @@ class MoraiTwinLiteDataset(Dataset):
         joint_transform: Optional[Callable[[Dict[str, Any]], Dict[str, Any]]] = None,
         verify_files: bool = True,
         max_samples: Optional[int] = None,
+        *,
+        archive_root: Optional[Union[str, Path]] = None,
     ) -> None:
-        configured_root = data_root or os.environ.get("PERCEPTION_DATA")
+        if archive_root is not None and data_root is not None:
+            raise MoraiDatasetError("choose data_root or archive_root")
+        configured_root = archive_root or data_root or os.environ.get("PERCEPTION_DATA")
         if not configured_root:
             raise MoraiDatasetError(
                 "data_root is required when PERCEPTION_DATA is not configured"
             )
-        self.data_root = Path(configured_root).expanduser().resolve()
-        self.version_root = (
-            self.data_root / "dataset_versions" / str(dataset_version)
-        ).resolve()
+        try:
+            self.data_root = experiment_path(configured_root)
+            if archive_root is not None:
+                self.version_root = _resolve_under_root(
+                    self.data_root, f"releases/{dataset_version}/portable"
+                )
+            else:
+                self.version_root = experiment_path(
+                    self.data_root / "dataset_versions" / str(dataset_version)
+                )
+        except ValueError as exc:
+            raise MoraiDatasetError(str(exc)) from exc
         self.split = str(split)
         self.joint_transform = joint_transform
 

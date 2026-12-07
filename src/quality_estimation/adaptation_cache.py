@@ -14,11 +14,12 @@ from torch.utils.data import Dataset
 
 from camera_semantic_perception.geometry import letterbox_bgr
 from common.bridge import sha256_file
+from common.input_paths import experiment_path
 from .build_dataset import native_marking
 from data_collection.mask_baker import semantic_policy_masks
 from .artifacts import write_json
 from .features import geometric_valid
-from .image_io import color_channels, decoded_pixel_sha256, read_image
+from .image_io import color_channels, decoded_pixel_sha256, read_image, resolve_input
 from .perception_data import POLICY_PATH, POLICY_SHA256
 
 
@@ -71,35 +72,51 @@ def prepare_one(root, row, cache):
 
 
 class CachedAdaptationSamples(Dataset):
-    def __init__(self, cache, rows, *, verify=False):
-        self.cache, self.rows = Path(cache), rows
+    def __init__(self, cache, rows, *, verify=False, archive_root=None):
+        if (cache is None) == (archive_root is None):
+            raise ValueError('choose cache or archive_root')
+        self.rows = rows
+        self.cache = experiment_path(cache if archive_root is None else archive_root)
+        self.archived = archive_root is not None
         if verify:
-            cache_root = self.cache.resolve()
+            def cache_digest(path):
+                digest = hashlib.sha256()
+                with path.open('rb') as stream:
+                    for block in iter(lambda: stream.read(64 * 1024), b''):
+                        digest.update(block)
+                return digest.hexdigest()
+
             def verify_one(row):
-                directory=(cache_root/row['cache_relative']).resolve()
-                directory.relative_to(cache_root)
-                if sha256_file(directory/'receipt.json')!=row['cache_receipt_sha256']:
+                receipt_path = self._artifact(row, 'receipt.json')
+                if cache_digest(receipt_path)!=row['cache_receipt_sha256']:
                     raise ValueError('cache receipt changed')
-                receipt=json.loads((directory/'receipt.json').read_text())
+                receipt=json.loads(receipt_path.read_text())
                 if receipt['target_policy_sha256']!=POLICY_SHA256 or receipt['pixel_sha256']!=row['pixel_sha256']:
                     raise ValueError('cache lineage differs')
+                if self.archived and set(receipt['artifacts']) != set(row['archive_cache']) - {'receipt.json'}:
+                    raise ValueError('archive cache differs from receipt inventory')
                 for name,digest in receipt['artifacts'].items():
-                    artifact = (directory/name).resolve()
-                    artifact.relative_to(directory)
-                    if sha256_file(artifact)!=digest:raise ValueError('cache tensor changed')
+                    artifact = self._artifact(row, name)
+                    if cache_digest(artifact)!=digest:raise ValueError('cache tensor changed')
             # Storage latency dominates verification of large lossless caches.
             # Check every receipt and tensor; propagate exceptions before loading.
-            with ThreadPoolExecutor(max_workers=8) as pool:
+            with ThreadPoolExecutor(max_workers=4) as pool:
                 for _ in pool.map(verify_one, rows):
                     pass
 
     def __len__(self):
         return len(self.rows)
 
+    def _artifact(self, row, name):
+        if self.archived:
+            return resolve_input(self.cache, row['archive_cache'][name])
+        directory = resolve_input(self.cache, row['cache_relative'])
+        return resolve_input(directory, name)
+
     def __getitem__(self,index):
-        out=self.cache/self.rows[index]['cache_relative']
-        rgb=cv2.imread(str(out/'input_rgb.png'),cv2.IMREAD_UNCHANGED)
-        target=cv2.imread(str(out/'targets.png'),cv2.IMREAD_UNCHANGED)
+        row = self.rows[index]
+        rgb=cv2.imread(str(self._artifact(row,'input_rgb.png')),cv2.IMREAD_UNCHANGED)
+        target=cv2.imread(str(self._artifact(row,'targets.png')),cv2.IMREAD_UNCHANGED)
         if rgb is None or target is None:
             raise ValueError('missing cache input')
         if rgb.shape!=(384,640,3) or target.shape!=(384,640,3) or target[:,:,0].max()>1 or target[:,:,1].max()>3 or target[:,:,2].max()>1:
@@ -116,11 +133,11 @@ class EncodedCachedSamples(CachedAdaptationSamples):
     Read and verify the original RGB, roundtrip at native resolution, then apply
     the established letterbox. Original files and cache objects are unchanged.
     """
-    def __init__(self, cache, rows, data_root, quality=90, *, verify=True):
+    def __init__(self, cache, rows, data_root, quality=90, *, verify=True, archive_root=None):
         from .rgb_encoding import validate_source_reencoding, input_transform
         self.transform = input_transform(quality)
         validate_source_reencoding(rows, quality)
-        super().__init__(cache, rows, verify=verify)
+        super().__init__(cache, rows, verify=verify, archive_root=archive_root)
         self.data_root, self.quality = Path(data_root), quality
 
     def __getitem__(self, index):

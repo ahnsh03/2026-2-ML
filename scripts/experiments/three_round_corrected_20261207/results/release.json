@@ -1,0 +1,27 @@
+{
+  "verified_training_runs": 12,
+  "verified_intermediate_checkpoints": 12,
+  "verified_model_evaluations": 25,
+  "eval_panels_per_model": 3,
+  "parent_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+  "optimizer_seconds_total": 28156.23643282801,
+  "experiment_sha256": "53f01b98748cb8d2183ecf0f0dd65f96085f7165c1937d16e8220228f34909b8",
+  "snapshot_sha256": "0d98b8750da46d4eb6311e61f295bac65fa2c1e99ed91c6360936f5cc4af99aa",
+  "artifacts": {
+    "admission_provenance.json": "f8d2dd997289cf7fa782cd651e9bc49006e97dac6abb9b675227c757305c95a6",
+    "baseline_parity.json": "79c3740253310c61b31b36e15d963ece293fac041259eda015d39e9f65998684",
+    "confirmation_dayparts.csv": "73d7a800955e254d2d966ef4dfc57ce1a70276fda02a67b43e87f7679b42697e",
+    "corrected_targets_parity.json": "d951f7cbadd71e6f02fe7426774b015e4336c1017854c8218e46f36131b35c61",
+    "dataset_coverage.json": "277ef6251d15620bac0bc7a698b4ababb0a4869847ec021d098c5b009f661196",
+    "elapsed.csv": "c76d1a2bfa2ac7d7b69ccf8126201867a5461d6bf5f1ddb096cc9e2a6ccec636",
+    "paired.csv": "e127e1c756d1862c41fb731b97971388808161e29a8eb6d51e7ec0612c31ab05",
+    "perception.csv": "a7197b14a0d4c149a27597bbca5693827598e02709a07bf9dcd130653b73c936",
+    "selection.csv": "d2a4435d0f2422c18bf742e9cc7a2906733438f02be915d7827a594876d0bed3",
+    "status.json": "b793c2de18d69228e15a5e53fcdab1e8c65c61d16f853de3e3ee89f6f89d9686",
+    "subgroups.csv": "ef113c8dc49619f6d37b3c38b67fc28e49a6cb8ec6772eb5ea3552f17f67e057",
+    "three_round_comparison.png": "19d79bab26dc2f63f56a63810e75b74f4e28457bc11918d83e474985e7dd5ed9",
+    "weather_hour_road.csv": "8ffbaac96dabefaf0ed7baf411c153175d30d2a251ed6a95ca02e7a62be92a54",
+    "weights.csv": "677f4755d208b4ffa2ccfc851d1fa23386117bdda8888abe508b318943c21f7a",
+    "\uacb0\uacfc.md": "2508683fc2446f44bf0599b7693348e8a50227db8b6ea8c619f38f606afd585d"
+  }
+}

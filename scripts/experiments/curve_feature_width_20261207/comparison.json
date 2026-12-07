@@ -1,0 +1,174 @@
+{
+  "scope": "Post-hoc, pre-correction development data. No use of running corrected rounds, confirmation roads or time sequences. Extra GP heads use original m-v6, not the r4 checkpoint.",
+  "rows": 20480,
+  "road_count": 101,
+  "known_critical": 7754,
+  "budget": 4096,
+  "new_comparisons": [
+    "joint69",
+    "split49_69"
+  ],
+  "original_reproduced": [
+    "joint28",
+    "split28_49",
+    "joint49",
+    "joint57"
+  ],
+  "controls": "Same cached features, fold membership, 1400 training IDs per fold, calibration rows, kernel search, appearance cutoffs, percentile ranking and labeling budget.",
+  "source_sha256": {
+    "nonjunction_cycle/gp/predictions.npz": "80fd0933df06d924d8d0ffedb4877044d64f8319b5f369dd2222a993c4de133f",
+    "nonjunction_cycle/gp/targets.npz": "09f7af4ba45df3467fca5671b5361503857c0c6adf7f4138049a8d4a52a8a659",
+    "nonjunction_cycle/gp/metrics.json": "481926a0118fe0e3b3f798cf320501393b9a7e4e0c654ba4704bcf2c291d3ecd",
+    "nonjunction_cycle/compare_cycle.py": "7d543f6253bc69decd2ce4d29269ad10cf13bfd484e872b941f9aaacb5235552",
+    "split.npz": "931565dd5565886f433aed62ad094393fb52dfe43e11978c74a4c45ec9d6a2a2",
+    "gp_report.json": "cc1c512e37bb6cab0f4b379228393dc2cf5bfef0493804a67ba00033b88f3cc2"
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "fit_ids_sha256": "0fbbf431c0015493bc0a941523a82a6c452c5ec57d4dc8654c69122a66436d0e",
+      "models": {
+        "joint69_e69": [
+          2.8,
+          0.05
+        ],
+        "split49_69_q49": [
+          2.8,
+          0.05
+        ],
+        "split49_69_e69": [
+          2.8,
+          0.05
+        ]
+      }
+    },
+    {
+      "fold": 1,
+      "fit_ids_sha256": "01c821abed02b547c19ea7b9b1bc6841089eed923e7de17560d1cea341255005",
+      "models": {
+        "joint69_e69": [
+          2.8,
+          0.05
+        ],
+        "split49_69_q49": [
+          4.0,
+          0.02
+        ],
+        "split49_69_e69": [
+          4.0,
+          0.02
+        ]
+      }
+    },
+    {
+      "fold": 2,
+      "fit_ids_sha256": "5114802d5bb1deafb61707722c61b035a8f107632a2f15c3f5192f8cf3c5819f",
+      "models": {
+        "joint69_e69": [
+          4.0,
+          0.02
+        ],
+        "split49_69_q49": [
+          4.0,
+          0.02
+        ],
+        "split49_69_e69": [
+          1.4,
+          0.1
+        ]
+      }
+    },
+    {
+      "fold": 3,
+      "fit_ids_sha256": "d36a03bebed85d64fc45dce290fb64aa5c79e217119e9455b11a1215c660cdbc",
+      "models": {
+        "joint69_e69": [
+          4.0,
+          0.02
+        ],
+        "split49_69_q49": [
+          1.4,
+          0.1
+        ],
+        "split49_69_e69": [
+          2.8,
+          0.05
+        ]
+      }
+    },
+    {
+      "fold": 4,
+      "fit_ids_sha256": "a87ea0a68324a3b7bb53161bfe3251c5b02da13dd0586987418ec62f25bec964",
+      "models": {
+        "joint69_e69": [
+          4.0,
+          0.02
+        ],
+        "split49_69_q49": [
+          1.4,
+          0.1
+        ],
+        "split49_69_e69": [
+          1.4,
+          0.1
+        ]
+      }
+    }
+  ],
+  "results": {
+    "joint69": {
+      "mae": 0.08517003121788887,
+      "ap": 0.8615415448841227,
+      "important_found": 3787,
+      "night_normal_selected": 81,
+      "near_error_found": 3738,
+      "far_error_found": 3570,
+      "upper_hood_fp_found": 174
+    },
+    "split49_69": {
+      "mae": 0.08858458597060641,
+      "ap": 0.877062365077256,
+      "important_found": 3787,
+      "night_normal_selected": 103,
+      "near_error_found": 3779,
+      "far_error_found": 3545,
+      "upper_hood_fp_found": 97
+    },
+    "split28_49": {
+      "mae": 0.08405045997541416,
+      "ap": 0.88401610118247,
+      "important_found": 3770,
+      "night_normal_selected": 90,
+      "near_error_found": 3768,
+      "far_error_found": 3564,
+      "upper_hood_fp_found": 103
+    },
+    "joint28": {
+      "mae": 0.0836513312322584,
+      "ap": 0.8827634007852104,
+      "important_found": 3812,
+      "night_normal_selected": 62,
+      "near_error_found": 3810,
+      "far_error_found": 3630,
+      "upper_hood_fp_found": 140
+    },
+    "joint49": {
+      "mae": 0.08638577579017345,
+      "ap": 0.8641377462134068,
+      "important_found": 3747,
+      "night_normal_selected": 83,
+      "near_error_found": 3745,
+      "far_error_found": 3571,
+      "upper_hood_fp_found": 111
+    },
+    "joint57": {
+      "mae": 0.08994773038278706,
+      "ap": 0.863709562184913,
+      "important_found": 3767,
+      "night_normal_selected": 97,
+      "near_error_found": 3740,
+      "far_error_found": 3553,
+      "upper_hood_fp_found": 116
+    }
+  }
+}

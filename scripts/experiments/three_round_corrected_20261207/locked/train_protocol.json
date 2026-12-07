@@ -1,0 +1,28 @@
+{
+  "schema_version": "long-adaptation-1",
+  "selection_arms": [
+    "Random",
+    "OLS",
+    "RF",
+    "GP"
+  ],
+  "steps": 18000,
+  "new_per_batch": 4,
+  "replay_per_batch": 4,
+  "batch_size": 8,
+  "learning_rate": 1e-05,
+  "minimum_lr_factor": 0.1,
+  "warmup_steps": 200,
+  "weight_decay": 0.0001,
+  "gradient_clip_norm": 10.0,
+  "precision": "BF16",
+  "workers": 4,
+  "checkpoint_every": 1000,
+  "replay_distillation_weight": 0.5,
+  "distillation_temperature": 2.0,
+  "seed": 20261205,
+  "learning_rate_horizon_steps": 18000,
+  "export_checkpoints_at": [
+    10000
+  ]
+}

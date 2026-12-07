@@ -5,6 +5,7 @@ from pathlib import Path
 import cv2,numpy as np,torch
 from torch.utils.data import DataLoader
 from common.bridge import load_target_model,sha256_file
+from common.input_paths import experiment_path
 from .adaptation_cache import CachedAdaptationSamples, EncodedCachedSamples
 from .artifacts import write_json
 from .perception_identity import resolve_quality_perception
@@ -27,14 +28,21 @@ def summarize(records):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    for name in ['manifest','cache','output']:p.add_argument('--'+name,type=Path,required=True)
+    for name in ['manifest','output']:p.add_argument('--'+name,type=Path,required=True)
+    storage=p.add_mutually_exclusive_group(required=True)
+    storage.add_argument('--cache',type=Path)
+    storage.add_argument('--archive-root',type=Path,help='Read portable G archive manifests and cache objects')
     model=p.add_mutually_exclusive_group(required=True);model.add_argument('--checkpoint',type=Path);model.add_argument('--adaptation-run',type=Path)
     p.add_argument('--device',default='cuda');p.add_argument('--batch-size',type=int,default=4);p.add_argument('--workers',type=int,default=2)
     p.add_argument('--role',choices=['development_retention','heldout_diagnostic','confirmation'],required=True)
     p.add_argument('--jpeg-quality',type=int,help='Native-resolution offline JPEG approximation, with unchanged cached GT')
     p.add_argument('--data-root',type=Path,help='Required only for the explicit JPEG evaluation transform')
-    a=p.parse_args();rows=[json.loads(s) for s in a.manifest.read_text().splitlines() if s.strip()]
-    if (a.jpeg_quality is None)!=(a.data_root is None):raise ValueError('JPEG evaluation requires both quality and original data root')
+    a=p.parse_args()
+    rows=[json.loads(s) for s in experiment_path(a.manifest).read_text().splitlines() if s.strip()]
+    if a.data_root is not None and a.archive_root is not None:
+        raise ValueError('archive JPEG inputs are relative to --archive-root')
+    data_root = a.archive_root if a.jpeg_quality is not None and a.archive_root is not None else a.data_root
+    if (a.jpeg_quality is None)!=(data_root is None):raise ValueError('JPEG evaluation requires both quality and original data root')
     if a.output.exists():raise ValueError('evaluation output exists')
     if not rows or len({r['sample_id'] for r in rows})!=len(rows):raise ValueError('empty or duplicate evaluation rows')
     permitted={'development_retention':['development','retention'],'heldout_diagnostic':['heldout_diagnostic'],'confirmation':['confirmation']}[a.role]
@@ -45,8 +53,8 @@ def main():
     a.output.mkdir(parents=True);cv2.setNumThreads(1);torch.set_num_threads(2)
     torch.backends.cudnn.benchmark=False;torch.backends.cudnn.deterministic=True;torch.backends.cudnn.allow_tf32=False;torch.backends.cuda.matmul.allow_tf32=False
     device=torch.device(a.device);loaded=load_target_model(checkpoint,device,weights='ema' if identity['kind']=='baseline' else 'model')
-    samples=(CachedAdaptationSamples(a.cache,rows,verify=True)if a.jpeg_quality is None else
-             EncodedCachedSamples(a.cache,rows,a.data_root,a.jpeg_quality,verify=True))
+    samples=(CachedAdaptationSamples(a.cache,rows,verify=True,archive_root=a.archive_root)if a.jpeg_quality is None else
+             EncodedCachedSamples(a.cache,rows,data_root,a.jpeg_quality,verify=True,archive_root=a.archive_root))
     loader=DataLoader(samples,batch_size=a.batch_size,num_workers=a.workers,pin_memory=device.type=='cuda',shuffle=False)
     profile=SpatialProfile.load();roi=profile.native[::2,::2];records=[];start=time.monotonic()
     with torch.inference_mode(),(a.output/'per_frame.jsonl').open('x') as stream:

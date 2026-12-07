@@ -1,0 +1,78 @@
+{
+  "kst": "2026-12-08T01:30:28+09:00",
+  "free_gib": {
+    "c": 34.2,
+    "d": 281.6
+  },
+  "features": {
+    "round1": "complete",
+    "round2": "complete",
+    "round3": "complete"
+  },
+  "admissions": {
+    "round1": [
+      "GP",
+      "OLS",
+      "RF",
+      "Random"
+    ],
+    "round2": [
+      "GP",
+      "OLS",
+      "RF",
+      "Random"
+    ],
+    "round3": [
+      "GP",
+      "OLS",
+      "RF",
+      "Random"
+    ]
+  },
+  "selectors": [
+    "round1",
+    "round2",
+    "round3"
+  ],
+  "training": {
+    "round1/GP": "complete",
+    "round1/OLS": "complete",
+    "round1/Random": "complete",
+    "round1/RF": "complete",
+    "round2/GP": "complete",
+    "round2/OLS": "complete",
+    "round2/Random": "complete",
+    "round2/RF": "complete",
+    "round3/GP": "complete",
+    "round3/OLS": "complete",
+    "round3/Random": "complete",
+    "round3/RF": "complete"
+  },
+  "evaluations": [
+    "parent/m-v6/0",
+    "round1/GP/10000",
+    "round1/GP/18000",
+    "round1/OLS/10000",
+    "round1/OLS/18000",
+    "round1/RF/10000",
+    "round1/RF/18000",
+    "round1/Random/10000",
+    "round1/Random/18000",
+    "round2/GP/10000",
+    "round2/GP/18000",
+    "round2/OLS/10000",
+    "round2/OLS/18000",
+    "round2/RF/10000",
+    "round2/RF/18000",
+    "round2/Random/10000",
+    "round2/Random/18000",
+    "round3/GP/10000",
+    "round3/GP/18000",
+    "round3/OLS/10000",
+    "round3/OLS/18000",
+    "round3/RF/10000",
+    "round3/RF/18000",
+    "round3/Random/10000",
+    "round3/Random/18000"
+  ]
+}

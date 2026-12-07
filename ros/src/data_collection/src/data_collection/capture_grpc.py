@@ -45,7 +45,7 @@ class MoraiCaptureClient(object):
         except ImportError as exc:
             raise CaptureGrpcError(
                 "gRPC runtime/protobuf import failed: {}. Use the ROS Docker image "
-                "(docker/ros-noetic) or install docker/ros-noetic/requirements-grpc.txt".format(exc)
+                "(docker/online-ros/Dockerfile) or verify grpcio and protobuf".format(exc)
             )
 
         self._grpc = grpc

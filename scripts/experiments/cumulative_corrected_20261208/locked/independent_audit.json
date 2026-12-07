@@ -1,0 +1,98 @@
+[
+  {
+    "round": "round1",
+    "arm": "Random",
+    "weights": "349bbec7b74b0d91a4838de091cbc534771249379634ed1c60f38b1edd33cf27",
+    "evaluated": "550868b9a0cad00074dd51a770815e9125f442ae22d18e7637a9f76c6c1f6bb3",
+    "parent": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "admissions": "cb7635dfc704ffb8974f9fb1feb5fad643638aa0d077d7b403957e8560843110"
+  },
+  {
+    "round": "round1",
+    "arm": "OLS",
+    "weights": "177d944dd008ea8de97913d793deeb14b1270c216718145e357e58e01824a0a8",
+    "evaluated": "8f7a037a5c35e3d877da177d7d00bb01e0b0994a72ca52cfd8d7125830489e98",
+    "parent": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "admissions": "46101397ea17d85f69c98deed3439ace33243b918e236fe06efb7eeec1eedd6a"
+  },
+  {
+    "round": "round1",
+    "arm": "RF",
+    "weights": "f140b96f5c8b025258d4e2720170cd99185ba49fa0da9e4d52e85d83cf950519",
+    "evaluated": "67647c2cc2efc9ea738559ec50ddd504442c411ea65080af667513e3809fb6a7",
+    "parent": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "admissions": "0a8303eddbf1d31f3d4592068314dbefaa2808518b088417eada469a30900d8d"
+  },
+  {
+    "round": "round1",
+    "arm": "GP",
+    "weights": "58251f901ae18eecb55b568f9b2ce65fa10f6928127302394ecb4c87b776ab1e",
+    "evaluated": "f3896d27ba5fde734662a9af25d7e933e346cd278cb7dfca11733da2a33ef920",
+    "parent": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "admissions": "92001fd0dbe8b8a2641c09a90ecf895c3e5398a374ff720c12004b51cf232bc2"
+  },
+  {
+    "round": "round2",
+    "arm": "Random",
+    "weights": "aa69ecb849629b3fd0ad93c4a4569c31e99c3e9025aeceda2208e71cb3b48d12",
+    "evaluated": "cc4cc15e49ffca1f3c6dd78564065bdf081ca9ac6414bd8c3d56b1d0520a91fd",
+    "parent": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "admissions": "5216d2063bd249561d0dc402c119e89fb3b6046f9dbd360fbdfff75a2fcc91c8"
+  },
+  {
+    "round": "round2",
+    "arm": "OLS",
+    "weights": "3e21ff1a15ab2886bb5cdadb641857c2c3aba18167f9ab1e12bda4fb63ebd1c9",
+    "evaluated": "a2e8fa6485db66ac2706f4f183682f95421d3d1ac7b11d2c24019ca049419cec",
+    "parent": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "admissions": "348204605010870a9986362710d563b4c722a6f6825175236e90ec3933d0a5eb"
+  },
+  {
+    "round": "round2",
+    "arm": "RF",
+    "weights": "36599fba6eb9a3ccdbfa8ec8e96e8e576f71395908a19607f384e6b707aa1e06",
+    "evaluated": "b75e4f2029430f7db7bccf8a0864c13ea0fa8936a04ee7e35b459ed76d81fd86",
+    "parent": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "admissions": "fc74cf94bd80d360f449c79721e2709b48b6b3842d2b468cd580caf6d81c7403"
+  },
+  {
+    "round": "round2",
+    "arm": "GP",
+    "weights": "97d6900bb34e387bd8b1dc3095125af5ee8128689f0ea7b0364ef35d2f9863df",
+    "evaluated": "55571b1339a0ff1872ccffe88e4f348fb055c5e7bc7ff2548bc3a54aa1e50f64",
+    "parent": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "admissions": "aae73cee4cf7e4a756c8aa28108db10fb78a06fd992080061f7711324f96a977"
+  },
+  {
+    "round": "round3",
+    "arm": "Random",
+    "weights": "8ed892ee1e2cae88f66b175a13f5643d68e4c46e6906b7e3b45662aa67188a61",
+    "evaluated": "818898c68acaa3c940177aa8a2b1a975066a154dc388e75233928da0f91e0769",
+    "parent": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "admissions": "d48c66782ca1ee1d106977695d6ce465541c2c387e73b44625f92f8a4f3d1969"
+  },
+  {
+    "round": "round3",
+    "arm": "OLS",
+    "weights": "785e7bc43c7673eda36601bb4fc07b6767fb43a4aeda0f911cffc0220692623f",
+    "evaluated": "4e6341d82283ca49f3860ffbcdedce092135e30238f495dff0b1cff771482bf2",
+    "parent": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "admissions": "3a78423256d474d71880851357f8d3fe0ce8c8c58acae3c31a7015955801ce2b"
+  },
+  {
+    "round": "round3",
+    "arm": "RF",
+    "weights": "a33651a096c0462af03069739f616d9e18676933f4ba3c0cae7613e2d2fb0d75",
+    "evaluated": "f05b8f1105360644fa0101d31258745b16658e1f371a31bb0447bb906fdacdd9",
+    "parent": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "admissions": "2fe148c58fe57aba1c1973395c8f8c96e7277768d8c402bcac5aad9bf9486610"
+  },
+  {
+    "round": "round3",
+    "arm": "GP",
+    "weights": "a1a4027bd1207e898dcee22d84a4c0206b9ecf7b7907672d0afc89310af5f83b",
+    "evaluated": "df433105ef9edba5898f35f8c0f87be07f9147e20d91e0f8a8fefd559cc66e25",
+    "parent": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "admissions": "2a3a86f36298232423ccd33c338c0d5d56b2ed5fae6cd3b74d2800aa22b3bb45"
+  }
+]

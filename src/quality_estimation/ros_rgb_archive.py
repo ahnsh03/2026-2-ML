@@ -11,10 +11,11 @@ from .camera_udp import atomic_json,jpeg_size,utc
 def main():
     import rospy
     from sensor_msgs.msg import CompressedImage
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--topic',default='/image_jpeg/compressed');p.add_argument('--frame-id',default='Camera-1');p.add_argument('--seconds',type=float,default=300);p.add_argument('--capture-hz',type=float,default=1);p.add_argument('--max-bytes',type=int,default=1024**3);p.add_argument('--min-free-bytes',type=int,default=5*1024**3)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--topic',default='/image_jpeg/compressed');p.add_argument('--frame-id',default='Camera-1');p.add_argument('--seconds',type=float,default=300);p.add_argument('--capture-hz',type=float,default=1);p.add_argument('--max-bytes',type=int,default=1024**3);p.add_argument('--min-free-bytes',type=int)
     p.add_argument('--trigger-journal',type=Path,help='Version-bound review triggers; enables original-JPEG pre/post clips')
     p.add_argument('--event-hz',type=float,default=10);p.add_argument('--event-pre-seconds',type=float,default=5);p.add_argument('--event-post-seconds',type=float,default=10)
     a=p.parse_args(rospy.myargv()[1:])
+    if a.min_free_bytes is None:a.min_free_bytes=(20 if a.trigger_journal else 5)*1024**3
     if a.seconds<=0 or a.capture_hz<=0 or a.max_bytes<=0 or a.min_free_bytes<0:raise ValueError('invalid archive limits')
     root=a.output.resolve();root.mkdir(parents=True,exist_ok=False);(root/'rgb').mkdir()
     from collections import Counter
@@ -30,7 +31,7 @@ def main():
         from .event_recording import ClipRecorder
         recorder=ClipRecorder(root/'events',pre_seconds=a.event_pre_seconds,post_seconds=a.event_post_seconds,hz=a.event_hz)
         context['event_recording']=dict(trigger_journal=a.trigger_journal.name,pre_seconds=a.event_pre_seconds,
-            post_seconds=a.event_post_seconds,hz=a.event_hz,minimum_free_bytes=20*1024**3,maximum_bytes=2*1024**3)
+            post_seconds=a.event_post_seconds,hz=a.event_hz,minimum_free_bytes=a.min_free_bytes,maximum_bytes=2*1024**3)
         atomic_json(root/'archive.json',context)
     def callback(msg):
         with lock:

@@ -2,6 +2,14 @@
 
 이 스크립트는 실제 저속 주행에서 자료를 보존하고, 개발·보정·미사용 평가 구간을 분리해 고정 GP와 검수 후보를 검사한다. 인지모델은 Medium v6 EMA를 유지한다. 데이터·모델·원시 로그는 실험 볼륨에 저장한다.
 
+## 26.R1 텔레포트 후 수집 주행
+
+UDP 수집기의 기본 제어기는 AIMDrive Expert의 속도별 Pure Pursuit와 속도 측정값 미분을 쓰는 PID를 참고해 구성했다. 지도 진행 거리로 목표점을 정하고 곡률과 남은 거리에 맞춰 목표 속도를 낮춘다. 조향·가감속은 Windows UDP 릴레이가 반복 송신한다. 조향 부호 변환은 릴레이 한 곳에서 수행한다. [AIMDrive 조향](https://github.com/INHA-AIM/AIMDrive/blob/95a42ae5790df67ef000d654a62669147d2ec93a/AIM2026/Expert/src/control/pure_pursuit.py) · [속도 PID](https://github.com/INHA-AIM/AIMDrive/blob/95a42ae5790df67ef000d654a62669147d2ec93a/AIM2026/Expert/src/control/pid.py)
+
+- 기존 수집 명령에 `--udp-relay`를 지정하면 AIMDrive 제어기를 쓴다. 26.R1 IONIQ 5의 기본 조향 범위는 40°다. 네 채널 GT 수집과 시연은 같은 순항 목표 20km/h를 사용하며 곡선과 경로 끝에서 자동 감속한다. 더 낮은 목표가 필요하면 `--target-kph`로 지정한다. 기본 촬영 간격 1.2초에서 20km/h를 유지하면 요청 사이 이동 거리는 약 6.7m다.
+- 이전 실험을 재현할 때는 기존 조향 범위와 `--controller legacy`를 지정한다. 새 드라이브에는 새 prefix를 쓴다. 실행 폴더의 `design.json`에 제어기 이름·해시·속도가, `control.jsonl`에 조향 명령과 UDP 전륜 실측값이 남는다.
+- 촬영 없이 연속 주행감을 확인할 때는 [시연 주행 실행법](../gp_event_20261130/README.md#연속-주행-재생)을 따른다.
+
 ## 실행 순서
 
 | 순서 | 도구 | 출력·제약 |

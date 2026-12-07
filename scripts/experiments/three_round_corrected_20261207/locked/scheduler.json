@@ -1,0 +1,7 @@
+{
+  "path": "pipelined_train.py",
+  "sha256": "d507bf7402f994992016d76f48e2d77b137a2c1be23c2dfc77f78307a4a1e436",
+  "first_arm": "sequential official verify",
+  "remaining_arms": "one-ahead CPU verification with the exact CachedAdaptationSamples object handed to unmodified official trainer, same ordered membership verified twice; GPU updates serial",
+  "deployment_kst": "2026-12-07T18:03+09:00"
+}

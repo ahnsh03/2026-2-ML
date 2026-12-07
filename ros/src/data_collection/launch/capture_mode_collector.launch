@@ -11,7 +11,7 @@
   <arg name="grpc_port" default="7789"/>
   <arg name="save_topic" default="/SaveSensorData"/>
   <!-- Windows path interpreted by MORAI. Empty means MORAI's SensorData default. -->
-  <arg name="morai_file_dir" default=""/>
+  <arg name="morai_file_dir" default="$(optenv ML_MORAI_NATIVE_DIR)"/>
   <arg name="only_when_moving" default="false"/>
   <arg name="min_speed_mps" default="0.2"/>
   <arg name="require_ego" default="false"/>

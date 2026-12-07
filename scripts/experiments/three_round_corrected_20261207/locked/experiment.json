@@ -1,0 +1,153 @@
+{
+  "parent_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+  "protocol_sha256": "a6d2a68b3d37faaffb7fd3807996478e25fcccb793a23325947d6758c8edfd28",
+  "policy": {
+    "decision": "owner_confirmed_after_review_20261205",
+    "scope": "offline_candidate_selection_rounds_2_and_3",
+    "validation_manifest_sha256": "16816f85f5f740ef59c5217cf27d49856a742ab1c2d24a9374559a228b9d7ada",
+    "near_fp_min": 50,
+    "far_fp_min": 50,
+    "offroad_fp_min": 100,
+    "offroad_region": "four_upper_regions_and_hood_combined",
+    "resolution_wh": [
+      640,
+      360
+    ],
+    "fn_visible_gt_min": 200,
+    "match_radius_px": 1,
+    "minimum_correct_fraction": 0.8,
+    "weights_near_far_upper_hood": [
+      1,
+      0.25,
+      0.5
+    ],
+    "environment_iou_gates": {
+      "0+1": 0.5,
+      "2": 0.7,
+      "3+4": 0.7,
+      "OOD": 0.6
+    },
+    "quality_model": "joint28",
+    "candidates_per_round": 20480,
+    "admissions_per_round": 4096,
+    "reference_trial": {
+      "metrics_key": "Cycle1_18000",
+      "checkpoint_sha256": "100b1d253ce6b9db2a7be3d477acc6a7f480ef3aa4e9ab40b28912f81ef9ba84"
+    },
+    "prior_preregistered_four_arm_decision": "policy.lock.json"
+  },
+  "arms": [
+    "Random",
+    "OLS",
+    "RF",
+    "GP"
+  ],
+  "architecture": "TwinLiteNet+ Medium, EMA parent independently reset for each round/arm",
+  "selector": "joint28, same 1400 fit examples per geographic fold for OLS, RF, GP; calibrated score percentile; gates before ranking; random unfiltered",
+  "rf": {
+    "n_estimators": 300,
+    "min_samples_leaf": 4,
+    "max_features": 1.0,
+    "random_state": 20261205
+  },
+  "gp": "historical joint28 fold hyperparameters fixed before results, corrected targets refitted",
+  "ranking": "gate then descending calibrated weighted error utility; if fewer than 4096 gated eligible, register shortfall and rank remainder by descending estimated gate margin",
+  "round_assignment": "pilot fold for known road; deterministic SHA-256(link) modulo five for new roads",
+  "round1": "development cross-fit on historical pilot geography",
+  "round2_and_3": "frozen selectors transferred from corrected round1; no target or simulator metadata as feature; road used only for cross-fit routing",
+  "budget": 4096,
+  "full_dataset_counts": {
+    "round1": 20480,
+    "round2": 20468,
+    "round3": 20469,
+    "general_validation": 1260,
+    "confirmation": 2160,
+    "mv6_train": 26001,
+    "mv6_val": 1404
+  },
+  "strata": {
+    "round1": {
+      "day_sunny_cloudy": 4608,
+      "day_precip": 4096,
+      "night": 5120,
+      "transition": 5120,
+      "day_fog": 1536
+    },
+    "round2": {
+      "night": 5120,
+      "transition": 5120,
+      "day_sunny_cloudy": 4608,
+      "day_fog": 1536,
+      "day_precip": 4084
+    },
+    "round3": {
+      "night": 5115,
+      "transition": 5120,
+      "day_precip": 4096,
+      "day_sunny_cloudy": 4602,
+      "day_fog": 1536
+    },
+    "general_validation": {
+      "": 1260
+    },
+    "confirmation": {
+      "night": 900,
+      "day_precip": 360,
+      "transition": 540,
+      "day_sunny_cloudy": 240,
+      "day_fog": 120
+    }
+  },
+  "pixel_overlaps": {
+    "mv6_val vs mv6_train": 0,
+    "round1 vs mv6_train": 0,
+    "round1 vs mv6_val": 0,
+    "round2 vs mv6_train": 0,
+    "round2 vs mv6_val": 0,
+    "round2 vs round1": 0,
+    "round3 vs mv6_train": 0,
+    "round3 vs mv6_val": 0,
+    "round3 vs round1": 0,
+    "round3 vs round2": 0,
+    "general_validation vs mv6_train": 0,
+    "general_validation vs mv6_val": 0,
+    "general_validation vs round1": 0,
+    "general_validation vs round2": 0,
+    "general_validation vs round3": 0,
+    "confirmation vs mv6_train": 0,
+    "confirmation vs mv6_val": 0,
+    "confirmation vs round1": 0,
+    "confirmation vs round2": 0,
+    "confirmation vs round3": 0,
+    "confirmation vs general_validation": 0
+  },
+  "confirmation_link_overlap": {
+    "round1": [],
+    "round2": [],
+    "round3": []
+  },
+  "manifest_hashes": {
+    "confirmation": "b879e571f3d9c1513ef8eee25b056d38b3e43f7d69ada418105fb470015a4c60",
+    "general_validation": "6a72af52d6e55b9d0c335e1ed4f65bf9adee00eace2bc4908f37cd2e80f5caa8",
+    "mv6_train": "1173c9305b4be7cf29c4eee392b2ef09523a3705d9dee80ba6f0ba586df0e48c",
+    "mv6_val": "8e390ede8d062c1227911f6de05cb0b7a21742fa7ff066c1319510672b02e2d4",
+    "round1": "0b8257b9e07da5cc9e6313d49d4f765a8df071a0f20dc52bb8d44f182f733e41",
+    "round2": "e6d73ee0f2449635020b0f3cebd6762d71bfbee58fefb53055d60fed4090a800",
+    "round3": "e13421bd7540f4d1378810571e98d805fad1ffa8a69ef45a8733fa8db33cc25a"
+  },
+  "corrected_manifest_hashes": {
+    "round1": "8aa572aa9efe56eede375888bb1e336ba55ebc84e882494de9264dcd90a4f2aa",
+    "round2": "1edfc36ec4d3666fa171183abfd8029007e1b29197dd6a41285c339681d46f76",
+    "round3": "f8bd1e79f4c578b0393ac791c5997aafa0a7da9c964f849712613042f41d2d64",
+    "confirmation": "468b5f33c53f88dbfe511bb1b6307347eec8db4e2d925e9ce1ce38a38aa3a162",
+    "general_validation": "16816f85f5f740ef59c5217cf27d49856a742ab1c2d24a9374559a228b9d7ada",
+    "mv6_train": "3f8402a11de1bc5e2b41fbc1e1fcbbf0461b178770b3affd9110b1fda21e3100",
+    "mv6_val": "0521b343816f93f59c2b28ed5dc425e9bd0475fad959cfb29d6baec23a68e9e6",
+    "mv6_test": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "overrides_sha256": "70f09d62208f26bab739378f5a2cc7e1efea7fe50a3e799ff16c1341b811cc39",
+  "policy_sha256": "04621aa68e75b2620a88435088e9b661cf80856c5a48744a72adf2d9a1862048",
+  "primary": "confirmation 2160, six weather x 24 hours x three road cells equally weighted at 18000; 10000 secondary; report every model, one seed per arm",
+  "evaluation": "same fixed general-road 1260 JPEG90, new confirmation 2160 JPEG90, original 1404 retention lossless; same model/sets for every arm",
+  "geometry_profile": "roi9-front-v1"
+}

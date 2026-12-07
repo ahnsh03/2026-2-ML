@@ -1,0 +1,101 @@
+{
+  "round1": {
+    "unique_selected": 8953,
+    "arm_receipts": {
+      "Random": {
+        "rows": 4096,
+        "manifest_sha256": "cb7635dfc704ffb8974f9fb1feb5fad643638aa0d077d7b403957e8560843110",
+        "corrected_semantic_used": 446,
+        "round_input": "0b8257b9e07da5cc9e6313d49d4f765a8df071a0f20dc52bb8d44f182f733e41",
+        "native_mask_compared_to_review": true
+      },
+      "OLS": {
+        "rows": 4096,
+        "manifest_sha256": "46101397ea17d85f69c98deed3439ace33243b918e236fe06efb7eeec1eedd6a",
+        "corrected_semantic_used": 438,
+        "round_input": "0b8257b9e07da5cc9e6313d49d4f765a8df071a0f20dc52bb8d44f182f733e41",
+        "native_mask_compared_to_review": true
+      },
+      "RF": {
+        "rows": 4096,
+        "manifest_sha256": "0a8303eddbf1d31f3d4592068314dbefaa2808518b088417eada469a30900d8d",
+        "corrected_semantic_used": 398,
+        "round_input": "0b8257b9e07da5cc9e6313d49d4f765a8df071a0f20dc52bb8d44f182f733e41",
+        "native_mask_compared_to_review": true
+      },
+      "GP": {
+        "rows": 4096,
+        "manifest_sha256": "92001fd0dbe8b8a2641c09a90ecf895c3e5398a374ff720c12004b51cf232bc2",
+        "corrected_semantic_used": 372,
+        "round_input": "0b8257b9e07da5cc9e6313d49d4f765a8df071a0f20dc52bb8d44f182f733e41",
+        "native_mask_compared_to_review": true
+      }
+    }
+  },
+  "round2": {
+    "unique_selected": 9243,
+    "arm_receipts": {
+      "Random": {
+        "rows": 4096,
+        "manifest_sha256": "5216d2063bd249561d0dc402c119e89fb3b6046f9dbd360fbdfff75a2fcc91c8",
+        "corrected_semantic_used": 0,
+        "round_input": "e6d73ee0f2449635020b0f3cebd6762d71bfbee58fefb53055d60fed4090a800",
+        "native_mask_compared_to_review": true
+      },
+      "OLS": {
+        "rows": 4096,
+        "manifest_sha256": "348204605010870a9986362710d563b4c722a6f6825175236e90ec3933d0a5eb",
+        "corrected_semantic_used": 0,
+        "round_input": "e6d73ee0f2449635020b0f3cebd6762d71bfbee58fefb53055d60fed4090a800",
+        "native_mask_compared_to_review": true
+      },
+      "RF": {
+        "rows": 4096,
+        "manifest_sha256": "fc74cf94bd80d360f449c79721e2709b48b6b3842d2b468cd580caf6d81c7403",
+        "corrected_semantic_used": 0,
+        "round_input": "e6d73ee0f2449635020b0f3cebd6762d71bfbee58fefb53055d60fed4090a800",
+        "native_mask_compared_to_review": true
+      },
+      "GP": {
+        "rows": 4096,
+        "manifest_sha256": "aae73cee4cf7e4a756c8aa28108db10fb78a06fd992080061f7711324f96a977",
+        "corrected_semantic_used": 0,
+        "round_input": "e6d73ee0f2449635020b0f3cebd6762d71bfbee58fefb53055d60fed4090a800",
+        "native_mask_compared_to_review": true
+      }
+    }
+  },
+  "round3": {
+    "unique_selected": 9319,
+    "arm_receipts": {
+      "Random": {
+        "rows": 4096,
+        "manifest_sha256": "d48c66782ca1ee1d106977695d6ce465541c2c387e73b44625f92f8a4f3d1969",
+        "corrected_semantic_used": 0,
+        "round_input": "e13421bd7540f4d1378810571e98d805fad1ffa8a69ef45a8733fa8db33cc25a",
+        "native_mask_compared_to_review": true
+      },
+      "OLS": {
+        "rows": 4096,
+        "manifest_sha256": "3a78423256d474d71880851357f8d3fe0ce8c8c58acae3c31a7015955801ce2b",
+        "corrected_semantic_used": 0,
+        "round_input": "e13421bd7540f4d1378810571e98d805fad1ffa8a69ef45a8733fa8db33cc25a",
+        "native_mask_compared_to_review": true
+      },
+      "RF": {
+        "rows": 4096,
+        "manifest_sha256": "2fe148c58fe57aba1c1973395c8f8c96e7277768d8c402bcac5aad9bf9486610",
+        "corrected_semantic_used": 0,
+        "round_input": "e13421bd7540f4d1378810571e98d805fad1ffa8a69ef45a8733fa8db33cc25a",
+        "native_mask_compared_to_review": true
+      },
+      "GP": {
+        "rows": 4096,
+        "manifest_sha256": "2a3a86f36298232423ccd33c338c0d5d56b2ed5fae6cd3b74d2800aa22b3bb45",
+        "corrected_semantic_used": 0,
+        "round_input": "e13421bd7540f4d1378810571e98d805fad1ffa8a69ef45a8733fa8db33cc25a",
+        "native_mask_compared_to_review": true
+      }
+    }
+  }
+}

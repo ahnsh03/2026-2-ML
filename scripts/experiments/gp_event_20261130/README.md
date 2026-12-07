@@ -20,3 +20,15 @@
 학습은 `quality_estimation.retrain_streaming`, 실시간 수동 주행은 `roslaunch ml_quality_monitor online.launch`를 사용한다. 실제 장비의 데이터 경로는 로컬 환경파일과 실험 원장에 둔다. 기본 런치는 오류 검수 구간만 녹화한다. GT 탐색 녹화는 `enable_gt_audit:=true`로 별도 활성화하며, 불확실성이 높다는 이유로 실패라고 부르지 않는다.
 
 `smooth_demo_drive.py`는 별도의 저속 연구용 제어기다. 수동 주행 런치에서 실행되지 않는다. 연결된 한 경로를 연속 주행하며 속도·조향 변화율을 제한하고, watchdog·경로 이탈·진행 정지 기준으로 중단한다. SDK/UDP 제어기와 ROS 관찰기의 제어 권한을 섞지 않는다.
+
+## 연속 주행 재생
+
+Windows에서 [UDP 릴레이](../roi9_drive_20261126/windows_udp_relay.ps1)를 `-Root`로 지정한 새 실험 디렉터리에 실행한다. 시뮬레이터는 P단 정차 상태에서 시작한다. SDK 환경에서 팀 레포 루트를 기준으로 다음 명령을 실행한다. `PLAN`은 `points`(지도 좌표의 순서 있는 배열)와 `start_pose`(location·rotation)를 가진 주행 계획이고 `RELAY`는 Windows와 공유하는 릴레이 경로다. `OUT`은 새 결과 경로다.
+
+```bash
+PYTHONPATH="src:${PYTHONPATH}" python scripts/experiments/gp_event_20261130/smooth_demo_drive.py \
+  --plan "$PLAN" --udp-relay "$RELAY" --output "$OUT" --endpoint "$MORAI_ENDPOINT" \
+  --hard-stop-utc "$(date -u -d '+5 minutes' '+%FT%T+00:00')"
+```
+
+시연과 네 채널 GT 수집의 기본 순항 목표는 20km/h다. 곡률과 남은 경로에 따라 감속한다. `--target-kph`로 더 낮은 목표를 지정할 수 있다. 원격 상태 수신이 끊기거나 경로를 벗어나면 중단한다. 주행 중 `$OUT/STOP` 파일로 시연을 종료할 수 있다. 실측 전륜 조향각은 `control.jsonl`의 `actual_steering_deg`에 기록한다. 릴레이 종료는 공유 디렉터리에 `STOP` 파일을 만드는 방식이다. 릴레이가 마지막 P단 패킷을 보낸 뒤 키보드 모드를 확인한다.

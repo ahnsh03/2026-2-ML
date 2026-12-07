@@ -20,14 +20,14 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for key in ['plan','output','udp-relay']:p.add_argument('--'+key,type=Path,required=True)
     p.add_argument('--endpoint',default='host.docker.internal:7789')
-    p.add_argument('--target-kph',type=float,default=8.)
+    p.add_argument('--target-kph',type=float,default=SmoothTracker.cruise_kph)
     p.add_argument('--native-velocity-divisor',type=float,default=3.6)
     p.add_argument('--steering-range-deg',type=float,default=40.)
     p.add_argument('--condition-settle-seconds',type=float,default=4.)
     p.add_argument('--maximum-seconds',type=float,default=900.)
     p.add_argument('--hard-stop-utc',required=True)
     a=p.parse_args();deadline=datetime.fromisoformat(a.hard_stop_utc)
-    if deadline.tzinfo is None or not 0<a.target_kph<=8 or not 0<a.maximum_seconds<=900:
+    if deadline.tzinfo is None or not 0<a.target_kph<=SmoothTracker.cruise_kph or not 0<a.maximum_seconds<=900:
         raise ValueError('timezone-aware deadline and bounded low-speed drive required')
     if a.output.exists():raise ValueError('preserve previous drive evidence')
     plan=json.loads(a.plan.read_text());points=np.asarray(plan['points'],float)
@@ -35,15 +35,16 @@ def main():
     if not 30<tracker.stations[-1]<=1500:raise ValueError('bounded continuous route required')
     a.output.mkdir(parents=True);session=Session(a)
     state=session.state();mode=session.actor.GetVehicleControlMode(session.ego,timeout=5)
-    command=json.loads((a.udp_relay/'command.json').read_text())
+    command_path=a.udp_relay/'command.json'
+    armed=command_path.exists() and json.loads(command_path.read_text())['armed']
     if(state.vehicle_state.gear_mode!=GEAR_MODE_P or norm(state.global_velocity)/a.native_velocity_divisor>.02
-       or command['armed']or mode.mode not in [VEHICLE_CONTROL_KEYBOARD,VEHICLE_CONTROL_AUTO_MODE]):
+       or armed or mode.mode not in [VEHICLE_CONTROL_KEYBOARD,VEHICLE_CONTROL_AUTO_MODE]):
         session.channel.close();raise ValueError('fresh disarmed relay, Park and standstill required')
     initial=dict(utc=utc(),ego=message(state),mode=message(mode),weather=message(session.environment.GetWeather(Empty(),timeout=5)),
         weather_type=session.environment.GetWeather(Empty(),timeout=5).type,
         time=message(session.environment.GetTime(Empty(),timeout=5)))
     save(a.output/'before.json',initial)
-    save(a.output/'design.json',dict(version='continuous-low-speed-demo-1',plan_sha256=digest(a.plan),
+    save(a.output/'design.json',dict(version=SmoothTracker.profile,plan_sha256=digest(a.plan),
         driver_sha256=digest(Path(__file__)),controller_sha256=digest(repo/'src/simulator_control/smooth_tracking.py'),
         target_kph=a.target_kph,route_length_m=float(tracker.stations[-1]),
         uses_ground_truth=False,requests_sensor_capture=False,driver_emits_vehicle_commands=True,
@@ -73,7 +74,7 @@ def main():
             xy=np.array([state.transform.location.x,state.transform.location.y])
             dt=tick-previous;previous=tick
             result=tracker.update(xy,state.transform.rotation.z,speed,dt)
-            if result['cte_m']>1. or speed>3.2:raise RuntimeError('tracking or speed guard exceeded')
+            if result['cte_m']>1. or speed>max(3.2,a.target_kph/3.6+.8):raise RuntimeError('tracking or speed guard exceeded')
             if tick-began>15 and result['station_m']<2:raise RuntimeError('no measured progress')
             if result['station_m']-progress_station>=.5:
                 progress_time=tick;progress_station=result['station_m']
@@ -91,7 +92,8 @@ def main():
                 phase('condition_change_begin',condition=condition)
                 future=pool.submit(session.set_condition,condition['weather'],condition['hour'])
             session.control(throttle=result['throttle'],brake=result['brake'],steer=result['steer'])
-            row=dict(utc=utc(),elapsed=tick-began,xy=xy.tolist(),yaw_deg=state.transform.rotation.z,**result)
+            row=dict(utc=utc(),elapsed=tick-began,xy=xy.tolist(),yaw_deg=state.transform.rotation.z,
+                actual_steering_deg=session.last_udp_state['front_steer_deg'],**result)
             records.append(row);stream.write(json.dumps(row,allow_nan=False)+'\n')
             if tick-last_flush>=1:stream.flush();last_flush=tick
             time.sleep(max(0,.05-(time.monotonic()-tick)))

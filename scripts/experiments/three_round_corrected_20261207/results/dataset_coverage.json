@@ -1,0 +1,139 @@
+{
+  "coverage": {
+    "round1": {
+      "roads": 101,
+      "sessions": 979,
+      "weather_hour_cells": 92,
+      "road_weather_hour_cells": 1754,
+      "largest_road": [
+        [
+          "A2256W001069",
+          1757
+        ]
+      ]
+    },
+    "round2": {
+      "roads": 69,
+      "sessions": 829,
+      "weather_hour_cells": 144,
+      "road_weather_hour_cells": 829,
+      "largest_road": [
+        [
+          "A2256W000962",
+          360
+        ]
+      ]
+    },
+    "round3": {
+      "roads": 69,
+      "sessions": 825,
+      "weather_hour_cells": 144,
+      "road_weather_hour_cells": 824,
+      "largest_road": [
+        [
+          "A2256W000962",
+          360
+        ]
+      ]
+    },
+    "general_validation": {
+      "roads": 7,
+      "sessions": 264,
+      "weather_hour_cells": 144,
+      "road_weather_hour_cells": 252,
+      "largest_road": [
+        [
+          "A2256W000334",
+          720
+        ]
+      ]
+    },
+    "confirmation": {
+      "roads": 3,
+      "sessions": 432,
+      "weather_hour_cells": 144,
+      "road_weather_hour_cells": 432,
+      "largest_road": [
+        [
+          "A2256W001094",
+          720
+        ]
+      ]
+    }
+  },
+  "intersections": {
+    "round1 vs round2": {
+      "shared_roads": 24,
+      "shared_sessions": 0
+    },
+    "round1 vs round3": {
+      "shared_roads": 24,
+      "shared_sessions": 0
+    },
+    "round1 vs general_validation": {
+      "shared_roads": 1,
+      "shared_sessions": 0
+    },
+    "round1 vs confirmation": {
+      "shared_roads": 0,
+      "shared_sessions": 0
+    },
+    "round2 vs round3": {
+      "shared_roads": 69,
+      "shared_sessions": 0
+    },
+    "round2 vs general_validation": {
+      "shared_roads": 0,
+      "shared_sessions": 0
+    },
+    "round2 vs confirmation": {
+      "shared_roads": 0,
+      "shared_sessions": 0
+    },
+    "round3 vs general_validation": {
+      "shared_roads": 0,
+      "shared_sessions": 0
+    },
+    "round3 vs confirmation": {
+      "shared_roads": 0,
+      "shared_sessions": 0
+    },
+    "general_validation vs confirmation": {
+      "shared_roads": 0,
+      "shared_sessions": 0
+    }
+  },
+  "strata": {
+    "round1": {
+      "day_sunny_cloudy": 4608,
+      "day_precip": 4096,
+      "night": 5120,
+      "transition": 5120,
+      "day_fog": 1536
+    },
+    "round2": {
+      "night": 5120,
+      "transition": 5120,
+      "day_sunny_cloudy": 4608,
+      "day_fog": 1536,
+      "day_precip": 4084
+    },
+    "round3": {
+      "night": 5115,
+      "transition": 5120,
+      "day_precip": 4096,
+      "day_sunny_cloudy": 4602,
+      "day_fog": 1536
+    },
+    "general_validation": {
+      "": 1260
+    },
+    "confirmation": {
+      "night": 900,
+      "day_precip": 360,
+      "transition": 540,
+      "day_sunny_cloudy": 240,
+      "day_fog": 120
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "independent_protocol": "53f01b98748cb8d2183ecf0f0dd65f96085f7165c1937d16e8220228f34909b8",
+  "source_audit_sha": "56d458b650bac33ffc72324e209241455cedae1ad8998530df72e54256786f77",
+  "rounds": [
+    1,
+    2,
+    3
+  ],
+  "budget_each": 4096,
+  "arms": [
+    "Random",
+    "OLS",
+    "RF",
+    "GP"
+  ],
+  "parent": "own previous final step 18000; round1 is a reference to the independent trial",
+  "batch": "4 new + 4 cycling uniform from complete original + all own previous admissions, distill from own parent",
+  "optimizer": "same reference protocol 18k steps, seed 20261205, same fresh optimizer each update",
+  "blind": "candidate branch only reads JPEG90/RGB and own-parent outputs (no GT fields); lock selection JSON + SHA before evaluation or mask join; random same seeded manifest IDs as independent",
+  "prior_labels": "only own previous admissions, recompute 28 features and corrected 4 targets with own parent; candidate does not enter fitting/calibration. Fold f tests candidate roads assigned f; past eligible fit folds exclude f and (f+1)%5; calibration uses (f+1)%5; train up to 1400 stratified link/stratum seed 260512+f as in independent. Past calibration uses all available in that fold. No model or policy search.",
+  "preregistration": "photometric8 e-means assignments and cutoffs 0.50/0.70/0.70/0.60, historic GP parameters per fold, RF/OLS hyperparameters, posterior-mean ranking and gate/backfill tie ordering identical to independent. No ranking-dependent tuning. Same previously approved ROI9 and corrected GT.",
+  "endpoints": "confirmation 2160, 432 cells equal; original retention 1404 pooled, general validation 1260 secondary; use fixed final 18k, carry forward even if performance falls",
+  "reporting": "one seed. Model-specific candidate error targets may change after retraining; cumulative efficacy evaluated on common fixed test. At 10:00 KST snapshot available numbers if still running."
+}

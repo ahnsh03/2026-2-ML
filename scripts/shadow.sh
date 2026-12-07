@@ -44,10 +44,14 @@ Recording requires ROS and an explicitly model-bound calibrated event policy.
 TXT
 }
 ensure_bridge() {
-  local name="${ML_SHADOW_ROS_CONTAINER:-ml-shadow-ros}" image="${ML_SHADOW_ROS_IMAGE:-ml-shadow-ros:noetic-20261129}"
+  local name="${ML_SHADOW_ROS_CONTAINER:-ml-shadow-ros}" image="${ML_SHADOW_ROS_IMAGE:-${ML_QUALITY_ROS_IMAGE:-ml-quality-ros:noetic}}"
   if docker inspect "$name" >/dev/null 2>&1; then
     if [[ "$(docker inspect -f '{{index .Config.Labels "org.ml-shadow.owner"}}' "$name")" != team-repo ]]; then
       echo "[ERROR] $name is not managed by this script; choose ML_SHADOW_ROS_CONTAINER." >&2;return 1
+    fi
+    if [[ "$(docker inspect -f '{{.Image}}' "$name")" != "$(docker image inspect -f '{{.Id}}' "$image")" ]]; then
+      echo "[ERROR] $name uses an older ROS image. Stop the session and recreate the bridge with $image." >&2
+      return 1
     fi
     # A persistent bridge must archive into the same volume the worker reads.
     if ! docker inspect -f '{{json .Mounts}}' "$name" | python3 -c '
@@ -60,7 +64,7 @@ if any(mounts.get(k)!=v for k,v in expected.items()):
 ' "$repo" "$root"; then return 1; fi
     if [[ "$(docker inspect -f '{{.State.Running}}' "$name")" != true ]]; then docker start "$name" >/dev/null; fi
   else
-    if ! docker image inspect "$image" >/dev/null 2>&1; then docker build -t "$image" "$repo/docker/shadow-ros"; fi
+    if ! docker image inspect "$image" >/dev/null 2>&1; then docker build -f "$repo/docker/online-ros/Dockerfile" -t "$image" "$repo"; fi
     docker run -d --name "$name" --label org.ml-shadow.owner=team-repo -p "${ML_SHADOW_ROS_PORT:-9090}":9090 \
       -v "$repo":/workspace:ro -v "$root":/shadow "$image" >/dev/null
   fi
@@ -187,10 +191,11 @@ PY
   if [[ "$primary_only" != true ]]; then comparison_flags=(--gp-bundle "$review_root/GP_only" --rf-bundle "$review_root/RF_only");fi
   # The worker initializes before the receiver starts, avoiding startup losses.
   maximum="$(python3 -c 'import sys;print(float(sys.argv[1])+120)' "$seconds")"
-  docker run -d --name "$worker" --label org.ml-shadow.owner=team-repo "${gpu[@]}" --user "$(id -u):$(id -g)" \
+  docker run -d --rm --name "$worker" --label org.ml-shadow.owner=team-repo "${gpu[@]}" --user "$(id -u):$(id -g)" \
     -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1 -e PYTHONPATH=/workspace/src -e OPENBLAS_NUM_THREADS=2 -e OMP_NUM_THREADS=2 \
     -v "$repo":/workspace:ro -v "$session":/session -w /workspace "$ML_RESOLVED_IMAGE" \
-    python3 -m quality_estimation.shadow_worker --archive /session/archive --output /session/review --perception-release "$perception_release" \
+    bash -c 'set -o pipefail; python3 -u -m quality_estimation.shadow_worker "$@" 2>&1 | tee /session/worker.log' _ \
+    --archive /session/archive --output /session/review --perception-release "$perception_release" \
     --bundle "$review_root/primary" "${comparison_flags[@]}" \
     --device "$device" --watch --maximum-seconds "$maximum" --window "$window" "${event_flags[@]}" >/dev/null
   python3 - "$root/active.json" "$session" "$worker" "$transport" <<'PY'
@@ -201,13 +206,17 @@ PY
   ready=false
   for ((i=0;i<120;i++)); do
     if [[ -f "$session/review/READY.json" ]]; then ready=true;break;fi
-    [[ "$(docker inspect -f '{{.State.Running}}' "$worker")" == true ]] || break
+    [[ "$(docker inspect -f '{{.State.Running}}' "$worker" 2>/dev/null || true)" == true ]] || break
     sleep .25
   done
-  if [[ "$ready" != true ]]; then docker logs "$worker" >&2;echo 'Worker did not become ready. Inspect status before restarting.' >&2;exit 1;fi
+  if [[ "$ready" != true ]]; then
+    if [[ -f "$session/worker.log" ]]; then cat "$session/worker.log" >&2; else docker logs "$worker" >&2 2>/dev/null || true; fi
+    echo 'Worker did not become ready. Inspect the session before restarting.' >&2
+    exit 1
+  fi
   if [[ "$transport" == ros ]]; then
     relative="${session#"$root"/}"
-    if [[ "$record" == true ]]; then receiver_flags=(--trigger-journal "/shadow/$relative/review/triggers.jsonl" --min-free-bytes 21474836480);fi
+    if [[ "$record" == true ]]; then receiver_flags=(--trigger-journal "/shadow/$relative/review/triggers.jsonl" --min-free-bytes "${ML_MIN_FREE_BYTES:-21474836480}");fi
     docker exec -d "$bridge" bash -lc 'source /opt/ros/noetic/setup.bash; export PYTHONPATH=/workspace/src:$PYTHONPATH; log="$1";shift; exec python3 -m quality_estimation.ros_rgb_archive "$@" >"$log" 2>&1' _ \
       "/shadow/$relative/receiver.log" --output "/shadow/$relative/archive" --seconds "$seconds" --capture-hz "$hz" --topic "${ML_SHADOW_TOPIC:-/image_jpeg/compressed}" "${receiver_flags[@]}"
   else
