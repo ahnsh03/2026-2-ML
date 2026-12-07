@@ -34,6 +34,19 @@ diff -u sites/curve/dist/results/independent/quality-diagnostics.csv curve-artif
 각 ZIP을 별도 디렉터리에 풀면 그 안에서도 `sha256sum -c SHA256SUMS`로 내부 파일을 확인할 수 있다. 선별 목록 확정 시점의 점수와 나중에 연결한 정답은 별도 NPZ로 보존했다. 특징 수 개발 비교에는 교정 이전 라벨을 사용했다. 최종 성능 표에는 교정 GT로 재평가한 독립 실험을 사용한다.
 
 
+### 인지 가중치 한 개로 차선 마스크 만들기
+
+저장소가 쓰는 PyTorch·OpenCV 환경에서 아래 예시는 독립 2회차 GP가 선별한 데이터로 재학습한 **차선 인지모델**을 CPU로 실행한다. 출력 PNG는 원본 이미지와 같은 크기의 클래스 ID 맵이다(0 배경, 1 흰색 차선, 2 황색 차선, 3 정지선). 기본 m-v6의 `baseline/best_mean.pt`는 `--weights ema`를 사용한다. 저장소에 있는 RGB 한 장에 대해 공개 원본과 12개 독립 최종본, 12개 중간본 모두 실제 CPU 추론을 확인했다.
+
+```bash
+git submodule update --init third_party/TwinLiteNetPlus
+unzip -q curve-artifacts/independent-perception.zip -d curve-artifacts/perception
+digest=$(awk -F, '$1=="round2" && $2=="GP" && $3==18000 {print $5}' docs/experiments/controlled-202612/independent-weights.csv)
+PYTHONPATH=src TWINLITE_ROOT="$PWD/third_party/TwinLiteNetPlus" python3 scripts/experiments/curve_release/preview_checkpoint.py \
+  curve-artifacts/perception/round2/GP/checkpoint.pt "$digest" \
+  sites/curve/dist/assets/storm-approach/RGB.png curve-artifacts/lane-classes.png
+```
+
 ### 공개 가중치로 직접 점수 재현하기
 
 아래 명령은 위에서 받은 릴리스 ZIP의 SHA-256을 먼저 확인한 뒤, 2회차 각 도로 분할에서 12장씩 읽는다. 학습된 OLS·RF·GP 15개를 실제로 불러와 외형 그룹, 예상 IoU, 세 공간 오류 예측과 검수 순위 점수를 원래 동결한 값과 비교한다. NumPy, SciPy, scikit-learn과 joblib을 사용하며 GPU와 MORAI는 필요하지 않다. `--collection round2` 또는 `--collection round3`와 `--per-fold`로 대조 범위를 지정한다. 릴리스에서 다시 받은 15개 모델로 새 두 세션 40,937장의 환경 그룹과 세 모델 예측(122,811건)을 원장과 대조했다. [근거가 된 환경 군집의 분할별 중심·스케일·경계](../../../scripts/experiments/three_round_corrected_20261207/locked/appearance-model.json)
