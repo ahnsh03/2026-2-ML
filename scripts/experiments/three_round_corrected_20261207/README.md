@@ -19,6 +19,6 @@
 
 ## 기록 위치
 
-실행 자료는 D 드라이브의 `MORAI-Experiments/runs/three-round-corrected-20261207/`에 있다. 회차와 방법별 `model/checkpoint.pt`는 18,000스텝 최종 가중치, `model/milestones/step_010000.pt`는 같은 학습의 중간 가중치다. `model/latest.pt`는 중단 복구용이다. `selection`에는 4,096개 선택 ID, 동결한 점수, 사후에 조인한 GT 오류 표적을 저장한다. `evaluation`에는 모델별·프레임별 평가 결과가 있다. 원본은 G 데이터셋에 있고 교정 GT 위치는 [교정 릴리스](../junction_dash_audit_20261207/full_release/README.md)에 기록했다.
+실행 자료는 D 드라이브의 `MORAI-Experiments/runs/three-round-corrected-20261207/`에 있다. 회차와 방법별 `model/checkpoint.pt`는 18,000스텝 최종 가중치, `model/milestones/step_010000.pt`는 같은 학습의 중간 가중치다. `model/latest.pt`는 중단 복구용이다. `selection`에는 4,096개 선택 ID, 동결한 점수, 사후에 조인한 GT 오류 표적을 저장한다. `evaluation`에는 모델별·프레임별 평가 결과가 있다. 원본은 G 데이터셋에 있고 교정 GT 위치는 [교정 릴리스](../../../docs/experiments/controlled-202612/gt-audit.json)에 기록했다.
 
 [기준 모델과 학습 모델 수치](results/perception.csv) · [학습 및 평가 원장 갱신 코드](report.py)

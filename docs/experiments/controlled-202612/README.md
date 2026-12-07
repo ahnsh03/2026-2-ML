@@ -21,7 +21,7 @@
 ```bash
 mkdir -p curve-artifacts
 gh release download curve-independent-20261208 --repo ahnsh03/2026-2-ML --dir curve-artifacts
-(cd curve-artifacts && sha256sum -c independent-SHA256SUMS.txt)
+(cd curve-artifacts && sha256sum -c independent-SHA256SUMS.txt && sha256sum -c independent-training-SHA256SUMS.txt)
 python3 scripts/experiments/curve_release/analyze_quality.py \
   --evidence curve-artifacts/independent-evidence.zip \
   --selectors curve-artifacts/independent-selectors.zip \
@@ -79,3 +79,9 @@ python3 scripts/experiments/curve_release/analyze_trajectories.py \
   curve-artifacts/cumulative-evidence.zip curve-artifacts/cumulative-parent-quality.csv
 diff -u sites/curve/dist/results/independent/cumulative-parent-quality.csv curve-artifacts/cumulative-parent-quality.csv
 ```
+
+### 실제 학습에 들어간 표본과 단계별 로그
+
+[독립 학습 원장 ZIP](https://github.com/ahnsh03/2026-2-ML/releases/download/curve-independent-20261208/independent-training-records.zip)에는 12개 완료된 실행이 서명한 신규·재학습 입력 목록, 학습 멤버십, 스텝 로그, 소스, 프로토콜 및 실행 기록이 있다. ZIP의 `training-files.csv`에는 원래 실행 경로, ZIP 안의 위치와 SHA-256이 들어 있다. 같은 원래 데이터 재생 목록처럼 바이트가 동일한 파일은 한 번만 저장했다. 인지 가중치는 앞의 별도 인지 모델 ZIP에서 받는다. [학습 원장 ZIP 체크섬](independent-training-SHA256SUMS.txt)
+
+수집 영상의 차선 GT를 교정한 원래 감사에서 1회차 1,988장의 교차로 점선 분류를 수정했다. 2회차는 입력 오류 12장, 3회차는 11장을 제외해 최종 후보가 20,468장과 20,469장이다. 원본 영상·마스크의 추적 정보는 공개한 고정 표본 목록과 평가 패널의 해시에 있다. [서명된 GT 전수검사 요약 사본](gt-audit.json)

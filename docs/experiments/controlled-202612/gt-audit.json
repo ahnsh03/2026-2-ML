@@ -1,0 +1,288 @@
+{
+  "scope": "Visible junction guide dashes encoded as stopline. All released frame rows were screened. Manual RGB review covered exemplars and selected individual marks; other decisions used recorded depth, shape and position.",
+  "start_epoch": 1796613718,
+  "end_epoch": 1796616354,
+  "scan_complete_epoch": 1796613941,
+  "archive_root": "/mnt/g/MORAI-Dataset",
+  "sources": {
+    "round1": {
+      "rows": 20480,
+      "sha256": "9cf68269b64c873b3114b379d065782f308f9a8e34dc9f39d3fbaaec830ebca1",
+      "source": "releases/ml-three-round-20261206/round1/evaluation_join.jsonl"
+    },
+    "round2": {
+      "rows": 20480,
+      "sha256": "d05073eebe216910d1eeb5daa2996e6f0cf25f4b4481161f51a692b9545dd917",
+      "source": "releases/ml-three-round-20261206/round2/evaluation_join.jsonl"
+    },
+    "round3": {
+      "rows": 20480,
+      "sha256": "9f2041422b485cafcddd86a7cbbf43215170eb065017545385cf6d61b69f0dc5",
+      "source": "releases/ml-three-round-20261206/round3/evaluation_join.jsonl"
+    },
+    "confirmation": {
+      "rows": 2160,
+      "sha256": "468b5f33c53f88dbfe511bb1b6307347eec8db4e2d925e9ce1ce38a38aa3a162",
+      "source": "releases/ml-three-round-20261206/confirmation/evaluation_join.jsonl"
+    },
+    "general_validation": {
+      "rows": 1260,
+      "sha256": "16816f85f5f740ef59c5217cf27d49856a742ab1c2d24a9374559a228b9d7ada",
+      "source": "releases/ml-general-road-validation-v1/manifest.jsonl"
+    },
+    "mv6_train": {
+      "rows": 26001,
+      "sha256": "3f8402a11de1bc5e2b41fbc1e1fcbbf0461b178770b3affd9110b1fda21e3100",
+      "source": "releases/m-v6/portable/train.jsonl"
+    },
+    "mv6_val": {
+      "rows": 1404,
+      "sha256": "0521b343816f93f59c2b28ed5dc425e9bd0475fad959cfb29d6baec23a68e9e6",
+      "source": "releases/m-v6/portable/val.jsonl"
+    },
+    "mv6_test": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "releases/m-v6/portable/test.jsonl"
+    }
+  },
+  "unique_source_masks": 91529,
+  "reused_corrected_frames": 179,
+  "groups": {
+    "round1": {
+      "frames": 20480,
+      "frames_with_source_stopline": 13389,
+      "components": 93441,
+      "corrected_frames": 1988,
+      "edited_components": 21372,
+      "edited_pixels": 3275681,
+      "frames_with_unresolved": 2058,
+      "unresolved_components": 13722,
+      "unchanged_frames": 18492,
+      "usable_frames": 20480,
+      "excluded_input_pairs": 0
+    },
+    "round2": {
+      "frames": 20480,
+      "frames_with_source_stopline": 9720,
+      "components": 30576,
+      "corrected_frames": 0,
+      "edited_components": 0,
+      "edited_pixels": 0,
+      "frames_with_unresolved": 30,
+      "unresolved_components": 36,
+      "unchanged_frames": 20480,
+      "usable_frames": 20468,
+      "excluded_input_pairs": 12
+    },
+    "round3": {
+      "frames": 20480,
+      "frames_with_source_stopline": 9625,
+      "components": 30175,
+      "corrected_frames": 0,
+      "edited_components": 0,
+      "edited_pixels": 0,
+      "frames_with_unresolved": 35,
+      "unresolved_components": 36,
+      "unchanged_frames": 20480,
+      "usable_frames": 20469,
+      "excluded_input_pairs": 11
+    },
+    "confirmation": {
+      "frames": 2160,
+      "frames_with_source_stopline": 848,
+      "components": 1854,
+      "corrected_frames": 0,
+      "edited_components": 0,
+      "edited_pixels": 0,
+      "frames_with_unresolved": 0,
+      "unresolved_components": 0,
+      "unchanged_frames": 2160,
+      "usable_frames": 2160,
+      "excluded_input_pairs": 0
+    },
+    "general_validation": {
+      "frames": 1260,
+      "frames_with_source_stopline": 939,
+      "components": 4598,
+      "corrected_frames": 0,
+      "edited_components": 0,
+      "edited_pixels": 0,
+      "frames_with_unresolved": 0,
+      "unresolved_components": 0,
+      "unchanged_frames": 1260,
+      "usable_frames": 1260,
+      "excluded_input_pairs": 0
+    },
+    "mv6_train": {
+      "frames": 26001,
+      "frames_with_source_stopline": 14730,
+      "components": 48747,
+      "corrected_frames": 0,
+      "edited_components": 0,
+      "edited_pixels": 0,
+      "frames_with_unresolved": 495,
+      "unresolved_components": 999,
+      "unchanged_frames": 26001,
+      "usable_frames": 26001,
+      "excluded_input_pairs": 0
+    },
+    "mv6_val": {
+      "frames": 1404,
+      "frames_with_source_stopline": 733,
+      "components": 2179,
+      "corrected_frames": 0,
+      "edited_components": 0,
+      "edited_pixels": 0,
+      "frames_with_unresolved": 19,
+      "unresolved_components": 30,
+      "unchanged_frames": 1404,
+      "usable_frames": 1404,
+      "excluded_input_pairs": 0
+    },
+    "mv6_test": {
+      "usable_frames": 0,
+      "excluded_input_pairs": 0
+    }
+  },
+  "total": {
+    "frames": 92265,
+    "frames_with_source_stopline": 49984,
+    "components": 211570,
+    "corrected_frames": 1988,
+    "edited_components": 21372,
+    "edited_pixels": 3275681,
+    "frames_with_unresolved": 2637,
+    "unresolved_components": 14823,
+    "unchanged_frames": 90277
+  },
+  "changes_read_back_verified": 1988,
+  "policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+  "artifacts": {
+    "datasets.json": "01fe73fdbf43ea6f0496047b24b1f21067c8dc2ddbee074c40858015a2931a99",
+    "review.csv": "b0a57eeda80a9fb5d09ca382819f8ad048483e5e5302a96b6e59008e506c2153",
+    "overrides.jsonl": "70f09d62208f26bab739378f5a2cc7e1efea7fe50a3e799ff16c1341b811cc39",
+    "unresolved.jsonl": "6646931c94d2ab05fa89076bb900b31306f80fbd3f3be8b005323a7ccf405e74",
+    "input_issues.csv": "1695c1c86b6dae2d26738667ac97790f3f981ba9b8d4a670ec929a86fea4236b",
+    "examples.jpg": "b62129d89ace0d672a890ed796cc8cda6a93ebf6930881aa2babfeb562186edd",
+    "rgb_asphalt_candidates.csv": "3cc10f224c937bb9f2f7c093b47b856cfed18b8f38627728d8b52aa65aad27e5",
+    "rgb_asphalt_review.csv": "e2e878c7784f391f6cc27e652ecb3de014371c574050a6d15f3078f53da984f3",
+    "README.md": "e8f2e190752a7c639aed112cf92488ee0b2b10c7baae447f537dcd090f32e103"
+  },
+  "start_kst": "2026-12-07T12:21:58+09:00",
+  "end_kst": "2026-12-07T13:05:54+09:00",
+  "elapsed_seconds": 2636,
+  "rgb_decoded_and_hash_verified": 92265,
+  "native_semantic_decoded_and_hash_verified": 92265,
+  "rgb_asphalt_screen": {
+    "frames": 92265,
+    "paired_feature_frames_usable": 1858,
+    "both_pieces_near_native_white": 26,
+    "representative_review": {
+      "individually_reviewed_pairs": 178,
+      "groups": {
+        "round1": 45,
+        "round2": 28,
+        "round3": 37,
+        "confirmation": 10,
+        "general_validation": 3,
+        "mv6_train": 43,
+        "mv6_val": 12
+      },
+      "observations": {
+        "shadow_or_roadside_structure": 88,
+        "wall_or_overpass_texture": 65,
+        "glare_or_lens_streak": 17,
+        "wet_surface_or_reflection": 2,
+        "native_white_paint_within_one_pixel": 3,
+        "transverse_stopbar_raster_edge": 1,
+        "lighting_or_shadow_crossing_labeled_lane": 2
+      },
+      "sampling": "Distinct locations or camera views with high pair scores, plus oblique or central examples. Candidate coordinates and the component screen are not pixel ground truth."
+    }
+  },
+  "baking_verification": {
+    "groups": {
+      "round1": {
+        "rows": 20480,
+        "original_lane_pixels_on_training_grid": 50592922
+      },
+      "round2": {
+        "rows": 20480,
+        "original_lane_pixels_on_training_grid": 63000458,
+        "compared": 20480
+      },
+      "round3": {
+        "rows": 20480,
+        "original_lane_pixels_on_training_grid": 63028661,
+        "compared": 20480
+      },
+      "confirmation": {
+        "rows": 2160,
+        "original_lane_pixels_on_training_grid": 4258700,
+        "compared": 2160
+      },
+      "general_validation": {
+        "rows": 1260,
+        "original_lane_pixels_on_training_grid": 2938353,
+        "compared": 1260
+      },
+      "mv6_train": {
+        "rows": 26001,
+        "original_lane_pixels_on_training_grid": 109593583,
+        "compared": 26001
+      },
+      "mv6_val": {
+        "rows": 1404,
+        "original_lane_pixels_on_training_grid": 6294011,
+        "compared": 1404
+      }
+    },
+    "mismatches": []
+  },
+  "smoke_tests": [
+    {
+      "group": "round1",
+      "sample_id": "0001bb9125150d2bf7f05bba016c8fc1938a2d2f8c5a8dc30f2a750bd36ffb31",
+      "semantic_sha256": "07ffa491582643f0fd05e389768b51d0354ee092ebc134d85645852af7b49225",
+      "rgb_sha256": "0001bb9125150d2bf7f05bba016c8fc1938a2d2f8c5a8dc30f2a750bd36ffb31"
+    },
+    {
+      "group": "round1",
+      "sample_id": "ffa9ea7c6febdd5b05812d58044fec73bb6d1d3011f7e5e19d5f45b4ae4005ec",
+      "semantic_sha256": "cf78790cc3af8a6096285e6728d208b015a97103ed4b3b19a52f6f6c8071ccc4",
+      "rgb_sha256": "ffa9ea7c6febdd5b05812d58044fec73bb6d1d3011f7e5e19d5f45b4ae4005ec"
+    },
+    {
+      "group": "round2",
+      "sample_id": "0000d87b8425a1cffae5073ad5a89479c2964579d226ca3345542758989cf914",
+      "semantic_sha256": "2335cb3f8604d8d6c2f77771867f023f737f4e19a0c60abb6693220781e342ab",
+      "rgb_sha256": "0000d87b8425a1cffae5073ad5a89479c2964579d226ca3345542758989cf914"
+    },
+    {
+      "group": "round3",
+      "sample_id": "0008eb3c8c609a4569bf68da388a4f393b8ea42cd6e536dbdbd4ffa2d78409a8",
+      "semantic_sha256": "81f8620687be90810752b5c6f0ac9159c77ced43baef53b8a90e2f14c358cf63",
+      "rgb_sha256": "0008eb3c8c609a4569bf68da388a4f393b8ea42cd6e536dbdbd4ffa2d78409a8"
+    },
+    {
+      "group": "confirmation",
+      "sample_id": "0009cd7c0bbe335e0c03a9b322ff86336163e2b9f8be1e6cc4b1b7c0cb09e756",
+      "semantic_sha256": "5ae02fae0db5abe02ff24f466da870d2214696eaa327a36a98367789c6799fc0",
+      "rgb_sha256": "0009cd7c0bbe335e0c03a9b322ff86336163e2b9f8be1e6cc4b1b7c0cb09e756"
+    },
+    {
+      "group": "general_validation",
+      "sample_id": "024d37e22fbdb2ac4737b08cbd2a3d9c8e87a5b0388f5fbbfe027b0dde352588",
+      "semantic_sha256": "e1459667478150443726666edfed580a87c02e844493ac4f12afb9d862a9b05c",
+      "rgb_sha256": "024d37e22fbdb2ac4737b08cbd2a3d9c8e87a5b0388f5fbbfe027b0dde352588"
+    }
+  ],
+  "invalid_input_pairs": 23,
+  "usable_frames": 92242,
+  "usable_frames_with_unresolved_components": 2635,
+  "corrected_frames_with_other_unresolved_components": 1477,
+  "unresolved_components_12px_or_smaller": 13641,
+  "source_raw_capture_root": "/mnt/d/MORAI-Experiments/captures/three_round_20261206",
+  "usable_without_flagged_stopline_components": 89607
+}
