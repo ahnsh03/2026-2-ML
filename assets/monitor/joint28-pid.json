@@ -1,0 +1,149 @@
+{
+  "version": "curve-joint28-live-1",
+  "simulator": "MORAI 26.R1, K-City",
+  "route": "A2256W000334",
+  "speed_control": "PID",
+  "steering": "pure pursuit",
+  "controller": "aimdrive-expert-udp-v1",
+  "playback_speed": 1,
+  "seconds": 60,
+  "fps": 10,
+  "video_frames": 600,
+  "distinct_scored_frames_displayed": 131,
+  "distance_m": 120.83,
+  "median_speed_kph": 20.0,
+  "confirmed_conditions": [
+    {
+      "time_from_first_scored_frame_s": 7.3,
+      "weather": 4,
+      "hour": 13
+    },
+    {
+      "time_from_first_scored_frame_s": 40.18,
+      "weather": 4,
+      "hour": 18
+    }
+  ],
+  "source_offset_s": 25.5,
+  "poster_s": 2.2,
+  "online_gt_used": false,
+  "scene_review": {
+    "perception": "original m-v6 EMA",
+    "gp": "joint28",
+    "display_fold": 0,
+    "policy_scope": "Frozen offline selection policy applied to current front RGB for display. A candidate can subsequently be ranked for offline labeling.",
+    "input_features": 28,
+    "outputs": [
+      "lane_iou",
+      "near_error",
+      "far_error",
+      "upper_hood_false_positive"
+    ],
+    "source_perception_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "source_gp_sha256": "331a47c94a4ffe1929339f597524c9aa532120827f215b76c2ac891f068a8dd3",
+    "policy_sha256": "04621aa68e75b2620a88435088e9b661cf80856c5a48744a72adf2d9a1862048",
+    "display_manifest_sha256": "30fd0235951dd28b1ff53fc3eabfec76805c09308b6c93abd974233f30fead25",
+    "calibration_frames": 1568,
+    "replicated_out_of_fold_rows": 4087
+  },
+  "event_recorder": {
+    "release": "m-v6-r4-20261202",
+    "quality_features": 49,
+    "review_features": 69,
+    "entry_score": 0.7670462582041462,
+    "consecutive_scores": 2,
+    "real_event_recording": true,
+    "policy_sha256": "b62a565f9bbfea6d8d4116760d3e701ae6ef813d5f2ede18449137310a730cad",
+    "checkpoint_sha256": "8875580401a1791d82bbaa65aba68b14e5b47d5dfe94400b34f859fc5fb77147",
+    "idle_rgb_files_written": 0
+  },
+  "observations": {
+    "daylight": {
+      "second": 3.0,
+      "source_jpeg_sha256": "ded9019265a46cc022fa8616691dfa97655c8a92c1c1858775761578c8d3afc2",
+      "mask_png_sha256": "9d86e94576a73fdb79c375f52813889bf51ca81d1ac58a392478a1f6b54ed40c",
+      "source_hud_sha256": "6529aa0ac8d09f0d1a72189dd06159e60ce5591520988470f96237e2fce1b027",
+      "estimated_iou": 0.8202048471882368,
+      "cutoff": 0.7,
+      "review_candidate": false,
+      "priority_percentile_0_to_100": 39.47704081632653,
+      "recorder_score": 0.2165597430617773,
+      "recording": false,
+      "post_context": false
+    },
+    "first_candidate": {
+      "second": 39.3,
+      "source_jpeg_sha256": "e17ae4bc89af247ff498c91702139f4b1583d21955a32cffb407a5874a133af7",
+      "mask_png_sha256": "d537a37efe811b059e6d12b9b7cb9e7b48f4124aa8e39f76fd8fd84a48a65ff1",
+      "source_hud_sha256": "e94600457c7cce694132e85a1fc3907dd2b1ebee424739dd61937f692aa70653",
+      "estimated_iou": 0.5961522696354511,
+      "cutoff": 0.7,
+      "review_candidate": true,
+      "priority_percentile_0_to_100": 50.318877551020414,
+      "recorder_score": 0.2953372701177472,
+      "recording": false,
+      "post_context": false
+    },
+    "saving": {
+      "second": 45.0,
+      "source_jpeg_sha256": "3877752f5a7ae557a8d81f553d7359bf31a523681d90f9c5b076b45f5d6edfb3",
+      "mask_png_sha256": "9882857397a611da247b6dff30e2225a7c4a8abba0b3d34ace0c8ebe1e2e8747",
+      "source_hud_sha256": "fac924461c2ad57ab9c07aca39bbe2242116c98a65e3262f9e93c5e2900ad302",
+      "estimated_iou": 0.1070460228998687,
+      "cutoff": 0.5,
+      "review_candidate": true,
+      "priority_percentile_0_to_100": 99.87244897959184,
+      "recorder_score": 0.7824982280526759,
+      "recording": true,
+      "post_context": false
+    },
+    "post_context": {
+      "second": 46.3,
+      "source_jpeg_sha256": "68fa4c540cc0fc58278187b58d99b5ed6c4a2f7225edddc6cfdb2399f7bb347c",
+      "mask_png_sha256": "2053d6827476c3f1fc6d4c12aed57ce816b5239698ed5eeb1e913c8a8a61738d",
+      "source_hud_sha256": "d061ca3b3a9411ad028f6ea751c2b857515c4452da0b93f1fd953dd2b9bfc2aa",
+      "estimated_iou": 0.16541596618489351,
+      "cutoff": 0.5,
+      "review_candidate": true,
+      "priority_percentile_0_to_100": 98.72448979591837,
+      "recorder_score": 0.45176627777505474,
+      "recording": true,
+      "post_context": true
+    },
+    "closed": {
+      "second": 56.2,
+      "source_jpeg_sha256": "44b55878b1bfaa537f4ce004c8674238475a1c5d18644848be659b5d39ba53de",
+      "mask_png_sha256": "ab23202a995e57c05272dbd1acc4bb401961ba687a6c9782df844f1dc8fbc5d1",
+      "source_hud_sha256": "0bdd0bcd73906a4e2c9470968a2115750c5dbf1381658ff599ca3e9976e8b176",
+      "estimated_iou": 0.26059793974007894,
+      "cutoff": 0.5,
+      "review_candidate": true,
+      "priority_percentile_0_to_100": 84.31122448979592,
+      "recorder_score": 0.4265341704543487,
+      "recording": false,
+      "post_context": false
+    }
+  },
+  "verification": {
+    "frame_alignment": "Every published frame matched to its recorded live HUD JPEG. Capture order and event ledger checked.",
+    "max_alignment_mean_absolute_pixel_difference": 1.424,
+    "session_restored": true,
+    "session_end": "RuntimeError('UDP state stale')",
+    "seconds_from_excerpt_end_to_restoration": 55.5
+  },
+  "source_sha256": {
+    "native-online.mp4": "848ca17a883245ce0742323e67941f0e18b4c9f9e9f3cd4b42de8cfbd3f908a1",
+    "live-predictions.jsonl": "6ca431cb20c6c694df1d1cb2f14badbae22c293507709f0bbc12aa2468ed8682",
+    "source-times.jsonl": "d8991c429e87f302230767c22ee3f50f86d5d1e70bd418fce9edb984d56070c0",
+    "triggers.jsonl": "3e990e70833cc2dbf15a880c2173888097aabf1ef0581d537d6ac0ee87353464",
+    "control.jsonl": "ac02bf4d96dc08e63e3470bacc17dad57305f805b4c543c73d305dfdcff5bfca",
+    "phases.jsonl": "c73224702b86726b7634597cdd2e065b7f08a2aed663575a8a03cf7299d8e023",
+    "completion.json": "99083c403376d10859ada508973b57c7b790eddd0e984d6b2f0fe256408d707b",
+    "native-after.json": "6f6869e659bc8605c8da7a2e19d134f7a7b18b6ecd0146b87570123255f11566"
+  },
+  "media_sha256": {
+    "joint28-pid.mp4": "5e22c8fe1720e93d04de66416f581431f65cc000247b4530e5d2e76961a7c7b0",
+    "joint28-pid.vtt": "6125ff09d88764ad0279770bc4a917f7e9947cb486c920023cb86b3764332fa6",
+    "joint28-pid-poster.jpg": "654abc6861413ba174cf0278f66d9ef4abf0dfabc3fd2c1efd363e8dac7eb521"
+  }
+}

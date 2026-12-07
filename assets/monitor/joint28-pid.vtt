@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+On this PID drive, the front camera and the black m-v6 prediction inset show the same frame.
+
+00:00:07.000 --> 00:00:18.000
+White and yellow mark predicted lanes. The joint GP estimates their overlap with a reference mask using 28 features.
+
+00:00:18.000 --> 00:00:39.300
+The appearance group sets the IoU cutoff. Frames below it become candidates for review.
+
+00:00:39.300 --> 00:00:45.000
+Scene review: the estimated IoU has dropped below the cutoff. The separate r4 event recorder is still buffering.
+
+00:00:45.000 --> 00:00:46.300
+The r4 event recorder starts saving a clip.
+
+00:00:46.300 --> 00:00:56.200
+The recorder saves post-event context. At entry the joint GP estimated IoU was 0.107.
+
+00:00:56.200 --> 00:01:00.000
+The clip has closed. The recorder returns to buffering while the joint GP continues to flag review candidates.
