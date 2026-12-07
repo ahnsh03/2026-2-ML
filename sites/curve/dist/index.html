@@ -253,7 +253,19 @@
             <tr><th scope="row">GP</th><td>0.0668</td><td>16.48%</td></tr>
           </tbody>
         </table></div>
-        <p>The first measure compares each m-v6 quality estimate with the mask overlap measured later. The second counts errors made by the retrained lane models on held-out roads. Selection used mean predictions. The study recorded GP uncertainty separately.</p></details>
+        <p>The first measure compares each m-v6 quality estimate with the mask overlap measured later. The second counts errors made by the retrained lane models on held-out roads. Selection used mean predictions. The study recorded GP uncertainty separately.</p></details><details class="result-detail" id="quality-bands"><summary>How far off was an individual quality estimate?</summary>
+        <p>We grouped all 40,937 frames in collections 2 and 3 by their estimated IoU, then opened the reference labels. The average individual error was 0.110 in the middle band and 0.025 in the highest band. The display estimates mask overlap for one frame.</p>
+        <div class="table-wrap"><table>
+          <caption>Frame-level GP estimates on the two new collections</caption>
+          <thead><tr><th scope="col">Estimated range</th><th scope="col">Frames</th><th scope="col">Mean estimate</th><th scope="col">Mean measured</th><th scope="col">Mean absolute error</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0.0–0.2</th><td>5,445</td><td>0.103</td><td>0.093</td><td>0.048</td></tr>
+            <tr><th scope="row">0.2–0.4</th><td>8,307</td><td>0.307</td><td>0.272</td><td>0.078</td></tr>
+            <tr><th scope="row">0.4–0.6</th><td>5,257</td><td>0.496</td><td>0.541</td><td>0.110</td></tr>
+            <tr><th scope="row">0.6–0.8</th><td>11,404</td><td>0.720</td><td>0.767</td><td>0.070</td></tr>
+            <tr><th scope="row">0.8–1.0</th><td>10,524</td><td>0.860</td><td>0.866</td><td>0.025</td></tr>
+          </tbody>
+        </table></div><p class="source"><a href="results/independent/quality-bins.csv" download>Counts and sums for OLS, RF and GP (CSV)</a></p></details>
         <!-- END quality results -->
       </section>
 

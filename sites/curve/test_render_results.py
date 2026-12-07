@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 import render_results
+from render_study import ARMS, cumulative_endpoints
 
 
 class RoundPublicationTests(unittest.TestCase):
@@ -73,6 +74,33 @@ class RoundPublicationTests(unittest.TestCase):
 
 
 class CorrectedStudyPublicationTests(unittest.TestCase):
+    def test_final_cumulative_table_requires_the_correct_parent(self):
+        parent = {"checkpoint_sha256": "m-v6", "confirmation_cell_macro": .42}
+        first = {a:{"checkpoint_sha256": a + "1", "confirmation_cell_macro": .64} for a in ARMS}
+        with TemporaryDirectory() as directory:
+            folder = Path(directory)
+            records = []
+            with (folder / "cumulative-endpoints.csv").open("w", newline="") as stream:
+                writer = csv.writer(stream)
+                writer.writerow(("round","arm","new_labels","test_iou","checkpoint_sha256"))
+                for arm in ARMS:
+                    previous = "m-v6"
+                    for n in (1, 2, 3):
+                        current = arm + str(n)
+                        value = .64 if n == 1 else .60
+                        records.append({"round":f"round{n}", "arm":arm, "parent":previous, "checkpoint":current})
+                        writer.writerow((n,arm,4096*n,value,current))
+                        previous = current
+            audit = {"verified_cumulative":12, "additional_training":8, "records":records}
+            path = folder / "cumulative-final-audit.json"
+            path.write_text(json.dumps(audit))
+            actual = cumulative_endpoints(folder,first,parent,4096)
+            self.assertEqual(actual[3, "GP"], (.60, "verified"))
+            records[-1]["parent"] = "RF2"
+            path.write_text(json.dumps(audit))
+            with self.assertRaisesRegex(ValueError,"lineage"):
+                cumulative_endpoints(folder,first,parent,4096)
+
     def test_verified_summary_and_missing_cumulative_stages(self):
         original = render_results.SITE
         with TemporaryDirectory() as directory:

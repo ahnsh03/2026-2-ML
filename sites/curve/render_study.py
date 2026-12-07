@@ -221,6 +221,18 @@ def build(site, table, save_svg):
     quality = f"""<p>Before a frame is labeled, the monitor can estimate how well its lane mask will match the reference. GP gave the smallest mean absolute error in each collection ({', '.join(format(float(review[k,'GP']['quality_MAE']),'.4f') for k in ROUNDS)}). RF produced the highest average test IoU after retraining ({avg['RF']:.2%}).</p>
 <details class="result-detail"><summary>Compare quality estimates and errors after retraining</summary>{quality_table}
 <p>The first measure compares each m-v6 quality estimate with the mask overlap measured later. The second counts errors made by the retrained lane models on held-out roads. Selection used mean predictions. The study recorded GP uncertainty separately.</p></details>"""
+    bin_source = [r for r in load_rows(folder / "quality-bins.csv") if r["selector"] == "GP"]
+    bins = []
+    for band in range(5):
+        parts = [r for r in bin_source if int(r["bin"]) == band]
+        count = sum(int(r["frames"]) for r in parts)
+        means = [sum(float(r[key]) for r in parts)/count for key in ("estimated_iou_sum","measured_iou_sum","absolute_error_sum")]
+        bins.append((f"{band/5:.1f}–{(band+1)/5:.1f}", f"{count:,}", *(f"{v:.3f}" for v in means)))
+    calibration = table("Frame-level GP estimates on the two new collections",
+                        ("Estimated range", "Frames", "Mean estimate", "Mean measured", "Mean absolute error"), bins)
+    quality += f"""<details class="result-detail" id="quality-bands"><summary>How far off was an individual quality estimate?</summary>
+<p>We grouped all {sum(pools[1:]):,} frames in collections 2 and 3 by their estimated IoU, then opened the reference labels. The average individual error was {bins[2][-1]} in the middle band and {bins[-1][-1]} in the highest band. The display estimates mask overlap for one frame.</p>
+{calibration}<p class="source"><a href="{FILES}quality-bins.csv" download>Counts and sums for OLS, RF and GP (CSV)</a></p></details>"""
     stages = cumulative_endpoints(folder, {a:model["round1",a] for a in ARMS}, parent, budget)
     stage_table = []
     csv_stages = []
