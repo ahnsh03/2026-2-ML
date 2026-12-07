@@ -29,3 +29,5 @@ GitHub Pages의 배포 원본은 `gh-pages` 브랜치의 루트다. 게시할 �
 3. 누적 0·1단계는 시작 모델과 독립 1회차를 재사용한다. 후속 공개 시 `outputs/cumulative_corrected_20261208/results/`의 검증 계보에서 방식별 부모 가중치, 4,096개 선택, 최종 시험과 체크포인트를 대조한다. 확인된 누적 결과만 단계표에 추가한다. 독립 결과표 및 개발 파일럿은 보존한다.
 
 누적 실험이 확정됐을 때 공식 결과의 `final_audit.json`과 `cumulative.csv`를 공개 자료 폴더에 각각 `cumulative-final-audit.json`, `cumulative-endpoints.csv`로 넣고 같은 렌더러를 실행한다. 두 파일이 없는 동안은 공유 1단계 뒤의 수치를 비운다. 다음 배포에 맞춰 [발표 문구 원본](../../docs/project-page/independent-study.md)의 해석과 검증 시점을 갱신한다. 이 문서는 다운로드용 `handout.ko.md`에도 그대로 복사된다.
+
+한국어 웹 요약의 한 장 인쇄본은 `python3 sites/curve/print_brief.py`로 만든다(Playwright 및 Chromium 필요, 설치 경로는 `--chrome`으로 지정). 먼저 결과 렌더러를 실행한다. PDF의 자료 링크는 공개 GitHub Pages 주소를 사용한다. 한글 시스템 글꼴이 없는 환경에는 Google Fonts의 Noto Sans KR에서 공개 본문·발표 문서의 글자를 추린 WOFF를 제공한다. [원본 폰트와 라이선스](https://github.com/google/fonts/tree/main/ofl/notosanskr) · [동봉한 라이선스](dist/assets/noto-sans-kr-license.txt)

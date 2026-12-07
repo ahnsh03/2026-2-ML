@@ -203,3 +203,29 @@ a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 400px) {
   #cumulative th, #cumulative td { padding-inline: .13rem; font-size: .78rem; }
 }
+
+@font-face {
+  font-family: "CURVE Korean";
+  src: url("assets/curve-korean.woff") format("woff");
+  font-weight: 400 700;
+  font-display: swap;
+}
+html:lang(ko), a[lang="ko"] {
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "CURVE Korean", system-ui, sans-serif;
+}
+@media print {
+  @page { size: A4; margin: 15mm 15mm 12mm; }
+  .paper.brief { width: 100%; max-width: none; margin: 0; padding: 0; font-size: 10pt; line-height: 1.48; }
+  .brief .contents, .brief #files { display: none; }
+  .brief h1 { font-size: 18pt; margin: 0 0 3mm; }
+  .brief section { margin: 4mm 0 0; }
+  .brief h2 { font-size: 12pt; margin: 0 0 1mm; }
+  .brief p, .brief table, .brief caption { font-size: 9pt; line-height: 1.45; }
+  .brief .table-wrap { overflow: visible; margin: 1.5mm 0; }
+  .brief th, .brief td { padding: 1mm 2mm; }
+  .brief figure, .brief table { break-inside: avoid; }
+  .brief h1, .brief h2 { break-after: avoid; }
+  .brief a { color: inherit; }
+}
+
+.study-dateline { color: var(--secondary); font-size: .92rem; }

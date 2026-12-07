@@ -2,6 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CURVE · 독립 실험 결과</title><link rel="stylesheet" href="../../style.css"></head>
 <body><main class="paper brief"><nav class="contents"><a href="../../index.html">CURVE 프로젝트 페이지</a> · <a href="#files">수치 내려받기</a></nav>
+<p class="study-dateline">CURVE · 교정 GT 독립 실험 12건 · <time datetime="2026-12-08">2026-12-08</time></p>
 <h1>같은 장수를 검수하면 오류를 더 많이 찾을 수 있을까?</h1>
 <p>교정한 시뮬레이터 정답으로 독립 실험 12건을 평가했다. 세 가지 학습 기반 선별 방식은 무작위보다 약 2.47배 많은 중요 오류를 찾았다. 그 장면으로 차선 모델을 재학습한 뒤 새 도로에서 측정한 평균 IoU도 2.11~2.25%p 높았다.</p>
 <section><h2>같은 검수 예산의 효과</h2>
@@ -29,5 +30,5 @@
 <p>시간대 효과도 달랐다. GP의 무작위 대비 차이는 야간 평균 +3.88%p, 주간 평균 -0.16%p였다.</p></section>
 <section><h2>온라인 모니터에는 왜 GP를 썼나?</h2><p>원본 m-v6가 그린 차선의 IoU를 정답 없이 추정했을 때 평균 절대오차는 GP 0.0668, RF 0.0773, OLS 0.0905였다. GP는 세 회차 모두 개별 프레임의 품질을 가장 정확히 추정했다. 별도 도로에서 재학습 모델의 중요 오류율은 GP 16.48%, RF 16.67%, OLS 16.73%로 차이가 작았다.</p></section>
 <section><h2>누적 실험</h2><p>각 방식이 이전 회차 모델을 이어받는다. 0장 시작점과 4,096장 단계는 독립 실험과 같은 모델이다. 8,192장과 12,288장 단계의 검증 상태는 공개 단계표에서 확인할 수 있다. <a href="../../index.html#cumulative">누적 검수 예산과 결과</a></p></section>
-<section id="files"><h2>발표 자료</h2><p><a href="handout.ko.md" download>발표 문구와 표 받기 (Markdown)</a> · <a href="summary.csv" download>요약 CSV</a> · <a href="selection.csv" download>선별 원장</a> · <a href="perception.csv" download>체크포인트 점수</a> · <a href="review-yield.svg">검수 수율 그림</a> · <a href="retraining-gain.svg">재학습 비교 그림</a> · <a href="../../index.html#weather-hour">날씨·시각별 차이</a></p></section>
+<section id="files"><h2>발표 자료</h2><p><a href="brief-ko.pdf" download>발표 요약 한 장 (PDF)</a> · <a href="handout.ko.md" download>발표 문구와 표 받기 (Markdown)</a> · <a href="summary.csv" download>요약 CSV</a> · <a href="selection.csv" download>선별 원장</a> · <a href="perception.csv" download>체크포인트 점수</a> · <a href="review-yield.svg">검수 수율 그림</a> · <a href="retraining-gain.svg">재학습 비교 그림</a> · <a href="../../index.html#weather-hour">날씨·시각별 차이</a></p></section>
 </main></body></html>
