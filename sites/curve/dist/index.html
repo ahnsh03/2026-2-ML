@@ -282,12 +282,15 @@
           <caption>Held-out lane IoU at each cumulative labeling budget</caption>
           <thead><tr><th scope="col">Selector</th><th scope="col">0</th><th scope="col">4,096</th><th scope="col">8,192</th><th scope="col">12,288</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Random</th><td>41.74%</td><td>62.39%</td><td>Pending</td><td>Pending</td></tr>
-            <tr><th scope="row">OLS</th><td>41.74%</td><td>65.45%</td><td>Pending</td><td>Pending</td></tr>
-            <tr><th scope="row">RF</th><td>41.74%</td><td>65.90%</td><td>Pending</td><td>Pending</td></tr>
-            <tr><th scope="row">GP</th><td>41.74%</td><td>65.13%</td><td>Pending</td><td>Pending</td></tr>
+            <tr><th scope="row">Random</th><td>41.74%</td><td>62.39%</td><td>67.34%</td><td>68.64%</td></tr>
+            <tr><th scope="row">OLS</th><td>41.74%</td><td>65.45%</td><td>67.67%</td><td>68.66%</td></tr>
+            <tr><th scope="row">RF</th><td>41.74%</td><td>65.90%</td><td>67.72%</td><td>68.36%</td></tr>
+            <tr><th scope="row">GP</th><td>41.74%</td><td>65.13%</td><td>67.75%</td><td>69.09%</td></tr>
           </tbody>
-        </table></div><p class="source">At 2026-12-08 06:37 KST, stage 2 had 4/4 final checkpoint evaluations and stage 3 had 2/4. Scores will follow the full lineage check. <a href="results/independent/cumulative.csv" download>Download the staged results (CSV)</a></p><details class="result-detail" id="quality-transfer"><summary>Does the quality estimate transfer when the lane model changes?</summary>
+        </table></div><p class="source">Stages 2 and 3 follow the verified checkpoint chain for each selector. <a href="results/independent/cumulative.csv" download>Download the staged results (CSV)</a></p><p>At 4,096 labels, learned selectors led the random branch by 2.74–3.52 percentage points. At 12,288 labels, the differences were <strong>OLS +0.03, RF -0.27, GP +0.45 points</strong>. GP finished highest at 69.09% test IoU. These are four trajectories on one lane model and one training seed.</p>
+        <details class="result-detail" id="cumulative-gains"><summary>See how the gap changed with each labeling round</summary>
+        <figure class="study-chart"><a href="results/independent/cumulative-gain.svg"><img src="results/independent/cumulative-gain.svg" width="580" height="295" loading="lazy" alt="Difference in held-out test IoU against random selection at each cumulative budget. The exact scores are in the stage table above."></a><figcaption>Zero is the random branch at the same labeling budget. Each line follows one method from its previous checkpoint.</figcaption></figure></details>
+        <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-cumulative-20261208">Cumulative model weights, selections and lineage</a></p><details class="result-detail" id="quality-transfer"><summary>Does the quality estimate transfer when the lane model changes?</summary>
         <p>The GP’s mean absolute error was 0.1735 after the first retraining and 0.0476 after the second. We refreshed the mask-dependent features and fitted the GP on that branch’s earlier reviewed labels at each stage. The table compares the score with the overlap of the corresponding parent mask.</p>
         <div class="table-wrap"><table>
           <caption>Recalibrated GP on its own preceding lane model</caption>

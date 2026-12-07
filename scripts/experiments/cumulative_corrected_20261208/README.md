@@ -1,6 +1,6 @@
 # 같은 검수 예산에서 독립·누적 선별 비교
 
-[발표용 한국어 요약](results/발표요약.md) · [독립 실험 표](results/independent_table.png) · [누적 실험 그래프](results/cumulative_curve.png) · [가중치와 선택 목록](results/checkpoints.csv) · [실행 상태](results/live.json)
+[최종 단계표와 검증 범위](results/README.md) · [발표 대본과 슬라이드](../../../docs/project-page/final-presentation.md) · [공통 시험 원수치](results/cumulative.csv) · [가중치와 선택 목록](results/checkpoints.csv) · [원래 검증기가 확인한 계보](results/final_audit.json)
 
 1회차 네 방식은 독립 실험의 18,000스텝 최종 가중치를 재사용했다. 각 방식은 누적 2회차부터 자기 직전 가중치로 시작한다. 배치의 신규 4장은 현재 선택한 4,096장, 나머지 4장은 원래 26,001장과 그 방식이 이전에 편입한 모든 장면을 합친 풀에서 순환 추출한다. 매 단계에서 같은 학습률 일정과 시드로 최적화기를 새로 시작한다.
 

@@ -14,6 +14,8 @@
 
 새 수집 두 묶음 40,937장에서 m-v6의 프레임별 차선 IoU 추정 MAE는 **GP 0.0623**, RF 0.0707, OLS 0.0875였다. 같은 분할의 지난 라벨만으로 추정기를 학습했고 새 후보에는 RGB와 모델 출력만 사용했다. 세 묶음에서 같은 12,288장을 검수하면 GP는 중요 오류 11,907장, 무작위는 4,827장을 찾았다. 독립 재학습의 평균 시험 IoU는 RF 67.07%, GP 66.93%, OLS 66.94%, 무작위 64.82%였다. [영문 웹사이트](https://ahnsh03.github.io/2026-2-ML/#quality) · [영어 8분 발표와 PPT](docs/project-page/final-presentation.md) · [실험·가중치 다운로드](docs/experiments/controlled-202612/README.md)
 
+누적 12,288장 단계의 공통 시험 IoU는 무작위 68.64%, OLS 68.66%, RF 68.36%, GP 69.09%였다. [방식별 부모를 이어간 3단계 결과](https://ahnsh03.github.io/2026-2-ML/#cumulative) · [누적 가중치](https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-cumulative-20261208)
+
 ## 12월 2일 운영 모델과 개발 이력
 
 **12월2일 갱신: 인지 `m-v6-r4-20261202`, 품질 GP49·검수 GP69, 실행 `gp-downstream-20261202`를 채택했다.** 9영역과 입력 열 순서는 유지하고 새 인지에 맞춰 GP·RF·Cal을 다시 검증했다. [결과와 한계](docs/experiments/환경균형_선별과_동일예산_재학습_20261202.md) · [수치·그림·GT 사례](docs/baselines/downstream_validation_20261202/START_HERE.md) · [실행 안내](docs/guides/온라인_녹화_실행.md)

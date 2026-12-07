@@ -11,7 +11,7 @@
 | 같은 수를 검수하면 오류가 얼마나 나오나? | 12,288장씩 검수해 무작위 4,827장, OLS 11,903장, RF 11,957장, GP 11,907장. 세 후보 풀에서 확인한 중요 오류는 23,803장이다. | [회차별 분자와 분모](../../sites/curve/dist/results/independent/selection.csv) |
 | 그 장면으로 학습하면 다른 도로에서도 좋아지나? | 최종 2,160장 432셀의 세 회차 평균 IoU는 무작위 64.82%, OLS 66.94%, RF 67.07%, GP 66.93%다. 모든 독립 학습이 같은 m-v6에서 출발했다. | [체크포인트와 두 학습 시점](../../sites/curve/dist/results/independent/perception.csv) · [18,000스텝 집계](../../sites/curve/dist/results/independent/summary.csv) |
 | 정답 없이 인지 품질을 가늠할 수 있나? | 회차별 GP 추정 IoU MAE 0.0759 / 0.0625 / 0.0622. 같은 입력의 세 추정기 가운데 매번 가장 작았다. | [선별기 지표](../../sites/curve/dist/results/independent/selection.csv) |
-| 비용 절감과 누적 개선은 어디까지 측정했나? | 신규 검수 장수를 고정했다. 인력·소요시간·금전 비용은 측정하지 않았다. 누적 1단계는 독립 1회차와 공유하고 후속 점수는 검증 후 기록한다. | [공개 단계별 자료](../../sites/curve/dist/results/independent/cumulative.csv) |
+| 비용 절감과 누적 개선은 어디까지 측정했나? | 신규 검수 장수를 고정했다. 인력·소요시간·금전 비용은 측정하지 않았다. 누적 1단계는 독립 1회차와 공유한다. 최종 12,288장 단계의 공통 시험 IoU는 무작위 68.64%, OLS 68.66%, RF 68.36%, GP 69.09%다. | [공개 단계별 자료](../../sites/curve/dist/results/independent/cumulative.csv) |
 
 현재 발표에 쓸 수치와 영어 문장은 [팀 발표 요약](independent-study.md)에 있다. 팀 작업 디렉터리의 `outputs/three_round_corrected_20261207/results/release.json`과 완료 표식으로 원장을 확인했다. 공개 CSV와 실험 정의의 SHA-256은 [출처 색인](../../sites/curve/dist/results/independent/study.json)에 있다. 12월 5일 원 라벨 1회차와 12월 2일 r3/r4 실험은 당시 방법·영상과 비교 조건을 추적하는 역사 자료다.
 

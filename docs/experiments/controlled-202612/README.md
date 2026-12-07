@@ -12,11 +12,11 @@
 | 후보 IoU 추정·선별·학습·평가 소스 | [독립 실행](../../../scripts/experiments/three_round_corrected_20261207/), [누적 실행](../../../scripts/experiments/cumulative_corrected_20261208/), [특징 수 개발 비교](../../../scripts/experiments/curve_feature_width_20261207/) |
 | 온라인 시연에 쓰는 모델 | [모델 카탈로그](../../../models/catalog.json), [온라인 모니터 버전과 용도](../../project-page/monitor.md) |
 
-독립 실험 파일 네 개는 같은 저장소의 [GitHub Release](https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208)에 있다. 발표에 필요한 집계는 일반 `git clone`으로도 볼 수 있다. 릴리스에는 원본 주행 영상 대신 해시로 식별한 표본과 파생 수치를 담았다. m-v6 원본 체크포인트와 각 10k·18k 인지 모델은 같은 ZIP에 있다. ZIP마다 내부 파일의 SHA-256을 실었다. 원본 절대 경로가 적힌 실행 기록은 당시의 마운트 구성을 나타낸다. 학습용 마운트와 로컬 환경 변수는 연구자의 환경에서 설정한다.
+인지·선별기·프레임 수치·프로토콜 ZIP과 추가 학습 원장은 같은 저장소의 [GitHub Release](https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208)에 있다. 발표에 필요한 집계는 일반 `git clone`으로도 볼 수 있다. 릴리스에는 원본 주행 영상 대신 해시로 식별한 표본과 파생 수치를 담았다. m-v6 원본 체크포인트와 각 10k·18k 인지 모델은 같은 ZIP에 있다. ZIP마다 내부 파일의 SHA-256을 실었다. 원본 절대 경로가 적힌 실행 기록은 당시의 마운트 구성을 나타낸다. 학습용 마운트와 로컬 환경 변수는 연구자의 환경에서 설정한다.
 
 ### GPU 없이 발표 수치 확인하기
 
-저장소 루트에서 실행한다. 품질 재집계에는 Python, NumPy와 SciPy가 필요하다.
+저장소 루트에서 실행한다. 품질 재집계에는 NumPy와 SciPy가 필요하다. 공개 선별기 재생은 Python 3.12.13, scikit-learn 1.9.1, joblib 1.6.0에서 검증했다.
 
 ```bash
 mkdir -p curve-artifacts
@@ -82,6 +82,17 @@ diff -u sites/curve/dist/results/independent/cumulative-parent-quality.csv curve
 
 ### 실제 학습에 들어간 표본과 단계별 로그
 
-[독립 학습 원장 ZIP](https://github.com/ahnsh03/2026-2-ML/releases/download/curve-independent-20261208/independent-training-records.zip)에는 12개 완료된 실행이 서명한 신규·재학습 입력 목록, 학습 멤버십, 스텝 로그, 소스, 프로토콜 및 실행 기록이 있다. ZIP의 `training-files.csv`에는 원래 실행 경로, ZIP 안의 위치와 SHA-256이 들어 있다. 같은 원래 데이터 재생 목록처럼 바이트가 동일한 파일은 한 번만 저장했다. 인지 가중치는 앞의 별도 인지 모델 ZIP에서 받는다. [학습 원장 ZIP 체크섬](independent-training-SHA256SUMS.txt)
+[독립 학습 원장 ZIP](https://github.com/ahnsh03/2026-2-ML/releases/download/curve-independent-20261208/independent-training-records.zip)에는 완료한 12개 실행의 해시와 대조한 신규·재학습 입력 목록, 학습 멤버십, 스텝 로그, 소스, 프로토콜 및 실행 기록이 있다. ZIP의 `training-files.csv`에는 원래 실행 경로, ZIP 안의 위치와 SHA-256이 들어 있다. 같은 원래 데이터 재생 목록처럼 바이트가 동일한 파일은 한 번만 저장했다. 인지 가중치는 앞의 별도 인지 모델 ZIP에서 받는다. [학습 원장 ZIP 체크섬](independent-training-SHA256SUMS.txt)
 
-수집 영상의 차선 GT를 교정한 원래 감사에서 1회차 1,988장의 교차로 점선 분류를 수정했다. 2회차는 입력 오류 12장, 3회차는 11장을 제외해 최종 후보가 20,468장과 20,469장이다. 원본 영상·마스크의 추적 정보는 공개한 고정 표본 목록과 평가 패널의 해시에 있다. [서명된 GT 전수검사 요약 사본](gt-audit.json)
+수집 영상의 차선 GT를 교정한 원래 감사에서 1회차 1,988장의 교차로 점선 분류를 수정했다. 2회차는 입력 오류 12장, 3회차는 11장을 제외해 최종 후보가 20,468장과 20,469장이다. 원본 영상·마스크의 추적 정보는 공개한 고정 표본 목록과 평가 패널의 해시에 있다. [해시를 대조한 GT 전수검사 요약 사본](gt-audit.json)
+
+
+### 3단계 가중치와 공통 시험 재현
+
+각 누적 단계의 원본·아카이브 경로와 SHA-256을 [누적 가중치 색인](cumulative-weights.csv)에서 대조할 수 있다. 총 12개 최종 평가 지점 가운데 4개는 독립 1회차를 공유한다. 추가 학습 8건의 10k·18k 인지 가중치 16개와 새로 맞춘 선별기 30개(두 단계 × 세 학습 방식 × 다섯 분할)를 배포했다. 누적 학습 원장 ZIP에는 단계 2·3의 시드·부모·신규 및 이전 학습 멤버십·스텝 로그·실행 소스가 들어 있다. [원래 검사기로 검증한 누적 계보](../../../scripts/experiments/cumulative_corrected_20261208/results/final_audit.json) · [누적 릴리스 전체 SHA-256](cumulative-SHA256SUMS.txt)
+
+```bash
+gh release download curve-cumulative-20261208 --repo ahnsh03/2026-2-ML --dir curve-artifacts --skip-existing
+(cd curve-artifacts && sha256sum -c cumulative-SHA256SUMS.txt)
+python3 scripts/experiments/curve_release/verify_outcomes.py curve-artifacts --cumulative
+```

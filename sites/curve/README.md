@@ -36,3 +36,5 @@ GitHub Pages의 배포 원본은 `gh-pages` 브랜치의 루트다. 게시할 �
 ## 최종 발표의 품질 추정 근거
 
 첫 정량 그림은 새 주행 40,937장의 예상·실측 IoU 밀도다. `quality-diagnostics.csv`, `quality-density.csv`, `quality-by-road.csv`는 공개한 점수·라벨·분할별 과거 학습 ID로 재생성할 수 있다. 입력 경로와 명령은 [실험 배포 안내](../../docs/experiments/controlled-202612/README.md)에 있다. 공개 수치가 바뀔 때 이 세 파일과 `study.json`에 기록한 해시를 함께 검토한다. 연구실 발표에는 [8분 영어 대본과 편집용 PowerPoint](../../docs/project-page/final-presentation.md)를 사용한다.
+
+[누적 12개 평가 지점](dist/results/independent/cumulative-endpoints.csv)과 [부모·가중치 검증](dist/results/independent/cumulative-final-audit.json)을 공개했다. 학습 입력을 다시 만드는 과정과 원래 검증기의 사본 실행 범위는 [배포 검증본](../../scripts/experiments/cumulative_corrected_20261208/results/README.md)에 있다.

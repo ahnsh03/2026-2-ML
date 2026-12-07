@@ -318,7 +318,9 @@ def build(site, table, save_svg):
     if all((3,a) in stages for a in ARMS):
         cumulative_gains(folder, stages, budget, save_svg)
         gaps = ", ".join(f"{a} {100*(stages[3,a][0]-stages[3,'Random'][0]):+.2f}" for a in ARMS[1:])
-        cumulative += f"""<p>After {3*budget:,} new labels per branch, the differences from random selection on the common held-out test were <strong>{gaps} percentage points</strong>. Each branch followed one sequence of checkpoints.</p>
+        first_gaps = [100*(stages[1,a][0]-stages[1,'Random'][0]) for a in ARMS[1:]]
+        best = max(ARMS, key=lambda a: stages[3,a][0])
+        cumulative += f"""<p>At {budget:,} labels, learned selectors led the random branch by {min(first_gaps):.2f}–{max(first_gaps):.2f} percentage points. At {3*budget:,} labels, the differences were <strong>{gaps} points</strong>. {best} finished highest at {stages[3,best][0]:.2%} test IoU. These are four trajectories on one lane model and one training seed.</p>
 <details class="result-detail" id="cumulative-gains"><summary>See how the gap changed with each labeling round</summary>
 <figure class="study-chart"><a href="{FILES}cumulative-gain.svg"><img src="{FILES}cumulative-gain.svg" width="580" height="295" loading="lazy" alt="Difference in held-out test IoU against random selection at each cumulative budget. The exact scores are in the stage table above."></a><figcaption>Zero is the random branch at the same labeling budget. Each line follows one method from its previous checkpoint.</figcaption></figure></details>
 <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-cumulative-20261208">Cumulative model weights, selections and lineage</a></p>"""
@@ -340,6 +342,11 @@ def build(site, table, save_svg):
                            [("무작위" if a == "Random" else a, f"{totals[a]:,}장", f"{precision[a]:.2%}", f"{avg[a]:.2%}", "기준" if a == "Random" else f"+{delta[a]:.2f}%p") for a in ARMS])
     korean_rounds = table("같은 도로·날씨·시간대에 같은 비중을 준 시험 IoU", ("수집 묶음", "후보 장수", "무작위", "OLS", "RF", "GP"),
                           [(str(i), f"{pools[i-1]:,}", *(f"{scores[k,a]:.2%}" for a in ARMS)) for i,k in enumerate(ROUNDS,1)])
+    if all((3,a) in stages for a in ARMS):
+        final_scores = ", ".join(f"{name} {stages[3,a][0]:.2%}" for name,a in zip(("무작위","OLS","RF","GP"), ARMS))
+        cumulative_brief = f"각 방식이 자기 모델을 이어받아 12,288장의 신규 라벨을 쓴 뒤 같은 시험에서 {final_scores}를 기록했다. 1단계 가중치 4개는 독립 실험과 공유했다."
+    else:
+        cumulative_brief = "각 방식이 이전 회차 모델을 이어받는다. 0장과 4,096장 단계는 독립 실험과 같은 모델이다. 후속 평가 상태는 공개 단계표에서 확인할 수 있다."
     brief = f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CURVE · 독립 실험 결과</title><link rel="stylesheet" href="../../style.css"></head>
@@ -354,7 +361,7 @@ def build(site, table, save_svg):
 <p>모든 회차를 같은 m-v6에서 시작했다. 3개 도로 × 6개 날씨 × 24시간 × 5장으로 구성한 같은 시험 2,160장을 썼다. 세 방식은 매 회차 무작위보다 높았다. 1회차에는 RF, 2회차에는 GP, 3회차에는 OLS가 가장 높았다. 1회차는 선별 정책 개발에 썼고 2·3회차는 같은 69개 도로 링크에서 다른 세션으로 촬영했다. 학습 시드는 하나다.</p>
 <p>시간대 효과도 달랐다. GP의 무작위 대비 차이는 야간 평균 +{night_delta:.2f}%p, 주간 평균 {day_delta:+.2f}%p였다.</p></section>
 <section><h2>추정 정확도와 재학습 성과</h2><p>원본 m-v6가 그린 차선의 IoU를 정답 없이 추정했을 때 평균 절대오차는 GP {mae['GP']:.4f}, RF {mae['RF']:.4f}, OLS {mae['OLS']:.4f}였다. GP는 세 회차 모두 개별 프레임의 품질을 가장 정확히 추정했다. 별도 도로에서 재학습 모델의 중요 오류율은 GP {error_rates['GP']:.2%}, RF {error_rates['RF']:.2%}, OLS {error_rates['OLS']:.2%}로 차이가 작았다.</p></section>
-<section><h2>누적 실험</h2><p>각 방식이 이전 회차 모델을 이어받는다. 0장 시작점과 4,096장 단계는 독립 실험과 같은 모델이다. 8,192장과 12,288장 단계의 검증 상태는 공개 단계표에서 확인할 수 있다. <a href="../../index.html#cumulative">누적 검수 예산과 결과</a></p></section>
+<section><h2>누적 실험</h2><p>{cumulative_brief} <a href="../../index.html#cumulative">누적 검수 예산과 결과</a></p></section>
 <section id="files"><h2>발표 자료</h2><p><a href="brief-ko.pdf" download>발표 요약 한 장 (PDF)</a> · <a href="handout.ko.md" download>발표 문구와 표 받기 (Markdown)</a> · <a href="summary.csv" download>요약 CSV</a> · <a href="selection.csv" download>선별 원장</a> · <a href="perception.csv" download>체크포인트 점수</a> · <a href="review-yield.svg">검수 수율 그림</a> · <a href="retraining-gain.svg">재학습 비교 그림</a> · <a href="../../index.html#weather-hour">날씨·시각별 차이</a></p></section>
 </main></body></html>"""
     (folder / "brief-ko.html").write_text(brief + "\n")
