@@ -11,7 +11,8 @@
     "coverage.csv": "77aec618a51bbc84bdddafdda358e604ea43852170e0fc026423735e71d2b1dc",
     "subgroups.csv": "ef113c8dc49619f6d37b3c38b67fc28e49a6cb8ec6772eb5ea3552f17f67e057",
     "weather-hour.csv": "01fac01d53ba133b3997c74e2c01d2e7c41929435b44f9a859f17e5968cfcc5d",
-    "stratum-review.csv": "daa3768df3999214284eda27ff9da75c27627e52e18191970c4d4d004f50b7c1"
+    "stratum-review.csv": "daa3768df3999214284eda27ff9da75c27627e52e18191970c4d4d004f50b7c1",
+    "quality-bins.csv": "5223d0effba749595e76a2a6ebc945c3458cc9efc2757c5ba5a5b100a06b19f5"
   },
   "counts": {
     "round1": 20480,
@@ -74,6 +75,16 @@
       "collection_manifest": "e13421bd7540f4d1378810571e98d805fad1ffa8a69ef45a8733fa8db33cc25a",
       "corrected_targets": "a5ed5097480908935c5ed9c94b505cb448c99eabbd8261d6ed7f2d2a9d63aa2f",
       "sealed_selection": "0d5e6e5296edacf72277c520614a1c265903c362f8e334ff4f2d6b696f52ad7b"
+    }
+  },
+  "quality_bin_sources": {
+    "round2": {
+      "scores.npz": "afcdc9b52b6bde1e8c235d54a5cdb50de0417411025c32850c40802cc507dc9d",
+      "corrected_targets.npz": "782474b1df74e0f3a004a883571b3aeb11a7d41106cde5a797c3f3af22a1700d"
+    },
+    "round3": {
+      "scores.npz": "dd21a77e9e3b5439ce6bf02f37e2625d6d3427e007a655caabffe94c72e7f9c1",
+      "corrected_targets.npz": "a5ed5097480908935c5ed9c94b505cb448c99eabbd8261d6ed7f2d2a9d63aa2f"
     }
   }
 }

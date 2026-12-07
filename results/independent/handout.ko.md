@@ -46,6 +46,8 @@
 
 **“GP가 제일 안정적이었나?”** 모니터의 예상 IoU는 세 회차 모두 GP가 가장 정확했다. 재학습 후 회차 간 시험 IoU의 최고–최저 폭은 RF 1.77%p, OLS 2.53%p, GP 2.76%p, 무작위 4.08%p였다. 근거리 차선 누락률은 RF가 10.65%로 가장 낮았고, 근거리 오검출률은 OLS가 6.13%로 가장 낮았다. GP는 각각 11.30%, 6.44%였다. 무엇을 안정성으로 부르는지 먼저 지표를 명시한다. 실제 차량의 안전 성능은 측정 범위 밖이다.
 
+**“모니터의 예상 IoU가 0.5면 어느 정도 정확한가?”** 새 주행 두 묶음 40,937장에 대해 기존 GP 예측값과 교정 GT를 연결했다. 예상 IoU가 0.4 이상 0.6 미만인 5,257장에서 예측 평균은 0.496, 실제 평균은 0.541이었고 개별 절대오차의 평균은 0.110이었다. 0.8 이상인 10,524장의 평균 절대오차는 0.025였다. 예상 IoU는 차선 마스크가 정답과 겹칠 정도이며, 한 장면이 실패할 확률은 이 값으로 해석할 수 없다. [구간별 오차와 표본 수](https://ahnsh03.github.io/2026-2-ML/#quality-bands)
+
 ## 영어 발표에서 읽을 문장
 
 > With the same review budget, our three learned selectors found about 97 error frames per 100 reviewed. Random sampling found 39. We then retrained the lane models and tested all of them on the same three held-out simulator roads. All three selectors beat random sampling in every collection. Random forest had the highest average lane IoU after retraining, while the Gaussian process gave the most accurate frame-level quality estimates before labeling.
