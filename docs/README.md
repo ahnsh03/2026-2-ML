@@ -4,7 +4,11 @@
 
 영어 프로젝트 페이지를 준비할 때는 [CURVE 제작 시작점](project-page/README.md)에서 실험 근거와 웹 작업 디렉터리로 이동한다.
 
-## 현재 채택 상태
+## 12월 8일 발표에 사용할 결과
+
+교정 GT를 사용한 3회 × 4방식 독립 실험이 완료됐다. 같은 예산에서 오류 발견은 약 2.47배, 무작위 대비 재학습 시험 IoU 이득은 평균 +2.11~+2.25%p였다. 아래 운영 모델 기록은 날짜별 이력이다. [발표 표·그림·영어 설명](project-page/independent-study.md) · [한국어 웹 요약](https://ahnsh03.github.io/2026-2-ML/results/independent/brief-ko.html)
+
+## 운영 모델과 이전 실험
 
 **12월2일 갱신: 인지 `m-v6-r4-20261202`, 품질 GP49·검수 GP69, 실행 `gp-downstream-20261202`를 채택했다.** 9영역과 입력 열 순서는 유지하고 새 인지에 맞춰 GP·RF·Cal을 다시 검증했다. [결과와 한계](experiments/환경균형_선별과_동일예산_재학습_20261202.md) · [수치·그림·GT 사례](baselines/downstream_validation_20261202/START_HERE.md) · [실행 안내](guides/온라인_녹화_실행.md)
 

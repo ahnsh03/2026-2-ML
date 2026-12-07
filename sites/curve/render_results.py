@@ -365,6 +365,12 @@ def retraining_block(report, source, scale):
 
 
 def main():
+    if (SITE / "results/independent/study.json").is_file():
+        from render_study import build
+        build(SITE, table, save_svg)
+        notes = Path(__file__).resolve().parents[2] / "docs/project-page/independent-study.md"
+        (SITE / "results/independent/handout.ko.md").write_bytes(notes.read_bytes())
+        return
     sources = sorted((SITE / "results").glob("round-*.json"), key=lambda p: int(p.stem.split("-")[-1]))
     if not sources:
         raise ValueError("No round summaries found")

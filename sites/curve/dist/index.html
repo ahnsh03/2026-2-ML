@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="An Inha University machine learning project on choosing unlabeled road video for review and testing its value for lane segmentation.">
+  <meta name="description" content="CURVE prioritizes unlabeled driving frames for review. Three controlled collections test error retrieval and lane segmentation on held-out roads.">
   <meta property="og:title" content="CURVE — Curating Unlabeled Road Video for Evaluation">
-  <meta property="og:description" content="Which driving scenes are worth labeling? A study of scene review and lane-model retraining at Inha University.">
+  <meta property="og:description" content="Which driving scenes are worth labeling? Four selectors, three independent collections and a fixed review budget.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/assets/sunny-junction/m-v6.png">
   <title>CURVE — Curating Unlabeled Road Video for Evaluation</title>
@@ -28,6 +28,7 @@
       <nav class="resources" aria-label="Project resources">
         <a href="https://github.com/ahnsh03/2026-2-ML"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg>GitHub</a>
         <a href="#dataset"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v13c0 4 16 4 16 0V5M4 11c0 4 16 4 16 0"/></svg>Dataset</a>
+        <a href="#review"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v17h17M8 16v-4m5 4V7m5 9V4"/></svg>Results</a>
         <a href="#recorder-video"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Online monitor</a>
       </nav>
     </header>
@@ -103,18 +104,19 @@
         <a href="#method">Method</a>
         <a href="#review">Scene review</a>
         <a href="#retraining">Retraining</a>
-        <a href="#protocol">Three-round study</a>
+        <a href="#quality">Quality estimates</a>
+        <a href="#cumulative">Cumulative study</a>
+        <a href="#protocol">Data &amp; protocol</a>
       </nav>
 
       <section id="abstract">
         <h2>Abstract</h2>
         <p>One hour of driving at 30 frames per second produces 108,000 images. Labeling a lane means tracing its pixels, often in frames that look nearly identical. CURVE uses the camera image and a lane model’s prediction to choose frames before anyone labels them.</p>
-        <p>In simulation, we can hide the labels during selection and reveal them afterward. We ask how many errors reviewers would find with a fixed budget, then train on the selected frames and measure accuracy on other roads.</p>
+        <p>In three collections of simulated drives, we hid the corrected reference masks until each method fixed its review list. We then counted errors, retrained the lane model and tested it on separate roads.</p>
         <!-- BEGIN overview results -->
-        <aside class="overview" aria-label="Measured result">
-          <p><strong>Round 1 · development</strong> · 4,096 review slots per method.</p>
-          <p>Of every 100 frames selected, about 93 matched the error criteria with CURVE and 39 with random sampling. <a href="#round-1-review">Review counts</a> · <a href="#round-1-retraining">Retraining results</a></p>
-        </aside>
+        <aside class="overview" aria-label="Independent study findings">
+        <p><strong>With the same review budget, learned selection found about 2.47 times as many error frames as random sampling.</strong></p>
+        <p>All three learned selectors also improved average lane IoU on held-out simulator roads by 2.11–2.25 percentage points over random selection. <a href="#review">Review yield</a> · <a href="#retraining">Retraining results</a></p></aside>
         <!-- END overview results -->
       </section>
 
@@ -123,7 +125,7 @@
         <p>A lane model marks the paint it sees. Using patterns learned from earlier labeled drives, a second model estimates where those marks may disagree with a future label.</p>
         <!-- BEGIN example results -->
         <figure class="selection-photo">
-          <figcaption><strong>Rain at a crosswalk at 13:00.</strong> A frame from the GP review list (Round 1 · development).</figcaption>
+          <figcaption><strong>Rain at a crosswalk at 13:00.</strong> A frame selected by the GP in the corrected first collection.</figcaption>
           <label class="audit-toggle"><input type="checkbox" aria-controls="selected-prediction region-key"> Show the nine monitor regions</label>
           <div class="selection-pair">
             <figure id="selected-prediction"><figcaption>m-v6 prediction</figcaption>
@@ -136,12 +138,14 @@
           </div>
           <p class="region-key" id="region-key">Four regions cover the upper image. The far and near road each have a left and right region. The ninth covers the hood.</p>
           <p>Follow the bright green line along the curb on the right. The starting model called it lane paint. The simulator lane label omits that stretch of curb.</p>
-          <p><strong>Before labeling</strong> the GP estimated lane IoU at 0.208. <strong>After selection</strong> the mask gave a measured <a href="#iou-definition">frame IoU</a> of 0.135.</p>
+          <!-- BEGIN case results -->
+        <p><strong>Before labeling</strong> the GP estimated lane IoU at 0.204. <strong>After selection</strong> the reference mask gave a measured <a href="#iou-definition">frame IoU</a> of 0.135.</p>
+        <!-- END case results -->
         </figure>
         <!-- END example results -->
         <ol class="method-steps">
           <li><strong>Observe.</strong> The lane model marks white and yellow lane paint. The monitor summarizes the image and prediction, including brightness, the fraction marked as lane and the confidence of those predictions.</li>
-          <li><strong>Choose before labeling.</strong> In the offline pilot, a Gaussian process (GP) used 28 features to estimate lane overlap and likely errors. CURVE screened for low estimated quality within similar-looking scenes, then ranked frames by predicted errors near the vehicle, farther ahead and in the upper image or hood.</li>
+          <li><strong>Choose before labeling.</strong> Three selectors use the same 28 features from the image and lane prediction. Ordinary least squares (OLS), a random forest (RF) and a Gaussian process (GP) estimate lane overlap and likely errors. We screen for low estimated quality within similar-looking scenes, then rank those frames by predicted errors. Random sampling draws from the entire pool.</li>
           <li><strong>Reveal and test.</strong> Once the selection is fixed, simulator masks show which errors it contains. We train a fresh copy of the starting lane model on the selected frames alongside earlier data, then evaluate it on separate roads.</li>
         </ol>
         <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/tree/bd87f3c8ef35b76c00ec87992d8599d88c032787/config/roi9_front_v1">Camera region definitions</a></p>
@@ -158,7 +162,7 @@
             <p><strong>Estimated lane IoU.</strong> The joint GP predicts how closely white and yellow lanes would overlap a reference label. The cutoff adapts to camera appearance. It is 0.50 in the two darker groups, 0.70 in the other three and 0.60 outside the reference range. Reference labels are used later for evaluation.</p>
             <p><strong>Review priority.</strong> Near-lane errors, far-lane errors and false markings in the upper image or on the hood carry weights of 1, 0.25 and 0.5. A priority of 90 places the weighted score around the 90th percentile of calibration frames. The labeling budget determines which candidates are selected.</p>
             <p><strong>Recorder.</strong> The r4 recorder keeps recent frames in memory until its own score meets the 0.767 entry threshold twice in succession. It saves the approach, the event and a short period afterward.</p>
-            <p>The clip uses the original m-v6 and one frozen Round 1 GP fit (fold 0). Both the joint GP and the independent recorder scored the same RGB during the drive.</p>
+            <p>This demonstration used the original m-v6 and an earlier GP fit. It shows review and recording decisions during one drive. The corrected independent study below measures accuracy against reference labels.</p>
           </details>
           <p class="source"><a href="assets/monitor/joint28-pid.mp4">Open the 1-minute video</a> · <a href="assets/monitor/joint28-pid.json">Timing and recording data</a> · <a href="assets/recorder/pid-drive.mp4">Earlier exterior driving view</a></p></figcaption>
         </figure>
@@ -166,166 +170,126 @@
 
       <section id="results" aria-labelledby="review">
         <h2 id="review">Which selection finds more errors?</h2>
-        <p>Each method gets the same review budget. We count a frame once if it has a missed or extra lane near the car, or a false lane in the upper image or on the hood. This pilot scores predictions against the original simulator masks. As the sunny junction illustrates, a disagreement can also reveal a labeling problem.</p>
+        <p>We count a frame once if the model misses or invents a lane near the car, or marks a lane in the upper image or on the hood. Reviewers can then concentrate on frames that need closer inspection.</p>
         <!-- BEGIN review results -->
-        <h3 id="round-1-review">Round 1 · development</h3>
-        <p>Each method selected <strong>4,096 of 20,480 frames</strong> for review (20%). The simulator masks identified 7,754 qualifying frames in the full pool.</p>
-        <fieldset class="review-views">
-          <legend class="visually-hidden">Choose a view of the Round 1 · development selection</legend>
-          <input type="radio" name="round-1-view" id="round-1-yield" class="view-yield visually-hidden" checked><label for="round-1-yield">Errors found</label>
-          <input type="radio" name="round-1-view" id="round-1-mix" class="view-mix visually-hidden"><label for="round-1-mix">Time of day</label>
-          <div class="yield-panel">
-        <figure class="review-figure">
-          <a href="results/round-1.svg"><img src="results/round-1.svg" alt="Frames with a qualifying error. Uniform random, 1,594. CURVE (GP), 3,812."></a>
-          <figcaption>Frames with a qualifying error among 4,096 review slots. About 93 of every 100 GP selections and 39 of every 100 random selections contained a qualifying error.</figcaption>
-        </figure>
-          </div>
-          <div class="mix-panel"><figure class="mix-figure">
-          <ul class="mix-legend" aria-label="Time of day"><li>Daylight</li><li>Dawn / dusk</li><li>Night</li></ul>
-          <ul class="mix-rows"><li><span>Candidate pool</span><span class="mix-bar" role="img" aria-label="Daylight 50.0%, Dawn / dusk 25.0%, Night 25.0%"><span style="width:50.000000%"></span><span style="width:25.000000%"></span><span style="width:25.000000%"></span></span></li><li><span>Uniform random</span><span class="mix-bar" role="img" aria-label="Daylight 50.0%, Dawn / dusk 24.6%, Night 25.4%"><span style="width:50.000000%"></span><span style="width:24.584961%"></span><span style="width:25.415039%"></span></span></li><li><span>CURVE (GP)</span><span class="mix-bar" role="img" aria-label="Daylight 1.0%, Dawn / dusk 30.8%, Night 68.3%"><span style="width:0.976562%"></span><span style="width:30.761719%"></span><span style="width:68.261719%"></span></span></li></ul>
-          <figcaption>Percentages use the total for each group. See exact counts in the table below.</figcaption>
-        </figure></div>
-        </fieldset>
-        <p>Daylight made up 50% of the pool. The GP selected 40 daylight frames and 2,796 night frames. This shift in coverage matters when the same selection becomes training data.</p>
-        <details class="result-detail"><summary>Review counts and scene coverage</summary>
+        <p>Each method selected 4,096 frames from each of three collections. Across 12,288 review slots per method, about <strong>97 of every 100</strong> frames chosen by a learned selector contained a confirmed lane error. Random sampling found about <strong>39 in 100</strong>.</p>
+        <figure class="study-chart"><a href="results/independent/review-yield.svg"><img src="results/independent/review-yield.svg" width="560" height="215" loading="lazy" alt="Confirmed error frames among all selections. Random 39.3%, OLS 96.9%, RF 97.3%, GP 96.9%."></a><figcaption>The denominator is all reviewed frames. A frame counts as an error only when its reference provides enough evidence.</figcaption></figure>
+        <details class="result-detail" id="round-1-review"><summary>Counts and recall for all three collections</summary>
         <div class="table-wrap"><table>
-          <caption>Error retrieval at the same review budget</caption>
-          <thead><tr><th scope="col">Selector</th><th scope="col">Found</th><th scope="col">Yield</th><th scope="col">Recall</th><th scope="col">Unresolved</th></tr></thead>
+          <caption>Counts after revealing the corrected labels</caption>
+          <thead><tr><th scope="col">Collection</th><th scope="col">Eligible frames</th><th scope="col">All error frames</th><th scope="col">Random</th><th scope="col">OLS</th><th scope="col">RF</th><th scope="col">GP</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Uniform random</th><td>1,594</td><td>38.9%</td><td>20.6%</td><td>90</td></tr>
-            <tr><th scope="row">CURVE (GP)</th><td>3,812</td><td>93.1%</td><td>49.2%</td><td>164</td></tr>
+            <tr><th scope="row">1 · development</th><td>20,480</td><td>7,346</td><td>1,499</td><td>3,772</td><td>3,801</td><td>3,784</td></tr>
+            <tr><th scope="row">2 · new drive</th><td>20,468</td><td>8,285</td><td>1,654</td><td>4,072</td><td>4,064</td><td>4,059</td></tr>
+            <tr><th scope="row">3 · new drive</th><td>20,469</td><td>8,172</td><td>1,674</td><td>4,059</td><td>4,092</td><td>4,064</td></tr>
           </tbody>
         </table></div>
-        <p>Yield is the share of all selected frames with a qualifying error. Recall is the share of the pool’s qualifying frames recovered. Unresolved frames had insufficient evidence for an error decision and still occupied a review slot.</p>
-        <div class="table-wrap"><table>
-          <caption>Frames by simulator time of day</caption>
-          <thead><tr><th scope="col">Group</th><th scope="col">Daylight</th><th scope="col">Dawn / dusk</th><th scope="col">Night</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Candidate pool</th><td>10,240</td><td>5,120</td><td>5,120</td></tr>
-            <tr><th scope="row">Uniform random</th><td>2,048</td><td>1,007</td><td>1,041</td></tr>
-            <tr><th scope="row">CURVE (GP)</th><td>40</td><td>1,260</td><td>2,796</td></tr>
-          </tbody>
-        </table></div>
-        </details>
+        <p>Across 61,417 candidates, 23,803 had a confirmed error. The three learned methods each recovered 50.0–50.2% of them, using about one fifth of the pool. Random sampling recovered 20.3%.</p></details>
         <!-- END review results -->
       </section>
 
       <section id="retraining">
-        <h2>Do those frames improve the next model?</h2>
-        <p>We change which new frames enter training and test the resulting models on the same validation images. <span id="iou-definition">Lane intersection over union (IoU) divides the area where prediction and label overlap by the area covered by either.</span> A perfect match scores 1.</p>
+        <h2>Do the selected frames improve lane detection?</h2>
+        <p id="iou-definition">Lane intersection over union (IoU) measures the overlap between the predicted and reference white and yellow lane pixels. We give equal weight to each road, weather and hour combination on the final test.</p>
         <!-- BEGIN retraining results -->
-        <h3 id="round-1-retraining">Round 1 · development</h3>
-        <p>The retrained models each used 4,096 selected images, the same 26,001-image replay pool and 18,000 optimizer steps with one training seed.</p>
-        <figure class="paired-figure">
-          <figcaption><strong>Change in lane IoU for CURVE (GP) compared with random selection</strong></figcaption>
-          <ul><li><span>4 development roads</span>
-            <span class="delta-track" aria-hidden="true"><i class="positive" style="left:50.000000%;width:42.789105%"></i></span>
-            <strong>+0.0171</strong></li><li><span>2 additional roads</span>
-            <span class="delta-track" aria-hidden="true"><i class="positive" style="left:50.000000%;width:40.400973%"></i></span>
-            <strong>+0.0162</strong></li><li><span>1 road over 24 hours</span>
-            <span class="delta-track" aria-hidden="true"><i class="positive" style="left:50.000000%;width:48.138678%"></i></span>
-            <strong>+0.0193</strong></li><li class="historical"><span>Historical cameras · pooled</span>
-            <span class="delta-track" aria-hidden="true"><i class="negative" style="left:44.437602%;width:5.562398%"></i></span>
-            <strong>−0.0022</strong></li></ul>
-          <div class="delta-axis" aria-hidden="true"><span>−0.02</span><span>0</span><span>+0.02</span></div>
-          <p>Zero means both retrained models scored equally. <a href="results/round-1-curve-gp-vs-random.svg" download>Download figure (SVG)</a></p>
-        </figure>
-        <p>GP selection gave higher lane IoU than uniform random selection on all three road panels in Round 1. These archived roads also informed policy choice. The two replication rounds will test whether this ordering holds.</p>
-        <details class="result-detail"><summary>Lane IoU for each model and road group</summary>
+        <p>We retrained one copy of m-v6 per selector and collection. All nine learned selections beat their matched random baseline. RF led in collection 1, GP in collection 2 and OLS in collection 3.</p>
+        <figure class="study-chart"><a href="results/independent/retraining-gain.svg"><img src="results/independent/retraining-gain.svg" width="580" height="265" loading="lazy" alt="Lane IoU gains over random selection, in percentage points. Collection 1 OLS 3.06, RF 3.52, GP 2.74; Collection 2 OLS 1.77, RF 2.07, GP 2.16; Collection 3 OLS 1.51, RF 1.18, GP 1.42."></a><figcaption>Each dot compares two models trained from the same start on the same collection. Zero is that collection’s random baseline.</figcaption></figure>
         <div class="table-wrap"><table>
-          <caption>Condition-balanced lane IoU on the fixed validation frames</caption>
-          <thead><tr><th scope="col">Roads (frames)</th><th scope="col">Starting m-v6</th><th scope="col">Uniform random</th><th scope="col">CURVE (GP)</th></tr></thead>
+          <caption>Final lane IoU (%) on the same 2,160 held-out frames</caption>
+          <thead><tr><th scope="col">Selector</th><th scope="col">Round 1</th><th scope="col">Round 2</th><th scope="col">Round 3</th><th scope="col">Mean</th></tr></thead>
           <tbody>
-            <tr><th scope="row">4 development roads (360)</th><td>0.6283</td><td>0.7428</td><td>0.7599</td></tr>
-            <tr><th scope="row">2 additional roads (180)</th><td>0.6008</td><td>0.7167</td><td>0.7329</td></tr>
-            <tr><th scope="row">1 road over 24 hours (720)</th><td>0.5741</td><td>0.7424</td><td>0.7617</td></tr>
+            <tr><th scope="row">Random</th><td>62.39</td><td>65.60</td><td>66.47</td><td>64.82</td></tr>
+            <tr><th scope="row">OLS</th><td>65.45</td><td>67.37</td><td>67.98</td><td>66.94</td></tr>
+            <tr><th scope="row">RF</th><td>65.90</td><td>67.67</td><td>67.65</td><td>67.07</td></tr>
+            <tr><th scope="row">GP</th><td>65.13</td><td>67.77</td><td>67.89</td><td>66.93</td></tr>
           </tbody>
         </table></div>
-        <p>For each road, weather and hour, we pool the lane pixels in five frames before calculating IoU. Each combination has equal weight within its panel. The 24-hour road is reported separately so its many observations do not dominate the comparison.</p>
-        <p><strong>Did earlier performance hold up?</strong> On 1,404 historical front, left and right camera images, the starting model scored 0.8955 pooled lane IoU. After retraining the scores were 0.8892 for Uniform random and 0.8870 for CURVE (GP).</p>
-        </details>
-        <details class="result-detail frame-examples" id="round-1-examples">
-          <summary>Compare predictions on the same road at midnight and noon</summary>
-          <p>Switch the green overlay to see what each model marked as lane. Both images come from the same road position, within two centimetres. We took the third of five frames in each time slot under the clear weather preset.</p>
-          <fieldset><legend class="visually-hidden">Lane overlay for both frames</legend>
-            <input type="radio" class="visually-hidden" name="round-1-frame-layer" id="round-1-frame-0" checked>
-            <label for="round-1-frame-0">Starting m-v6</label>
-            <div class="frame-pair"><figure>
-              <a href="assets/round-1/h00-start.webp"><img src="assets/round-1/h00-start.webp" width="640" height="360" alt="Starting m-v6 overlay on the validation road at 00:00. Frame IoU 0.334." loading="lazy"></a>
-              <figcaption>00:00 · clear weather <strong>Frame IoU 0.334</strong></figcaption>
-            </figure><figure>
-              <a href="assets/round-1/h12-start.webp"><img src="assets/round-1/h12-start.webp" width="640" height="360" alt="Starting m-v6 overlay on the validation road at 12:00. Frame IoU 0.865." loading="lazy"></a>
-              <figcaption>12:00 · clear weather <strong>Frame IoU 0.865</strong></figcaption>
-            </figure></div><input type="radio" class="visually-hidden" name="round-1-frame-layer" id="round-1-frame-1">
-            <label for="round-1-frame-1">Uniform random</label>
-            <div class="frame-pair"><figure>
-              <a href="assets/round-1/h00-random.webp"><img src="assets/round-1/h00-random.webp" width="640" height="360" alt="Uniform random overlay on the validation road at 00:00. Frame IoU 0.728." loading="lazy"></a>
-              <figcaption>00:00 · clear weather <strong>Frame IoU 0.728</strong></figcaption>
-            </figure><figure>
-              <a href="assets/round-1/h12-random.webp"><img src="assets/round-1/h12-random.webp" width="640" height="360" alt="Uniform random overlay on the validation road at 12:00. Frame IoU 0.863." loading="lazy"></a>
-              <figcaption>12:00 · clear weather <strong>Frame IoU 0.863</strong></figcaption>
-            </figure></div><input type="radio" class="visually-hidden" name="round-1-frame-layer" id="round-1-frame-2">
-            <label for="round-1-frame-2">CURVE (GP)</label>
-            <div class="frame-pair"><figure>
-              <a href="assets/round-1/h00-gp.webp"><img src="assets/round-1/h00-gp.webp" width="640" height="360" alt="CURVE (GP) overlay on the validation road at 00:00. Frame IoU 0.771." loading="lazy"></a>
-              <figcaption>00:00 · clear weather <strong>Frame IoU 0.771</strong></figcaption>
-            </figure><figure>
-              <a href="assets/round-1/h12-gp.webp"><img src="assets/round-1/h12-gp.webp" width="640" height="360" alt="CURVE (GP) overlay on the validation road at 12:00. Frame IoU 0.865." loading="lazy"></a>
-              <figcaption>12:00 · clear weather <strong>Frame IoU 0.865</strong></figcaption>
-            </figure></div><input type="radio" class="visually-hidden" name="round-1-frame-layer" id="round-1-frame-3">
-            <label for="round-1-frame-3">Simulator label</label>
-            <div class="frame-pair"><figure>
-              <a href="assets/round-1/h00-label.webp"><img src="assets/round-1/h00-label.webp" width="640" height="360" alt="Simulator label overlay on the validation road at 00:00. Reference mask." loading="lazy"></a>
-              <figcaption>00:00 · clear weather <strong>Reference mask</strong></figcaption>
-            </figure><figure>
-              <a href="assets/round-1/h12-label.webp"><img src="assets/round-1/h12-label.webp" width="640" height="360" alt="Simulator label overlay on the validation road at 12:00. Reference mask." loading="lazy"></a>
-              <figcaption>12:00 · clear weather <strong>Reference mask</strong></figcaption>
-            </figure></div>
-          </fieldset>
-          <p class="source">At midnight, follow the centre line toward the hood. Both retrained models trace more of it than the starting model. At noon their overlays nearly coincide.</p>
-        </details>
-        <details class="result-detail"><summary>How did lane IoU change across 24 hours on one road?</summary>
-        <figure class="review-figure">
-          <a href="results/round-1-hours.svg"><img src="results/round-1-hours.svg" loading="lazy" alt="Hourly lane IoU for all models on the 24-hour road. At midnight the starting model scores 0.317 and GP scores 0.741. At noon they score 0.846 and 0.842."></a>
-          <figcaption>Each hour covers 30 images across six weather conditions on the same road. At midnight, lane IoU was 0.317 for the starting model, 0.701 after random selection and 0.741 after GP selection. At noon all models scored between 0.838 and 0.846.</figcaption>
-        </figure>
-        </details>
-        <p class="source"><a href="results/round-1-validation.csv" download>Validation scores (CSV)</a> · <a href="results/round-1.json">Round summary and source hashes (JSON)</a></p>
+        <details class="result-detail" id="round-1-retraining"><summary>Where did the gains occur?</summary>
+        <p>Night and twilight made up at least 99.1% of every learned selection. In the held-out night scenes, the GP-trained model gained 3.88 points over random on average. Its daytime difference was -0.16 points.</p>
+        <div class="table-wrap"><table>
+          <caption>Mean lane IoU (%) by time of day across the three runs</caption>
+          <thead><tr><th scope="col">Selector</th><th scope="col">Day</th><th scope="col">Dawn / dusk</th><th scope="col">Night</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Random</th><td>77.71</td><td>62.99</td><td>55.60</td></tr>
+            <tr><th scope="row">OLS</th><td>77.69</td><td>65.19</td><td>59.38</td></tr>
+            <tr><th scope="row">RF</th><td>77.37</td><td>65.19</td><td>59.97</td></tr>
+            <tr><th scope="row">GP</th><td>77.55</td><td>65.17</td><td>59.48</td></tr>
+          </tbody>
+        </table></div>
+        <p>Across the original 1,404 validation images, the starting model scored 89.55% pooled lane IoU. The retrained averages ranged from 89.05% to 89.18%.</p></details><details class="result-detail"><summary>Did one test road account for the gain?</summary>
+        <p>Grouping by test road, learned selection beat matched random selection in 27 of 27 comparisons (three roads × three selectors × three collections). Grouping by weather, it did so in 54 of 54. Grouping by hour gave a more mixed picture (162 of 216). Each grouping reuses the same 2,160 test frames.</p>
+        <p class="source"><a href="results/independent/subgroups.csv" download>Scores by road, weather and hour (CSV)</a> · <a href="results/independent/confirmation_dayparts.csv" download>Day, twilight and night scores (CSV)</a></p></details><details class="result-detail" id="weather-hour"><summary>Explore lane IoU by weather and hour</summary>
+        <p>Each tile averages the paired difference over the three test roads and three independent collections. Teal means a gain over random sampling, orange a loss. All three figures share the same scale.</p>
+        <fieldset class="delta-views"><legend>Compare a selector with uniform random sampling</legend><input class="visually-hidden" type="radio" name="conditions" id="conditions-ols" aria-controls="conditions-ols-panel"><label for="conditions-ols">OLS</label><div class="delta-panel" id="conditions-ols-panel"><figure class="study-chart"><a href="results/independent/weather-hour-ols.svg"><img width="600" height="255" loading="lazy" src="results/independent/weather-hour-ols.svg" alt="OLS improved over random in 118 of 144 weather–hour means. At night 60 of 60 differences were positive. The range was +0.60 to +5.46 points."></a><figcaption>OLS improved over random in 118 of 144 weather–hour means. At night 60 of 60 differences were positive. The range was +0.60 to +5.46 points.</figcaption></figure></div><input class="visually-hidden" type="radio" name="conditions" id="conditions-rf" aria-controls="conditions-rf-panel"><label for="conditions-rf">RF</label><div class="delta-panel" id="conditions-rf-panel"><figure class="study-chart"><a href="results/independent/weather-hour-rf.svg"><img width="600" height="255" loading="lazy" src="results/independent/weather-hour-rf.svg" alt="RF improved over random in 97 of 144 weather–hour means. At night 60 of 60 differences were positive. The range was +0.57 to +6.34 points."></a><figcaption>RF improved over random in 97 of 144 weather–hour means. At night 60 of 60 differences were positive. The range was +0.57 to +6.34 points.</figcaption></figure></div><input class="visually-hidden" type="radio" name="conditions" id="conditions-gp" aria-controls="conditions-gp-panel" checked><label for="conditions-gp">GP</label><div class="delta-panel" id="conditions-gp-panel"><figure class="study-chart"><a href="results/independent/weather-hour-gp.svg"><img width="600" height="255" loading="lazy" src="results/independent/weather-hour-gp.svg" alt="GP improved over random in 107 of 144 weather–hour means. At night 60 of 60 differences were positive. The range was +0.40 to +5.78 points."></a><figcaption>GP improved over random in 107 of 144 weather–hour means. At night 60 of 60 differences were positive. The range was +0.40 to +5.78 points.</figcaption></figure></div></fieldset>
+        <p class="source"><a href="results/independent/weather-hour.csv" download>Download all 432 weather–hour differences (CSV)</a></p></details>
         <!-- END retraining results -->
-        <p class="source">An earlier pilot with a different starting model (r3) gave uniform random selection the highest overall lane IoU. <a href="https://github.com/ahnsh03/2026-2-ML/blob/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/tables/matched_results.csv">December 2 comparison</a></p>
+      </section>
+
+      <section id="quality">
+        <h2>How accurately can the monitor estimate lane quality?</h2>
+        <!-- BEGIN quality results -->
+        <p>Before a frame is labeled, the monitor can estimate how well its lane mask will match the reference. GP gave the smallest mean absolute error in each collection (0.0759, 0.0625, 0.0622). RF produced the highest average test IoU after retraining (67.07%).</p>
+        <details class="result-detail"><summary>Compare quality estimates and errors after retraining</summary><div class="table-wrap"><table>
+          <caption>Mean results across three collections</caption>
+          <thead><tr><th scope="col">Selector</th><th scope="col">Expected IoU error ↓</th><th scope="col">Test frames with a critical error ↓</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Random</th><td>No estimate</td><td>23.97%</td></tr>
+            <tr><th scope="row">OLS</th><td>0.0905</td><td>16.73%</td></tr>
+            <tr><th scope="row">RF</th><td>0.0773</td><td>16.67%</td></tr>
+            <tr><th scope="row">GP</th><td>0.0668</td><td>16.48%</td></tr>
+          </tbody>
+        </table></div>
+        <p>The first measure compares each m-v6 quality estimate with the mask overlap measured later. The second counts errors made by the retrained lane models on held-out roads. Selection used mean predictions. The study recorded GP uncertainty separately.</p></details>
+        <!-- END quality results -->
+      </section>
+
+      <section id="cumulative">
+        <h2>Does the benefit carry over to the next drive?</h2>
+        <p>In the cumulative study, each method continues from its own previous lane model. Every new collection adds 4,096 labels. The starting model and the four first-stage scores below are shared with the independent experiment.</p>
+        <!-- BEGIN cumulative results -->
+        <div class="table-wrap"><table>
+          <caption>Held-out lane IoU at each cumulative labeling budget</caption>
+          <thead><tr><th scope="col">Selector</th><th scope="col">0</th><th scope="col">4,096</th><th scope="col">8,192</th><th scope="col">12,288</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Random</th><td>41.74%</td><td>62.39%</td><td>Pending</td><td>Pending</td></tr>
+            <tr><th scope="row">OLS</th><td>41.74%</td><td>65.45%</td><td>Pending</td><td>Pending</td></tr>
+            <tr><th scope="row">RF</th><td>41.74%</td><td>65.90%</td><td>Pending</td><td>Pending</td></tr>
+            <tr><th scope="row">GP</th><td>41.74%</td><td>65.13%</td><td>Pending</td><td>Pending</td></tr>
+          </tbody>
+        </table></div><p class="source">Stages 2 and 3 await verified cumulative results. <a href="results/independent/cumulative.csv" download>Download the staged results (CSV)</a></p>
+        <!-- END cumulative results -->
       </section>
 
       <section id="protocol">
-        <h2>The three-round study</h2>
-        <p>Round 1 was used to choose the scoring policy. Rounds 2 and 3 will test the fixed policy on new drives. The study is in progress.</p>
+        <h2>Study design and data</h2>
         <dl class="study-design">
-          <dt>Candidate pools</dt><dd>Each round contains 20,480 distinct frames, with 50% daylight, 25% dawn or dusk and 25% night. New sessions supplied the two replication rounds.</dd>
-          <dt>Four selectors</dt><dd>Uniform random sampling, ordinary least squares, random forest and Gaussian process ranking each select 4,096 frames from the same pool. Each training run starts from m-v6 and uses the same replay data, training seed and 18,000 updates.</dd>
-          <dt>Two outcomes</dt><dd>After the lists are frozen, we count the fraction of selected frames with a qualifying error and the fraction of all such frames recovered. For retraining, we compare condition-balanced lane IoU against random selection within each round.</dd>
-          <dt>Final test</dt><dd>After model and policy decisions are complete, we plan to evaluate on three new roads, in six weather conditions, at every hour of the day. Five frames per combination give a target of 2,160 frames.</dd>
+          <dt>Collections</dt><dd>The first collection informed the selection policy. The two later sessions covered the same 69 road links. We applied the frozen policy in both and reset the lane model to m-v6 for each independent run.</dd>
+          <dt>Matched training</dt><dd>Each run used 4,096 new labels, the same 26,001 original training images, one fixed training seed and 18,000 updates. Labels for the incoming frames were revealed after selection.</dd>
+          <dt>Held-out test</dt><dd>Three separate simulator roads × six weather conditions × 24 hours give 432 combinations. Five frames per combination give 2,160 test frames. Within each combination we aggregate pixel counts before averaging IoU across combinations.</dd>
         </dl>
-        <details class="result-detail">
-          <summary>Composition of each candidate pool</summary>
-          <div class="table-wrap"><table>
-            <caption>Collected frames per round</caption>
-            <thead><tr><th scope="col">Collection condition</th><th scope="col">Target frames</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Daylight · clear or cloudy</th><td>4,608</td></tr>
-              <tr><th scope="row">Daylight · fog</th><td>1,536</td></tr>
-              <tr><th scope="row">Daylight · precipitation</th><td>4,096</td></tr>
-              <tr><th scope="row">Dawn or dusk</th><td>5,120</td></tr>
-              <tr><th scope="row">Night</th><td>5,120</td></tr>
-            </tbody>
-          </table></div>
+        <details class="result-detail"><summary>Candidate counts and label correction</summary>
+        <!-- BEGIN protocol results -->
+        <div class="table-wrap"><table>
+          <caption>Eligible frames in each independent collection</caption>
+          <thead><tr><th scope="col">Collection</th><th scope="col">Day</th><th scope="col">Dawn / dusk</th><th scope="col">Night</th><th scope="col">Total</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>10,240</td><td>5,120</td><td>5,120</td><td>20,480</td></tr>
+            <tr><th scope="row">2</th><td>10,228</td><td>5,120</td><td>5,120</td><td>20,468</td></tr>
+            <tr><th scope="row">3</th><td>10,234</td><td>5,120</td><td>5,115</td><td>20,469</td></tr>
+          </tbody>
+        </table></div>
+        <!-- END protocol results -->
+        <p>Some simulated junction guide dashes were coded as stop lines. The team corrected confirmed instances in 1,988 first-collection frames before evaluating selection and retraining. The sunny junction above shows how a reference error can change one frame’s score.</p>
         </details>
+        <p class="source"><a href="results/independent/summary.csv" download>Study summary (CSV)</a> · <a href="results/independent/selection.csv" download>Review counts (CSV)</a> · <a href="results/independent/perception.csv" download>Checkpoint scores (CSV)</a> · <a href="results/independent/study.json">Source hashes</a> · <a lang="ko" href="results/independent/brief-ko.html">한국어 결과 요약</a></p>
       </section>
 
       <section id="scope">
         <h2 id="dataset">CURVE Dataset</h2>
         <p><strong>Public sample.</strong> Explore 12 fixed MORAI camera frames from one site with simulator masks and predictions from the earlier r3 and r4 models. The experiments focus on white and yellow lane markings.</p>
         <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/tree/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/frames">Browse the 12 frames</a> · <a href="https://github.com/ahnsh03/2026-2-ML/blob/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/frame_index.json">Sample index and file hashes</a></p>
-        <p><strong>Full release in preparation.</strong> The three rounds contain 61,440 candidate frames in total. A separate final test contains 2,160 frames. The planned Google Drive release will list candidate RGB images separately from the simulator labels so others can repeat selection before revealing the answers.</p>
-        <p>The development results measure error retrieval and segmentation accuracy. Human annotation time, performance on real roads and transfer to other perception or end-to-end driving models remain open questions.</p>
+        <p><strong>Full release in preparation.</strong> After eligibility checks, the three independent collections contain 61,417 candidate frames in total. A separate final test contains 2,160 frames. The planned Google Drive release will list candidate RGB images separately from the simulator labels so others can repeat selection before revealing the answers.</p>
+        <p>The study measures error retrieval and segmentation accuracy in simulation. Human annotation time, performance on real roads and transfer to other perception or end-to-end driving models remain open questions.</p>
       </section>
     </article>
   </main>

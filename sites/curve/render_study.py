@@ -1,0 +1,257 @@
+"""Render the corrected CURVE study from the small, frozen public tables."""
+import csv
+import hashlib
+import json
+import math
+from statistics import mean
+
+from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.figure import Figure
+from matplotlib.ticker import MultipleLocator
+
+ARMS = ("Random", "OLS", "RF", "GP")
+ROUNDS = ("round1", "round2", "round3")
+COLORS = {"Random": "#5e6872", "OLS": "#90520f", "RF": "#176557", "GP": "#315c92"}
+FILES = "results/independent/"
+
+
+def load_rows(path):
+    with path.open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def write_csv(path, columns, rows):
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(columns)
+        writer.writerows(rows)
+
+
+def plot_study(folder, found, scores, budget, save_svg):
+    fig = Figure(figsize=(5.6, 2.15))
+    ax = fig.subplots()
+    fig.subplots_adjust(left=.14, right=.84, top=.93, bottom=.22)
+    for i, arm in enumerate(ARMS):
+        value = found[arm] / budget * 100
+        ax.barh(i, 100, color="#ecf0ef", height=.40)
+        ax.barh(i, value, color=COLORS[arm], height=.40)
+        ax.text(103, i, f"{value:.1f}%", va="center", size=10)
+    ax.set(xlim=(0, 102), ylim=(3.55, -.55), yticks=range(4), yticklabels=ARMS,
+           xticks=[0, 25, 50, 75, 100], xlabel="Confirmed errors per 100 frames reviewed")
+    ax.spines[["top", "left", "right"]].set_visible(False)
+    ax.tick_params(length=0, pad=5)
+    ax.set_axisbelow(True)
+    save_svg(fig, folder / "review-yield.svg")
+
+    fig = Figure(figsize=(5.8, 2.65))
+    ax = fig.subplots()
+    fig.subplots_adjust(left=.16, right=.96, bottom=.24, top=.82)
+    for arm, marker, offset in zip(ARMS[1:], ("o", "s", "D"), (-.17, 0, .17)):
+        delta = [100 * (scores[r, arm] - scores[r, "Random"]) for r in ROUNDS]
+        ax.scatter([i + offset for i in range(3)], delta, color=COLORS[arm],
+                   marker=marker, s=50, label=arm, zorder=3)
+    ax.set(xlim=(-.48, 2.48), ylim=(-.16, max(4, max(100*(scores[r, a]-scores[r, 'Random']) for r in ROUNDS for a in ARMS)) + .1),
+           xticks=range(3), xticklabels=["1 · development", "2 · new drive", "3 · new drive"],
+           ylabel="Lane IoU gain (pp)", xlabel="Independent collection")
+    ax.yaxis.set_major_locator(MultipleLocator(1))
+    ax.grid(axis="y", alpha=.22)
+    ax.axhline(0, color="#586164", lw=1)
+    ax.legend(loc="lower center", bbox_to_anchor=(.5, 1.00), ncol=3, frameon=False)
+    ax.spines[["left","top","right","bottom"]].set_visible(False)
+    ax.tick_params(length=0)
+    save_svg(fig, folder / "retraining-gain.svg")
+
+
+def weather_hour_figure(folder, save_svg):
+    """Compare paired mean gains on a common scale across all selectors."""
+    weather = ("Sunny", "Cloudy", "Foggy", "Rainy", "Snowy", "Storm")
+    rows = load_rows(folder / "weather-hour.csv")
+    values = {(r["selector"], r["weather"], int(r["hour"])):float(r["gain_pp"]) for r in rows}
+    if len(values) != len(ARMS[1:]) * len(weather) * 24:
+        raise ValueError("Incomplete weather-by-hour results")
+    limit = math.ceil(max(abs(value) for value in values.values()))
+    chunks = ['<fieldset class="delta-views"><legend>Compare a selector with uniform random sampling</legend>']
+    for arm in ARMS[1:]:
+        fig = Figure(figsize=(6.0, 2.55))
+        ax = fig.add_axes([.13, .33, .835, .57])
+        colors = LinearSegmentedColormap.from_list("paired_iou", ["#934400", "#f7f5f0", "#005d67"])
+        grid = [[values[arm, w, h] for h in range(24)] for w in weather]
+        im = ax.imshow(grid, cmap=colors, vmin=-limit, vmax=limit, aspect="auto", interpolation="nearest")
+        ax.set(xticks=[0, 3, 6, 9, 12, 15, 18, 21, 23], yticks=range(len(weather)), yticklabels=weather, xlabel="Hour of day")
+        ax.tick_params(length=0, labelsize=9)
+        ax.spines[:].set_visible(False)
+        cb = fig.colorbar(im, cax=fig.add_axes([.22, .10, .66, .036]), orientation="horizontal",
+                          ticks=[-limit,-limit/2,0,limit/2,limit])
+        cb.outline.set_visible(False)
+        cb.ax.tick_params(length=0,labelsize=8)
+        ax.set_title(f"{arm} minus random sampling  ·  lane IoU (percentage points)",fontsize=10,loc="left")
+        name = f"weather-hour-{arm.lower()}.svg"
+        save_svg(fig, folder/name)
+        suffix = arm.lower()
+        rid = f"conditions-{suffix}"
+        night = [values[arm,w,h] for w in weather for h in (*range(5), *range(19,24))]
+        gain = sum(x > 0 for group in grid for x in group)
+        desc = f"{arm} improved over random in {gain} of 144 weather–hour means. At night {sum(x > 0 for x in night)} of {len(night)} differences were positive. The range was {min(night):+.2f} to {max(night):+.2f} points."
+        chunks.append(f'<input class="visually-hidden" type="radio" name="conditions" id="{rid}" aria-controls="{rid}-panel"{" checked" if arm=="GP" else ""}><label for="{rid}">{arm}</label>'
+                      f'<div class="delta-panel" id="{rid}-panel"><figure class="study-chart"><a href="{FILES}{name}"><img width="600" height="255" loading="lazy" src="{FILES}{name}" alt="{desc}"></a><figcaption>{desc}</figcaption></figure></div>')
+    chunks.append('</fieldset>')
+    return "".join(chunks)
+
+
+def cumulative_endpoints(folder, first_round, parent, budget):
+    """A frozen first stage is always available. Later stages need the signed-off lineage."""
+    stages = {(0, a): (float(parent["confirmation_cell_macro"]), "baseline") for a in ARMS}
+    stages.update({(1, a): (float(first_round[a]["confirmation_cell_macro"]), "shared") for a in ARMS})
+    audit_path = folder / "cumulative-final-audit.json"
+    score_path = folder / "cumulative-endpoints.csv"
+    if not audit_path.exists() and not score_path.exists():
+        return stages
+    audit = json.loads(audit_path.read_text())
+    if audit["verified_cumulative"] != 12 or audit["additional_training"] != 8:
+        raise ValueError("Incomplete cumulative audit")
+    records = {(int(row["round"].removeprefix("round")), row["arm"]):row for row in audit["records"]}
+    endpoints = {(int(row["round"]), row["arm"]):row for row in load_rows(score_path)}
+    for arm in ARMS:
+        previous = parent["checkpoint_sha256"]
+        for n in (1, 2, 3):
+            record, row = records[n, arm], endpoints[n, arm]
+            value = float(row["test_iou"])
+            if (record["parent"] != previous or record["checkpoint"] != row["checkpoint_sha256"]
+                    or int(row["new_labels"]) != n*budget or not 0 <= value <= 1):
+                raise ValueError(f"Cumulative lineage or result mismatch for {arm} stage {n}")
+            if n == 1:
+                if (record["checkpoint"] != first_round[arm]["checkpoint_sha256"]
+                        or not math.isclose(value, stages[n, arm][0], abs_tol=1e-12, rel_tol=0)):
+                    raise ValueError("The first cumulative stage must match the independent checkpoint")
+            else:
+                stages[n, arm] = (value, "verified")
+            previous = record["checkpoint"]
+    return stages
+
+
+def build(site, table, save_svg):
+    folder = site / FILES
+    spec = json.loads((folder / "study.json").read_text())
+    for name, digest in spec["files_sha256"].items():
+        if hashlib.sha256((folder / name).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"Source digest mismatch: {name}")
+    review = {(r["round"], r["arm"]): r for r in load_rows(folder / "selection.csv")}
+    measurements = load_rows(folder / "perception.csv")
+    model = {(r["round"], r["arm"]): r for r in measurements if r["step"] == str(spec["steps"])}
+    parent = next(r for r in measurements if r["round"] == "parent" and r["arm"] == "m-v6")
+    pairs = {(k, a) for k in ROUNDS for a in ARMS}
+    if set(model) != pairs or set(review) != pairs:
+        raise ValueError("Expected all twelve independent endpoints")
+    pools = [spec["counts"][r] for r in ROUNDS]
+    budget = spec["new_frames_per_round"]
+    for (k, _), row in review.items():
+        if int(row["admitted"]) != budget or int(row["eligible_candidates"]) != spec["counts"][k]:
+            raise ValueError(f"Budget or pool mismatch in {k}")
+    totals = {a:sum(int(review[k,a]["critical_found"]) for k in ROUNDS) for a in ARMS}
+    total_budget = budget * len(ROUNDS)
+    scores = {key:float(v["confirmation_cell_macro"]) for key,v in model.items()}
+    avg = {a:mean(scores[k,a] for k in ROUNDS) for a in ARMS}
+    mae = {a:mean(float(review[k,a]["quality_MAE"]) for k in ROUNDS) for a in ARMS[1:]}
+    delta = {a:100*(avg[a]-avg["Random"]) for a in ARMS}
+    min_gain, max_gain = min(delta[a] for a in ARMS[1:]), max(delta.values())
+    precision = {a:totals[a]/total_budget for a in ARMS}
+    plot_study(folder, totals, scores, total_budget, save_svg)
+    qualify = sum(int(review[k,"GP"]["critical_total"]) for k in ROUNDS)
+    overview = f"""<aside class="overview" aria-label="Independent study findings">
+<p><strong>With the same review budget, learned selection found about {totals['GP']/totals['Random']:.2f} times as many error frames as random sampling.</strong></p>
+<p>All three learned selectors also improved average lane IoU on held-out simulator roads by {min_gain:.2f}–{max_gain:.2f} percentage points over random selection. <a href="#review">Review yield</a> · <a href="#retraining">Retraining results</a></p></aside>"""
+    yield_table = table("Counts after revealing the corrected labels", ("Collection", "Eligible frames", "All error frames", *ARMS),
+                       [(f"{i} · {'development' if i==1 else 'new drive'}", f"{spec['counts'][k]:,}", f"{int(review[k,'GP']['critical_total']):,}", *(f"{int(review[k,a]['critical_found']):,}" for a in ARMS)) for i,k in enumerate(ROUNDS,1)])
+    review_block = f"""<p>Each method selected {budget:,} frames from each of three collections. Across {total_budget:,} review slots per method, about <strong>97 of every 100</strong> frames chosen by a learned selector contained a confirmed lane error. Random sampling found about <strong>39 in 100</strong>.</p>
+<figure class="study-chart"><a href="{FILES}review-yield.svg"><img src="{FILES}review-yield.svg" width="560" height="215" loading="lazy" alt="Confirmed error frames among all selections. {', '.join(f'{a} {precision[a]:.1%}' for a in ARMS)}."></a><figcaption>The denominator is all reviewed frames. A frame counts as an error only when its reference provides enough evidence.</figcaption></figure>
+<details class="result-detail" id="round-1-review"><summary>Counts and recall for all three collections</summary>
+{yield_table}
+<p>Across {sum(pools):,} candidates, {qualify:,} had a confirmed error. The three learned methods each recovered {min(totals[a]/qualify*100 for a in ARMS[1:]):.1f}–{max(totals[a]/qualify*100 for a in ARMS[1:]):.1f}% of them, using about one fifth of the pool. Random sampling recovered {totals['Random']/qualify:.1%}.</p></details>"""
+    metric_table = table("Final lane IoU (%) on the same 2,160 held-out frames", ("Selector", "Round 1", "Round 2", "Round 3", "Mean"),
+                         [(a, *(f"{scores[k,a]*100:.2f}" for k in ROUNDS), f"{avg[a]*100:.2f}") for a in ARMS])
+    periods = load_rows(folder / "confirmation_dayparts.csv")
+    time_table = table("Mean lane IoU (%) by time of day across the three runs", ("Selector", "Day", "Dawn / dusk", "Night"),
+                       [(a, *(f"{100*mean(float(v['cell_macro_lane_iou']) for v in periods if v['arm']==a and v['daypart']==part):.2f}" for part in ("day","transition","night"))) for a in ARMS])
+    cov = load_rows(folder / "coverage.csv")
+    night_day_fractions = [(int(v['transition'])+int(v['night']))/budget for v in cov if v['arm'] in ARMS[1:]]
+    night_delta = mean(float(v["delta_vs_paired_random"]) for v in periods if v["arm"]=="GP" and v["daypart"]=="night")*100
+    day_delta = mean(float(v["delta_vs_paired_random"]) for v in periods if v["arm"]=="GP" and v["daypart"]=="day")*100
+    retraining = f"""<p>We retrained one copy of m-v6 per selector and collection. All nine learned selections beat their matched random baseline. RF led in collection 1, GP in collection 2 and OLS in collection 3.</p>
+<figure class="study-chart"><a href="{FILES}retraining-gain.svg"><img src="{FILES}retraining-gain.svg" width="580" height="265" loading="lazy" alt="Lane IoU gains over random selection, in percentage points. {'; '.join(k.replace('round','Collection ')+' '+', '.join(a+' '+format(100*(scores[k,a]-scores[k,'Random']),'.2f') for a in ARMS[1:]) for k in ROUNDS)}."></a><figcaption>Each dot compares two models trained from the same start on the same collection. Zero is that collection’s random baseline.</figcaption></figure>
+{metric_table}
+<details class="result-detail" id="round-1-retraining"><summary>Where did the gains occur?</summary>
+<p>Night and twilight made up at least {min(night_day_fractions)*100:.1f}% of every learned selection. In the held-out night scenes, the GP-trained model gained {night_delta:.2f} points over random on average. Its daytime difference was {day_delta:+.2f} points.</p>
+{time_table}
+<p>Across the original 1,404 validation images, the starting model scored {float(parent['retention_1404_pooled']):.2%} pooled lane IoU. The retrained averages ranged from {min(mean(float(model[k,a]['retention_1404_pooled']) for k in ROUNDS) for a in ARMS):.2%} to {max(mean(float(model[k,a]['retention_1404_pooled']) for k in ROUNDS) for a in ARMS):.2%}.</p></details>"""
+    groups = {(r["round"], r["arm"], r["group"], r["value"]):float(r["lane_iou"])
+              for r in load_rows(folder / "subgroups.csv") if r["panel"] == "confirmation" and r["step"] == str(spec["steps"])}
+    counts = {}
+    for dim in ("site", "weather", "hour"):
+        matches = [value > groups[k,"Random",dim,label] for (k,a,g,label),value in groups.items() if a != "Random" and g == dim]
+        counts[dim] = (sum(matches), len(matches))
+    retraining += f"""<details class="result-detail"><summary>Did one test road account for the gain?</summary>
+<p>Grouping by test road, learned selection beat matched random selection in {counts['site'][0]} of {counts['site'][1]} comparisons (three roads × three selectors × three collections). Grouping by weather, it did so in {counts['weather'][0]} of {counts['weather'][1]}. Grouping by hour gave a more mixed picture ({counts['hour'][0]} of {counts['hour'][1]}). Each grouping reuses the same 2,160 test frames.</p>
+<p class="source"><a href="{FILES}subgroups.csv" download>Scores by road, weather and hour (CSV)</a> · <a href="{FILES}confirmation_dayparts.csv" download>Day, twilight and night scores (CSV)</a></p></details>"""
+    heatmaps = weather_hour_figure(folder, save_svg)
+    retraining += f"""<details class="result-detail" id="weather-hour"><summary>Explore lane IoU by weather and hour</summary>
+<p>Each tile averages the paired difference over the three test roads and three independent collections. Teal means a gain over random sampling, orange a loss. All three figures share the same scale.</p>
+{heatmaps}
+<p class="source"><a href="{FILES}weather-hour.csv" download>Download all 432 weather–hour differences (CSV)</a></p></details>"""
+    error_rates = {a:mean(float(model[k,a]['confirmation_critical_rate']) for k in ROUNDS) for a in ARMS}
+    quality_table = table("Mean results across three collections", ("Selector","Expected IoU error ↓","Test frames with a critical error ↓"),
+                          [(a,f"{mae[a]:.4f}" if a in mae else "No estimate",f"{error_rates[a]:.2%}") for a in ARMS])
+    quality = f"""<p>Before a frame is labeled, the monitor can estimate how well its lane mask will match the reference. GP gave the smallest mean absolute error in each collection ({', '.join(format(float(review[k,'GP']['quality_MAE']),'.4f') for k in ROUNDS)}). RF produced the highest average test IoU after retraining ({avg['RF']:.2%}).</p>
+<details class="result-detail"><summary>Compare quality estimates and errors after retraining</summary>{quality_table}
+<p>The first measure compares each m-v6 quality estimate with the mask overlap measured later. The second counts errors made by the retrained lane models on held-out roads. Selection used mean predictions. The study recorded GP uncertainty separately.</p></details>"""
+    stages = cumulative_endpoints(folder, {a:model["round1",a] for a in ARMS}, parent, budget)
+    stage_table = []
+    csv_stages = []
+    for a in ARMS:
+        values = []
+        for n in range(4):
+            value, status = stages.get((n,a), (None, "pending"))
+            values.append(f"{value:.2%}" if value is not None else "Pending")
+            csv_stages.append((n,n*budget,a,status,value))
+        stage_table.append((a,*values))
+    csv_stages.sort(key=lambda row: (row[0], ARMS.index(row[2])))
+    cumulative = table("Held-out lane IoU at each cumulative labeling budget", ("Selector",*(f"{n*budget:,}" for n in range(4))),stage_table)
+    stage_note = ("Stages 2 and 3 await verified cumulative results." if (3,"GP") not in stages
+                  else "Stages 2 and 3 follow the verified checkpoint chain for each selector.")
+    cumulative += f'<p class="source">{stage_note} <a href="{FILES}cumulative.csv" download>Download the staged results (CSV)</a></p>'
+    protocol = table("Eligible frames in each independent collection", ("Collection","Day","Dawn / dusk","Night","Total"),
+               [(str(i),f"{sum(v for n,v in spec['collection_strata'][k].items() if n.startswith('day_')):,}", f"{spec['collection_strata'][k]['transition']:,}", f"{spec['collection_strata'][k]['night']:,}",f"{spec['counts'][k]:,}") for i,k in enumerate(ROUNDS,1)])
+    summary_rows = [(a,total_budget,totals[a],precision[a],totals[a]/qualify,mae.get(a),avg[a],delta[a],error_rates[a],mean(float(model[k,a]['retention_1404_pooled']) for k in ROUNDS)) for a in ARMS]
+    write_csv(folder/'summary.csv', ("selector","reviewed","confirmed_error_frames","review_precision","pooled_recall","mean_quality_mae","mean_test_macro_iou","gain_vs_random_pp","mean_test_critical_rate","mean_retention_iou"),summary_rows)
+    write_csv(folder/'cumulative.csv', ("stage","labels_to_date","selector","status","test_macro_iou"), csv_stages)
+    korean_summary = table("세 회차를 합친 검수 결과와 회차별 시험 IoU의 평균", ("선별 방식", "중요 오류 발견", "검수 정밀도", "시험 IoU", "무작위 대비"),
+                           [("무작위" if a == "Random" else a, f"{totals[a]:,}장", f"{precision[a]:.2%}", f"{avg[a]:.2%}", "기준" if a == "Random" else f"+{delta[a]:.2f}%p") for a in ARMS])
+    korean_rounds = table("같은 도로·날씨·시간대에 같은 비중을 준 시험 IoU", ("수집 묶음", "후보 장수", "무작위", "OLS", "RF", "GP"),
+                          [(str(i), f"{pools[i-1]:,}", *(f"{scores[k,a]:.2%}" for a in ARMS)) for i,k in enumerate(ROUNDS,1)])
+    brief = f"""<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CURVE · 독립 실험 결과</title><link rel="stylesheet" href="../../style.css"></head>
+<body><main class="paper brief"><nav class="contents"><a href="../../index.html">CURVE 프로젝트 페이지</a> · <a href="#files">수치 내려받기</a></nav>
+<h1>같은 장수를 검수하면 오류를 더 많이 찾을 수 있을까?</h1>
+<p>교정한 시뮬레이터 정답으로 독립 실험 12건을 평가했다. 세 가지 학습 기반 선별 방식은 무작위보다 약 {totals['GP']/totals['Random']:.2f}배 많은 중요 오류를 찾았다. 그 장면으로 차선 모델을 재학습한 뒤 새 도로에서 측정한 평균 IoU도 {min_gain:.2f}~{max_gain:.2f}%p 높았다.</p>
+<section><h2>같은 검수 예산의 효과</h2>
+<p>각 방식은 회차당 {budget:,}장, 총 {total_budget:,}장을 골랐다. 정답은 목록 확정 뒤에 연결했다. 중요 오류는 근거리 차선을 놓치거나 잘못 그린 경우, 또는 화면 상부·보닛에 차선을 잘못 그린 경우다. 한 프레임은 한 번만 센다.</p>{korean_summary}
+<p>분모가 다르다. 검수 정밀도는 선택한 {total_budget:,}장 중 중요 오류의 비율이고, 회수율은 후보 전체에서 확인한 중요 오류 {qualify:,}장 중 선택한 비율이다. GP의 회수율은 {totals['GP']/qualify:.2%}, 무작위는 {totals['Random']/qualify:.2%}였다. 사람의 라벨링 시간과 비용은 별도로 측정해야 한다.</p></section>
+<section><h2>다른 도로에서도 차선을 더 잘 그렸나?</h2>{korean_rounds}
+<p>모든 회차를 같은 m-v6에서 시작했다. 3개 도로 × 6개 날씨 × 24시간 × 5장으로 구성한 같은 시험 2,160장을 썼다. 세 방식은 매 회차 무작위보다 높았다. 1회차에는 RF, 2회차에는 GP, 3회차에는 OLS가 가장 높았다. 1회차는 선별 정책 개발에 썼고 2·3회차는 같은 69개 도로 링크에서 다른 세션으로 촬영했다. 학습 시드는 하나다.</p>
+<p>시간대 효과도 달랐다. GP의 무작위 대비 차이는 야간 평균 +{night_delta:.2f}%p, 주간 평균 {day_delta:+.2f}%p였다.</p></section>
+<section><h2>온라인 모니터에는 왜 GP를 썼나?</h2><p>원본 m-v6가 그린 차선의 IoU를 정답 없이 추정했을 때 평균 절대오차는 GP {mae['GP']:.4f}, RF {mae['RF']:.4f}, OLS {mae['OLS']:.4f}였다. GP는 세 회차 모두 개별 프레임의 품질을 가장 정확히 추정했다. 별도 도로에서 재학습 모델의 중요 오류율은 GP {error_rates['GP']:.2%}, RF {error_rates['RF']:.2%}, OLS {error_rates['OLS']:.2%}로 차이가 작았다.</p></section>
+<section><h2>누적 실험</h2><p>각 방식이 이전 회차 모델을 이어받는다. 0장 시작점과 4,096장 단계는 독립 실험과 같은 모델이다. 8,192장과 12,288장 단계의 검증 상태는 공개 단계표에서 확인할 수 있다. <a href="../../index.html#cumulative">누적 검수 예산과 결과</a></p></section>
+<section id="files"><h2>발표 자료</h2><p><a href="handout.ko.md" download>발표 문구와 표 받기 (Markdown)</a> · <a href="summary.csv" download>요약 CSV</a> · <a href="selection.csv" download>선별 원장</a> · <a href="perception.csv" download>체크포인트 점수</a> · <a href="review-yield.svg">검수 수율 그림</a> · <a href="retraining-gain.svg">재학습 비교 그림</a> · <a href="../../index.html#weather-hour">날씨·시각별 차이</a></p></section>
+</main></body></html>"""
+    (folder / "brief-ko.html").write_text(brief + "\n")
+    sample=spec['example']
+    case=f"<p><strong>Before labeling</strong> the GP estimated lane IoU at {sample['estimated_iou']:.3f}. <strong>After selection</strong> the reference mask gave a measured <a href=\"#iou-definition\">frame IoU</a> of {sample['measured_iou']:.3f}.</p>"
+    blocks={"overview":overview,"case":case,"review":review_block,"retraining":retraining,"quality":quality,"cumulative":cumulative,"protocol":protocol}
+    index=site/'index.html'
+    page=index.read_text()
+    for name, content in blocks.items():
+        start,end=[f"<!-- {edge} {name} results -->" for edge in ("BEGIN","END")]
+        before, rest = page.split(start)
+        _, after = rest.split(end)
+        page=before+start+"\n        "+content.replace("\n","\n        ")+"\n        "+end+after
+    index.write_text(page)

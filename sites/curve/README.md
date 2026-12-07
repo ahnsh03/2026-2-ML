@@ -16,20 +16,16 @@
 python3 -m http.server 8000 --bind 127.0.0.1 --directory sites/curve/dist
 ```
 
-GitHub Pages의 배포 원본은 `gh-pages` 브랜치의 루트다. 공개할 버전을 커밋한 뒤 저장소 루트에서 `git subtree push --prefix=sites/curve/dist origin gh-pages`를 실행하면 정적 사이트 파일만 갱신된다.
+GitHub Pages의 배포 원본은 `gh-pages` 브랜치의 루트다. 게시할 때는 최신 원격 `gh-pages`를 별도 체크아웃하고 `sites/curve/dist/`에서 변경한 정적 파일만 대응 위치에 복사한다. 경로별 차이를 확인한 뒤 일반 fast-forward push로 게시한다. 실험이 실행 중인 연구 체크아웃과 기존 초안 브랜치는 그대로 사용할 수 있다.
 
 첫 그림은 13시에 촬영한 맑은 교차로, 맑은 진입로, 같은 진입로의 폭풍우 장면을 비교한다. 선택한 장면마다 원본 카메라 영상, 기본 m-v6 추론, 시뮬레이터 정답을 순서대로 표시한다. 교차로의 세 번째 열에서 유도 점선을 다시 분류한 검수 라벨로 전환할 수 있다. 원본 식별자와 재현 방법은 [근거 색인](../../docs/project-page/evidence.md)에 있다. 첫 그림을 교체한 뒤에는 `python3 sites/curve/prepare_scene_previews.py`를 실행한다(Pillow 필요). 미리보기는 장면당 원본을 한 번 받고 차선이 달라진 픽셀만 덧그린다. 스크립트는 합성 결과가 원본 PNG와 픽셀 단위로 일치하는지 확인한다. 사진을 누르면 원래 PNG가 열린다. 상단 Dataset 단추는 공개된 12장 고정 샘플과 전체 릴리스 준비 상태를 안내한다.
 
 ## 실험 수치 갱신
 
-공개 [1회차 집계](dist/results/round-1.json)는 초록 요약, 검수 장수와 시간대 구성, 무작위 대비 IoU 차이, 모델별 원점수와 24시간 그래프의 원본이다. 초록은 번호가 가장 높은 공개 회차의 관측을 보여준다. 방문자는 각 회차의 재학습 결과 아래에서 이 JSON과 검증 점수 CSV를 받을 수 있다. 각 선별 방법의 무작위 대비 차이 그래프는 SVG로도 내려받을 수 있다. CSV의 각 행은 도로군·모델·분모 및 집계 방식을 표시한다. 시각별 행은 0~23시 값을 가지며, 도로군 전체 및 기존 카메라 행의 시각은 비워 둔다. 팀 원자료와 집계 필드는 [근거 색인](../../docs/project-page/evidence.md)에서 대응시킨다.
+현재 페이지의 대표 근거는 [교정 GT 독립 12건](../../docs/project-page/independent-study.md)이다. [공개 자료 디렉터리](dist/results/independent/)에 선별·학습·시간대·선택 구성 CSV가 있다. [study.json](dist/results/independent/study.json)에는 공개 파일 및 원 실험 릴리스의 SHA-256, 분할과 사례 출처가 있다. 12월 5일 `results/round-1.*`은 기존 공유 링크의 기록이다.
 
-1. 다음 회차가 확정되면 같은 구조의 `dist/results/round-2.json`, `round-3.json`에 실제 장수·예산·방법별 결과와 원자료 해시를 넣는다. `title`에 개발 또는 재현 회차를 적고 `interpretation`에는 그 회차의 관찰과 한계를 적는다. 새 비교 방법은 `review`와 `condition_balanced_lane_iou`에 원자료와 같은 키 순서로 추가한다. 기존 환경 성능은 `historical_retention.pooled_lane_iou`에 기록한다. 같은 검증 도로의 시각별 값이 있으면 `clock_hourly_lane_iou.scores`에 0시부터 23시까지 순서대로 넣고, 없으면 이 항목은 생략한다. 고정 검증 프레임 비교는 선택 항목인 `frame_examples`에 둔다. 사진을 추가할 때 원본 식별자, 각 모델의 체크포인트 해시, TP·FP·FN과 오버레이가 같은 프레임을 가리키는지 대조한다. 사진 근거가 없는 회차는 이 항목을 생략한다. 데이터 수집 목표는 실측과 별도로 관리한다.
-2. 저장소 루트에서 아래 명령을 실행한다. Python과 Matplotlib가 필요하다. 스크립트는 공개 집계만 읽어 회차별 SVG를 생성하고 `index.html`의 초록·방법 사례·검수·재학습 영역을 갱신한다. 방법 절에는 `selected_example`이 있는 가장 최근 회차에서 실제 선별된 사례 하나를 표시한다. 무작위 대비 IoU 차이는 공개 회차와 선별 방법 전체에서 같은 척도를 사용한다. 방법이 여러 개이면 독자가 GP·OLS·RF 등 측정된 방법을 전환할 수 있고, 회차가 여러 개이면 각 결과 절 상단에서 회차를 고를 수 있다. 웹 브라우저와 배포 서버에는 별도 빌드 도구가 필요 없다.
+1. 팀 작업 디렉터리에서 `outputs/three_round_corrected_20261207/results/_SUCCESS`와 `release.json` 해시를 대조한다. 공개한 `perception.csv`에는 10,000스텝 중간본도 있으므로, 결과 비교에는 18,000스텝 행만 쓴다. 렌더러는 파일 해시, 회차·방식 12개, 예산을 확인하고 요약표와 SVG를 다시 만든다.
+2. 저장소 루트에서 `python3 sites/curve/render_results.py`, 이어서 `python3 -m unittest discover -s sites/curve -p 'test_render_results.py'`를 실행한다(Matplotlib 필요). 결과는 HTML에 미리 렌더링돼 자바스크립트 없이도 읽고 내려받을 수 있다. 팀 문서와 한국어 웹 요약은 같은 결과 원장을 인용한다.
+3. 누적 0·1단계는 시작 모델과 독립 1회차를 재사용한다. 후속 공개 시 `outputs/cumulative_corrected_20261208/results/`의 검증 계보에서 방식별 부모 가중치, 4,096개 선택, 최종 시험과 체크포인트를 대조한다. 확인된 누적 결과만 단계표에 추가한다. 독립 결과표 및 개발 파일럿은 보존한다.
 
-   ```bash
-   python3 sites/curve/render_results.py
-   python3 -m unittest discover -s sites/curve -p 'test_render_results.py'
-   ```
-
-3. 재현 회차의 해석, 표본과 시드, 연구 상태, 최종 시험 여부에 맞춰 생성 영역 밖의 본문을 편집한다. 프레임 IoU는 개별 장면 또는 라벨이 바뀔 때 해당 마스크로 재계산한다. 교차로는 원본과 검수본의 수치를 모두 기록한다. 로컬에서 장면 선택, 표와 집계 링크를 확인한 뒤 위의 Pages 배포 명령을 사용한다.
+누적 실험이 확정됐을 때 공식 결과의 `final_audit.json`과 `cumulative.csv`를 공개 자료 폴더에 각각 `cumulative-final-audit.json`, `cumulative-endpoints.csv`로 넣고 같은 렌더러를 실행한다. 두 파일이 없는 동안은 공유 1단계 뒤의 수치를 비운다. 다음 배포에 맞춰 [발표 문구 원본](../../docs/project-page/independent-study.md)의 해석과 검증 시점을 갱신한다. 이 문서는 다운로드용 `handout.ko.md`에도 그대로 복사된다.

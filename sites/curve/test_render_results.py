@@ -1,6 +1,7 @@
 """Regression checks for publishing the next CURVE study round."""
 import csv
 import json
+import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -69,6 +70,37 @@ class RoundPublicationTests(unittest.TestCase):
             score = next(row for row in rows if row["model"] == "Random forest" and row["validation_set"] == panel["name"])
             self.assertEqual(int(score["frames"]), panel["frames"])
             self.assertEqual(float(score["lane_iou"]), scores["Random forest"]["development"])
+
+
+class CorrectedStudyPublicationTests(unittest.TestCase):
+    def test_verified_summary_and_missing_cumulative_stages(self):
+        original = render_results.SITE
+        with TemporaryDirectory() as directory:
+            site = Path(directory)
+            folder = site / "results/independent"
+            shutil.copytree(original / "results/independent", folder)
+            shutil.copyfile(original / "index.html", site / "index.html")
+            with patch.object(render_results, "SITE", site):
+                render_results.main()
+                first = {p:p.read_bytes() for p in site.rglob("*") if p.is_file()}
+                render_results.main()
+            self.assertEqual(first, {p:p.read_bytes() for p in site.rglob("*") if p.is_file()})
+            with (folder / "summary.csv").open() as stream:
+                summary = {r["selector"]:r for r in csv.DictReader(stream)}
+            self.assertEqual(int(summary["GP"]["confirmed_error_frames"]), 11907)
+            self.assertEqual(int(summary["Random"]["reviewed"]), 12288)
+            self.assertAlmostEqual(float(summary["RF"]["mean_test_macro_iou"]), .6707340576379066)
+            with (folder / "cumulative.csv").open() as stream:
+                stages = list(csv.DictReader(stream))
+            self.assertEqual(len(stages), 16)
+            self.assertTrue(all(r["test_macro_iou"] for r in stages if r["status"] == "shared"))
+            self.assertTrue(all(not r["test_macro_iou"] for r in stages if r["status"] == "pending"))
+            self.assertIn("11,907", (folder / "brief-ko.html").read_text())
+            self.assertNotIn("3,812", (site / "index.html").read_text())
+            with (folder / "selection.csv").open("a") as stream:
+                stream.write("unexpected input")
+            with patch.object(render_results, "SITE", site), self.assertRaisesRegex(ValueError, "digest mismatch"):
+                render_results.main()
 
 
 if __name__ == "__main__":

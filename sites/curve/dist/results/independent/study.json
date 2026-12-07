@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-08",
+  "design": "Independent retraining from m-v6 with corrected simulator masks. One training seed (20261205).",
+  "release_sha256": "412ecb1936a0c7845911093152915354022531ab0d443ed47cd9f68a3193c8d6",
+  "experiment_sha256": "53f01b98748cb8d2183ecf0f0dd65f96085f7165c1937d16e8220228f34909b8",
+  "starting_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+  "files_sha256": {
+    "selection.csv": "d2a4435d0f2422c18bf742e9cc7a2906733438f02be915d7827a594876d0bed3",
+    "perception.csv": "a7197b14a0d4c149a27597bbca5693827598e02709a07bf9dcd130653b73c936",
+    "confirmation_dayparts.csv": "73d7a800955e254d2d966ef4dfc57ce1a70276fda02a67b43e87f7679b42697e",
+    "coverage.csv": "77aec618a51bbc84bdddafdda358e604ea43852170e0fc026423735e71d2b1dc",
+    "subgroups.csv": "ef113c8dc49619f6d37b3c38b67fc28e49a6cb8ec6772eb5ea3552f17f67e057",
+    "weather-hour.csv": "01fac01d53ba133b3997c74e2c01d2e7c41929435b44f9a859f17e5968cfcc5d"
+  },
+  "counts": {
+    "round1": 20480,
+    "round2": 20468,
+    "round3": 20469,
+    "general_validation": 1260,
+    "confirmation": 2160,
+    "mv6_train": 26001,
+    "mv6_val": 1404
+  },
+  "collection_strata": {
+    "round1": {
+      "day_sunny_cloudy": 4608,
+      "day_precip": 4096,
+      "night": 5120,
+      "transition": 5120,
+      "day_fog": 1536
+    },
+    "round2": {
+      "night": 5120,
+      "transition": 5120,
+      "day_sunny_cloudy": 4608,
+      "day_fog": 1536,
+      "day_precip": 4084
+    },
+    "round3": {
+      "night": 5115,
+      "transition": 5120,
+      "day_precip": 4096,
+      "day_sunny_cloudy": 4602,
+      "day_fog": 1536
+    }
+  },
+  "test_cells": 432,
+  "test_frames_per_cell": 5,
+  "new_frames_per_round": 4096,
+  "steps": 18000,
+  "replay_frames": 26001,
+  "example": {
+    "rgb_sha256": "fa8b309c8b987ae39845ad908259325744bf1069921f0108323995027561247f",
+    "estimated_iou": 0.20369357463487175,
+    "measured_iou": 0.13503649635036497,
+    "selection_sha256": "0e894aef87dc9bfd5c82d9eb7c50ebcc2bc2d8378066c8abaa37361fae593795",
+    "scores_sha256": "81bf003e4d2b33f7172c06c58fa931c72ff73a7b2b47947a1bcc1478fa3c5b36",
+    "targets_sha256": "564dcd89b7a11fba5206debf6a30271f6c983fc755673cfd6f371fd6d12edffd"
+  },
+  "weather_hour_source_sha256": "8ffbaac96dabefaf0ed7baf411c153175d30d2a251ed6a95ca02e7a62be92a54"
+}

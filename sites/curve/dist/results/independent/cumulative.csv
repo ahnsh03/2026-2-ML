@@ -1,0 +1,17 @@
+stage,labels_to_date,selector,status,test_macro_iou
+0,0,Random,baseline,0.4173823324533635
+0,0,OLS,baseline,0.4173823324533635
+0,0,RF,baseline,0.4173823324533635
+0,0,GP,baseline,0.4173823324533635
+1,4096,Random,shared,0.623858371789283
+1,4096,OLS,shared,0.6544858935088508
+1,4096,RF,shared,0.659025950672743
+1,4096,GP,shared,0.6512903663022803
+2,8192,Random,pending,
+2,8192,OLS,pending,
+2,8192,RF,pending,
+2,8192,GP,pending,
+3,12288,Random,pending,
+3,12288,OLS,pending,
+3,12288,RF,pending,
+3,12288,GP,pending,

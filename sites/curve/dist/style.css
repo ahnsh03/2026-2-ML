@@ -190,3 +190,16 @@ a:hover { text-decoration-thickness: 2px; }
   }
   .delta-track .positive, .delta-track .negative { background: CanvasText; }
 }
+
+
+.study-chart { margin: 1.1rem 0 1.3rem; }
+.study-chart a { display: block; width: min(100%, 36rem); }
+.study-chart img { display: block; width: 100%; height: auto; }
+.study-chart figcaption { margin-top: .45rem; font-size: .94rem; color: var(--secondary); }
+
+.brief { padding-block: clamp(1.25rem, 4vw, 3rem); }
+.brief h1 { margin: .85rem 0 1rem; font-size: clamp(1.7rem, 4.5vw, 2.45rem); line-height: 1.25; }
+.brief h1, .brief h2, .brief p { word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 400px) {
+  #cumulative th, #cumulative td { padding-inline: .13rem; font-size: .78rem; }
+}
