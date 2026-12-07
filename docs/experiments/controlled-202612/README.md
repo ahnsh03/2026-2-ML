@@ -41,3 +41,7 @@ diff -u sites/curve/dist/results/independent/quality-diagnostics.csv curve-artif
 ```bash
 PYTHONPATH=src python3 scripts/experiments/curve_release/replay_selectors.py curve-artifacts
 ```
+
+### 28열을 고른 개발 근거
+
+[특징 수 개발 아카이브](https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-feature-development-20261205)는 교정 이전 개발 데이터의 실험을 보존한다. 5개 분할에서 저장한 28열·49열·57열 통합 GP와 품질 28열/오류 49열 분리 GP의 실제 가중치 25개가 있다. 5개 분할에서 품질·오류 헤드를 각각 저장한 분리형은 10개 파일이다. 같은 원본의 분할·입력 특징·환경 군집·사후 표적·추정값도 함께 받을 수 있다. 추가 비교한 통합 69열과 분리 49/69열은 당시 프로그램이 비교 수치를 저장했다. 구성별 학습 및 계산 방법은 [특징 수 비교 소스](../../../scripts/experiments/curve_feature_width_20261207/)에 있다. [가중치별 원 해시](feature-weight-index.csv) · [릴리스 전체 SHA-256](feature-SHA256SUMS.txt)
