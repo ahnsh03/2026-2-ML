@@ -28,7 +28,7 @@
       <nav class="resources" aria-label="Project resources">
         <a href="https://github.com/ahnsh03/2026-2-ML"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg>GitHub</a>
         <a href="https://github.com/ahnsh03/2026-2-ML/tree/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/frames"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v13c0 4 16 4 16 0V5M4 11c0 4 16 4 16 0"/></svg>Dataset samples</a>
-        <a href="#recorder-video"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Recorder video</a>
+        <a href="#recorder-video"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Driving video</a>
       </nav>
     </header>
 
@@ -146,14 +146,15 @@
         </ol>
         <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/tree/bd87f3c8ef35b76c00ec87992d8599d88c032787/config/roi9_front_v1">Camera region definitions</a></p>
         <details class="result-detail recorder" id="recorder">
-          <summary>Watch the event recorder in MORAI <span>· 1 minute</span></summary>
-          <p>The car is parked as rain gives way to a nighttime storm. An earlier model (r4) runs on the live camera feed. Watch the status change from recording a review clip to monitoring again.</p>
-          <video id="recorder-video" controls playsinline preload="none" width="1280" height="720" poster="assets/recorder/recording.jpg" aria-label="Earlier r4 demonstration of the MORAI event recorder">
-            <source src="assets/recorder/native_r4_HUD_stationary_60s.mp4" type="video/mp4">
-            <track kind="captions" srclang="en" label="English" src="assets/recorder/native_r4_HUD_stationary_60s.vtt">
+          <summary>Watch one lane through changing conditions <span>· 1 minute</span></summary>
+          <p>Follow the yellow centerline and white edge line on a winding K-City road. The simulator car steers with pure pursuit and uses a speed PID controller with a 20 km/h cruise target.</p>
+          <video id="recorder-video" controls playsinline preload="none" width="1280" height="720" poster="assets/recorder/pid-drive-poster.jpg" aria-label="Continuous K-City drive in daylight and evening rain, with sampled front-camera images and m-v6 lane predictions">
+            <source src="assets/recorder/pid-drive.mp4" type="video/mp4">
+            <track kind="captions" srclang="en" label="English" src="assets/recorder/pid-drive.vtt">
           </video>
-          <p class="source">At 0:06 the recorder saves the end of a clip. By 0:12 the clip has closed and monitoring resumes. The IoU on the dashboard is an estimate. The pilot below measures accuracy offline using simulator labels.</p>
-          <p class="source"><a href="assets/recorder/native_r4_HUD_stationary_60s.mp4">Open video file</a> · <a href="https://github.com/ahnsh03/2026-2-ML/blob/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/videos/native_r4_HUD_stationary_60s.json">Recording details</a></p>
+          <p>The left view follows the car for 60 uninterrupted seconds. The right panels pair each front-camera sample with its m-v6 prediction, drawn in green after the drive. Watch how far the painted lines remain visible as the light changes.</p>
+          <p class="source">0:00 · Clear at 13:00. 0:25 · Rain begins with the clock still at 13:00. 0:46 · The clock changes to 18:00 while rain continues.</p>
+          <p class="source"><a href="assets/recorder/pid-drive.mp4">Open video file</a> · <a href="assets/recorder/pid-drive.json">Route, timing and recording data</a></p>
         </details>
       </section>
 
