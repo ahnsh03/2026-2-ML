@@ -6,11 +6,15 @@
 기계학습 팀원은 안승현·손재호·장원태, 캡스톤 팀원은 안승현·장원태다.
 이 저장소는 공통 코드·개발 환경·설계·입출력 규약·베이스라인을 관리한다.
 
-[영어 프로젝트 페이지 · Lanes in Focus](https://lanes-in-focus-inha.minicargo4.chatgpt.site) · [사이트 소스](sites/lanes-in-focus/README.md)
+[CURVE 연구 프로젝트 페이지](https://ahnsh03.github.io/2026-2-ML/) · [팀 발표 자료](docs/project-page/independent-study.md)
 
-[한국어 프로젝트 페이지 · r4](https://raw.githack.com/ahnsh03/2026-2-ML/main/sites/lanes-in-focus-ko/dist/index.html) · [한국어 사이트 소스·실행 안내](sites/lanes-in-focus-ko/README.md)
+기존 Lanes in Focus 초안과 한국어 r4 페이지는 당시 화면을 보존한다. [영어 초안](sites/lanes-in-focus/README.md) · [한국어 초안](sites/lanes-in-focus-ko/README.md)
 
-## 목표와 현재 상태
+## 12월 8일 발표 결과
+
+교정 GT 독립 실험 12건에서 같은 검수량으로 OLS·RF·GP는 무작위 대비 약 2.47배의 중요 오류를 찾았다. 재학습 후 별도 시험 평균 IoU는 무작위 64.82%, OLS 66.94%, RF 67.07%, GP 66.93%였다. 누적 실험은 별도 표에 기록한다. [팀 발표 수치와 영어 요약](docs/project-page/independent-study.md) · [공개 결과](https://ahnsh03.github.io/2026-2-ML/#review)
+
+## 12월 2일 운영 모델과 개발 이력
 
 **12월2일 갱신: 인지 `m-v6-r4-20261202`, 품질 GP49·검수 GP69, 실행 `gp-downstream-20261202`를 채택했다.** 9영역과 입력 열 순서는 유지하고 새 인지에 맞춰 GP·RF·Cal을 다시 검증했다. [결과와 한계](docs/experiments/환경균형_선별과_동일예산_재학습_20261202.md) · [수치·그림·GT 사례](docs/baselines/downstream_validation_20261202/START_HERE.md) · [실행 안내](docs/guides/온라인_녹화_실행.md)
 
