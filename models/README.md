@@ -1,5 +1,7 @@
 # 검증한 추론 모델과 실행 버전
 
+12월 8일 통제 실험의 m-v6, 독립 재학습 12건과 중간본, 도로 분할별 OLS·RF·GP는 [실험 가중치 안내](../docs/experiments/controlled-202612/README.md)에서 받는다. 아래 카탈로그는 온라인 서비스와 배포 이력이다.
+
 현재 기본은 **`gp-downstream-20261202`**, 인지 **`m-v6-r4-20261202`**, 품질 **GP49**, 검수 **GP69**다. 9영역 정의와49/69 입력 순서는 r3와 같다. [current](online/current.json)·[catalog](catalog.json)·[새 결과와 한계](../docs/baselines/downstream_validation_20261202/START_HERE.md)가 정본이다.
 
 새2,160장(6날씨×24시간×3짧은 구간×5장)의 조건 균등 차선 IoU는 r3 **0.73514→0.75233**이다.7개 방식에서 Dev로 고정한 무작위 선별 자식이며, GP/환경 균형 선별이 전체 IoU에서 무작위보다 좋다는 결과는 아니다. GP의 근거리 오류 개선과 평균 IoU는 상충 결과로 기록했다.

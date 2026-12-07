@@ -12,7 +12,10 @@
     "subgroups.csv": "ef113c8dc49619f6d37b3c38b67fc28e49a6cb8ec6772eb5ea3552f17f67e057",
     "weather-hour.csv": "01fac01d53ba133b3997c74e2c01d2e7c41929435b44f9a859f17e5968cfcc5d",
     "stratum-review.csv": "daa3768df3999214284eda27ff9da75c27627e52e18191970c4d4d004f50b7c1",
-    "quality-bins.csv": "5223d0effba749595e76a2a6ebc945c3458cc9efc2757c5ba5a5b100a06b19f5"
+    "quality-bins.csv": "5223d0effba749595e76a2a6ebc945c3458cc9efc2757c5ba5a5b100a06b19f5",
+    "quality-diagnostics.csv": "6706618ee1801a64cc8b29bc1e31172d32a15a748e0cc26f9ab1463d36fe7f7e",
+    "quality-density.csv": "699ecf23a8331f63045bfa94ea2da94decb4be655ce8943c9e3f57303c352edc",
+    "quality-by-road.csv": "fe844c10e23f942e12762c53363e96255bc73c7c833c1246e6d97d38910c55fc"
   },
   "counts": {
     "round1": 20480,
@@ -86,5 +89,10 @@
       "scores.npz": "dd21a77e9e3b5439ce6bf02f37e2625d6d3427e007a655caabffe94c72e7f9c1",
       "corrected_targets.npz": "a5ed5097480908935c5ed9c94b505cb448c99eabbd8261d6ed7f2d2a9d63aa2f"
     }
+  },
+  "quality_diagnostics": {
+    "scope": "Post-hoc CPU analysis of frozen predictions; new_sessions pools rounds 2 and 3. The fold-median reference uses only the same 1,400 labeled R1 fit IDs as each regressor.",
+    "density": "32 × 32 equal-width bins, x estimated IoU and y measured IoU; 1.0 included in last bin.",
+    "source": "https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208"
   }
 }

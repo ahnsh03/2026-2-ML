@@ -5,7 +5,8 @@ import json
 import math
 from statistics import mean
 
-from matplotlib.colors import LinearSegmentedColormap
+import numpy as np
+from matplotlib.colors import LinearSegmentedColormap, LogNorm
 from matplotlib.figure import Figure
 from matplotlib.ticker import MultipleLocator
 
@@ -98,6 +99,28 @@ def weather_hour_figure(folder, save_svg):
     return "".join(chunks)
 
 
+def quality_figure(folder, total, save_svg):
+    counts = np.zeros((32, 32), dtype=int)
+    for row in load_rows(folder / "quality-density.csv"):
+        counts[int(row["measured_bin"]), int(row["estimate_bin"])] += int(row["frames"])
+    if counts.sum() != total:
+        raise ValueError("Density grid differs from the held-out frame count")
+    fig = Figure(figsize=(5.6, 3.65))
+    ax = fig.subplots()
+    fig.subplots_adjust(left=.15, right=.83, bottom=.18, top=.96)
+    colors = LinearSegmentedColormap.from_list("curve_count", ["#dfeeed", "#71afa9", "#267771", "#103f45"])
+    bins = ax.imshow(np.ma.masked_equal(counts, 0), origin="lower", extent=(0, 1, 0, 1),
+                     cmap=colors, norm=LogNorm(vmin=1, vmax=counts.max()), interpolation="nearest")
+    ax.plot([0, 1], [0, 1], color="#352d32", linestyle="--", linewidth=1.1)
+    ticks = [0, .25, .5, .75, 1]
+    ax.set(xticks=ticks, yticks=ticks, xlabel="Estimated IoU before labeling",
+           ylabel="Measured IoU after labeling", xlim=(0, 1), ylim=(0, 1))
+    bar = fig.colorbar(bins, ax=ax, pad=.055, shrink=.88, ticks=[1, 10, 100, 1000])
+    bar.ax.set_yticklabels(["1", "10", "100", "1,000"])
+    bar.set_label("Frames per cell")
+    save_svg(fig, folder / "estimated-vs-measured.svg")
+
+
 def cumulative_endpoints(folder, first_round, parent, budget):
     """A frozen first stage is always available. Later stages need the signed-off lineage."""
     stages = {(0, a): (float(parent["confirmation_cell_macro"]), "baseline") for a in ARMS}
@@ -157,9 +180,15 @@ def build(site, table, save_svg):
     precision = {a:totals[a]/total_budget for a in ARMS}
     plot_study(folder, totals, scores, total_budget, save_svg)
     qualify = sum(int(review[k,"GP"]["critical_total"]) for k in ROUNDS)
+    diagnostics = {(r["collection"], r["method"]):r for r in load_rows(folder / "quality-diagnostics.csv")}
+    fresh = diagnostics["new_sessions", "GP"]
+    new_count = int(fresh["defined_frames"])
+    new_mae = float(fresh["mae"])
+    within = int(fresh["within_0_10"]) / new_count
+    quality_figure(folder, new_count, save_svg)
     overview = f"""<aside class="overview" aria-label="Independent study findings">
-<p><strong>With the same review budget, learned selection found about {totals['GP']/totals['Random']:.2f} times as many error frames as random sampling.</strong></p>
-<p>All three learned selectors also improved average lane IoU on held-out simulator roads by {min_gain:.2f}–{max_gain:.2f} percentage points over random selection. <a href="#review">Review yield</a> · <a href="#retraining">Retraining results</a></p></aside>"""
+<p><strong>On {new_count:,} frames from two new drives, the GP estimated lane IoU with a mean absolute error of {new_mae:.4f} on a 0–1 scale.</strong> Its estimates were within 0.10 of the measured overlap for {within:.1%} of frames.</p>
+<p>At the same review budget, GP selection surfaced {totals['GP']/totals['Random']:.2f} times as many important error frames as random sampling across the three collections. <a href="#quality">Check the estimates</a> · <a href="#review">Compare review yield</a></p></aside>"""
     yield_table = table("Counts after revealing the corrected labels", ("Collection", "Eligible frames", "All error frames", *ARMS),
                        [(f"{i} · {'development' if i==1 else 'new drive'}", f"{spec['counts'][k]:,}", f"{int(review[k,'GP']['critical_total']):,}", *(f"{int(review[k,a]['critical_found']):,}" for a in ARMS)) for i,k in enumerate(ROUNDS,1)])
     review_block = f"""<p>Each method selected {budget:,} frames from each of three collections. Across {total_budget:,} review slots per method, about <strong>97 of every 100</strong> frames chosen by a learned selector contained a confirmed lane error. Random sampling found about <strong>39 in 100</strong>.</p>
@@ -201,6 +230,7 @@ def build(site, table, save_svg):
 <p>Night and twilight made up at least {min(night_day_fractions)*100:.1f}% of every learned selection. In the held-out night scenes, the GP-trained model gained {night_delta:.2f} points over random on average. Its daytime difference was {day_delta:+.2f} points.</p>
 {time_table}
 <p>Across the original 1,404 validation images, the starting model scored {float(parent['retention_1404_pooled']):.2%} pooled lane IoU. The retrained averages ranged from {min(mean(float(model[k,a]['retention_1404_pooled']) for k in ROUNDS) for a in ARMS):.2%} to {max(mean(float(model[k,a]['retention_1404_pooled']) for k in ROUNDS) for a in ARMS):.2%}.</p></details>"""
+    retraining += f'<p>Across the three independent collections, RF had the highest mean held-out IoU ({avg["RF"]:.2%}). This application used one lane model and one training seed. A different perception model produces different features and needs its own calibration and evaluation.</p>'
     groups = {(r["round"], r["arm"], r["group"], r["value"]):float(r["lane_iou"])
               for r in load_rows(folder / "subgroups.csv") if r["panel"] == "confirmation" and r["step"] == str(spec["steps"])}
     counts = {}
@@ -216,11 +246,16 @@ def build(site, table, save_svg):
 {heatmaps}
 <p class="source"><a href="{FILES}weather-hour.csv" download>Download all 432 weather–hour differences (CSV)</a></p></details>"""
     error_rates = {a:mean(float(model[k,a]['confirmation_critical_rate']) for k in ROUNDS) for a in ARMS}
-    quality_table = table("Mean results across three collections", ("Selector","Expected IoU error ↓","Test frames with a critical error ↓"),
-                          [(a,f"{mae[a]:.4f}" if a in mae else "No estimate",f"{error_rates[a]:.2%}") for a in ARMS])
-    quality = f"""<p>Before a frame is labeled, the monitor can estimate how well its lane mask will match the reference. GP gave the smallest mean absolute error in each collection ({', '.join(format(float(review[k,'GP']['quality_MAE']),'.4f') for k in ROUNDS)}). RF produced the highest average test IoU after retraining ({avg['RF']:.2%}).</p>
-<details class="result-detail"><summary>Compare quality estimates and errors after retraining</summary>{quality_table}
-<p>The first measure compares each m-v6 quality estimate with the mask overlap measured later. The second counts errors made by the retrained lane models on held-out roads. Selection used mean predictions. The study recorded GP uncertainty separately.</p></details>"""
+    quality_table = table("Mean absolute estimation error in IoU units (lower is better)",
+                          ("Estimator", "1 · development", "2 · new", "3 · new", "3-round mean"),
+                          [(a, *(f"{float(diagnostics[k,a]['mae']):.4f}" for k in ROUNDS),
+                            f"{mean(float(diagnostics[k,a]['mae']) for k in ROUNDS):.4f}")
+                           for a in ("Fold median","OLS","RF","GP")])
+    quality = f"""<p>The Gaussian process (GP) had the smallest frame-level mean absolute error in all three collections. On the two new drives the score was within 0.10 IoU of the measured overlap on <strong>{int(fresh['within_0_10']):,} of {new_count:,} frames ({within:.1%})</strong>. Mean absolute error was {new_mae:.4f}. The 90th percentile of absolute error was {float(fresh['p90_absolute_error']):.3f}.</p>
+<figure class="study-chart"><a href="{FILES}estimated-vs-measured.svg"><img src="{FILES}estimated-vs-measured.svg" width="560" height="365" loading="lazy" alt="Density plot of predicted and measured lane IoU for the two new drives. Frames concentrate near the agreement diagonal. GP mean absolute error {new_mae:.4f}."></a><figcaption>One square groups frames with similar predicted and measured IoU. Darker squares contain more frames. On the dashed diagonal the estimate equals the later measurement. Above it, the model’s mask was better than estimated.</figcaption></figure>
+{quality_table}
+<p>Each regressor used the same 28 features and 1,400 earlier labeled frames per geographic fold. The fold median is a post-hoc reference that gives each frame its fold’s median training IoU. Collections 2 and 3 use frozen estimators on new sessions over the same 69 road links.</p>
+<p class="source"><a href="{FILES}quality-diagnostics.csv" download>Estimation metrics (CSV)</a> · <a href="{FILES}quality-density.csv" download>Figure counts (CSV)</a> · <a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208">Fitted models and frame-level evidence</a></p>"""
     bin_source = [r for r in load_rows(folder / "quality-bins.csv") if r["selector"] == "GP"]
     bins = []
     for band in range(5):
@@ -233,6 +268,14 @@ def build(site, table, save_svg):
     quality += f"""<details class="result-detail" id="quality-bands"><summary>How far off was an individual quality estimate?</summary>
 <p>We grouped all {sum(pools[1:]):,} frames in collections 2 and 3 by their estimated IoU, then opened the reference labels. The average individual error was {bins[2][-1]} in the middle band and {bins[-1][-1]} in the highest band. The display estimates mask overlap for one frame.</p>
 {calibration}<p class="source"><a href="{FILES}quality-bins.csv" download>Counts and sums for OLS, RF and GP (CSV)</a></p></details>"""
+    roads = [v for v in load_rows(folder / 'quality-by-road.csv') if v['collection'] == 'new_sessions']
+    if len({v['road'] for v in roads}) != 69 or sum(int(v['frames']) for v in roads) != new_count:
+        raise ValueError("Incomplete road-level quality audit")
+    gp_beats_rf = sum(float(v['GP_mae']) < float(v['RF_mae']) for v in roads)
+    gp_beats_ols = sum(float(v['GP_mae']) < float(v['OLS_mae']) for v in roads)
+    quality += f"""<details class="result-detail" id="quality-roads"><summary>How consistent was the advantage across roads?</summary>
+<p>Pooling the two new drives within each of their {len(roads)} road links, GP had lower mean absolute error than RF on {gp_beats_rf} links and lower error than OLS on {gp_beats_ols}. Giving each road equal weight yielded MAE {mean(float(v["GP_mae"]) for v in roads):.4f} for GP, {mean(float(v["RF_mae"]) for v in roads):.4f} for RF and {mean(float(v["OLS_mae"]) for v in roads):.4f} for OLS.</p>
+<p class="source"><a href="{FILES}quality-by-road.csv" download>Paired road-level errors and frame counts (CSV)</a></p></details>"""
     stages = cumulative_endpoints(folder, {a:model["round1",a] for a in ARMS}, parent, budget)
     stage_table = []
     csv_stages = []
@@ -269,15 +312,15 @@ def build(site, table, save_svg):
 <title>CURVE · 독립 실험 결과</title><link rel="stylesheet" href="../../style.css"></head>
 <body><main class="paper brief"><nav class="contents"><a href="../../index.html">CURVE 프로젝트 페이지</a> · <a href="#files">수치 내려받기</a></nav>
 <p class="study-dateline">CURVE · 교정 GT 독립 실험 12건 · <time datetime="{spec['date']}">{spec['date']}</time></p>
-<h1>같은 장수를 검수하면 오류를 더 많이 찾을 수 있을까?</h1>
-<p>교정한 시뮬레이터 정답으로 독립 실험 12건을 평가했다. 세 가지 학습 기반 선별 방식은 무작위보다 약 {totals['GP']/totals['Random']:.2f}배 많은 중요 오류를 찾았다. 그 장면으로 차선 모델을 재학습한 뒤 새 도로에서 측정한 평균 IoU도 {min_gain:.2f}~{max_gain:.2f}%p 높았다.</p>
+<h1>정답을 열기 전에 차선 인지 품질을 추정할 수 있을까?</h1>
+<p>새 주행 {new_count:,}프레임에서 GP의 차선 IoU 평균 절대오차는 {new_mae:.4f}였다. 실측 IoU와 0.10 이내로 맞은 프레임은 {int(fresh['within_0_10']):,}장({within:.1%})이다. 비교한 세 추정기는 모두 같은 28개 특징과 분할별 기존 라벨 1,400장을 사용했다. <a href="../../index.html#quality">추정값과 실측값 밀도 그림</a></p>
 <section><h2>같은 검수 예산의 효과</h2>
 <p>각 방식은 회차당 {budget:,}장, 총 {total_budget:,}장을 골랐다. 정답은 목록 확정 뒤에 연결했다. 중요 오류는 근거리 차선을 놓치거나 잘못 그린 경우, 또는 화면 상부·보닛에 차선을 잘못 그린 경우다. 한 프레임은 한 번만 센다.</p>{korean_summary}
 <p>분모가 다르다. 검수 정밀도는 선택한 {total_budget:,}장 중 중요 오류의 비율이고, 회수율은 후보 전체에서 확인한 중요 오류 {qualify:,}장 중 선택한 비율이다. GP의 회수율은 {totals['GP']/qualify:.2%}, 무작위는 {totals['Random']/qualify:.2%}였다. 사람의 라벨링 시간과 비용은 별도로 측정해야 한다. <a href="../../index.html#within-time">같은 시간대 안에서의 오류 발견율</a></p></section>
 <section><h2>다른 도로에서도 차선을 더 잘 그렸나?</h2>{korean_rounds}
 <p>모든 회차를 같은 m-v6에서 시작했다. 3개 도로 × 6개 날씨 × 24시간 × 5장으로 구성한 같은 시험 2,160장을 썼다. 세 방식은 매 회차 무작위보다 높았다. 1회차에는 RF, 2회차에는 GP, 3회차에는 OLS가 가장 높았다. 1회차는 선별 정책 개발에 썼고 2·3회차는 같은 69개 도로 링크에서 다른 세션으로 촬영했다. 학습 시드는 하나다.</p>
 <p>시간대 효과도 달랐다. GP의 무작위 대비 차이는 야간 평균 +{night_delta:.2f}%p, 주간 평균 {day_delta:+.2f}%p였다.</p></section>
-<section><h2>온라인 모니터에는 왜 GP를 썼나?</h2><p>원본 m-v6가 그린 차선의 IoU를 정답 없이 추정했을 때 평균 절대오차는 GP {mae['GP']:.4f}, RF {mae['RF']:.4f}, OLS {mae['OLS']:.4f}였다. GP는 세 회차 모두 개별 프레임의 품질을 가장 정확히 추정했다. 별도 도로에서 재학습 모델의 중요 오류율은 GP {error_rates['GP']:.2%}, RF {error_rates['RF']:.2%}, OLS {error_rates['OLS']:.2%}로 차이가 작았다.</p></section>
+<section><h2>추정 정확도와 재학습 성과</h2><p>원본 m-v6가 그린 차선의 IoU를 정답 없이 추정했을 때 평균 절대오차는 GP {mae['GP']:.4f}, RF {mae['RF']:.4f}, OLS {mae['OLS']:.4f}였다. GP는 세 회차 모두 개별 프레임의 품질을 가장 정확히 추정했다. 별도 도로에서 재학습 모델의 중요 오류율은 GP {error_rates['GP']:.2%}, RF {error_rates['RF']:.2%}, OLS {error_rates['OLS']:.2%}로 차이가 작았다.</p></section>
 <section><h2>누적 실험</h2><p>각 방식이 이전 회차 모델을 이어받는다. 0장 시작점과 4,096장 단계는 독립 실험과 같은 모델이다. 8,192장과 12,288장 단계의 검증 상태는 공개 단계표에서 확인할 수 있다. <a href="../../index.html#cumulative">누적 검수 예산과 결과</a></p></section>
 <section id="files"><h2>발표 자료</h2><p><a href="brief-ko.pdf" download>발표 요약 한 장 (PDF)</a> · <a href="handout.ko.md" download>발표 문구와 표 받기 (Markdown)</a> · <a href="summary.csv" download>요약 CSV</a> · <a href="selection.csv" download>선별 원장</a> · <a href="perception.csv" download>체크포인트 점수</a> · <a href="review-yield.svg">검수 수율 그림</a> · <a href="retraining-gain.svg">재학습 비교 그림</a> · <a href="../../index.html#weather-hour">날씨·시각별 차이</a></p></section>
 </main></body></html>"""

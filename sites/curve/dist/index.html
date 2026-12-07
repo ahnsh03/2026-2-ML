@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="CURVE prioritizes unlabeled driving frames for review. Three controlled collections test error retrieval and lane segmentation on held-out roads.">
+  <meta name="description" content="CURVE estimates lane-mask quality before a frame is labeled. See how closely its estimates match measured IoU on 40,937 new simulator frames and how that guides review.">
   <meta property="og:title" content="CURVE — Curating Unlabeled Road Video for Evaluation">
-  <meta property="og:description" content="Which driving scenes are worth labeling? Four selectors, three independent collections and a fixed review budget.">
+  <meta property="og:description" content="How well did the model draw the lanes? CURVE estimates frame-level IoU from the camera image and the predicted mask, then prioritizes scenes for review.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/assets/sunny-junction/m-v6.png">
   <title>CURVE — Curating Unlabeled Road Video for Evaluation</title>
@@ -24,11 +24,12 @@
         <li>Wontae Jang</li>
       </ul>
       <p class="affiliation">Smart Mobility Engineering, Inha University</p>
-      <p class="project-lead">CURVE ranks unlabeled road video so a team can choose what to label and test whether those choices improve lane detection on other roads.</p>
+      <p class="project-lead">How well did the model draw the lanes? CURVE estimates the overlap with a future label from the camera image and the predicted mask, so reviewers can start with likely errors.</p>
       <nav class="resources" aria-label="Project resources">
         <a href="https://github.com/ahnsh03/2026-2-ML"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg>GitHub</a>
         <a href="#dataset"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v13c0 4 16 4 16 0V5M4 11c0 4 16 4 16 0"/></svg>Dataset</a>
-        <a href="#review"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v17h17M8 16v-4m5 4V7m5 9V4"/></svg>Results</a>
+        <a href="#quality"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v17h17M8 16v-4m5 4V7m5 9V4"/></svg>Results</a>
+        <a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208">Model weights</a>
         <a href="#recorder-video"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Online monitor</a>
       </nav>
     </header>
@@ -102,9 +103,9 @@
     <article class="paper">
       <nav class="contents" aria-label="On this page">
         <a href="#method">Method</a>
+        <a href="#quality">IoU estimates</a>
         <a href="#review">Scene review</a>
         <a href="#retraining">Retraining</a>
-        <a href="#quality">Quality estimates</a>
         <a href="#cumulative">Cumulative study</a>
         <a href="#protocol">Data &amp; protocol</a>
       </nav>
@@ -112,17 +113,17 @@
       <section id="abstract">
         <h2>Abstract</h2>
         <p>One hour of driving at 30 frames per second produces 108,000 images. Labeling a lane means tracing its pixels, often in frames that look nearly identical. CURVE uses the camera image and a lane model’s prediction to choose frames before anyone labels them.</p>
-        <p>In three collections of simulated drives, we hid the corrected reference masks until each method fixed its review list. We then counted errors, retrained the lane model and tested it on separate roads.</p>
+        <p>In three collections of simulated drives, we hid the corrected reference masks until each method fixed its review list. We first checked each predicted quality score against its measured lane-mask overlap (IoU). We then measured how many errors the review list contained and tested retraining on separate roads.</p>
         <!-- BEGIN overview results -->
         <aside class="overview" aria-label="Independent study findings">
-        <p><strong>With the same review budget, learned selection found about 2.47 times as many error frames as random sampling.</strong></p>
-        <p>All three learned selectors also improved average lane IoU on held-out simulator roads by 2.11–2.25 percentage points over random selection. <a href="#review">Review yield</a> · <a href="#retraining">Retraining results</a></p></aside>
+        <p><strong>On 40,937 frames from two new drives, the GP estimated lane IoU with a mean absolute error of 0.0623 on a 0–1 scale.</strong> Its estimates were within 0.10 of the measured overlap for 79.0% of frames.</p>
+        <p>At the same review budget, GP selection surfaced 2.47 times as many important error frames as random sampling across the three collections. <a href="#quality">Check the estimates</a> · <a href="#review">Compare review yield</a></p></aside>
         <!-- END overview results -->
       </section>
 
       <section id="method">
         <h2>How does CURVE choose a scene?</h2>
-        <p>A lane model marks the paint it sees. Using patterns learned from earlier labeled drives, a second model estimates where those marks may disagree with a future label.</p>
+        <p>A lane model draws the paint it sees. From nine image regions we extract 28 features, including brightness near the hood and the shape of predicted markings. A second model learns from earlier labeled drives to estimate lane-mask overlap and score likely errors on the next drive.</p>
         <!-- BEGIN example results -->
         <figure class="selection-photo">
           <figcaption><strong>Rain at a crosswalk at 13:00.</strong> A frame selected by the GP in the corrected first collection.</figcaption>
@@ -166,6 +167,40 @@
           </details>
           <p class="source"><a href="assets/monitor/joint28-pid.mp4">Open the 1-minute video</a> · <a href="assets/monitor/joint28-pid.json">Timing and recording data</a> · <a href="assets/recorder/pid-drive.mp4">Earlier exterior driving view</a></p></figcaption>
         </figure>
+      </section>
+
+      <section id="quality">
+        <h2>How close is the estimate to the measured lane IoU?</h2>
+        <!-- BEGIN quality results -->
+        <p>The Gaussian process (GP) had the smallest frame-level mean absolute error in all three collections. On the two new drives the score was within 0.10 IoU of the measured overlap on <strong>32,351 of 40,937 frames (79.0%)</strong>. Mean absolute error was 0.0623. The 90th percentile of absolute error was 0.137.</p>
+        <figure class="study-chart"><a href="results/independent/estimated-vs-measured.svg"><img src="results/independent/estimated-vs-measured.svg" width="560" height="365" loading="lazy" alt="Density plot of predicted and measured lane IoU for the two new drives. Frames concentrate near the agreement diagonal. GP mean absolute error 0.0623."></a><figcaption>One square groups frames with similar predicted and measured IoU. Darker squares contain more frames. On the dashed diagonal the estimate equals the later measurement. Above it, the model’s mask was better than estimated.</figcaption></figure>
+        <div class="table-wrap"><table>
+          <caption>Mean absolute estimation error in IoU units (lower is better)</caption>
+          <thead><tr><th scope="col">Estimator</th><th scope="col">1 · development</th><th scope="col">2 · new</th><th scope="col">3 · new</th><th scope="col">3-round mean</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fold median</th><td>0.2938</td><td>0.2626</td><td>0.2580</td><td>0.2715</td></tr>
+            <tr><th scope="row">OLS</th><td>0.0964</td><td>0.0875</td><td>0.0876</td><td>0.0905</td></tr>
+            <tr><th scope="row">RF</th><td>0.0905</td><td>0.0709</td><td>0.0706</td><td>0.0773</td></tr>
+            <tr><th scope="row">GP</th><td>0.0759</td><td>0.0625</td><td>0.0622</td><td>0.0668</td></tr>
+          </tbody>
+        </table></div>
+        <p>Each regressor used the same 28 features and 1,400 earlier labeled frames per geographic fold. The fold median is a post-hoc reference that gives each frame its fold’s median training IoU. Collections 2 and 3 use frozen estimators on new sessions over the same 69 road links.</p>
+        <p class="source"><a href="results/independent/quality-diagnostics.csv" download>Estimation metrics (CSV)</a> · <a href="results/independent/quality-density.csv" download>Figure counts (CSV)</a> · <a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208">Fitted models and frame-level evidence</a></p><details class="result-detail" id="quality-bands"><summary>How far off was an individual quality estimate?</summary>
+        <p>We grouped all 40,937 frames in collections 2 and 3 by their estimated IoU, then opened the reference labels. The average individual error was 0.110 in the middle band and 0.025 in the highest band. The display estimates mask overlap for one frame.</p>
+        <div class="table-wrap"><table>
+          <caption>Frame-level GP estimates on the two new collections</caption>
+          <thead><tr><th scope="col">Estimated range</th><th scope="col">Frames</th><th scope="col">Mean estimate</th><th scope="col">Mean measured</th><th scope="col">Mean absolute error</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0.0–0.2</th><td>5,445</td><td>0.103</td><td>0.093</td><td>0.048</td></tr>
+            <tr><th scope="row">0.2–0.4</th><td>8,307</td><td>0.307</td><td>0.272</td><td>0.078</td></tr>
+            <tr><th scope="row">0.4–0.6</th><td>5,257</td><td>0.496</td><td>0.541</td><td>0.110</td></tr>
+            <tr><th scope="row">0.6–0.8</th><td>11,404</td><td>0.720</td><td>0.767</td><td>0.070</td></tr>
+            <tr><th scope="row">0.8–1.0</th><td>10,524</td><td>0.860</td><td>0.866</td><td>0.025</td></tr>
+          </tbody>
+        </table></div><p class="source"><a href="results/independent/quality-bins.csv" download>Counts and sums for OLS, RF and GP (CSV)</a></p></details><details class="result-detail" id="quality-roads"><summary>How consistent was the advantage across roads?</summary>
+        <p>Pooling the two new drives within each of their 69 road links, GP had lower mean absolute error than RF on 50 links and lower error than OLS on 65. Giving each road equal weight yielded MAE 0.0626 for GP, 0.0712 for RF and 0.0881 for OLS.</p>
+        <p class="source"><a href="results/independent/quality-by-road.csv" download>Paired road-level errors and frame counts (CSV)</a></p></details>
+        <!-- END quality results -->
       </section>
 
       <section id="results" aria-labelledby="review">
@@ -230,43 +265,13 @@
             <tr><th scope="row">GP</th><td>77.55</td><td>65.17</td><td>59.48</td></tr>
           </tbody>
         </table></div>
-        <p>Across the original 1,404 validation images, the starting model scored 89.55% pooled lane IoU. The retrained averages ranged from 89.05% to 89.18%.</p></details><details class="result-detail"><summary>Did one test road account for the gain?</summary>
+        <p>Across the original 1,404 validation images, the starting model scored 89.55% pooled lane IoU. The retrained averages ranged from 89.05% to 89.18%.</p></details><p>Across the three independent collections, RF had the highest mean held-out IoU (67.07%). This application used one lane model and one training seed. A different perception model produces different features and needs its own calibration and evaluation.</p><details class="result-detail"><summary>Did one test road account for the gain?</summary>
         <p>Grouping by test road, learned selection beat matched random selection in 27 of 27 comparisons (three roads × three selectors × three collections). Grouping by weather, it did so in 54 of 54. Grouping by hour gave a more mixed picture (162 of 216). Each grouping reuses the same 2,160 test frames.</p>
         <p class="source"><a href="results/independent/subgroups.csv" download>Scores by road, weather and hour (CSV)</a> · <a href="results/independent/confirmation_dayparts.csv" download>Day, twilight and night scores (CSV)</a></p></details><details class="result-detail" id="weather-hour"><summary>Explore lane IoU by weather and hour</summary>
         <p>Each tile averages the paired difference over the three test roads and three independent collections. Teal means a gain over random sampling, orange a loss. All three figures share the same scale.</p>
         <fieldset class="delta-views"><legend>Compare a selector with uniform random sampling</legend><input class="visually-hidden" type="radio" name="conditions" id="conditions-ols" aria-controls="conditions-ols-panel"><label for="conditions-ols">OLS</label><div class="delta-panel" id="conditions-ols-panel"><figure class="study-chart"><a href="results/independent/weather-hour-ols.svg"><img width="600" height="255" loading="lazy" src="results/independent/weather-hour-ols.svg" alt="OLS improved over random in 118 of 144 weather–hour means. At night 60 of 60 differences were positive. The range was +0.60 to +5.46 points."></a><figcaption>OLS improved over random in 118 of 144 weather–hour means. At night 60 of 60 differences were positive. The range was +0.60 to +5.46 points.</figcaption></figure></div><input class="visually-hidden" type="radio" name="conditions" id="conditions-rf" aria-controls="conditions-rf-panel"><label for="conditions-rf">RF</label><div class="delta-panel" id="conditions-rf-panel"><figure class="study-chart"><a href="results/independent/weather-hour-rf.svg"><img width="600" height="255" loading="lazy" src="results/independent/weather-hour-rf.svg" alt="RF improved over random in 97 of 144 weather–hour means. At night 60 of 60 differences were positive. The range was +0.57 to +6.34 points."></a><figcaption>RF improved over random in 97 of 144 weather–hour means. At night 60 of 60 differences were positive. The range was +0.57 to +6.34 points.</figcaption></figure></div><input class="visually-hidden" type="radio" name="conditions" id="conditions-gp" aria-controls="conditions-gp-panel" checked><label for="conditions-gp">GP</label><div class="delta-panel" id="conditions-gp-panel"><figure class="study-chart"><a href="results/independent/weather-hour-gp.svg"><img width="600" height="255" loading="lazy" src="results/independent/weather-hour-gp.svg" alt="GP improved over random in 107 of 144 weather–hour means. At night 60 of 60 differences were positive. The range was +0.40 to +5.78 points."></a><figcaption>GP improved over random in 107 of 144 weather–hour means. At night 60 of 60 differences were positive. The range was +0.40 to +5.78 points.</figcaption></figure></div></fieldset>
         <p class="source"><a href="results/independent/weather-hour.csv" download>Download all 432 weather–hour differences (CSV)</a></p></details>
         <!-- END retraining results -->
-      </section>
-
-      <section id="quality">
-        <h2>How accurately can the monitor estimate lane quality?</h2>
-        <!-- BEGIN quality results -->
-        <p>Before a frame is labeled, the monitor can estimate how well its lane mask will match the reference. GP gave the smallest mean absolute error in each collection (0.0759, 0.0625, 0.0622). RF produced the highest average test IoU after retraining (67.07%).</p>
-        <details class="result-detail"><summary>Compare quality estimates and errors after retraining</summary><div class="table-wrap"><table>
-          <caption>Mean results across three collections</caption>
-          <thead><tr><th scope="col">Selector</th><th scope="col">Expected IoU error ↓</th><th scope="col">Test frames with a critical error ↓</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Random</th><td>No estimate</td><td>23.97%</td></tr>
-            <tr><th scope="row">OLS</th><td>0.0905</td><td>16.73%</td></tr>
-            <tr><th scope="row">RF</th><td>0.0773</td><td>16.67%</td></tr>
-            <tr><th scope="row">GP</th><td>0.0668</td><td>16.48%</td></tr>
-          </tbody>
-        </table></div>
-        <p>The first measure compares each m-v6 quality estimate with the mask overlap measured later. The second counts errors made by the retrained lane models on held-out roads. Selection used mean predictions. The study recorded GP uncertainty separately.</p></details><details class="result-detail" id="quality-bands"><summary>How far off was an individual quality estimate?</summary>
-        <p>We grouped all 40,937 frames in collections 2 and 3 by their estimated IoU, then opened the reference labels. The average individual error was 0.110 in the middle band and 0.025 in the highest band. The display estimates mask overlap for one frame.</p>
-        <div class="table-wrap"><table>
-          <caption>Frame-level GP estimates on the two new collections</caption>
-          <thead><tr><th scope="col">Estimated range</th><th scope="col">Frames</th><th scope="col">Mean estimate</th><th scope="col">Mean measured</th><th scope="col">Mean absolute error</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">0.0–0.2</th><td>5,445</td><td>0.103</td><td>0.093</td><td>0.048</td></tr>
-            <tr><th scope="row">0.2–0.4</th><td>8,307</td><td>0.307</td><td>0.272</td><td>0.078</td></tr>
-            <tr><th scope="row">0.4–0.6</th><td>5,257</td><td>0.496</td><td>0.541</td><td>0.110</td></tr>
-            <tr><th scope="row">0.6–0.8</th><td>11,404</td><td>0.720</td><td>0.767</td><td>0.070</td></tr>
-            <tr><th scope="row">0.8–1.0</th><td>10,524</td><td>0.860</td><td>0.866</td><td>0.025</td></tr>
-          </tbody>
-        </table></div><p class="source"><a href="results/independent/quality-bins.csv" download>Counts and sums for OLS, RF and GP (CSV)</a></p></details>
-        <!-- END quality results -->
       </section>
 
       <section id="cumulative">
@@ -305,6 +310,7 @@
           </tbody>
         </table></div>
         <!-- END protocol results -->
+        <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/raw/refs/heads/main/docs/project-page/CURVE-final-talk.pdf">Presentation slides (PDF)</a> · <a href="https://github.com/ahnsh03/2026-2-ML/raw/refs/heads/main/docs/project-page/CURVE-final-talk.pptx">Editable slides with speaker notes (PPTX)</a></p>
         <p>Some simulated junction guide dashes were coded as stop lines. The team corrected confirmed instances in 1,988 first-collection frames before evaluating selection and retraining. The sunny junction above shows how a reference error can change one frame’s score.</p>
         </details>
         <p class="source"><a href="results/independent/summary.csv" download>Study summary (CSV)</a> · <a href="results/independent/selection.csv" download>Review counts (CSV)</a> · <a href="results/independent/perception.csv" download>Checkpoint scores (CSV)</a> · <a href="results/independent/study.json">Source hashes</a> · <a lang="ko" href="results/independent/brief-ko.html">한국어 결과 요약</a></p>

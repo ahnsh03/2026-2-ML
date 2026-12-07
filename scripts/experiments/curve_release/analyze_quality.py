@@ -71,9 +71,47 @@ def analyze(evidence_path, selectors_path, source_path, output):
     save(output/'quality-density.csv', bins)
 
 
+def summarize_roads(evidence_path, protocol_path, output):
+    """Preserve within-road pairing across the two new drives."""
+    sums = {}
+    with ZipFile(evidence_path) as evidence, ZipFile(protocol_path) as protocol:
+        for k in ('round2','round3'):
+            with protocol.open('locked/'+k+'.jsonl') as stream:
+                membership = {r['sample_id']:r['site'] for line in stream for r in [json.loads(line)]}
+            prefix = k+'/selection/'
+            with np.load(BytesIO(evidence.read(prefix+'scores.npz'))) as predictions, np.load(BytesIO(evidence.read(prefix+'corrected_targets.npz'))) as target:
+                ids = predictions['ids']
+                np.testing.assert_array_equal(ids,target['ids'])
+                if set(membership) != set(ids):
+                    raise ValueError('Candidate IDs differ from the locked road manifest')
+                roads = np.array([membership[i] for i in ids])
+                truth = target['y'][:,0]
+                errors = np.column_stack([np.abs(predictions[a][:,0]-truth) for a in ARMS[1:]])
+                for road in sorted(set(roads)):
+                    use = (roads==road) & np.isfinite(truth)
+                    sums[k,road] = (int(use.sum()), errors[use].sum(axis=0))
+    streets = sorted(road for k,road in sums if k=='round2')
+    if set(streets) != {road for k,road in sums if k=='round3'}:
+        raise ValueError('Sessions cover different road networks')
+    for road in streets:
+        n2, e2 = sums['round2',road]
+        n3, e3 = sums['round3',road]
+        sums['new_sessions',road] = (n2+n3,e2+e3)
+    records = []
+    for k in ('round2','round3','new_sessions'):
+        for road in streets:
+            n,err = sums[k,road]
+            records.append(dict(collection=k,road=road,frames=n,
+                                **{a+'_mae':f'{e/n:.12f}' for a,e in zip(ARMS[1:],err)}))
+    save(output/'quality-by-road.csv',records)
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     for key in ('evidence','selectors','selection-csv','out'):
         parser.add_argument('--'+key,type=Path,required=True)
+    parser.add_argument('--protocol',type=Path,help='Optional independent-protocol.zip for the paired road analysis')
     args=parser.parse_args()
     analyze(args.evidence,args.selectors,args.selection_csv,args.out)
+    if args.protocol:
+        summarize_roads(args.evidence,args.protocol,args.out)

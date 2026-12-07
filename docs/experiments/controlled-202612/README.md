@@ -25,9 +25,19 @@ gh release download curve-independent-20261208 --repo ahnsh03/2026-2-ML --dir cu
 python3 scripts/experiments/curve_release/analyze_quality.py \
   --evidence curve-artifacts/independent-evidence.zip \
   --selectors curve-artifacts/independent-selectors.zip \
+  --protocol curve-artifacts/independent-protocol.zip \
   --selection-csv sites/curve/dist/results/independent/selection.csv \
   --out curve-artifacts/quality
 diff -u sites/curve/dist/results/independent/quality-diagnostics.csv curve-artifacts/quality/quality-diagnostics.csv
 ```
 
 각 ZIP을 별도 디렉터리에 풀면 그 안에서도 `sha256sum -c SHA256SUMS`로 내부 파일을 확인할 수 있다. 선별 목록 확정 시점의 점수와 나중에 연결한 정답은 별도 NPZ로 보존했다. 특징 수 개발 비교에는 교정 이전 라벨을 사용했다. 최종 성능 표에는 교정 GT로 재평가한 독립 실험을 사용한다.
+
+
+### 공개 가중치로 직접 점수 재현하기
+
+아래 명령은 위에서 받은 릴리스 ZIP의 SHA-256을 먼저 확인한 뒤, 2회차 각 도로 분할에서 12장씩 읽는다. 학습된 OLS·RF·GP 15개를 실제로 불러와 외형 그룹, 예상 IoU, 세 공간 오류 예측과 검수 순위 점수를 원래 동결한 값과 비교한다. NumPy, SciPy, scikit-learn과 joblib을 사용하며 GPU와 MORAI는 필요하지 않다. `--per-fold`로 대조할 장수를 조정한다. [근거가 된 환경 군집의 분할별 중심·스케일·경계](../../../scripts/experiments/three_round_corrected_20261207/locked/appearance-model.json)
+
+```bash
+PYTHONPATH=src python3 scripts/experiments/curve_release/replay_selectors.py curve-artifacts
+```

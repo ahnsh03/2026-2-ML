@@ -12,7 +12,7 @@
 
 ## 12월 8일 발표 결과
 
-교정 GT 독립 실험 12건에서 같은 검수량으로 OLS·RF·GP는 무작위 대비 약 2.47배의 중요 오류를 찾았다. 재학습 후 별도 시험 평균 IoU는 무작위 64.82%, OLS 66.94%, RF 67.07%, GP 66.93%였다. 누적 실험은 별도 표에 기록한다. [팀 발표 수치와 영어 요약](docs/project-page/independent-study.md) · [공개 결과](https://ahnsh03.github.io/2026-2-ML/#review)
+새 수집 두 묶음 40,937장에서 m-v6의 프레임별 차선 IoU 추정 MAE는 **GP 0.0623**, RF 0.0707, OLS 0.0875였다. 같은 분할의 지난 라벨만으로 추정기를 학습했고 새 후보에는 RGB와 모델 출력만 사용했다. 세 묶음에서 같은 12,288장을 검수하면 GP는 중요 오류 11,907장, 무작위는 4,827장을 찾았다. 독립 재학습의 평균 시험 IoU는 RF 67.07%, GP 66.93%, OLS 66.94%, 무작위 64.82%였다. [영문 웹사이트](https://ahnsh03.github.io/2026-2-ML/#quality) · [영어 8분 발표와 PPT](docs/project-page/final-presentation.md) · [실험·가중치 다운로드](docs/experiments/controlled-202612/README.md)
 
 ## 12월 2일 운영 모델과 개발 이력
 

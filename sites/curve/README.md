@@ -31,3 +31,8 @@ GitHub Pages의 배포 원본은 `gh-pages` 브랜치의 루트다. 게시할 �
 누적 실험이 확정됐을 때 공식 결과의 `final_audit.json`과 `cumulative.csv`를 공개 자료 폴더에 각각 `cumulative-final-audit.json`, `cumulative-endpoints.csv`로 넣고 같은 렌더러를 실행한다. 두 파일이 없는 동안은 공유 1단계 뒤의 수치를 비운다. 다음 배포에 맞춰 [발표 문구 원본](../../docs/project-page/independent-study.md)의 해석과 검증 시점을 갱신한다. 이 문서는 다운로드용 `handout.ko.md`에도 그대로 복사된다.
 
 한국어 웹 요약의 한 장 인쇄본은 `python3 sites/curve/print_brief.py`로 만든다(Playwright 및 Chromium 필요, 설치 경로는 `--chrome`으로 지정). 먼저 결과 렌더러를 실행한다. PDF의 자료 링크는 공개 GitHub Pages 주소를 사용한다. 한글 시스템 글꼴이 없는 환경에는 Google Fonts의 Noto Sans KR에서 공개 본문·발표 문서의 글자를 추린 WOFF를 제공한다. [원본 폰트와 라이선스](https://github.com/google/fonts/tree/main/ofl/notosanskr) · [동봉한 라이선스](dist/assets/noto-sans-kr-license.txt)
+
+
+## 최종 발표의 품질 추정 근거
+
+첫 정량 그림은 새 주행 40,937장의 예상·실측 IoU 밀도다. `quality-diagnostics.csv`, `quality-density.csv`, `quality-by-road.csv`는 공개한 점수·라벨·분할별 과거 학습 ID로 재생성할 수 있다. 입력 경로와 명령은 [실험 배포 안내](../../docs/experiments/controlled-202612/README.md)에 있다. 공개 수치가 바뀔 때 이 세 파일과 `study.json`에 기록한 해시를 함께 검토한다. 연구실 발표에는 [8분 영어 대본과 편집용 PowerPoint](../../docs/project-page/final-presentation.md)를 사용한다.

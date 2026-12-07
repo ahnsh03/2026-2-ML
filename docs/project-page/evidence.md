@@ -1,5 +1,7 @@
 # CURVE 페이지에 사용할 근거
 
+[최종 발표의 주장과 한계](final-presentation.md) · [교정 GT 실험·가중치](../experiments/controlled-202612/README.md) · [동결한 GP의 새 세션 추정 오차](https://ahnsh03.github.io/2026-2-ML/#quality)
+
 [페이지 준비 시작점](README.md) · [팀 실험 목차](../experiments/README.md)
 
 ## 현재 공개 수치 · 12월 8일 교정 GT 독립 실험

@@ -1,5 +1,7 @@
 # CURVE 프로젝트 페이지 준비
 
+[최종 영어 8분 발표 목차·대본·PPT](final-presentation.md) · [모델 가중치와 재현 방법](../experiments/controlled-202612/README.md)
+
 **CURVE — Curating Unlabeled Road Video for Evaluation**
 
 처음 방문한 사람이 답할 질문은 “모아 둔 주행 영상 중 어느 장면에 먼저 정답을 붙일까?”다. 연구 대상은 전방 카메라 영상의 흰색·노란색 차선 인식이다. 목표는 정답 없이 검수 후보를 고르고, 나중에 정답을 연결해 모델을 재학습하고, 별도 도로에서 얻은 결과로 다음 갱신을 결정하는 데이터 플라이휠이다.
