@@ -247,6 +247,13 @@ def build(site, table, save_svg):
     cumulative = table("Held-out lane IoU at each cumulative labeling budget", ("Selector",*(f"{n*budget:,}" for n in range(4))),stage_table)
     stage_note = ("Stages 2 and 3 await verified cumulative results." if (3,"GP") not in stages
                   else "Stages 2 and 3 follow the verified checkpoint chain for each selector.")
+    snapshot_path = folder / "cumulative-status.json"
+    if (3,"GP") not in stages and snapshot_path.exists():
+        snapshot = json.loads(snapshot_path.read_text())
+        datestr = snapshot["observed_at_kst"][:16].replace("T"," ")
+        counts = snapshot["evaluated_selectors"]
+        stage_note = (f"At {datestr} KST, stage 2 had {len(counts['stage2'])}/4 final checkpoint evaluations "
+                      f"and stage 3 had {len(counts['stage3'])}/4. Scores will follow the full lineage check.")
     cumulative += f'<p class="source">{stage_note} <a href="{FILES}cumulative.csv" download>Download the staged results (CSV)</a></p>'
     protocol = table("Eligible frames in each independent collection", ("Collection","Day","Dawn / dusk","Night","Total"),
                [(str(i),f"{sum(v for n,v in spec['collection_strata'][k].items() if n.startswith('day_')):,}", f"{spec['collection_strata'][k]['transition']:,}", f"{spec['collection_strata'][k]['night']:,}",f"{spec['counts'][k]:,}") for i,k in enumerate(ROUNDS,1)])
