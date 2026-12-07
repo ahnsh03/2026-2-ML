@@ -167,6 +167,24 @@ def build(site, table, save_svg):
 <details class="result-detail" id="round-1-review"><summary>Counts and recall for all three collections</summary>
 {yield_table}
 <p>Across {sum(pools):,} candidates, {qualify:,} had a confirmed error. The three learned methods each recovered {min(totals[a]/qualify*100 for a in ARMS[1:]):.1f}–{max(totals[a]/qualify*100 for a in ARMS[1:]):.1f}% of them, using about one fifth of the pool. Random sampling recovered {totals['Random']/qualify:.1%}.</p></details>"""
+    stratum_rows = load_rows(folder / "stratum-review.csv")
+    subgroup_rows = []
+    for cohort in ("Pool", *ARMS):
+        values = []
+        for stratum in ("transition", "night"):
+            records = [r for r in stratum_rows if r["collection"] in ROUNDS[1:]
+                       and r["cohort"] == cohort and r["collection_stratum"] == stratum]
+            selected = sum(int(r["frames"]) for r in records)
+            hits = sum(int(r["confirmed_errors"]) for r in records)
+            values.append(f"{hits:,} / {selected:,} ({hits/selected:.1%})")
+        subgroup_rows.append(("All candidates" if cohort == "Pool" else cohort, *values))
+    subgroup_table = table("Confirmed error frames / frames in each time band, collections 2 and 3",
+                           ("Frames examined", "Dawn / dusk", "Night"), subgroup_rows)
+    review_block += f"""<details class="result-detail" id="within-time"><summary>Would choosing night scenes alone explain the review yield?</summary>
+<p>On the two new drives, nearly every night frame already contained an error. Dawn and dusk gave a more informative comparison. About 56% of all twilight candidates contained an error, compared with 98–99% of the twilight frames each learned selector chose.</p>
+{subgroup_table}
+<p>These counts compare frames within the same broad time band. The selectors used image and model features. Time labels were joined afterward for this breakdown.</p>
+<p class="source"><a href="{FILES}stratum-review.csv" download>Counts for all five collection conditions (CSV)</a></p></details>"""
     metric_table = table("Final lane IoU (%) on the same 2,160 held-out frames", ("Selector", "Round 1", "Round 2", "Round 3", "Mean"),
                          [(a, *(f"{scores[k,a]*100:.2f}" for k in ROUNDS), f"{avg[a]*100:.2f}") for a in ARMS])
     periods = load_rows(folder / "confirmation_dayparts.csv")
@@ -236,7 +254,7 @@ def build(site, table, save_svg):
 <p>교정한 시뮬레이터 정답으로 독립 실험 12건을 평가했다. 세 가지 학습 기반 선별 방식은 무작위보다 약 {totals['GP']/totals['Random']:.2f}배 많은 중요 오류를 찾았다. 그 장면으로 차선 모델을 재학습한 뒤 새 도로에서 측정한 평균 IoU도 {min_gain:.2f}~{max_gain:.2f}%p 높았다.</p>
 <section><h2>같은 검수 예산의 효과</h2>
 <p>각 방식은 회차당 {budget:,}장, 총 {total_budget:,}장을 골랐다. 정답은 목록 확정 뒤에 연결했다. 중요 오류는 근거리 차선을 놓치거나 잘못 그린 경우, 또는 화면 상부·보닛에 차선을 잘못 그린 경우다. 한 프레임은 한 번만 센다.</p>{korean_summary}
-<p>분모가 다르다. 검수 정밀도는 선택한 {total_budget:,}장 중 중요 오류의 비율이고, 회수율은 후보 전체에서 확인한 중요 오류 {qualify:,}장 중 선택한 비율이다. GP의 회수율은 {totals['GP']/qualify:.2%}, 무작위는 {totals['Random']/qualify:.2%}였다. 사람의 라벨링 시간과 비용은 별도로 측정해야 한다.</p></section>
+<p>분모가 다르다. 검수 정밀도는 선택한 {total_budget:,}장 중 중요 오류의 비율이고, 회수율은 후보 전체에서 확인한 중요 오류 {qualify:,}장 중 선택한 비율이다. GP의 회수율은 {totals['GP']/qualify:.2%}, 무작위는 {totals['Random']/qualify:.2%}였다. 사람의 라벨링 시간과 비용은 별도로 측정해야 한다. <a href="../../index.html#within-time">같은 시간대 안에서의 오류 발견율</a></p></section>
 <section><h2>다른 도로에서도 차선을 더 잘 그렸나?</h2>{korean_rounds}
 <p>모든 회차를 같은 m-v6에서 시작했다. 3개 도로 × 6개 날씨 × 24시간 × 5장으로 구성한 같은 시험 2,160장을 썼다. 세 방식은 매 회차 무작위보다 높았다. 1회차에는 RF, 2회차에는 GP, 3회차에는 OLS가 가장 높았다. 1회차는 선별 정책 개발에 썼고 2·3회차는 같은 69개 도로 링크에서 다른 세션으로 촬영했다. 학습 시드는 하나다.</p>
 <p>시간대 효과도 달랐다. GP의 무작위 대비 차이는 야간 평균 +{night_delta:.2f}%p, 주간 평균 {day_delta:+.2f}%p였다.</p></section>

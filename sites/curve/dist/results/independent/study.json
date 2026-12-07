@@ -10,7 +10,8 @@
     "confirmation_dayparts.csv": "73d7a800955e254d2d966ef4dfc57ce1a70276fda02a67b43e87f7679b42697e",
     "coverage.csv": "77aec618a51bbc84bdddafdda358e604ea43852170e0fc026423735e71d2b1dc",
     "subgroups.csv": "ef113c8dc49619f6d37b3c38b67fc28e49a6cb8ec6772eb5ea3552f17f67e057",
-    "weather-hour.csv": "01fac01d53ba133b3997c74e2c01d2e7c41929435b44f9a859f17e5968cfcc5d"
+    "weather-hour.csv": "01fac01d53ba133b3997c74e2c01d2e7c41929435b44f9a859f17e5968cfcc5d",
+    "stratum-review.csv": "daa3768df3999214284eda27ff9da75c27627e52e18191970c4d4d004f50b7c1"
   },
   "counts": {
     "round1": 20480,
@@ -57,5 +58,22 @@
     "scores_sha256": "81bf003e4d2b33f7172c06c58fa931c72ff73a7b2b47947a1bcc1478fa3c5b36",
     "targets_sha256": "564dcd89b7a11fba5206debf6a30271f6c983fc755673cfd6f371fd6d12edffd"
   },
-  "weather_hour_source_sha256": "8ffbaac96dabefaf0ed7baf411c153175d30d2a251ed6a95ca02e7a62be92a54"
+  "weather_hour_source_sha256": "8ffbaac96dabefaf0ed7baf411c153175d30d2a251ed6a95ca02e7a62be92a54",
+  "stratum_review_sources": {
+    "round1": {
+      "collection_manifest": "0b8257b9e07da5cc9e6313d49d4f765a8df071a0f20dc52bb8d44f182f733e41",
+      "corrected_targets": "564dcd89b7a11fba5206debf6a30271f6c983fc755673cfd6f371fd6d12edffd",
+      "sealed_selection": "225c63efec037cb65f56bc10823ec6ff1d366edf1cdabe8ee0fdbdd49a76e52d"
+    },
+    "round2": {
+      "collection_manifest": "e6d73ee0f2449635020b0f3cebd6762d71bfbee58fefb53055d60fed4090a800",
+      "corrected_targets": "782474b1df74e0f3a004a883571b3aeb11a7d41106cde5a797c3f3af22a1700d",
+      "sealed_selection": "354054b03a5896388dc5f8bf4f89c0f2e5c5f5b5c770a34ee46be3a4cb3f31a8"
+    },
+    "round3": {
+      "collection_manifest": "e13421bd7540f4d1378810571e98d805fad1ffa8a69ef45a8733fa8db33cc25a",
+      "corrected_targets": "a5ed5097480908935c5ed9c94b505cb448c99eabbd8261d6ed7f2d2a9d63aa2f",
+      "sealed_selection": "0d5e6e5296edacf72277c520614a1c265903c362f8e334ff4f2d6b696f52ad7b"
+    }
+  }
 }
