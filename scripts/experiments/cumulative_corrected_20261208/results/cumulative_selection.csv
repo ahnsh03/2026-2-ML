@@ -1,0 +1,13 @@
+round,arm,selected,critical_found,parent_critical_total,recall,precision,quality_mae,source
+1,Random,4096,1499,7346,0.20405662945820854,0.365966796875,,/mnt/d/MORAI-Experiments/runs/three-round-corrected-20261207/round1/selection/complete.json
+1,OLS,4096,3772,7346,0.5134767220255921,0.9208984375,0.09642467775095184,/mnt/d/MORAI-Experiments/runs/three-round-corrected-20261207/round1/selection/complete.json
+1,RF,4096,3801,7346,0.5174244486795535,0.927978515625,0.09050365194973015,/mnt/d/MORAI-Experiments/runs/three-round-corrected-20261207/round1/selection/complete.json
+1,GP,4096,3784,7346,0.5151102640893003,0.923828125,0.0758725841344422,/mnt/d/MORAI-Experiments/runs/three-round-corrected-20261207/round1/selection/complete.json
+2,Random,4096,570,2663,0.21404431092752535,0.13916015625,,/mnt/d/MORAI-Experiments/runs/cumulative-corrected-20261208/post_selection_audit/round2/report.json
+2,OLS,4096,740,1677,0.44126416219439474,0.1806640625,0.17497551968362185,/mnt/d/MORAI-Experiments/runs/cumulative-corrected-20261208/post_selection_audit/round2/report.json
+2,RF,4096,839,1542,0.5440985732814526,0.204833984375,0.11338034952418802,/mnt/d/MORAI-Experiments/runs/cumulative-corrected-20261208/post_selection_audit/round2/report.json
+2,GP,4096,1019,1705,0.5976539589442815,0.248779296875,0.17351300332994454,/mnt/d/MORAI-Experiments/runs/cumulative-corrected-20261208/post_selection_audit/round2/report.json
+3,Random,4096,248,1228,0.20195439739413681,0.060546875,,/mnt/d/MORAI-Experiments/runs/cumulative-corrected-20261208/post_selection_audit/round3/report.json
+3,OLS,4096,639,971,0.6580844490216272,0.156005859375,0.06485307268626771,/mnt/d/MORAI-Experiments/runs/cumulative-corrected-20261208/post_selection_audit/round3/report.json
+3,RF,4096,535,848,0.6308962264150944,0.130615234375,0.06044809067063892,/mnt/d/MORAI-Experiments/runs/cumulative-corrected-20261208/post_selection_audit/round3/report.json
+3,GP,4096,639,907,0.7045203969128997,0.156005859375,0.04757809818834686,/mnt/d/MORAI-Experiments/runs/cumulative-corrected-20261208/post_selection_audit/round3/report.json

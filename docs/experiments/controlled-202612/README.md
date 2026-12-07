@@ -98,6 +98,8 @@ python3 scripts/experiments/curve_release/verify_outcomes.py curve-artifacts --c
 ```
 
 
+실험 작업공간의 최종 [집계 명세와 해시](../../../scripts/experiments/cumulative_corrected_20261208/results/release.json)에는 한국어 요약, 독립·누적 표와 그래프, 가중치 및 검수 원장 등 9개 파일이 있다. [실행 시 자동 생성한 발표용 표와 요약](../../../scripts/experiments/cumulative_corrected_20261208/results/발표요약.md)
+
 ### 부모 모델별 검수 순위 재현
 
 독립·누적 릴리스를 같은 디렉터리에 받으면 다음 두 명령으로 누적 단계 2·3의 OLS·RF·GP 선별기를 복원할 수 있다. 각 단계에서 방식별 부모 체크포인트 신원을 확인하고 후보 전체의 외형 그룹, 예상 IoU, 세 공간 오류 점수, 환경별 검수 기준과 순위를 재계산한다.
