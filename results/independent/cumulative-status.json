@@ -1,5 +1,5 @@
 {
-  "observed_at_kst": "2026-12-08T05:48:52+09:00",
+  "observed_at_kst": "2026-12-08T06:37:29+09:00",
   "checkpoint_step": 18000,
   "evaluated_selectors": {
     "stage2": [
@@ -8,7 +8,10 @@
       "RF",
       "GP"
     ],
-    "stage3": []
+    "stage3": [
+      "Random",
+      "OLS"
+    ]
   },
   "full_lineage_audit_available": false
 }

@@ -287,7 +287,7 @@
             <tr><th scope="row">RF</th><td>41.74%</td><td>65.90%</td><td>Pending</td><td>Pending</td></tr>
             <tr><th scope="row">GP</th><td>41.74%</td><td>65.13%</td><td>Pending</td><td>Pending</td></tr>
           </tbody>
-        </table></div><p class="source">At 2026-12-08 05:48 KST, stage 2 had 4/4 final checkpoint evaluations and stage 3 had 0/4. Scores will follow the full lineage check. <a href="results/independent/cumulative.csv" download>Download the staged results (CSV)</a></p><details class="result-detail" id="quality-transfer"><summary>Does the quality estimate transfer when the lane model changes?</summary>
+        </table></div><p class="source">At 2026-12-08 06:37 KST, stage 2 had 4/4 final checkpoint evaluations and stage 3 had 2/4. Scores will follow the full lineage check. <a href="results/independent/cumulative.csv" download>Download the staged results (CSV)</a></p><details class="result-detail" id="quality-transfer"><summary>Does the quality estimate transfer when the lane model changes?</summary>
         <p>The GP’s mean absolute error was 0.1735 after the first retraining and 0.0476 after the second. We refreshed the mask-dependent features and fitted the GP on that branch’s earlier reviewed labels at each stage. The table compares the score with the overlap of the corresponding parent mask.</p>
         <div class="table-wrap"><table>
           <caption>Recalibrated GP on its own preceding lane model</caption>
