@@ -27,8 +27,12 @@ from .shadow_worker import PersistentReviewScorer
 
 
 class LiveGPScorer:
-    def __init__(self,release,bundle,device='cuda'):
+    def __init__(self,release,bundle,device='cuda',*,scene_monitor=False):
         self.scorer=PersistentReviewScorer(release,{'primary':bundle},device)
+        self.scene_monitor = None
+        if scene_monitor:
+            from .joint_scene_monitor import JointSceneMonitor
+            self.scene_monitor = JointSceneMonitor(self.scorer.device)
         self.review=self.scorer.reviews['primary']
         if self.review.kind!='GP' or self.review.error_kind!='GP':
             raise ValueError('the live default requires both quality and review GP models')
@@ -76,6 +80,9 @@ class LiveGPScorer:
             automatic_training_admission=False,acquisition='conditional quality-GP label information; pending labels are hypothetical until offline GT',
             acquisition_state_scope='per monitor session; starts with zero planned anchors')
 
+        if self.scene_monitor is not None:
+            self.context['scene_monitor_sha256'] = self.scene_monitor.identity
+
     def history(self,session_id):
         if not re.fullmatch(r'[A-Za-z0-9_.:-]{1,96}',session_id):raise ValueError('invalid monitor session identifier')
         if session_id not in self.histories:
@@ -115,7 +122,14 @@ class LiveGPScorer:
         ok,encoded=cv2.imencode('.png',mask,[cv2.IMWRITE_PNG_COMPRESSION,1])
         if not ok:raise RuntimeError('cannot encode debug model-output mask')
         import hashlib
-        return dict(version='live-gp-prediction-1',source_id=source_id,rgb_sha256=hashlib.sha256(data).hexdigest(),
+        scene = {}
+        if self.scene_monitor is not None:
+            try:
+                scene['scene_review'] = self.scene_monitor.score(tensor, rgb, geometry)
+            except (ValueError, RuntimeError, cv2.error) as exc:
+                # A display-only prediction must never suppress a valid recorder decision.
+                scene['scene_review_error'] = type(exc).__name__
+        return dict(**scene, version='live-gp-prediction-1',source_id=source_id,rgb_sha256=hashlib.sha256(data).hexdigest(),
             service_instance_id=self.context['service_instance_id'],
             pixel_sha256=decoded_pixel_sha256(rgb),prediction=pred,acquisition=acquisition,
             feature_vector=features[0].tolist(),ordered_features=self.scorer.columns,
@@ -138,6 +152,7 @@ def main():
     p.add_argument('--runtime',type=Path,help='Pinned online manifest; preferred for deployed containers')
     p.add_argument('--perception-release',type=Path)
     p.add_argument('--bundle',type=Path)
+    p.add_argument('--scene-monitor', action='store_true', help='Also score the same RGB with m-v6 and the Round 1 joint GP for display')
     p.add_argument('--device',default='cuda')
     p.add_argument('--host',default='0.0.0.0');p.add_argument('--port',type=int,default=8081)
     a=p.parse_args()
@@ -148,7 +163,7 @@ def main():
         a.perception_release=paths['perception_release'];a.bundle=paths['review_root']/'primary'
     elif not a.perception_release or not a.bundle:
         p.error('a pinned runtime or both explicit artifacts are required')
-    scorer=LiveGPScorer(a.perception_release,a.bundle,a.device)
+    scorer=LiveGPScorer(a.perception_release,a.bundle,a.device,scene_monitor=a.scene_monitor)
     example=Path(__file__).resolve().parents[2]/'models/examples'
     row=json.loads((example/'rgb.jsonl').read_text().splitlines()[0])
     fixture=cv2.imread(str(example/row['image']))

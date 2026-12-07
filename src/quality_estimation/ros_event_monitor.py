@@ -42,6 +42,9 @@ def verify_service_source(context,repo_root):
 def render_hud(source,response,status,image_mode='paired_prediction'):
     """Live RGB or a paired overlay, never an old mask painted on a newer frame."""
     if image_mode not in ['live_rgb','paired_prediction']:raise ValueError('unknown debug image mode')
+    if status.get('scene_monitor_sha256') or (response and 'scene_review' in response):
+        from .scene_monitor_hud import render_scene_hud
+        return render_scene_hud(source, response, status, image_mode)
     canvas=np.full((720,1280,3),(27,23,18),np.uint8)
     mask=None
     palette=np.array([[0,0,0],[255,245,225],[0,210,255],[70,80,255]],np.uint8)

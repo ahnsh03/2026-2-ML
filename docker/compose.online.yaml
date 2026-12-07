@@ -16,7 +16,7 @@ services:
       - ..:/repo:ro
     ports:
       - "127.0.0.1:8081:8081"
-    command: [python, -B, -u, -m, quality_estimation.live_service, --runtime, /repo/models/online/current.json]
+    command: [python, -B, -u, -m, quality_estimation.live_service, --runtime, /repo/models/online/current.json, --scene-monitor]
   inference40:
     profiles: [rtx40]
     image: ${PERCEPTION_IMAGE_RTX40:-ml-perception:rtx40-cu118}
@@ -33,7 +33,7 @@ services:
       - ..:/repo:ro
     ports:
       - "127.0.0.1:8081:8081"
-    command: [python, -B, -u, -m, quality_estimation.live_service, --runtime, /repo/models/online/current.json]
+    command: [python, -B, -u, -m, quality_estimation.live_service, --runtime, /repo/models/online/current.json, --scene-monitor]
   ros:
     profiles: [ros]
     image: ${ML_QUALITY_ROS_IMAGE:-ml-quality-ros:noetic}

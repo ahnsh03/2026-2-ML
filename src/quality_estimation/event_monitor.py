@@ -228,6 +228,10 @@ class EventOnlyMonitor:
                 p95=latency[int((len(latency)-1)*.95)]if latency else None,
                 maximum=max(latency)if latency else None)
             return dict(version='event-only-monitor-status-1',updated_utc=utc(),
+                scene_monitor_sha256=self.context.get('scene_monitor_sha256'),
+                scene_review={k: v for k, v in ((self.last_prediction or {}).get('scene_review') or {}).items()
+                              if k != 'marking_class_mask_png'} or None,
+                scene_review_error=(self.last_prediction or {}).get('scene_review_error'),
                 perception_release=self.context.get('perception_release','research'),
                 quality_columns=self.context.get('quality_columns'),review_columns=self.context.get('review_columns'),
                 realized_inference_hz=self.scored/max(time.monotonic()-self.started,1e-6),
