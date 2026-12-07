@@ -36,6 +36,8 @@
 
 각 방법·회차·도로의 IoU를 같은 회차의 무작위와 짝지으면, OLS·RF·GP가 **27개 도로별 비교 모두**에서 높았다(3개 방법 × 3회차 × 3개 시험 도로). 6개 날씨별 평균에서도 54개 비교 모두 높았다. 반면 시각별로 나누면 216개 중 162개가 높았다. 이는 같은 시험 2,160장을 통해 서로 다른 집계 단위에서 본 관찰이다. 독립 표본 27개나 새 도로 27곳을 검증했다는 의미를 부여하지 않는다. [날씨·시각·도로별 원수치](https://ahnsh03.github.io/2026-2-ML/results/independent/subgroups.csv)
 
+도로와 세 회차의 짝지은 IoU 차이를 평균 내면, 각 방법에서 날씨 6개 × 야간 시각 10개의 **60개 조합 모두** 양수였다. 주간에는 차이가 작거나 음수인 조합도 있다. 이 표의 한 칸은 날씨·시각이 같은 실제 시험 이미지 15장(세 도로에서 5장씩)에 대해 세 독립 회차의 모델을 비교한 값이다. [날씨×시각 그림](https://ahnsh03.github.io/2026-2-ML/#weather-hour) · [432개 방식별 차이](https://ahnsh03.github.io/2026-2-ML/results/independent/weather-hour.csv)
+
 ## 영어 발표에서 읽을 문장
 
 > With the same review budget, our three learned selectors found about 97 error frames per 100 reviewed. Random sampling found 39. We then retrained the lane models and tested all of them on the same three held-out simulator roads. All three selectors beat random sampling in every collection. Random forest had the highest average lane IoU after retraining, while the Gaussian process gave the most accurate frame-level quality estimates before labeling.
