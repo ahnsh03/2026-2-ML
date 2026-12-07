@@ -63,7 +63,7 @@ As one downstream application, we used the selected and labeled frames to retrai
 
 **English notes**
 
-The strongest result is that a small supervised estimator could predict how well this lane model’s mask would match a future label. In two new drives the GP had about six hundredths of IoU error on average. Using estimated quality together with spatial error scores gave reviewers a list rich in confirmed mistakes. For this perception model that list also supported retraining. A different segmentation model produces different masks, so the model-dependent features and the estimator need to be checked again. Extending the approach to a driving policy would also require an outcome appropriate to that policy. Our page includes the measured results, the model weights and an online monitor demonstration. Thank you.
+The strongest result is that a small supervised estimator could predict how well this lane model’s mask would match a future label. In two new drives the GP had about six hundredths of IoU error on average. Using estimated quality together with spatial error scores gave reviewers a list rich in confirmed mistakes. For this perception model that list also supported retraining. When the lane model changed, the recalibrated GP’s average error was 0.174 at the next stage and 0.048 at the following one. The quality score needs checking again on each new parent. Extending the approach to a driving policy would also require an outcome appropriate to that policy. Our page includes the measured results, the model weights and an online monitor demonstration. Thank you.
 
 ## 질문이 나오면
 
@@ -73,4 +73,5 @@ The strongest result is that a small supervised estimator could predict how well
 - **GP가 가장 안정적인가?** 세 수집 묶음에서 추정 MAE의 순위가 반복됐다. 재학습 평균은 RF가 높고 회차별 1위도 바뀌었다. 새 두 세션을 링크 안에서 합치면 GP의 MAE가 RF보다 낮은 곳은 69곳 중 50곳이다. 링크 동일 비중 MAE는 GP 0.0626, RF 0.0712다. 단일 시드이므로 학습 안정성·통계적 우월성에는 추가 증거가 필요하다. [도로별 수치](https://ahnsh03.github.io/2026-2-ML/#quality-roads)
 - **GP와 RF 중 어떤 것을 선택하나?** 점수의 수치 정확도를 우선하면 이 m-v6 실험에서는 GP가 유리하다. 같은 검수 예산에서 RF의 중요 오류 발견은 11,957장, GP는 11,907장이었다. 학습 비용·실장 속도 비교는 이번 독립 연구의 성능 지표에 포함하지 않았다.
 - **왜 누적 실험을 별도로 보나?** 독립 3회는 모두 m-v6로 돌아간다. 누적 2·3단계는 각 방식이 자기 직전 모델과 과거 편입분을 이어받아 모델 의존 18개 특징을 다시 추출한다. 1단계 4개는 두 설계가 공유한다. [단계별 결과와 상태](https://ahnsh03.github.io/2026-2-ML/#cumulative)
+- **부모 모델이 달라져도 0.0623을 유지하나?** 누적 선별 때 각 단계의 직전 차선 모델에 맞춰 다시 보정한 GP의 MAE는 2단계 0.1735, 3단계 0.0476이었다. 2단계에서는 평균 0.5866으로 예측했지만 실측 평균은 0.7349였다. 부모·과거 편입 라벨·후보 수집 묶음이 함께 변하므로 한 요인을 원인으로 지목하기 어렵다. 방식별 부모도 달라 이 단계의 MAE 순위로 추정기 자체를 비교하지 않는다. [부모별 후보 추정 원장](https://ahnsh03.github.io/2026-2-ML/#quality-transfer)
 - **시뮬레이터 GT도 틀릴 수 있나?** 맑은 교차로 예시의 점선 10개를 차선으로 바로잡자 같은 모델의 실측 IoU가 0.124에서 0.655로 바뀌었다. 라벨 검수 확장 가능성을 보여주는 한 사례다. 자동 라벨 오류 검출기의 정밀도는 측정하지 않았다. [원본·예측·라벨 비교](https://ahnsh03.github.io/2026-2-ML/#scene-comparison)

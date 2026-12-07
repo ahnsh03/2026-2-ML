@@ -1,4 +1,4 @@
-"""Replay all 15 published estimators on frozen second-drive features using one CPU.
+"""Replay all 15 published estimators on frozen new-drive features using one CPU.
 
 Run at repository root with PYTHONPATH=src. The two release ZIPs are verified
 against the repository checksum list before loading the fitted scikit-learn objects.
@@ -30,19 +30,19 @@ def checked(folder, name):
     return ZipFile(path)
 
 
-def replay(folder, count):
+def replay(folder, count, collection):
     policy = json.loads((LOCK/'experiment.json').read_text())['policy']
     weights = np.asarray(policy['weights_near_far_upper_hood'])
     appearance = json.loads((LOCK/'appearance-model.json').read_text())['fitted']
     with checked(folder,'independent-evidence.zip') as ev, checked(folder,'independent-selectors.zip') as models:
-        prefix = 'round2/features/'
+        prefix = collection+'/features/'
         features = {key:[] for key in ('ids','x','env')}
         for name in sorted(n for n in ev.namelist() if n.startswith(prefix) and n.endswith('.npz')):
             with np.load(BytesIO(ev.read(name))) as z:
                 for key in features:
                     features[key].append(z[key])
         feat = {k:np.concatenate(v) for k,v in features.items()}
-        with np.load(BytesIO(ev.read('round2/selection/scores.npz'))) as scores:
+        with np.load(BytesIO(ev.read(collection+'/selection/scores.npz'))) as scores:
             np.testing.assert_array_equal(feat['ids'], scores['ids'])
             for fold in range(5):
                 indices = np.flatnonzero(scores['fold']==fold)[:count]
@@ -75,7 +75,8 @@ if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('downloads',type=Path)
     p.add_argument('--per-fold',type=int,default=12)
+    p.add_argument('--collection',choices=('round2','round3'),default='round2')
     args=p.parse_args()
     if args.per_fold<1:
         p.error('--per-fold must be positive')
-    replay(args.downloads,args.per_fold)
+    replay(args.downloads,args.per_fold,args.collection)

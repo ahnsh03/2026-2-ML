@@ -36,7 +36,7 @@ diff -u sites/curve/dist/results/independent/quality-diagnostics.csv curve-artif
 
 ### 공개 가중치로 직접 점수 재현하기
 
-아래 명령은 위에서 받은 릴리스 ZIP의 SHA-256을 먼저 확인한 뒤, 2회차 각 도로 분할에서 12장씩 읽는다. 학습된 OLS·RF·GP 15개를 실제로 불러와 외형 그룹, 예상 IoU, 세 공간 오류 예측과 검수 순위 점수를 원래 동결한 값과 비교한다. NumPy, SciPy, scikit-learn과 joblib을 사용하며 GPU와 MORAI는 필요하지 않다. `--per-fold`로 대조할 장수를 조정한다. [근거가 된 환경 군집의 분할별 중심·스케일·경계](../../../scripts/experiments/three_round_corrected_20261207/locked/appearance-model.json)
+아래 명령은 위에서 받은 릴리스 ZIP의 SHA-256을 먼저 확인한 뒤, 2회차 각 도로 분할에서 12장씩 읽는다. 학습된 OLS·RF·GP 15개를 실제로 불러와 외형 그룹, 예상 IoU, 세 공간 오류 예측과 검수 순위 점수를 원래 동결한 값과 비교한다. NumPy, SciPy, scikit-learn과 joblib을 사용하며 GPU와 MORAI는 필요하지 않다. `--collection round2` 또는 `--collection round3`와 `--per-fold`로 대조 범위를 지정한다. 릴리스에서 다시 받은 15개 모델로 새 두 세션 40,937장의 환경 그룹과 세 모델 예측(122,811건)을 원장과 대조했다. [근거가 된 환경 군집의 분할별 중심·스케일·경계](../../../scripts/experiments/three_round_corrected_20261207/locked/appearance-model.json)
 
 ```bash
 PYTHONPATH=src python3 scripts/experiments/curve_release/replay_selectors.py curve-artifacts
@@ -45,3 +45,16 @@ PYTHONPATH=src python3 scripts/experiments/curve_release/replay_selectors.py cur
 ### 28열을 고른 개발 근거
 
 [특징 수 개발 아카이브](https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-feature-development-20261205)는 교정 이전 개발 데이터의 실험을 보존한다. 5개 분할에서 저장한 28열·49열·57열 통합 GP와 품질 28열/오류 49열 분리 GP의 실제 가중치 25개가 있다. 5개 분할에서 품질·오류 헤드를 각각 저장한 분리형은 10개 파일이다. 같은 원본의 분할·입력 특징·환경 군집·사후 표적·추정값도 함께 받을 수 있다. 추가 비교한 통합 69열과 분리 49/69열은 당시 프로그램이 비교 수치를 저장했다. 구성별 학습 및 계산 방법은 [특징 수 비교 소스](../../../scripts/experiments/curve_feature_width_20261207/)에 있다. [가중치별 원 해시](feature-weight-index.csv) · [릴리스 전체 SHA-256](feature-SHA256SUMS.txt)
+
+
+### 누적 모델을 이어갈 때의 품질 추정
+
+[누적 실험 릴리스](https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-cumulative-20261208)에는 부모별 10k·18k 인지 가중치, 재보정 선별기, 부모 계보와 평가를 방식·단계별로 묶었다. 1단계 가중치는 독립 릴리스의 같은 파일을 사용한다.
+
+후보 GT는 **네 방식의 선택 목록을 모두 동결한 뒤** 열었다. 예측 점수, 정답, 부모 신원, 선택 목록 해시를 대조한 [부모별 IoU 추정·회수 결과](../../../sites/curve/dist/results/independent/cumulative-parent-quality.csv)에서 각 방식은 자기 직전 차선 모델을 기준으로 평가한다. 이 표는 선별 시점의 검수 결과다. 동일 최종 시험의 재학습 성능은 별도의 단계 표에 둔다.
+
+```bash
+python3 scripts/experiments/curve_release/analyze_trajectories.py \
+  curve-artifacts/cumulative-evidence.zip curve-artifacts/cumulative-parent-quality.csv
+diff -u sites/curve/dist/results/independent/cumulative-parent-quality.csv curve-artifacts/cumulative-parent-quality.csv
+```

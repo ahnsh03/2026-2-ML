@@ -15,7 +15,8 @@
     "quality-bins.csv": "5223d0effba749595e76a2a6ebc945c3458cc9efc2757c5ba5a5b100a06b19f5",
     "quality-diagnostics.csv": "6706618ee1801a64cc8b29bc1e31172d32a15a748e0cc26f9ab1463d36fe7f7e",
     "quality-density.csv": "699ecf23a8331f63045bfa94ea2da94decb4be655ce8943c9e3f57303c352edc",
-    "quality-by-road.csv": "fe844c10e23f942e12762c53363e96255bc73c7c833c1246e6d97d38910c55fc"
+    "quality-by-road.csv": "fe844c10e23f942e12762c53363e96255bc73c7c833c1246e6d97d38910c55fc",
+    "cumulative-parent-quality.csv": "6d29990880674670c046e3137806539b0cc5b1472cd2fe91322ca21e36ca4dc3"
   },
   "counts": {
     "round1": 20480,
@@ -94,5 +95,12 @@
     "scope": "Post-hoc CPU analysis of frozen predictions; new_sessions pools rounds 2 and 3. The fold-median reference uses only the same 1,400 labeled R1 fit IDs as each regressor.",
     "density": "32 × 32 equal-width bins, x estimated IoU and y measured IoU; 1.0 included in last bin.",
     "source": "https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208"
+  },
+  "cumulative_parent_quality": {
+    "source": "Per-parent candidate audit after sealing all four selection lists; values compare each estimator with its own parent perception mask.",
+    "reports_sha256": {
+      "round2": "b033868a9544a0f72d2472ae0dc961443a68040fc4274fee6a9f1129cffc4817",
+      "round3": "abf328a64e528599fc7acf3a15940663a44b519f8fea20b7d3cc38811bc28a33"
+    }
   }
 }

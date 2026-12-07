@@ -298,6 +298,15 @@ def build(site, table, save_svg):
         stage_note = (f"At {datestr} KST, stage 2 had {len(counts['stage2'])}/4 final checkpoint evaluations "
                       f"and stage 3 had {len(counts['stage3'])}/4. Scores will follow the full lineage check.")
     cumulative += f'<p class="source">{stage_note} <a href="{FILES}cumulative.csv" download>Download the staged results (CSV)</a></p>'
+    transfer = {r['round']:r for r in load_rows(folder/'cumulative-parent-quality.csv') if r['method']=='GP'}
+    transfer_rows = [(k[-1], f"{int(v['defined_frames']):,}", f"{float(v['mae']):.4f}",
+                      f"{float(v['mean_estimated']):.3f}", f"{float(v['mean_measured']):.3f}")
+                     for k,v in sorted(transfer.items())]
+    transfer_table = table("Recalibrated GP on its own preceding lane model", ("Stage", "Scored frames", "IoU MAE", "Mean estimate", "Mean measured"), transfer_rows)
+    cumulative += f"""<details class="result-detail" id="quality-transfer"><summary>Does the quality estimate transfer when the lane model changes?</summary>
+<p>The GP’s mean absolute error was {float(transfer['round2']['mae']):.4f} after the first retraining and {float(transfer['round3']['mae']):.4f} after the second. We refreshed the mask-dependent features and fitted the GP on that branch’s earlier reviewed labels at each stage. The table compares the score with the overlap of the corresponding parent mask.</p>
+{transfer_table}
+<p>Each branch now sees a different pattern of errors on the same frames. The independent comparison above holds the lane model fixed and directly compares estimators. <a href="{FILES}cumulative-parent-quality.csv" download>All parent-specific measures and checkpoint IDs (CSV)</a></p></details>"""
     protocol = table("Eligible frames in each independent collection", ("Collection","Day","Dawn / dusk","Night","Total"),
                [(str(i),f"{sum(v for n,v in spec['collection_strata'][k].items() if n.startswith('day_')):,}", f"{spec['collection_strata'][k]['transition']:,}", f"{spec['collection_strata'][k]['night']:,}",f"{spec['counts'][k]:,}") for i,k in enumerate(ROUNDS,1)])
     summary_rows = [(a,total_budget,totals[a],precision[a],totals[a]/qualify,mae.get(a),avg[a],delta[a],error_rates[a],mean(float(model[k,a]['retention_1404_pooled']) for k in ROUNDS)) for a in ARMS]
