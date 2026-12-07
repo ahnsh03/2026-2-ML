@@ -55,7 +55,7 @@
 
 ## 영어 발표에서 읽을 문장
 
-> With the same review budget, our three learned selectors found about 97 error frames per 100 reviewed. Random sampling found 39. We then retrained the lane models and tested all of them on the same three held-out simulator roads. All three selectors beat random sampling in every collection. Random forest had the highest average lane IoU after retraining, while the Gaussian process gave the most accurate frame-level quality estimates before labeling.
+> On two new driving sessions, the Gaussian process estimated frame-level lane IoU with a mean absolute error of 0.0623 across 40,937 frames. With the same review budget, GP selection found about 97 important error frames per 100 reviewed, compared with 39 under random sampling. In a separate retraining test, random forest had the highest average lane IoU.
 
 발표의 첫 그림은 같은 13시의 날씨·장소·라벨 차이를 설명한다. 맑은 교차로 장면은 시뮬레이터가 유도 점선을 정지선으로 분류한 예다. 같은 예측에 검수 라벨을 적용하면 프레임 IoU가 0.124에서 0.655가 된다. 독립 실험은 이 유형의 확정 교정을 반영한 GT를 사용한다. 시간 절약을 숫자로 환산하거나 이 사례를 인지모델 실패로 집계해 소개하지 않는다. [장면 근거](https://ahnsh03.github.io/2026-2-ML/#scene-comparison)
 
@@ -64,4 +64,4 @@
 재학습 후에도 IoU 추정 오차가 일정할지는 단계별로 확인했다. 각 선별 목록을 확정하고 교정 GT를 열어 대조한 결과, GP 분기의 직전 차선 모델에 대한 MAE는 단계 2에서 0.1735, 단계 3에서 0.0476이었다. GP가 회수한 해당 부모의 중요 오류는 각각 1,019/1,705장(59.77%), 639/907장(70.45%)이었다. 모델과 학습 이력에 따라 같은 후보의 실제 오류가 달라진다. 이 분모를 이용해 OLS·RF·GP를 같은 목표물에 대한 측정처럼 순위를 매기지 않는다. [부모 바뀐 뒤의 품질 추정](https://ahnsh03.github.io/2026-2-ML/#quality-transfer)
 
 
-방식별 신규 편입 장수는 0 → 4,096 → 8,192 → 12,288장이다. 시작점의 시험 IoU는 41.74%, 누적 1단계는 위 독립 1회차와 동일한 네 체크포인트다. 2단계부터는 각 방식이 자기 이전 모델로 새 영상을 다시 선별하고 이어 학습한다. 12월 08일 05:48 KST에 18,000스텝 시험 원장을 확인한 결과 2단계는 4/4건, 3단계는 0/4건이 기록돼 있었다. 전체 누적 계보 검증 전인 2·3단계의 성능은 공개 표에 ‘Pending’으로 표시한다. 네 방식의 확정 계보와 평가 원장을 받은 뒤 별도 누적 표를 갱신한다. [공개 누적 표](https://ahnsh03.github.io/2026-2-ML/#cumulative) · [누적 단계 CSV](https://ahnsh03.github.io/2026-2-ML/results/independent/cumulative.csv)
+12월 8일 06:37 KST 기준 2단계 4/4건과 3단계 2/4건(Random·OLS)의 18,000스텝 평가가 끝났다. 최종 비교표는 네 계보를 모두 대조한 뒤 갱신한다. [누적 단계와 가중치](https://ahnsh03.github.io/2026-2-ML/#cumulative)

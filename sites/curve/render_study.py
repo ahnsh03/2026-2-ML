@@ -121,6 +121,23 @@ def quality_figure(folder, total, save_svg):
     save_svg(fig, folder / "estimated-vs-measured.svg")
 
 
+def cumulative_gains(folder, stages, budget, save_svg):
+    fig = Figure(figsize=(5.8, 2.95))
+    ax = fig.subplots()
+    fig.subplots_adjust(left=.16, right=.94, bottom=.25, top=.84)
+    x = (1, 2, 3)
+    ax.axhline(0, color=COLORS['Random'], linewidth=1, linestyle='--')
+    for arm, marker in zip(ARMS[1:], ('s','^','D')):
+        y = [100*(stages[n,arm][0] - stages[n,'Random'][0]) for n in x]
+        ax.plot(x,y,color=COLORS[arm],marker=marker,markersize=6,linewidth=1.6,label=arm)
+    ax.set(xlim=(.84,3.16), xticks=x, xticklabels=[f'{n*budget:,}' for n in x],
+           ylabel='Test IoU gain (pp)', xlabel='Distinct frames labeled per method')
+    ax.spines[['top','right']].set_visible(False)
+    ax.grid(axis='y',color='#ced8d6',alpha=.7,linewidth=.55)
+    ax.legend(loc='lower center',bbox_to_anchor=(.5,1.01),frameon=False,ncols=3,fontsize=9)
+    save_svg(fig,folder/'cumulative-gain.svg')
+
+
 def cumulative_endpoints(folder, first_round, parent, budget):
     """A frozen first stage is always available. Later stages need the signed-off lineage."""
     stages = {(0, a): (float(parent["confirmation_cell_macro"]), "baseline") for a in ARMS}
@@ -298,6 +315,13 @@ def build(site, table, save_svg):
         stage_note = (f"At {datestr} KST, stage 2 had {len(counts['stage2'])}/4 final checkpoint evaluations "
                       f"and stage 3 had {len(counts['stage3'])}/4. Scores will follow the full lineage check.")
     cumulative += f'<p class="source">{stage_note} <a href="{FILES}cumulative.csv" download>Download the staged results (CSV)</a></p>'
+    if all((3,a) in stages for a in ARMS):
+        cumulative_gains(folder, stages, budget, save_svg)
+        gaps = ", ".join(f"{a} {100*(stages[3,a][0]-stages[3,'Random'][0]):+.2f}" for a in ARMS[1:])
+        cumulative += f"""<p>After {3*budget:,} new labels per branch, the differences from random selection on the common held-out test were <strong>{gaps} percentage points</strong>. Each branch followed one sequence of checkpoints.</p>
+<details class="result-detail" id="cumulative-gains"><summary>See how the gap changed with each labeling round</summary>
+<figure class="study-chart"><a href="{FILES}cumulative-gain.svg"><img src="{FILES}cumulative-gain.svg" width="580" height="295" loading="lazy" alt="Difference in held-out test IoU against random selection at each cumulative budget. The exact scores are in the stage table above."></a><figcaption>Zero is the random branch at the same labeling budget. Each line follows one method from its previous checkpoint.</figcaption></figure></details>
+<p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-cumulative-20261208">Cumulative model weights, selections and lineage</a></p>"""
     transfer = {r['round']:r for r in load_rows(folder/'cumulative-parent-quality.csv') if r['method']=='GP'}
     transfer_rows = [(k[-1], f"{int(v['defined_frames']):,}", f"{float(v['mae']):.4f}",
                       f"{float(v['mean_estimated']):.3f}", f"{float(v['mean_measured']):.3f}")

@@ -34,6 +34,14 @@ diff -u sites/curve/dist/results/independent/quality-diagnostics.csv curve-artif
 각 ZIP을 별도 디렉터리에 풀면 그 안에서도 `sha256sum -c SHA256SUMS`로 내부 파일을 확인할 수 있다. 선별 목록 확정 시점의 점수와 나중에 연결한 정답은 별도 NPZ로 보존했다. 특징 수 개발 비교에는 교정 이전 라벨을 사용했다. 최종 성능 표에는 교정 GT로 재평가한 독립 실험을 사용한다.
 
 
+### 검수와 재학습 표를 원자료에서 확인하기
+
+아래 명령은 실험 요약표를 다시 인용하는 대신, 실제 선택 ID를 사후 중요 오류 표적과 조인한다. 별도 시험의 각 도로·날씨·시간 조합 안에서 5장분의 TP·FP·FN 픽셀을 합친 뒤 432개 IoU를 동일 가중해 독립 12개 원장 값과 대조한다. NumPy만 필요하다.
+
+```bash
+python3 scripts/experiments/curve_release/verify_outcomes.py curve-artifacts
+```
+
 ### 인지 가중치 한 개로 차선 마스크 만들기
 
 저장소가 쓰는 PyTorch·OpenCV 환경에서 아래 예시는 독립 2회차 GP가 선별한 데이터로 재학습한 **차선 인지모델**을 CPU로 실행한다. 출력 PNG는 원본 이미지와 같은 크기의 클래스 ID 맵이다(0 배경, 1 흰색 차선, 2 황색 차선, 3 정지선). 기본 m-v6의 `baseline/best_mean.pt`는 `--weights ema`를 사용한다. 저장소에 있는 RGB 한 장에 대해 공개 원본과 12개 독립 최종본, 12개 중간본 모두 실제 CPU 추론을 확인했다.
