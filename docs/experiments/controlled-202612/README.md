@@ -96,3 +96,15 @@ gh release download curve-cumulative-20261208 --repo ahnsh03/2026-2-ML --dir cur
 (cd curve-artifacts && sha256sum -c cumulative-SHA256SUMS.txt)
 python3 scripts/experiments/curve_release/verify_outcomes.py curve-artifacts --cumulative
 ```
+
+
+### 부모 모델별 검수 순위 재현
+
+독립·누적 릴리스를 같은 디렉터리에 받으면 다음 두 명령으로 누적 단계 2·3의 OLS·RF·GP 선별기를 복원할 수 있다. 각 단계에서 방식별 부모 체크포인트 신원을 확인하고 후보 전체의 외형 그룹, 예상 IoU, 세 공간 오류 점수, 환경별 검수 기준과 순위를 재계산한다.
+
+```bash
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 scripts/experiments/curve_release/replay_selectors.py curve-artifacts --cumulative --collection round2
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 scripts/experiments/curve_release/replay_selectors.py curve-artifacts --cumulative --collection round3
+```
+
+공개 가중치 30개로 후보 예측 122,811건을 재생했다. 예상 IoU와 세 공간 오류 점수는 원장과 절대 오차 `1e-8` 이내로 일치했다. 2단계 RF의 후보 한 장에서는 부동소수점 반올림으로 보정 표의 동점 경계를 넘어 우선순위 백분위가 0.42832에서 0.42742로 바뀌었다. 두 단계에서 세 방식이 선택한 24,576개 항목(각 4,096개)은 표본 ID와 순서까지 동결한 목록과 일치했다. GitHub에서 다시 받은 독립·누적 인지 체크포인트 41개도 같은 공개 프레임으로 CPU 추론을 확인했다.
