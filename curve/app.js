@@ -43,9 +43,19 @@ function updateFrame() {
   get('frame-time').textContent = hour(index) + ' · ' + record.weather;
   get('baseline-iou').textContent = (record.baseline_iou * 100).toFixed(2) + '%';
   get('gpr3-iou').textContent = (record.gpr3_iou * 100).toFixed(2) + '%';
-  const gain = (100 * (record.gpr3_iou - record.baseline_iou)).toFixed(2);
-  get('case-caption').textContent = 'GPr3 gained ' + gain + ' percentage points on this frame. ' +
-    record.lane_GT_pixels.toLocaleString('en-US') + ' lane pixels are labeled.';
+  const showGain = mode === 'gpr3';
+  const showGT = mode === 'gt' || baseLayer.value === 'gt';
+  get('frame-scores').hidden = !(showGain || showGT);
+  get('gpr3-score').hidden = !showGain;
+  if (showGain) {
+    const gain = (100 * (record.gpr3_iou - record.baseline_iou)).toFixed(2);
+    get('case-caption').textContent = 'GPr3 gained ' + gain + ' percentage points on this frame.';
+  } else if (showGT) {
+    get('case-caption').textContent = 'The reference mask contains ' +
+      record.lane_GT_pixels.toLocaleString('en-US') + ' labeled lane pixels. Choose GPr3 to compare both scores.';
+  } else {
+    get('case-caption').textContent = 'Choose GT to check the baseline against the label, or GPr3 to see how much it improved.';
+  }
   press(sceneButtons, sceneButtons[index]);
 }
 scene.addEventListener('change', updateFrame);
