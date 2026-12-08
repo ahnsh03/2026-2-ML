@@ -117,67 +117,30 @@
 
     <article class="paper">
       <nav class="contents" aria-label="On this page">
-        <a href="#recorder">Driving demo</a>
-        <a href="#findings">Results</a>
-        <a href="#feature-regions">Nine regions &amp; features</a>
+        <a href="#abstract">The flywheel</a>
+        <a href="#method">Features</a>
         <a href="#quality">IoU estimates</a>
-        <a href="#review">Scene review</a>
+        <a href="#recorder">Online recording</a>
+        <a href="#review">Offline selection</a>
         <a href="#retraining">Retraining</a>
-        <a href="#cumulative">Cumulative RD20 study</a>
-        <a href="#protocol">Data &amp; protocol</a>
+        <a href="#protocol">Study design</a>
+        <a href="#discussion">Lessons &amp; next steps</a>
       </nav>
 
-      <section id="recorder" aria-labelledby="monitor-title">
-        <h2 id="monitor-title">When does a drive become a saved clip?</h2>
-        <figure class="recorder">
-          <p id="recorded-drive">On a straight multi-lane road, the simulator switches from a clear afternoon to snow before sunrise. Watch the IoU estimate on the right and the recorder state at the bottom. The monitor has no reference labels during the drive.</p>
-          <video id="recorder-video" controls playsinline preload="none" width="1280" height="784" poster="assets/monitor/straight-drive-poster.jpg" aria-label="Continuous MORAI drive showing the transition from buffering to saving an event clip" aria-describedby="recorded-drive">
-            <source src="assets/monitor/straight-drive.mp4" type="video/mp4">
-            <track kind="captions" srclang="en" label="English" src="assets/monitor/straight-drive.vtt">
-            <a href="assets/monitor/straight-drive.mp4">Open the driving video</a>
-          </video>
-          <figcaption><nav class="chapters" aria-label="Video chapters">
-            <a href="assets/monitor/straight-drive.mp4#t=0" data-seconds="0"><time datetime="PT0S">0:00</time> Buffering</a>
-            <a href="assets/monitor/straight-drive.mp4#t=8.3" data-seconds="8.3"><time datetime="PT8.3S">0:08.3</time> Recording starts</a>
-            <a href="assets/monitor/straight-drive.mp4#t=33.4" data-seconds="33.4"><time datetime="PT33.4S">0:33.4</time> Clip closes</a>
-          </nav><p>Estimated lane IoU falls to <strong>0.505</strong>, below the appearance group’s 0.70 cutoff. Two successive high review scores trigger recording, including the moments before the trigger.</p>
-          <p>When daylight returns, the monitor closes the clip and resumes buffering. We verified <strong>79 original camera frames</strong> in the saved clip and zero idle frames written to disk. The video ends with three frames from that clip.</p>
-          <details class="result-detail" id="monitor-guide"><summary>What triggers recording?</summary>
-            <p>The GP estimates overlap with a future label and scores likely near-lane, far-lane and off-road marking errors. Image appearance sets the IoU cutoff. Frames below it receive a review score. In this drive the scores reached 0.771 and 0.875 in succession, both above the 0.6995 entry threshold. The recorder wrote zero idle camera frames to disk.</p>
-            <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/guides/온라인_녹화_실행.md">Run the monitor</a> · <a href="https://github.com/ahnsh03/2026-2-ML/blob/main/models/online/current.json">Model and policy</a></p>
-          </details>
-          <p class="source"><a href="assets/monitor/straight-drive.mp4">Open the 38-second video</a> · <a href="assets/monitor/straight-drive.json">Timing and recording evidence</a></p></figcaption>
-        </figure>
-      </section>
-
-      <section id="findings" aria-labelledby="findings-title">
-        <h2 id="findings-title">Why use a Gaussian process on the drive?</h2>
-        <!-- BEGIN comparison results -->
-        <p>We use the <strong>Gaussian process (GP)</strong> in the live monitor because it estimated lane IoU most accurately on 40,937 new frames. Ordinary least squares (OLS) and random forest (RF) used the same 28 inputs. Random sampling chose frames without a quality estimate.</p><div class="table-wrap"><table>
-          <caption>Four selectors under the same budget. Bold marks the best observed value in each row.</caption>
-          <thead><tr><th scope="col">Measure</th><th scope="col">Random</th><th scope="col">OLS</th><th scope="col">RF</th><th scope="col">GP</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">IoU estimation error ↓</th><td>—</td><td>0.0875</td><td>0.0707</td><td><strong>0.0623</strong></td></tr>
-            <tr><th scope="row">Important errors found ↑</th><td>4,827</td><td>11,903</td><td><strong>11,957</strong></td><td>11,907</td></tr>
-            <tr><th scope="row">Independent test IoU ↑</th><td>64.82%</td><td>66.94%</td><td><strong>67.07%</strong></td><td>66.93%</td></tr>
-          </tbody>
-        </table></div><p>Across 12,288 reviews per method, GP found <strong>11,907</strong> important error frames and random sampling found <strong>4,827</strong>. RF found the most errors and had the highest mean test IoU when all three rounds restarted from the same lane model.</p><p><a href="#rd20">Explore the separate RD20 random-sampling follow-up</a>.</p>
-        <!-- END comparison results -->
-      </section>
-
       <section id="abstract">
-        <h2>Abstract</h2>
-        <p>One hour of driving at 30 frames per second produces 108,000 images. Labeling a lane means tracing its pixels, often in frames that look nearly identical. CURVE uses the camera image and a lane model’s prediction to choose frames before anyone labels them.</p>
-        <p>We developed the policy on the first collection and froze the estimators for two new drives. Reference masks let us check the estimates and count errors in each fixed review list. We then tested whether retraining on the selected frames improved lane recognition on separate roads.</p>
+        <h2>How does a drive improve the next lane model?</h2>
+        <p>One hour of driving at 30 frames per second produces 108,000 images. Which ones are worth tracing lane pixels on? CURVE makes that first decision while the camera is running. Reviewers and reference masks come in later.</p>
+        <h3>On the drive, save a clip for review</h3>
+        <p>TwinLiteNet+ Medium predicts lane pixels. A Gaussian process estimates how well that mask fits the scene and where errors are likely. If the review score stays high, the recorder saves a clip, including frames buffered just before the trigger.</p>
+        <h3>In the study, choose what would reach review</h3>
+        <p>We scored about 20,000 previously collected frames per round while their labels were hidden. Each method could send 4,096 frames to review. These frames stand in for the material a live recorder would send downstream. The experiment ranked individual frames across a collection. The live recorder decides as frames arrive and saves consecutive frames around each event.</p>
+        <h3>After selection, check the labels and update both models</h3>
+        <p>We fixed each review list before opening its reference masks, then counted errors and retrained the lane model using the selected and original training data. In the cumulative study, each branch carried its lane model forward. For the GP branch we recomputed features from the updated predictions and refitted the estimator using labels already reviewed.</p>
       </section>
 
       <section id="method">
-        <h2>How does CURVE choose a scene?</h2>
-        <ol class="method-steps">
-          <li><strong>Learn from earlier labels.</strong> Compare each predicted lane mask with its reference. Use that overlap and the location of errors to train a quality estimator.</li>
-          <li><strong>Rank new frames.</strong> CURVE uses 28 clues, from the brightness of the hood to how much lane the model sees near the car and farther away. Ordinary least squares (OLS), random forest (RF) and GP use those features to estimate IoU and spatial errors. Within each appearance group, screen for low estimated IoU and rank the candidates by their predicted errors.</li>
-          <li><strong>Review and measure.</strong> Open the references after fixing the review list. Count how many selected frames contain important errors, then test whether retraining improves lane recognition on separate roads.</li>
-        </ol>
+        <h2>What can the GP learn from one camera frame?</h2>
+        <p>During training, we compare each lane prediction with its reference mask. Their overlap (IoU) tells the GP how good the prediction was. Separate targets describe errors near the car, farther down the road and in the upper image or on the hood. At inference time the GP gets only the camera features and the lane model’s outputs.</p>
         <figure class="feature-map" id="feature-regions">
           <a class="roi-photo" href="assets/frames/sunny-midday-regions.webp" aria-label="Open the full nine-region image">
             <img src="assets/frames/sunny-midday-regions.webp" width="640" height="360" loading="lazy" alt="A sunny straight road divided into nine regions. The upper band, horizon band, far road and near road each split at the center. The hood forms one region.">
@@ -260,8 +223,47 @@
         <!-- END quality results -->
       </section>
 
+      <section id="findings" aria-labelledby="findings-title">
+        <h2 id="findings-title">Why use a Gaussian process on the drive?</h2>
+        <!-- BEGIN comparison results -->
+        <p>We use the <strong>Gaussian process (GP)</strong> in the live monitor because it estimated lane IoU most accurately on 40,937 new frames. Ordinary least squares (OLS) and random forest (RF) used the same 28 inputs. Random sampling chose frames without a quality estimate.</p><div class="table-wrap"><table>
+          <caption>Four selectors under the same budget. Bold marks the best observed value in each row.</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Random</th><th scope="col">OLS</th><th scope="col">RF</th><th scope="col">GP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">IoU estimation error ↓</th><td>—</td><td>0.0875</td><td>0.0707</td><td><strong>0.0623</strong></td></tr>
+            <tr><th scope="row">Important errors found ↑</th><td>4,827</td><td>11,903</td><td><strong>11,957</strong></td><td>11,907</td></tr>
+            <tr><th scope="row">Independent test IoU ↑</th><td>64.82%</td><td>66.94%</td><td><strong>67.07%</strong></td><td>66.93%</td></tr>
+          </tbody>
+        </table></div><p>Across 12,288 reviews per method, GP found <strong>11,907</strong> important error frames and random sampling found <strong>4,827</strong>. RF found the most errors and had the highest mean test IoU when all three rounds restarted from the same lane model.</p><p><a href="#rd20">Explore the separate RD20 random-sampling follow-up</a>.</p>
+        <!-- END comparison results -->
+      </section>
+
+      <section id="recorder" aria-labelledby="monitor-title">
+        <h2 id="monitor-title">Online · When does a drive become a saved clip?</h2>
+        <figure class="recorder">
+          <p id="recorded-drive">On a straight multi-lane road, the simulator switches from a clear afternoon to snow before sunrise. Watch the IoU estimate on the right and the recorder state at the bottom. The monitor has no reference labels during the drive.</p>
+          <video id="recorder-video" controls playsinline preload="none" width="1280" height="784" poster="assets/monitor/straight-drive-poster.jpg" aria-label="Continuous MORAI drive showing the transition from buffering to saving an event clip" aria-describedby="recorded-drive">
+            <source src="assets/monitor/straight-drive.mp4" type="video/mp4">
+            <track kind="captions" srclang="en" label="English" src="assets/monitor/straight-drive.vtt">
+            <a href="assets/monitor/straight-drive.mp4">Open the driving video</a>
+          </video>
+          <figcaption><nav class="chapters" aria-label="Video chapters">
+            <a href="assets/monitor/straight-drive.mp4#t=0" data-seconds="0"><time datetime="PT0S">0:00</time> Buffering</a>
+            <a href="assets/monitor/straight-drive.mp4#t=8.3" data-seconds="8.3"><time datetime="PT8.3S">0:08.3</time> Recording starts</a>
+            <a href="assets/monitor/straight-drive.mp4#t=33.4" data-seconds="33.4"><time datetime="PT33.4S">0:33.4</time> Clip closes</a>
+          </nav><p>Estimated lane IoU falls to <strong>0.505</strong>, below the appearance group’s 0.70 cutoff. Two successive high review scores trigger recording, including the moments before the trigger.</p>
+          <p>When daylight returns, the monitor closes the clip and resumes buffering. We verified <strong>79 original camera frames</strong> in the saved clip and zero idle frames written to disk. The video ends with three frames from that clip.</p>
+          <details class="result-detail" id="monitor-guide"><summary>What triggers recording?</summary>
+            <p>The GP estimates overlap with a future label and scores likely near-lane, far-lane and off-road marking errors. Image appearance sets the IoU cutoff. Frames below it receive a review score. In this drive the scores reached 0.771 and 0.875 in succession, both above the 0.6995 entry threshold. The recorder wrote zero idle camera frames to disk.</p>
+            <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/guides/온라인_녹화_실행.md">Run the monitor</a> · <a href="https://github.com/ahnsh03/2026-2-ML/blob/main/models/online/current.json">Model and policy</a></p>
+          </details>
+          <p class="source"><a href="assets/monitor/straight-drive.mp4">Open the 38-second video</a> · <a href="assets/monitor/straight-drive.json">Timing and recording evidence</a></p></figcaption>
+        </figure>
+      </section>
+
       <section id="results" aria-labelledby="review">
-        <h2 id="review">Which selection finds more errors?</h2>
+        <h2 id="review">Offline · Which selection finds more errors?</h2>
+        <p>The preview above shows a trigger saving a real clip in simulation. Here we test the decision behind it under a fixed frame budget. OLS, RF and GP rank the same unlabeled pool. Random sampling draws from that pool without a quality score. The 2.47× result measures error frames found per review budget. Measuring events missed per drive or storage saved per hour would require a time-ordered comparison at equal recording budgets.</p>
         <p>We count a frame once if the model misses or invents a lane near the car, or marks a lane in the upper image or on the hood. Reviewers can then concentrate on frames that need closer inspection.</p>
         <!-- BEGIN review results -->
         <p>Each method selected 4,096 frames from each of three collections. Across 12,288 review slots per method, about <strong>97 of every 100</strong> frames chosen by a learned selector contained a confirmed lane error. Random sampling found about <strong>39 in 100</strong>.</p>
@@ -376,7 +378,16 @@
         <p><strong>Public sample.</strong> Explore 12 fixed MORAI camera frames from one site with simulator masks and predictions from the earlier r3 and r4 models. The experiments focus on white and yellow lane markings.</p>
         <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/tree/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/frames">Browse the 12 frames</a> · <a href="https://github.com/ahnsh03/2026-2-ML/blob/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/frame_index.json">Sample index and file hashes</a></p>
         <p><strong>Full release in preparation.</strong> After eligibility checks, the three independent collections contain 61,417 candidate frames in total. A separate final test contains 2,160 frames. The planned Google Drive release will list candidate RGB images separately from the simulator labels so others can repeat selection before revealing the answers.</p>
-        <p>The study measures error retrieval and segmentation accuracy in simulation. Human annotation time, performance on real roads and transfer to other perception or end-to-end driving models remain open questions.</p>
+      </section>
+
+      <section id="discussion" aria-labelledby="discussion-title">
+        <h2 id="discussion-title">What did we learn, and what comes next?</h2>
+        <h3>Finding errors is easier to verify than improving the model</h3>
+        <p>GP found 2.47× as many important error frames as random sampling. Retraining on those frames alongside the original data lifted mean lane IoU on the held-out roads, yet GP’s mean IoU on the original validation set went from 89.55% to 89.08% across the independent runs. A low-quality frame earns a closer look. Its training value still needs a test on both new and familiar roads. A next experiment could vary the mix of difficult and representative frames at a fixed label budget. <a href="#retraining">Retraining results</a></p>
+        <h3>A new perception model changes what the estimator sees</h3>
+        <p>Even a new checkpoint of the same lane model changes the mask probabilities that feed the GP. We recomputed these features and refitted the GP after each cumulative update. For a different segmentation task, lane coverage near the hood may say little about the target. We would choose regions and output features for the new classes, define the errors worth reviewing, then validate the estimator and recording thresholds on separate drives.</p>
+        <h3>A simulator can label farther than a reviewer can see</h3>
+        <p>A simulator mask can include small, distant lane fragments that a person cannot confidently trace in the camera image. Missing them can lower full-frame IoU, especially at night. At the junction, the guide dashes were visible and we could correct their class by inspecting the image. To test visibility, reviewers could mark visible and uncertain pixels from RGB alone, then report visible-region IoU alongside the original full-mask score. We have yet to measure agreement with human annotators or performance on real roads. <a href="#label-audit">Inspect the corrected junction</a></p>
       </section>
     </article>
   </main>
