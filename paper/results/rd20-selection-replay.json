@@ -1,0 +1,35 @@
+{
+  "scope": "Retrospective first-round selection, before retraining; locked m-v6 GP policy",
+  "parent_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+  "pool_sha256": "bc2bc81cc5efb03237e02f545d000a79a5c4ce1d50a65f2658cf79f1e6379acf",
+  "candidates": 20480,
+  "source_frames": {
+    "round1": 6811,
+    "round2": 6845,
+    "round3": 6824
+  },
+  "dayparts": {
+    "day": 16384,
+    "transition": 2048,
+    "night": 2048
+  },
+  "important_error_frames": 3547,
+  "gp_gate_eligible": 7842,
+  "gp_backfilled": 0,
+  "methods": {
+    "GP": {
+      "reviewed": 4096,
+      "errors_found": 2856,
+      "precision": 0.697265625,
+      "recall": 0.8051874823794756,
+      "selection_sha256": "d41416f7abe585fdfcc2aa29b8f91cd755ba992411219a60bd858757a2e063ac"
+    },
+    "Random": {
+      "reviewed": 4096,
+      "errors_found": 695,
+      "precision": 0.169677734375,
+      "recall": 0.19594023118127996,
+      "selection_sha256": "508d5213262126fe278466bc6d6e3a2e6f0abf109558afa417ec60fe24c34dbe"
+    }
+  }
+}

@@ -174,7 +174,7 @@
       </section>
 
       <section id="method" aria-labelledby="estimator-title">
-        <h2 id="estimator-title">How well can we estimate lane quality without labels?</h2>
+        <h2 id="estimator-title">Estimating lane quality before labels are available</h2>
         <h3>Read the scene and the predicted lanes</h3>
         <p>During training, we compare each lane prediction with its reference mask. Their overlap (IoU) tells the GP how good the prediction was. Separate targets describe errors near the car, farther down the road and in the upper image or on the hood. At inference time the GP gets only the camera features and the lane model’s outputs.</p>
         <figure class="feature-map" id="feature-regions">
@@ -196,7 +196,7 @@
         </figure>
         <p>On 20,480 development frames, the GP with 28 inputs had the lowest IoU estimation error among the four widths tested. We kept those inputs for GP, RF and OLS.</p>
         <!-- BEGIN example results -->
-        <details class="result-detail" id="feature-ablation"><summary>How did we choose the features?</summary>
+        <details class="result-detail" id="feature-ablation"><summary>Which features helped the GP most?</summary>
           <p>In the hood-reflection example above, the camera shows a bright streak and the lane model marks it as paint. To test which clues helped estimate mask quality, we trained a GP for each input set on the same 1,728 earlier frames, then scored the same 576 development frames.</p>
           <div class="table-wrap"><table>
             <caption>Mean absolute error in estimated lane IoU on the 576 development frames. Lower is better.</caption>
@@ -211,7 +211,7 @@
           <p><strong>Why keep 28?</strong> In a separate development comparison on 20,480 frames with earlier labels, the 28-feature GP had mean absolute error 0.0837, compared with 0.0864 for 49 features, 0.0899 for 57, and 0.0852 for 69. We then used the same 28 inputs for all three estimators in the corrected-label study below. <a href="https://github.com/ahnsh03/2026-2-ML/tree/main/scripts/experiments/curve_feature_width_20261207">Feature definitions and width comparison</a></p>
         </details>
         <!-- END example results -->
-        <h3 id="quality">How close is the estimate to the measured lane IoU?</h3>
+        <h3 id="quality">The GP gave the closest quality estimates on two new drives</h3>
         <!-- BEGIN quality results -->
         <p>The Gaussian process (GP) had the smallest frame-level mean absolute error in all three collections. On the two new drives the score was within 0.10 IoU of the measured overlap on <strong>32,351 of 40,937 frames (79.0%)</strong>. Mean absolute error was 0.0623. The 90th percentile of absolute error was 0.137.</p>
         <figure class="study-chart"><a href="results/independent/estimated-vs-measured.svg"><img src="results/independent/estimated-vs-measured.svg" width="560" height="365" loading="lazy" alt="Density plot of predicted and measured lane IoU for the two new drives. Frames concentrate near the agreement diagonal. GP mean absolute error 0.0623."></a><figcaption>One square groups frames with similar predicted and measured IoU. Darker squares contain more frames. On the dashed diagonal the estimate equals the later measurement. The two dotted lines mark estimates within 0.10 of the measured IoU.</figcaption></figure>
@@ -228,7 +228,7 @@
           </tbody>
         </table></div>
         <p>Each regressor used the same 28 features and 1,400 earlier labeled frames per geographic fold. The fold median is a post-hoc reference that gives each frame its fold’s median training IoU. Collections 2 and 3 use frozen estimators on new sessions over the same 69 road links.</p></details>
-        <p class="source"><a href="results/independent/quality-diagnostics.csv" download>Estimation metrics (CSV)</a> · <a href="results/independent/quality-density.csv" download>Figure counts (CSV)</a> · <a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208">Fitted models and frame-level evidence</a></p><details class="result-detail" id="quality-bands"><summary>How far off was an individual quality estimate?</summary>
+        <p class="source"><a href="results/independent/quality-diagnostics.csv" download>Estimation metrics (CSV)</a> · <a href="results/independent/quality-density.csv" download>Figure counts (CSV)</a> · <a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208">Fitted models and frame-level evidence</a></p><details class="result-detail" id="quality-bands"><summary>Prediction error by estimated quality</summary>
         <p>We grouped all 40,937 frames in collections 2 and 3 by their estimated IoU, then opened the reference labels. The average individual error was 0.110 in the middle band and 0.025 in the highest band. The display estimates mask overlap for one frame.</p>
         <div class="table-wrap"><table>
           <caption>Frame-level GP estimates on the two new collections</caption>
@@ -240,9 +240,9 @@
             <tr><th scope="row">0.6–0.8</th><td>11,404</td><td>0.720</td><td>0.767</td><td>0.070</td></tr>
             <tr><th scope="row">0.8–1.0</th><td>10,524</td><td>0.860</td><td>0.866</td><td>0.025</td></tr>
           </tbody>
-        </table></div><p class="source"><a href="results/independent/quality-bins.csv" download>Counts and sums for OLS, RF and GP (CSV)</a></p></details><details class="result-detail" id="quality-roads"><summary>How consistent was the advantage across roads?</summary>
+        </table></div><p class="source"><a href="results/independent/quality-bins.csv" download>Counts and sums for OLS, RF and GP (CSV)</a></p></details><details class="result-detail" id="quality-roads"><summary>GP accuracy by road</summary>
         <p>Pooling the two new drives within each of their 69 road links, GP had lower mean absolute error than RF on 50 links and lower error than OLS on 65. Giving each road equal weight yielded MAE 0.0626 for GP, 0.0712 for RF and 0.0881 for OLS.</p>
-        <p class="source"><a href="results/independent/quality-by-road.csv" download>Paired road-level errors and frame counts (CSV)</a></p></details><details class="result-detail" id="quality-transfer"><summary>Does the quality estimate transfer when the lane model changes?</summary>
+        <p class="source"><a href="results/independent/quality-by-road.csv" download>Paired road-level errors and frame counts (CSV)</a></p></details><details class="result-detail" id="quality-transfer"><summary>GP accuracy after each lane-model update</summary>
         <p>The GP’s mean absolute error was 0.1735 after the first retraining and 0.0476 after the second. We refreshed the mask-dependent features and fitted the GP on that branch’s earlier reviewed labels at each stage. The table compares the score with the overlap of the corresponding parent mask.</p>
         <div class="table-wrap"><table>
           <caption>Recalibrated GP on its own preceding lane model</caption>
@@ -257,7 +257,7 @@
       </section>
 
       <section id="recorder" aria-labelledby="monitor-title">
-        <h2 id="monitor-title">Online · When should the system record?</h2>
+        <h2 id="monitor-title">Online · Saving clips when lane errors look likely</h2>
         <figure class="recorder">
           <p id="recorded-drive">On a straight multi-lane road, the simulator switches from a clear afternoon to snow before sunrise. Watch the IoU estimate on the right and the recorder state at the bottom. The monitor has no reference labels during the drive.</p>
           <video id="recorder-video" controls playsinline preload="none" width="1280" height="784" poster="assets/monitor/straight-drive-poster.jpg" aria-label="Continuous MORAI drive showing the transition from buffering to saving an event clip" aria-describedby="recorded-drive">
@@ -280,9 +280,9 @@
       </section>
 
       <section id="results" aria-labelledby="offline-title">
-        <h2 id="offline-title">Offline · What do the selected scenes teach us?</h2>
+        <h2 id="offline-title">Offline · Finding errors and testing the retrained lane model</h2>
         <p>The preview above shows a trigger saving a real clip in simulation. Here we test the decision behind it under a fixed frame budget. OLS, RF and GP rank the same unlabeled pool. Random sampling draws from that pool without a quality score. The 2.47× result measures error frames found per review budget. Measuring events missed per drive or storage saved per hour would require a time-ordered comparison at equal recording budgets.</p>
-        <h3 id="review">Which selection finds more errors?</h3>
+        <h3 id="review">GP found more than twice as many errors as random sampling</h3>
         <p>We count a frame once if the model misses or invents a lane near the car, or marks a lane in the upper image or on the hood. Reviewers can then concentrate on frames that need closer inspection.</p>
         <!-- BEGIN review results -->
         <p>Each method selected 4,096 frames from each of three collections. Across 12,288 review slots per method, about <strong>97 of every 100</strong> frames chosen by a learned selector contained a confirmed lane error. Random sampling found about <strong>39 in 100</strong>.</p>
@@ -297,7 +297,7 @@
             <tr><th scope="row">3 · new drive</th><td>20,469</td><td>8,172</td><td>1,674</td><td>4,059</td><td>4,092</td><td>4,064</td></tr>
           </tbody>
         </table></div>
-        <p>Across 61,417 candidates, 23,803 had a confirmed error. The three learned methods each recovered 50.0–50.2% of them, using about one fifth of the pool. Random sampling recovered 20.3%.</p></details><details class="result-detail" id="within-time"><summary>Would choosing night scenes alone explain the review yield?</summary>
+        <p>Across 61,417 candidates, 23,803 had a confirmed error. The three learned methods each recovered 50.0–50.2% of them, using about one fifth of the pool. Random sampling recovered 20.3%.</p></details><details class="result-detail" id="within-time"><summary>Error rates within the same time of day</summary>
         <p>On the two new drives, nearly every night frame already contained an error. Dawn and dusk gave a more informative comparison. About 56% of all twilight candidates contained an error, compared with 98–99% of the twilight frames each learned selector chose.</p>
         <div class="table-wrap"><table>
           <caption>Confirmed error frames / frames in each time band, collections 2 and 3</caption>
@@ -315,7 +315,7 @@
         <!-- END review results -->
 
         <div id="findings">
-          <h3 id="findings-title">How do the four selectors compare?</h3>
+          <h3 id="findings-title">Four selectors at the same review budget</h3>
         <!-- BEGIN comparison results -->
         <p>We use the <strong>Gaussian process (GP)</strong> in the live monitor because it estimated lane IoU most accurately on 40,937 new frames. Ordinary least squares (OLS) and random forest (RF) used the same 28 inputs. Random sampling chose frames without a quality estimate.</p><div class="table-wrap"><table>
           <caption>Four selectors under the same budget. Bold marks the best observed value in each row.</caption>
@@ -329,7 +329,7 @@
         <!-- END comparison results -->
         </div>
 
-        <h3 id="retraining">Do the selected frames improve lane detection?</h3>
+        <h3 id="retraining">All three learned selectors improved lane IoU in the independent runs</h3>
         <p><a href="https://ahnsh03.github.io/2026-2-ML/showcase/#frames">Compare baseline and GPr3 predictions on held-out frames</a> to see how the lane masks changed after retraining.</p>
         <p id="iou-definition">Lane intersection over union (IoU) measures the overlap between the predicted and reference white and yellow lane pixels. We give equal weight to each road, weather and hour combination on the final test.</p>
         <!-- BEGIN retraining results -->
@@ -345,7 +345,7 @@
             <tr><th scope="row">GP</th><td>65.13</td><td>67.77</td><td>67.89</td><td>66.93</td></tr>
           </tbody>
         </table></div>
-        <details class="result-detail" id="round-1-retraining"><summary>Where did the gains occur?</summary>
+        <details class="result-detail" id="round-1-retraining"><summary>Gains by time of day</summary>
         <p>Night and twilight made up at least 99.1% of every learned selection. In the held-out night scenes, the GP-trained model gained 3.88 points over random on average. Its daytime difference was -0.16 points.</p>
         <div class="table-wrap"><table>
           <caption>Mean lane IoU (%) by time of day across the three runs</caption>
@@ -356,7 +356,7 @@
             <tr><th scope="row">RF</th><td>77.37</td><td>65.19</td><td>59.97</td></tr>
             <tr><th scope="row">GP</th><td>77.55</td><td>65.17</td><td>59.48</td></tr>
           </tbody>
-        </table></div></details><p>Across the three independent collections, RF had the highest mean held-out IoU (67.07%). This application used one lane model and one training seed. A different perception model produces different features and needs its own calibration and evaluation.</p><details class="result-detail"><summary>Did one test road account for the gain?</summary>
+        </table></div></details><p>Across the three independent collections, RF had the highest mean held-out IoU (67.07%). This application used one lane model and one training seed. A different perception model produces different features and needs its own calibration and evaluation.</p><details class="result-detail"><summary>Results on each held-out road</summary>
         <p>Grouping by test road, learned selection beat matched random selection in 27 of 27 comparisons (three roads × three selectors × three collections). Grouping by weather, it did so in 54 of 54. Grouping by hour gave a more mixed picture (162 of 216). Each grouping reuses the same 2,160 test frames.</p>
         <p class="source"><a href="results/independent/subgroups.csv" download>Scores by road, weather and hour (CSV)</a> · <a href="results/independent/confirmation_dayparts.csv" download>Day, twilight and night scores (CSV)</a></p></details><details class="result-detail" id="weather-hour"><summary>Explore lane IoU by weather and hour</summary>
         <p>Each tile averages the paired difference over the three test roads and three independent collections. Teal means a gain over random sampling, orange a loss. All three figures share the same scale.</p>
@@ -364,13 +364,12 @@
         <p class="source"><a href="results/independent/weather-hour.csv" download>Download all 432 weather–hour differences (CSV)</a></p></details>
         <!-- END retraining results -->
 
-        <h3>How does the next round use the updated model?</h3>
+        <h3>Each round uses the updated lane model</h3>
         <p>In the cumulative study, each selector kept its own retrained lane model for the next collection. We ran the new frames through that model and refitted the GP on the labels its branch had already reviewed. <a href="#quality-transfer">See how the GP estimates changed</a> · <a href="results/independent/cumulative-endpoints.csv" download>Download the four cumulative trajectories</a></p>
 
         <div id="cumulative">
-          <h3 id="rd20">How does random sampling perform with fewer night and twilight frames?</h3>
+          <h3 id="rd20">Random sampling finds fewer errors as failures become rare</h3>
         <!-- BEGIN cumulative results -->
-        <p>In three matched experiments, GP selection improved lane IoU over random sampling by <strong>+2.11 percentage points overall</strong>. The gain was largest at night (+3.88 points), followed by dawn and dusk (+2.18). In daylight the difference was -0.16 points.</p>
         <p>In a separate random-only run, night and twilight made up 20% of one pool of 20,480 frames. We sampled without replacement and trained for 10,000 steps per round. As errors became rarer, the same review budget found fewer of them, and test IoU leveled off.</p>
         <div class="table-wrap"><table>
           <caption>Random-only follow-up · 4,096 new frames reviewed each round</caption>
@@ -381,10 +380,13 @@
             <tr><th scope="row">3</th><td>5.0%</td><td>190</td><td>64.83%</td></tr>
           </tbody>
         </table></div>
-        <p>CURVE can still direct reviewers to errors after the lane model improves. In the original cumulative study’s third round, GP found <strong>639 of 907 remaining errors (70.5%)</strong>. Random sampling found 248 of 1,228 (20.2%) at the same review budget. Each count is relative to that method’s own updated lane model. Whether GP would also improve retraining more in the 20% pool remains an open question.</p>
+        <p><strong>On the same first-round pool, GP found 4.11× as many important errors as random sampling.</strong> RD20 draws from the three original collections. We replayed their frozen GP scores using the same starting lane model and 4,096 review slots before retraining. Of 3,547 error frames, GP recovered 2,856 (80.5%) and the original random draw recovered 695 (19.6%). This comparison measures which frames reach review. The training results in the table are from the random runs.</p>
+        <details class="result-detail"><summary>Retraining gains and remaining errors in the original study</summary>
+        <p>In three matched experiments, GP selection improved lane IoU over random sampling by <strong>+2.11 percentage points overall</strong>. The gain was largest at night (+3.88 points), followed by dawn and dusk (+2.18). In daylight the difference was -0.16 points.</p>
+        <p>CURVE can still direct reviewers to errors after the lane model improves. In the original cumulative study’s third round, GP found <strong>639 of 907 remaining errors (70.5%)</strong>. Random sampling found 248 of 1,228 (20.2%) at the same review budget. Each count is relative to that method’s own updated lane model.</p></details>
         <details class="result-detail"><summary>Final scores across the two training setups</summary>
         <p>On the same 2,160 test frames, the original GPr3 scored 69.09% and RD20-r3 scored 64.83%. The displayed endpoints are 4.26 points apart (4.25476 before rounding). GPr3 used a fresh pool each round, about 50% night and twilight, and 18,000 steps per round. Pool composition, reuse and training time all affect this comparison.</p></details>
-        <p class="source"><a href="results/rd20-rounds.csv" download>Random-only rounds (CSV)</a> · <a href="results/independent/confirmation_dayparts.csv" download>Matched time-of-day results (CSV)</a> · <a href="results/independent/cumulative-parent-quality.csv" download>Remaining errors by model (CSV)</a> · <a href="results/cumulative-rd-follow-up.csv" download>Training setups (CSV)</a></p>
+        <p class="source"><a href="results/rd20-rounds.csv" download>Random-only rounds (CSV)</a> · <a href="results/rd20-selection-replay.json" download>First-round selection replay (JSON)</a> · <a href="results/independent/confirmation_dayparts.csv" download>Matched time-of-day results (CSV)</a> · <a href="results/independent/cumulative-parent-quality.csv" download>Remaining errors by model (CSV)</a> · <a href="results/cumulative-rd-follow-up.csv" download>Training setups (CSV)</a></p>
         <!-- END cumulative results -->
         </div>
 
@@ -429,7 +431,7 @@
       </section>
 
       <section id="discussion" aria-labelledby="discussion-title">
-        <h2 id="discussion-title">What did we learn?</h2>
+        <h2 id="discussion-title">Lessons and limits</h2>
         <h3>Finding errors is easier to verify than improving the model</h3>
         <p>Finding a lane error makes a frame worth reviewing. Whether training on it improves the model is a separate question. We tested retrained models on 2,160 held-out frames balanced across roads, weather and time of day. A next experiment could vary the mix of difficult and typical frames at the same label budget. <a href="#retraining">Retraining results</a></p>
         <h3>A new perception model changes what the estimator sees</h3>
