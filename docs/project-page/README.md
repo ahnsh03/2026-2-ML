@@ -1,6 +1,6 @@
 # CURVE 프로젝트 페이지 준비
 
-[12월 9일 최종 발표 PPT·영어 대본·쪽별 검토](../presentations/final/) · [기존 8분 발표 구성안](final-presentation.md) · [모델 가중치와 재현 방법](../experiments/controlled-202612/README.md)
+[12월 9일 최종 발표 쪽별 검토](../presentations/final/) · [기존 8분 발표 구성안](final-presentation.md) · [모델 가중치와 재현 방법](../experiments/controlled-202612/README.md)
 
 **CURVE — Curating Unlabeled Road Video for Evaluation**
 
