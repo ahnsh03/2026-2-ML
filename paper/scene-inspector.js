@@ -69,7 +69,7 @@
     revealed = true;
     const choice = get('frame-choice');
     choice.hidden = !guess;
-    choice.textContent = guess ? 'Your call · ' + guess : '';
+    choice.textContent = guess ? 'Your choice · ' + guess : '';
     paint();
     get('frame-announcement').textContent = scene.textContent.trim() + ' GP estimate ' +
       get('frame-estimate').textContent + '. Measured IoU ' + get('frame-measure').textContent + '.';
@@ -77,7 +77,7 @@
 
   gallery.forEach(button => button.addEventListener('click', () => selectScene(button)));
   root.querySelectorAll('[data-guess]').forEach(button => button.addEventListener('click', () => {
-    reveal(button.dataset.guess);
+    reveal(button.dataset.guess ? button.textContent.trim() : '');
     split.focus({preventScroll: true});
   }));
   get('frame-reset').addEventListener('click', () => {

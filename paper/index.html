@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="CURVE estimates lane-mask quality before a frame is labeled. See how closely its estimates match measured IoU on 40,937 new simulator frames and how that guides review.">
+  <meta name="description" content="CURVE estimates how well a model marks the lanes and saves clips for review. We tested its estimates on 40,937 new simulator frames.">
   <meta property="og:title" content="CURVE Paper — Curating Unlabeled Road Video for Evaluation">
   <link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/paper/">
   <meta property="og:url" content="https://ahnsh03.github.io/2026-2-ML/paper/">
-  <meta property="og:description" content="How well did the model draw the lanes? CURVE estimates frame-level IoU from the camera image and the predicted mask, then prioritizes scenes for review.">
+  <meta property="og:description" content="How well did the model draw the lanes? CURVE uses the camera image and the model’s prediction to choose which scenes to review.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/paper/assets/hood-reflection/prediction.webp">
   <title>CURVE Paper — Curating Unlabeled Road Video for Evaluation</title>
@@ -27,7 +27,7 @@
         <li>Jaeho Son</li>
       </ul>
       <p class="affiliation">Smart Mobility Engineering, Inha University</p>
-      <p class="project-lead">CURVE estimates lane-mask quality during a drive, records scenes worth reviewing, and uses the reviewed frames to retrain the lane model.</p>
+      <p class="project-lead">CURVE estimates how well a model marks the lanes during a drive. It saves clips for review and uses the reviewed frames to retrain the lane model.</p>
         <!-- BEGIN overview results -->
         <p class="hero-result"><a href="#findings">The Gaussian process found <strong>2.47×</strong> as many important lane errors as random sampling.</a><span>12,288 frames reviewed per method across three collections.</span></p>
         <!-- END overview results -->
@@ -42,7 +42,7 @@
       <div class="paper-abstract" id="paper-abstract" role="region" aria-labelledby="abstract-title">
         <h2 id="abstract-title">Abstract</h2>
         <!-- BEGIN abstract results -->
-        <p>On a long drive, it is impractical to check every video frame by hand for mistakes in a model’s predictions. We applied CURVE to lane segmentation, using 28 features from each front-camera image and its predicted lane mask to choose which frames to review. A Gaussian process (GP) estimated lane-mask overlap, measured as intersection over union (IoU), with a mean absolute error of 0.0623 on 40,937 new simulator frames. Across three offline collections, 23,803 of 61,417 candidates (38.8%) contained an important lane error. With candidate labels hidden during selection, the GP sent 12,288 frames (20%) for review. Of those, <strong>96.9% (11,907 frames) contained a confirmed error</strong>, compared with 39.3% under random sampling at the same budget. Retraining on GP selections yielded higher lane IoU on held-out roads than retraining on random selections in each independent experiment.</p>
+        <p>On a long drive, checking every video frame by hand for model errors takes too much time. We tested CURVE on a model that marks lane pixels. CURVE uses 28 features from each camera image and its predicted lane mask to choose which frames to review. A Gaussian process (GP) estimates how closely the predicted mask matches the simulator’s label. We measure this overlap using intersection over union (IoU). On 40,937 new simulator frames, the estimates differed from the measured IoU by 0.0623 on average (mean absolute error). Across three offline collections, 23,803 of 61,417 candidates (38.8%) contained an important lane error. With the labels hidden, the GP selected 12,288 frames (20%) for review. Of those, <strong>96.9% (11,907 frames) contained a confirmed error</strong>, compared with 39.3% for random sampling with the same number of frames reviewed. In each independent experiment, training on GP-selected frames gave higher lane IoU on roads kept for testing than training on randomly selected frames.</p>
         <!-- END abstract results -->
       </div>
 
@@ -59,7 +59,7 @@
 
       <section class="teaser" id="scene-comparison" aria-labelledby="teaser-title">
         <h2 id="teaser-title">Which driving scenes would you review first?</h2>
-        <p class="figure-intro">Look at the camera image. Do you think the model might miss a lane marking or draw one where there is none? Reveal the result to compare what the model drew with the actual lane markings and see whether CURVE chose the scene for review.</p>
+        <p class="figure-intro">Look at the camera image. Where might the original lane model (the baseline) miss a marking or draw one by mistake? Make a guess, then compare the prediction with the simulator’s label (ground truth). See whether CURVE chose the frame for review.</p>
         <div class="inspector" id="frame-inspector" hidden>
           <div class="inspector-canvas">
             <div class="inspector-photo" id="frame-photo">
@@ -96,7 +96,7 @@
               <h3>Would you send this frame for review?</h3>
               <div class="guess-actions">
                 <button type="button" data-guess="Review">Review it</button>
-                <button type="button" data-guess="Pass">Pass for now</button>
+                <button type="button" data-guess="Pass">Skip for now</button>
               </div>
               <button class="frame-text-button" type="button" data-guess="">Reveal without guessing</button>
             </div>
@@ -107,16 +107,16 @@
                 <p>The baseline drew a lane on a hood reflection and missed much of the bend. The GP flagged this frame for review. <a href="#feature-regions">See the regions used to estimate quality</a>.</p>
               </div>
               <div id="storm-approach-frames" class="frame-case" data-record="storm-approach" data-prediction="m-v6.png" data-reference="GT_lane_overlay.png" hidden>
-                <h3>Pass on this rain scene</h3>
-                <p>The baseline followed the lane markings through heavy rain. The GP gave this frame a high quality estimate and left it outside the review budget.</p>
+                <h3>The model follows the lanes in heavy rain</h3>
+                <p>The baseline followed the lane markings through heavy rain. The GP estimated high lane IoU and skipped this frame.</p>
               </div>
               <div id="snowy-midday-frames" class="frame-case" data-record="snowy-midday" data-prediction="prediction.webp" data-reference="reference.webp" hidden>
-                <h3>The lanes hold up in snow</h3>
+                <h3>The model follows the lanes in snow</h3>
                 <p>The baseline follows both sides of the lane as the road rises. The GP left this frame out of the review set. The reference mask confirms a close match.</p>
               </div>
               <div id="cloudy-dawn-frames" class="frame-case" data-record="cloudy-dawn" data-prediction="prediction.webp" data-reference="reference.webp" hidden>
-                <h3>Most of the lane markings disappear</h3>
-                <p>In the headlight beam, you can make out paint just ahead. The baseline marked almost none of the lane pixels in the reference. The GP selected this frame.</p>
+                <h3>The model misses most of the markings</h3>
+                <p>The headlights show lane markings just ahead. The baseline marked almost none of the lane pixels in the reference. The GP selected this frame.</p>
               </div>
               <div id="storm-underpass-frames" class="frame-case" data-record="storm-underpass" data-prediction="prediction.webp" data-reference="reference.webp" hidden>
                 <h3>Review the lanes beneath the overpass</h3>
@@ -124,7 +124,7 @@
               </div>
               <div id="covered-road-frames" class="frame-case" data-record="covered-road" data-prediction="prediction.webp" data-reference="reference.webp" hidden>
                 <h3>An error the GP missed</h3>
-                <p>The baseline marked extra lane pixels near the car on the right. The GP estimated much better overlap than the reference mask shows and left this frame out of the review set.</p>
+                <p>The baseline marked extra lane pixels near the car on the right. The GP overestimated the lane IoU and skipped this frame.</p>
               </div>
               <dl class="frame-metrics">
                 <div><dt>GP-estimated IoU</dt><dd id="frame-estimate"></dd></div>
@@ -162,13 +162,13 @@
           </li>
           <li>
             <h3>Estimate quality and prioritize review</h3>
-            <p>A Gaussian process (GP) uses those measurements to estimate how well the predicted lanes match the road markings and where mistakes are likely. During a drive, if the review score stays high, the recorder saves a clip that includes the moments leading up to the trigger.</p>
-            <p>To test that choice offline, we hid the labels on about 20,000 previously recorded frames per round. Each method could send 4,096 individual frames for review. Those frames stood in for the footage a live recorder would send.</p>
+            <p>A Gaussian process (GP) uses those measurements to estimate how well the predicted lanes match the road markings and where mistakes are likely. If the review score stays high, CURVE saves a clip. It includes the moments just before recording started.</p>
+            <p>To test that choice offline, we hid the labels on about 20,000 previously recorded frames per round. Each method could send 4,096 individual frames for review. In this test, the selected frames represent what the live recorder would send for review.</p>
           </li>
           <li>
             <h3>Attach labels and test an update</h3>
-            <p>Once each review list was fixed, we revealed the reference markings and counted the errors. We retrained the lane model on the selected frames alongside its original training data, then compared all four methods on the same held-out roads.</p>
-            <p>In the cumulative rounds, each method continued from its own previous lane model. For the GP, we recomputed features from the updated lane predictions and refitted the estimator using labels already reviewed.</p>
+            <p>Once each review list was fixed, we revealed the reference markings and counted the errors. We retrained the lane model on the selected frames alongside its original training data, then compared all four methods on the same roads set aside for testing.</p>
+            <p>In the cumulative rounds, each method continued from its own previous lane model. After each update, we calculated the features again from the new lane predictions. We trained the GP again using frames we had already reviewed.</p>
           </li>
         </ol>
       </section>
@@ -176,7 +176,7 @@
       <section id="method" aria-labelledby="estimator-title">
         <h2 id="estimator-title">Estimating lane quality before labels are available</h2>
         <h3>Read the scene and the predicted lanes</h3>
-        <p>During training, we compare each lane prediction with its reference mask. Their overlap (IoU) tells the GP how good the prediction was. Separate targets describe errors near the car, farther down the road and in the upper image or on the hood. At inference time the GP gets only the camera features and the lane model’s outputs.</p>
+        <p>During training, we compare each lane prediction with its reference mask. Their overlap (IoU) tells the GP how good the prediction was. We also teach the GP to estimate where errors occur. They can be near the car, farther down the road, or in the upper part of the image or on the hood. During a drive, the GP uses only features from the camera image and the lane model’s prediction.</p>
         <figure class="feature-map" id="feature-regions">
           <a class="roi-photo" href="assets/frames/sunny-midday-regions.webp" aria-label="Open the full nine-region image">
             <img src="assets/frames/sunny-midday-regions.webp" width="640" height="360" loading="lazy" alt="A sunny straight road divided into nine regions. The upper band, horizon band, far road and near road each split at the center. The hood forms one region.">
@@ -190,11 +190,11 @@
             Four bands each have a left and a right half. The hood is the ninth region.
             <dl class="feature-inputs">
               <dt>10 camera features</dt><dd>Four measure near-road color, edges and texture. Six describe the hood, including brightness, color and edges.</dd>
-              <dt>18 prediction features</dt><dd>Ten describe the near-road outputs, five summarize the full frame, and three compare lane predictions near and far.</dd>
+              <dt>18 prediction features</dt><dd>Ten describe what the model predicts near the car. Five summarize predictions across the image. Three compare predictions near and far from the car.</dd>
             </dl>
           </figcaption>
         </figure>
-        <p>On 20,480 development frames, the GP with 28 inputs had the lowest IoU estimation error among the four widths tested. We kept those inputs for GP, RF and OLS.</p>
+        <p>On 20,480 development frames, the GP with 28 inputs had the lowest IoU estimation error among the four feature sets we tested. We then used the same 28 features for the GP, random forest (RF) and ordinary least squares (OLS) regression.</p>
         <!-- BEGIN example results -->
         <details class="result-detail" id="feature-ablation"><summary>Which features helped the GP most?</summary>
           <p>In the hood-reflection example above, the camera shows a bright streak and the lane model marks it as paint. To test which clues helped estimate mask quality, we trained a GP for each input set on the same 1,728 earlier frames, then scored the same 576 development frames.</p>
@@ -213,10 +213,10 @@
         <!-- END example results -->
         <h3 id="quality">The GP gave the closest quality estimates on two new drives</h3>
         <!-- BEGIN quality results -->
-        <p>The Gaussian process (GP) had the smallest frame-level mean absolute error in all three collections. On the two new drives the score was within 0.10 IoU of the measured overlap on <strong>32,351 of 40,937 frames (79.0%)</strong>. Mean absolute error was 0.0623. The 90th percentile of absolute error was 0.137.</p>
+        <p>The Gaussian process (GP) had the smallest frame-level mean absolute error in all three collections. On the two new drives the score was within 0.10 IoU of the measured overlap on <strong>32,351 of 40,937 frames (79.0%)</strong>. Mean absolute error was 0.0623. For 90% of frames, the estimate was within 0.137 of measured IoU.</p>
         <figure class="study-chart"><a href="results/independent/estimated-vs-measured.svg"><img src="results/independent/estimated-vs-measured.svg" width="560" height="365" loading="lazy" alt="Density plot of predicted and measured lane IoU for the two new drives. Frames concentrate near the agreement diagonal. GP mean absolute error 0.0623."></a><figcaption>One square groups frames with similar predicted and measured IoU. Darker squares contain more frames. On the dashed diagonal the estimate equals the later measurement. The two dotted lines mark estimates within 0.10 of the measured IoU.</figcaption></figure>
         <p>On the two new drives, mean absolute error was <strong>GP 0.0623</strong>, RF 0.0707 and OLS 0.0875.</p>
-        <details class="result-detail"><summary>Compare each collection and the fold-median reference</summary>
+        <details class="result-detail"><summary>Scores by collection, including a simple median estimate</summary>
         <div class="table-wrap"><table>
           <caption>Mean absolute estimation error in IoU units (lower is better)</caption>
           <thead><tr><th scope="col">Estimator</th><th scope="col">1 · development</th><th scope="col">2 · new</th><th scope="col">3 · new</th><th scope="col">3-round mean</th></tr></thead>
@@ -227,7 +227,7 @@
             <tr><th scope="row">GP</th><td>0.0759</td><td>0.0625</td><td>0.0622</td><td>0.0668</td></tr>
           </tbody>
         </table></div>
-        <p>Each regressor used the same 28 features and 1,400 earlier labeled frames per geographic fold. The fold median is a post-hoc reference that gives each frame its fold’s median training IoU. Collections 2 and 3 use frozen estimators on new sessions over the same 69 road links.</p></details>
+        <p>We split the data by road. For each split, all three models trained on the same 1,400 earlier labeled frames and used the same 28 features. For a simple comparison after the experiment, we also used the median training IoU as the estimate for every frame in that split. We tested the trained models on collections 2 and 3, two new drives on the same 69 road links.</p></details>
         <p class="source"><a href="results/independent/quality-diagnostics.csv" download>Estimation metrics (CSV)</a> · <a href="results/independent/quality-density.csv" download>Figure counts (CSV)</a> · <a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208">Fitted models and frame-level evidence</a></p><details class="result-detail" id="quality-bands"><summary>Prediction error by estimated quality</summary>
         <p>We grouped all 40,937 frames in collections 2 and 3 by their estimated IoU, then opened the reference labels. The average individual error was 0.110 in the middle band and 0.025 in the highest band. The display estimates mask overlap for one frame.</p>
         <div class="table-wrap"><table>
@@ -243,7 +243,7 @@
         </table></div><p class="source"><a href="results/independent/quality-bins.csv" download>Counts and sums for OLS, RF and GP (CSV)</a></p></details><details class="result-detail" id="quality-roads"><summary>GP accuracy by road</summary>
         <p>Pooling the two new drives within each of their 69 road links, GP had lower mean absolute error than RF on 50 links and lower error than OLS on 65. Giving each road equal weight yielded MAE 0.0626 for GP, 0.0712 for RF and 0.0881 for OLS.</p>
         <p class="source"><a href="results/independent/quality-by-road.csv" download>Paired road-level errors and frame counts (CSV)</a></p></details><details class="result-detail" id="quality-transfer"><summary>GP accuracy after each lane-model update</summary>
-        <p>The GP’s mean absolute error was 0.1735 after the first retraining and 0.0476 after the second. We refreshed the mask-dependent features and fitted the GP on that branch’s earlier reviewed labels at each stage. The table compares the score with the overlap of the corresponding parent mask.</p>
+        <p>The GP’s mean absolute error was 0.1735 after the first retraining and 0.0476 after the second. At each stage, we used the updated lane predictions to calculate the features and trained the GP again on frames previously reviewed by that method. We compared its estimates with the measured IoU for the same lane model.</p>
         <div class="table-wrap"><table>
           <caption>Recalibrated GP on its own preceding lane model</caption>
           <thead><tr><th scope="col">Stage</th><th scope="col">Scored frames</th><th scope="col">IoU MAE</th><th scope="col">Mean estimate</th><th scope="col">Mean measured</th></tr></thead>
@@ -252,38 +252,38 @@
             <tr><th scope="row">3</th><td>20,469</td><td>0.0476</td><td>0.750</td><td>0.760</td></tr>
           </tbody>
         </table></div>
-        <p>Each branch now sees a different pattern of errors on the same frames. The independent comparison above holds the lane model fixed and directly compares estimators. <a href="results/independent/cumulative-parent-quality.csv" download>All parent-specific measures and checkpoint IDs (CSV)</a></p></details>
+        <p>After retraining, each lane model can make different mistakes on the same frames. In the independent comparison above, we tested all three estimators on predictions from the same lane model. <a href="results/independent/cumulative-parent-quality.csv" download>Scores and model versions by round (CSV)</a></p></details>
         <!-- END quality results -->
       </section>
 
       <section id="recorder" aria-labelledby="monitor-title">
-        <h2 id="monitor-title">Online · Saving clips when lane errors look likely</h2>
+        <h2 id="monitor-title">Online · Recording clips when the lane model may be wrong</h2>
         <figure class="recorder">
-          <p id="recorded-drive">On a straight multi-lane road, the simulator switches from a clear afternoon to snow before sunrise. Watch the IoU estimate on the right and the recorder state at the bottom. The monitor has no reference labels during the drive.</p>
-          <video id="recorder-video" controls playsinline preload="none" width="1280" height="784" poster="assets/monitor/straight-drive-poster.jpg" aria-label="Continuous MORAI drive showing the transition from buffering to saving an event clip" aria-describedby="recorded-drive">
+          <p id="recorded-drive">On a straight multi-lane road, the simulator switches from a clear afternoon to snow before sunrise. Watch the estimated IoU on the right and the recording status at the bottom. During the drive, CURVE has no labels to check whether the lane prediction is correct.</p>
+          <video id="recorder-video" controls playsinline preload="none" width="1280" height="784" poster="assets/monitor/straight-drive-poster.jpg" aria-label="Simulated drive showing when CURVE starts and stops saving a clip" aria-describedby="recorded-drive">
             <source src="assets/monitor/straight-drive.mp4" type="video/mp4">
             <track kind="captions" srclang="en" label="English" src="assets/monitor/straight-drive.vtt">
             <a href="assets/monitor/straight-drive.mp4">Open the driving video</a>
           </video>
           <figcaption><nav class="chapters" aria-label="Video chapters">
-            <a href="assets/monitor/straight-drive.mp4#t=0" data-seconds="0"><time datetime="PT0S">0:00</time> Buffering</a>
+            <a href="assets/monitor/straight-drive.mp4#t=0" data-seconds="0"><time datetime="PT0S">0:00</time> Frames in memory</a>
             <a href="assets/monitor/straight-drive.mp4#t=8.3" data-seconds="8.3"><time datetime="PT8.3S">0:08.3</time> Recording starts</a>
-            <a href="assets/monitor/straight-drive.mp4#t=33.4" data-seconds="33.4"><time datetime="PT33.4S">0:33.4</time> Clip closes</a>
-          </nav><p>Estimated lane IoU falls to <strong>0.505</strong>, below the appearance group’s 0.70 cutoff. Two successive high review scores trigger recording, including the moments before the trigger.</p>
-          <p>When daylight returns, the monitor closes the clip and resumes buffering. We verified <strong>79 original camera frames</strong> in the saved clip and zero idle frames written to disk. The video ends with three frames from that clip.</p>
+            <a href="assets/monitor/straight-drive.mp4#t=33.4" data-seconds="33.4"><time datetime="PT33.4S">0:33.4</time> Recording stops</a>
+          </nav><p>At first, CURVE keeps recent frames in memory. In the snow, estimated lane IoU falls to <strong>0.505</strong>, below the 0.70 cutoff for scenes that look like this one. Two high review scores in a row start the recording. The clip includes the frames already in memory.</p>
+          <p>After daylight returns, recording stops. CURVE saved <strong>79 original camera frames</strong> in this clip. It saved no camera frames to disk outside the clip. The video ends with three frames from that clip.</p>
           <details class="result-detail" id="monitor-guide"><summary>What triggers recording?</summary>
-            <p>The GP estimates overlap with a future label and scores likely near-lane, far-lane and off-road marking errors. Image appearance sets the IoU cutoff. Frames below it receive a review score. In this drive the scores reached 0.771 and 0.875 in succession, both above the 0.6995 entry threshold. The recorder wrote zero idle camera frames to disk.</p>
+            <p>CURVE first compares the GP’s estimated IoU with a cutoff based on how the scene looks. If the estimate is below the cutoff, CURVE uses the GP’s estimates of errors near the car, far ahead and outside the road to score the frame for review. In this clip, two scores in a row (0.771 and 0.875) were above the recording threshold of 0.6995.</p>
             <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/guides/온라인_녹화_실행.md">Run the monitor</a> · <a href="https://github.com/ahnsh03/2026-2-ML/blob/main/models/online/current.json">Model and policy</a></p>
           </details>
-          <p class="source"><a href="assets/monitor/straight-drive.mp4">Open the 38-second video</a> · <a href="assets/monitor/straight-drive.json">Timing and recording evidence</a></p></figcaption>
+          <p class="source"><a href="assets/monitor/straight-drive.mp4">Open the 38-second video</a> · <a href="assets/monitor/straight-drive.json">Recording times and saved frame count</a></p></figcaption>
         </figure>
       </section>
 
       <section id="results" aria-labelledby="offline-title">
         <h2 id="offline-title">Offline · Finding errors and testing the retrained lane model</h2>
-        <p>The preview above shows a trigger saving a real clip in simulation. Here we test the decision behind it under a fixed frame budget. OLS, RF and GP rank the same unlabeled pool. Random sampling draws from that pool without a quality score. The 2.47× result measures error frames found per review budget. Measuring events missed per drive or storage saved per hour would require a time-ordered comparison at equal recording budgets.</p>
+        <p>The video shows when CURVE records a clip. Offline, we tested how well each method chooses frames for review. We hid the labels and gave all four methods the same frames and the same number of review slots. OLS, RF and GP ranked the frames by score. Random sampling chose frames by chance. The 2.47× result compares the number of error frames found. To measure events missed per drive or storage saved per hour, we would need to replay the frames in time order with the same recording budget.</p>
         <h3 id="review">GP found more than twice as many errors as random sampling</h3>
-        <p>We count a frame once if the model misses or invents a lane near the car, or marks a lane in the upper image or on the hood. Reviewers can then concentrate on frames that need closer inspection.</p>
+        <p>We count each frame once if the model misses a lane marking near the car, draws one there by mistake, or draws a lane in the upper part of the image or on the hood.</p>
         <!-- BEGIN review results -->
         <p>Each method selected 4,096 frames from each of three collections. Across 12,288 review slots per method, about <strong>97 of every 100</strong> frames chosen by a learned selector contained a confirmed lane error. Random sampling found about <strong>39 in 100</strong>.</p>
         <figure class="study-chart"><a href="results/independent/review-yield.svg"><img src="results/independent/review-yield.svg" width="560" height="265" loading="lazy" alt="Out of 100 reviewed frames, about 39 random frames and 97 GP-selected frames contain a confirmed error."></a><figcaption>Each square is one review slot per 100, rounded to whole frames. Filled squares contain confirmed errors. OLS (96.9%), RF (97.3%) and GP (96.9%) had similar yields.</figcaption></figure>
@@ -365,12 +365,12 @@
         <!-- END retraining results -->
 
         <h3>Each round uses the updated lane model</h3>
-        <p>In the cumulative study, each selector kept its own retrained lane model for the next collection. We ran the new frames through that model and refitted the GP on the labels its branch had already reviewed. <a href="#quality-transfer">See how the GP estimates changed</a> · <a href="results/independent/cumulative-endpoints.csv" download>Download the four cumulative trajectories</a></p>
+        <p>In the cumulative study, each selector kept its own retrained lane model for the next collection. Each updated lane model predicted lanes on the new frames. For GP selection, we trained the GP again using only frames already reviewed in its earlier rounds. <a href="#quality-transfer">See how the GP estimates changed</a> · <a href="results/independent/cumulative-endpoints.csv" download>Download scores for all four methods by round</a></p>
 
         <div id="cumulative">
           <h3 id="rd20">Random sampling finds fewer errors as failures become rare</h3>
         <!-- BEGIN cumulative results -->
-        <p>In a separate random-only run, night and twilight made up 20% of one pool of 20,480 frames. We sampled without replacement and trained for 10,000 steps per round. As errors became rarer, the same review budget found fewer of them, and test IoU leveled off.</p>
+        <p>In a separate random-only run, night and twilight made up 20% of one pool of 20,480 frames. Each round used new frames from that pool and 10,000 training steps. As errors became rarer, the same review budget found fewer of them, and test IoU leveled off.</p>
         <div class="table-wrap"><table>
           <caption>Random-only follow-up · 4,096 new frames reviewed each round</caption>
           <thead><tr><th scope="col">Round</th><th scope="col">Error share in remaining pool</th><th scope="col">Errors found</th><th scope="col">Test lane IoU</th></tr></thead>
@@ -380,18 +380,18 @@
             <tr><th scope="row">3</th><td>5.0%</td><td>190</td><td>64.83%</td></tr>
           </tbody>
         </table></div>
-        <p><strong>On the same first-round pool, GP found 4.11× as many important errors as random sampling.</strong> RD20 draws from the three original collections. We replayed their frozen GP scores using the same starting lane model and 4,096 review slots before retraining. Of 3,547 error frames, GP recovered 2,856 (80.5%) and the original random draw recovered 695 (19.6%). This comparison measures which frames reach review. The training results in the table are from the random runs.</p>
+        <p><strong>On the same first-round pool, GP found 4.11× as many important errors as random sampling.</strong> The follow-up pool (RD20) contains frames from the three original collections. Before retraining, we used their existing GP scores to select 4,096 frames. Both methods started with the same lane model. Of 3,547 error frames, GP recovered 2,856 (80.5%) and the original random draw recovered 695 (19.6%). This comparison measures which frames reach review. The training results in the table are from the random runs.</p>
         <details class="result-detail"><summary>Retraining gains and remaining errors in the original study</summary>
         <p>In three matched experiments, GP selection improved lane IoU over random sampling by <strong>+2.11 percentage points overall</strong>. The gain was largest at night (+3.88 points), followed by dawn and dusk (+2.18). In daylight the difference was -0.16 points.</p>
         <p>CURVE can still direct reviewers to errors after the lane model improves. In the original cumulative study’s third round, GP found <strong>639 of 907 remaining errors (70.5%)</strong>. Random sampling found 248 of 1,228 (20.2%) at the same review budget. Each count is relative to that method’s own updated lane model.</p></details>
         <details class="result-detail"><summary>Final scores across the two training setups</summary>
-        <p>On the same 2,160 test frames, the original GPr3 scored 69.09% and RD20-r3 scored 64.83%. The displayed endpoints are 4.26 points apart (4.25476 before rounding). GPr3 used a fresh pool each round, about 50% night and twilight, and 18,000 steps per round. Pool composition, reuse and training time all affect this comparison.</p></details>
+        <p>On the same 2,160 test frames, the original GPr3 scored 69.09% and RD20-r3 scored 64.83%. The two reported scores differ by 4.26 percentage points (4.25476 before rounding). GPr3 used a fresh pool each round, about 50% night and twilight, and 18,000 steps per round. Pool composition, reuse and training time all affect this comparison.</p></details>
         <p class="source"><a href="results/rd20-rounds.csv" download>Random-only rounds (CSV)</a> · <a href="results/rd20-selection-replay.json" download>First-round selection replay (JSON)</a> · <a href="results/independent/confirmation_dayparts.csv" download>Matched time-of-day results (CSV)</a> · <a href="results/independent/cumulative-parent-quality.csv" download>Remaining errors by model (CSV)</a> · <a href="results/cumulative-rd-follow-up.csv" download>Training setups (CSV)</a></p>
         <!-- END cumulative results -->
         </div>
 
         <h3 id="label-audit">Finding and correcting inconsistent training labels</h3>
-        <p>An offline audit of our labeled retraining data uncovered missing lane markings. Here, a reviewer checked the camera image and restored ten visible dashes to the label. In a retrospective check, this frame made the GP review list because its estimated quality was much higher than the score against the original label. Switch labels below to see how the same prediction scores against each one.</p>
+        <p>When we checked the labels in our retraining data, we found that some lane markings were missing. In this image, a reviewer added ten visible dashes to the label. When we later tested the GP on the same data, it selected this frame for review. Its estimated IoU was much higher than the IoU measured with the original label. Switch labels below to see how the same prediction scores against each one.</p>
         <!-- BEGIN audit results -->
         <fieldset class="audit-pair" id="junction-reference">
         <legend id="frame-reference">Compare labels for the same prediction</legend>
@@ -403,15 +403,15 @@
           <figure class="corrected-mask"><a href="assets/sunny-junction/reviewed-lanes.png"><img loading="lazy" src="assets/sunny-junction/reviewed-lanes.png" width="640" height="360" alt="The corrected lane mask includes both rows of guide dashes."></a><figcaption>Corrected label · Measured <strong>0.655 IoU</strong></figcaption></figure>
         </div></fieldset>
         <p class="source"><a href="assets/sunny-junction/RGB.png">Inspect the original camera image</a></p>
-        <details class="result-detail"><summary>Using the GP to prioritize a label audit</summary>
-        <p>In a retrospective check of the first collection, we ranked frames by how much the pilot GP estimate exceeded the IoU measured against the stored label. At a budget of 4,096 frames, this ranking surfaced 638 of 1,988 confirmed labeling errors. Ranking by the lowest measured IoU alone surfaced 549. A reviewer still has to inspect the image to tell a labeling mistake from a prediction error.</p></details>
+        <details class="result-detail"><summary>How we chose labels to check</summary>
+        <p>We later checked the first collection again. We ranked frames by how far the pilot GP’s estimate was above the IoU measured with the original label. The first 4,096 frames included 638 of 1,988 confirmed labeling errors. Choosing the frames with the lowest measured IoU found 549. A reviewer still has to inspect the image to tell a labeling mistake from a prediction error.</p></details>
         <!-- END audit results -->
 
         <h3 id="protocol">Study design and data</h3>
         <dl class="study-design">
-          <dt>Collections</dt><dd>The first collection informed the selection policy. The two later sessions covered the same 69 road links. We applied the frozen policy in both and reset the lane model to m-v6 for each independent run.</dd>
+          <dt>Collections</dt><dd>We used the first collection to decide how to select frames. We used the same rules on two later drives covering the same 69 road links. Each independent run started with the original lane model (m-v6).</dd>
           <dt>Original four-selector study</dt><dd>Each run used 4,096 new labels, the same 26,001 original training images, one fixed training seed and 18,000 updates. Labels for the incoming frames were revealed after selection.</dd>
-          <dt>Held-out test</dt><dd>Three separate simulator roads × six weather conditions × 24 hours give 432 combinations. Five frames per combination give 2,160 test frames. Within each combination we aggregate pixel counts before averaging IoU across combinations.</dd>
+          <dt>Roads kept for testing</dt><dd>Three separate simulator roads × six weather conditions × 24 hours give 432 combinations. Five frames per combination give 2,160 test frames. Within each combination we aggregate pixel counts before averaging IoU across combinations.</dd>
         </dl>
         <details class="result-detail"><summary>Candidate counts and label correction</summary>
         <!-- BEGIN protocol results -->
@@ -433,10 +433,10 @@
       <section id="discussion" aria-labelledby="discussion-title">
         <h2 id="discussion-title">Lessons and limits</h2>
         <h3 id="training-data-selection">Finding errors and choosing training examples are different tasks</h3>
-        <p>A low estimated IoU flags a frame where the lane model may have made a mistake. If the model misses the same marking in ten consecutive frames, a reviewer can confirm ten errors. The tenth frame, however, may add little new information for training.</p>
+        <p>A low estimated IoU flags a frame where the lane model may have made a mistake. If the model misses the same marking in ten frames in a row, a reviewer can confirm ten errors. The tenth frame, however, may add little new information for training.</p>
         <p>With the same footage and labeling budget, we would compare two ways to choose training examples. One would take the frames with the lowest estimated IoU. The other would sample across IoU ranges and limit repeated scenes. We would then test both retrained models on the same 2,160 held-out frames and compare gains and losses by weather and time of day. <a href="#retraining">Retraining results</a></p>
         <h3>A new perception model changes what the estimator sees</h3>
-        <p>Even a new checkpoint of the same lane model changes the mask probabilities that feed the GP. We recomputed these features and refitted the GP after each cumulative update. For a different segmentation task, lane coverage near the hood may say little about the target. We would choose regions and output features for the new classes, define the errors worth reviewing, then validate the estimator and recording thresholds on separate drives.</p>
+        <p>When we retrain the lane model, its predictions can change even on the same image. After each cumulative update, we calculated the features from the new predictions and trained the GP again. A feature such as lane coverage near the hood may be less useful for a task like finding pedestrians. We would choose regions and output features for the new classes, define the errors worth reviewing, then validate the estimator and recording thresholds on separate drives.</p>
         <h3>How far ahead should a lane label count?</h3>
         <p>We scored the full simulator mask. A future evaluation could exclude lane markings hundreds of meters ahead and compare that score with the full-mask IoU. Reviewers tracing the same camera images could help set a distance limit that reflects what they can reliably see.</p>
 
@@ -444,7 +444,7 @@
           <h3 id="dataset">CURVE Dataset</h3>
           <p><strong>Public sample.</strong> Explore 12 fixed MORAI camera frames from one site with simulator masks and predictions from the earlier r3 and r4 models. The experiments focus on white and yellow lane markings.</p>
           <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/tree/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/frames">Browse the 12 frames</a> · <a href="https://github.com/ahnsh03/2026-2-ML/blob/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/frame_index.json">Sample index and file hashes</a></p>
-          <p><strong>Full MORAI dataset · 1.29 TB.</strong> The archive includes sensor recordings, simulator labels and training manifests. The CURVE experiments used 61,417 candidate frames and 2,160 held-out test frames from this archive. Start with <code>START_HERE.txt</code> to find the files for each experiment.</p>
+          <p><strong>Full MORAI dataset · 1.29 TB.</strong> The archive includes sensor recordings, simulator labels and lists of the files used for training. The CURVE experiments used 61,417 candidate frames and 2,160 held-out test frames from this archive. Start with <code>START_HERE.txt</code> to find the files for each experiment.</p>
           <p class="source"><a href="https://drive.google.com/drive/folders/1XQLaabY1dqrUProImYvyRLaRusKkHM_3?usp=drive_link">Open the dataset folder on Google Drive</a></p>
         </div>
         <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML">Source code</a> · <a href="https://github.com/ahnsh03/2026-2-ML/tree/main/docs/experiments/controlled-202612">Model weights</a> · <a href="results/independent/summary.csv" download>Independent study results (CSV)</a></p>
