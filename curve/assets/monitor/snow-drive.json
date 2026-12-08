@@ -1,0 +1,69 @@
+{
+  "source": "Continuous MORAI 26.R1 Camera-1 simulated drive. Native RGB transfer, production GPU scoring service and event recorder. Live HUD frames presented at their original elapsed times.",
+  "seconds": 38.6,
+  "live_seconds": 35.0,
+  "receipt_card_seconds": 3.6,
+  "fps": 10,
+  "location": "A2256W000413",
+  "distance_m": 163.55234569515122,
+  "cruise_standstill_samples": 0,
+  "perception_sha256": "b4257ffacbfbfd9a2018bb82c72f9a97902f388aeab68c45cecb3abf054f2308",
+  "quality_bundle_sha256": "924c33817bcb7faefb6d1ca47ed4ae56ea0a249f8041f71a57a27352b44f8dea",
+  "recording_policy_sha256": "644c6f700c68a8894e057870078bdfe094e58ccfba10c1a0e43d715d4803c91a",
+  "conditions": [
+    "sunny 13:00",
+    "snowy 05:00",
+    "sunny 13:00"
+  ],
+  "on_screen_events": [
+    {
+      "seconds": 0,
+      "description": "On a clear road, recent frames stay in memory."
+    },
+    {
+      "seconds": 3.0,
+      "description": "The simulator changes to snow before sunrise."
+    },
+    {
+      "seconds": 8.6,
+      "description": "Two high review scores trigger recording."
+    },
+    {
+      "seconds": 30.4,
+      "description": "The drive returns to daylight."
+    },
+    {
+      "seconds": 31.8,
+      "description": "The recorder keeps a short post-event context."
+    },
+    {
+      "seconds": 33.7,
+      "description": "The clip closes and the monitor resumes buffering."
+    },
+    {
+      "seconds": 35.0,
+      "description": "The saved clip contains 79 original camera frames."
+    }
+  ],
+  "trigger": {
+    "estimated_iou": 0.6507814833176164,
+    "appearance_iou_cutoff": 0.7,
+    "previous_score": 0.785,
+    "review_score": 0.714,
+    "consecutive_frames": 2,
+    "entry_score": 0.6995
+  },
+  "clip": {
+    "verified_original_jpegs": 79,
+    "original_bytes": 4788394,
+    "idle_jpegs_written": 0,
+    "closed_reason": "post_window_complete",
+    "receipt_sha256": "37bb307d94b275b2e1d84e063002d53aafc0a9062fb837d55d4689c6445007a6",
+    "frames_manifest_sha256": "1f74eea51aa49dd9535b203256dc1edd3f76353132fb7acbe60f66269c46f9b6"
+  },
+  "uses_online_ground_truth": false,
+  "simulator_restored": true,
+  "source_prediction_log_sha256": "e88446efdf59f9b8c14c341f1bbd50707a89d4cb71fe7a4d95304baa48927903",
+  "source_controls_sha256": "f2897ea3a04c67b97ba56ec784d07a76f36829eb67d0cfd282f7beded3befa1c",
+  "movie_sha256": "d6b2db293cf67701d0594a15ba915eccb047e5bca47ca06a5b714c8c3f5fd735"
+}
