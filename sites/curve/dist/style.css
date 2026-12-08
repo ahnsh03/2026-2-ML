@@ -28,7 +28,6 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .skip:focus { position: absolute; top: 1rem; left: 1rem; }
 .masthead { text-align: center; margin: 0 auto; padding: clamp(1.9rem, 4vw, 3.8rem) 1.25rem 0; }
-.masthead .edition { margin-bottom: .5rem; color: var(--secondary); font-size: .9rem; }
 .short-title { display: block; font-size: clamp(3.9rem, 6.7vw, 6.05rem); line-height: .98; font-weight: 700; letter-spacing: -.035em; }
 .full-title { display: block; max-width: 56rem; margin: .75rem auto 0; font-weight: 500; font-size: clamp(1.65rem, 3.25vw, 2.85rem); line-height: 1.12; text-wrap: balance; letter-spacing: -.025em; }
 .authors { display: flex; flex-wrap: wrap; justify-content: center; gap: .85rem clamp(1.4rem, 4vw, 3rem); padding: 0; margin: 1.2rem 0 .35rem; list-style: none; }
