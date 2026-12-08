@@ -42,13 +42,13 @@
       <div class="paper-abstract" id="paper-abstract" role="region" aria-labelledby="abstract-title">
         <h2 id="abstract-title">Abstract</h2>
         <!-- BEGIN abstract results -->
-        <p>Finding perception errors can mean reviewing an entire drive frame by frame. We applied CURVE to lane segmentation, using 28 features from each front-camera image and its predicted lane mask to choose which frames to review. A Gaussian process (GP) estimated lane-mask overlap, measured as intersection over union (IoU), with a mean absolute error of 0.0623 on 40,937 new simulator frames. Across three offline collections, 23,803 of 61,417 candidates (38.8%) contained an important lane error. With candidate labels hidden during selection, the GP sent 12,288 frames (20%) for review. Of those, <strong>96.9% (11,907 frames) contained a confirmed error</strong>, compared with 39.3% under random sampling at the same budget. Retraining on GP selections yielded higher lane IoU on held-out roads than retraining on random selections in each independent experiment.</p>
+        <p>On a long drive, it is impractical to check every video frame by hand for mistakes in a model’s predictions. We applied CURVE to lane segmentation, using 28 features from each front-camera image and its predicted lane mask to choose which frames to review. A Gaussian process (GP) estimated lane-mask overlap, measured as intersection over union (IoU), with a mean absolute error of 0.0623 on 40,937 new simulator frames. Across three offline collections, 23,803 of 61,417 candidates (38.8%) contained an important lane error. With candidate labels hidden during selection, the GP sent 12,288 frames (20%) for review. Of those, <strong>96.9% (11,907 frames) contained a confirmed error</strong>, compared with 39.3% under random sampling at the same budget. Retraining on GP selections yielded higher lane IoU on held-out roads than retraining on random selections in each independent experiment.</p>
         <!-- END abstract results -->
       </div>
 
       <nav class="paper-contents" aria-label="On this page">
         <ol>
-          <li><a href="#scene-comparison">Which scenes to label</a></li>
+          <li><a href="#scene-comparison">Which scenes to review</a></li>
           <li><a href="#abstract">The data flywheel</a></li>
           <li><a href="#method">Features &amp; GP accuracy</a></li>
           <li><a href="#recorder">Online recording</a></li>
@@ -58,8 +58,8 @@
       </nav>
 
       <section class="teaser" id="scene-comparison" aria-labelledby="teaser-title">
-        <h2 id="teaser-title">Which driving scenes are worth labeling?</h2>
-        <p class="figure-intro">Choose a scene and make your call from the camera image alone. Then compare the lane model’s prediction with ground truth (GT) and see whether the GP sent the frame for review.</p>
+        <h2 id="teaser-title">Which driving scenes would you review first?</h2>
+        <p class="figure-intro">Look at the camera image. Do you think the model might miss a lane marking or draw one where there is none? Reveal the result to compare what the model drew with the actual lane markings and see whether CURVE chose the scene for review.</p>
         <div class="inspector" id="frame-inspector" hidden>
           <div class="inspector-canvas">
             <div class="inspector-photo" id="frame-photo">

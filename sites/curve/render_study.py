@@ -408,7 +408,7 @@ def build(site, table, save_svg):
     scene_scores = {name: {key: row[key] for key in ("estimated_iou", "measured_iou")}
                     for name, row in scenes.items() if "selected_for_review" in row}
     case = f'<script type="application/json" id="frame-score-data">{json.dumps(scene_scores)}</script>'
-    abstract = (f"<p>Finding perception errors can mean reviewing an entire drive frame by frame. "
+    abstract = (f"<p>On a long drive, it is impractical to check every video frame by hand for mistakes in a model’s predictions. "
                 f"We applied CURVE to lane segmentation, using 28 features from each front-camera image "
                 f"and its predicted lane mask to choose which frames to review. "
                 f"A Gaussian process (GP) estimated lane-mask overlap, measured as intersection over union (IoU), "
