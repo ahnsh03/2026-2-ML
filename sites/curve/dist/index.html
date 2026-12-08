@@ -133,13 +133,24 @@
         <h2>How does CURVE choose a scene?</h2>
         <ol class="method-steps">
           <li><strong>Learn from earlier labels.</strong> Compare each predicted lane mask with its reference. Use that overlap and the location of errors to train a quality estimator.</li>
-          <li><strong>Rank new frames.</strong> Extract 28 features from the image and the baseline model’s output. Ordinary least squares (OLS), random forest (RF) and GP each estimate IoU and spatial errors. Screen for low estimated IoU within each appearance group, then rank those candidates by their predicted errors.</li>
+          <li><strong>Rank new frames.</strong> CURVE uses 28 clues, from the brightness of the hood to how much lane the model sees near the car and farther away. Ordinary least squares (OLS), random forest (RF) and GP use those features to estimate IoU and spatial errors. Within each appearance group, screen for low estimated IoU and rank the candidates by their predicted errors.</li>
           <li><strong>Review and measure.</strong> Open the references after fixing the review list. Count how many selected frames contain important errors, then test whether retraining improves lane recognition on separate roads.</li>
         </ol>
         <!-- BEGIN example results -->
-        <details class="result-detail" id="feature-regions"><summary>Where do the 28 features come from?</summary>
-          <img class="hood-regions" src="assets/hood-reflection/regions.webp" width="640" height="360" loading="lazy" alt="Nine outlined image regions over the baseline prediction on the clear-road frame.">
-          <p>Four regions cover the upper image, four cover the road and one covers the hood. Features describe the image, such as brightness, and what the model drew in these regions. <a href="https://github.com/ahnsh03/2026-2-ML/tree/bd87f3c8ef35b76c00ec87992d8599d88c032787/config/roi9_front_v1">Region definitions</a></p>
+        <details class="result-detail" id="feature-regions"><summary>Which clues helped estimate lane quality?</summary>
+          <img class="hood-regions" src="assets/hood-reflection/regions.webp" width="640" height="360" loading="lazy" alt="The nine regions on the clear-road prediction cover four upper areas, four road areas and the hood, where the model marked a reflection as a lane.">
+          <p>In the hood-reflection example above, the camera shows a bright streak and the lane model marks it as paint. To test which clues helped estimate mask quality, we trained a GP for each input set on the same 1,728 earlier frames, then scored the same 576 development frames.</p>
+          <div class="table-wrap"><table>
+            <caption>Mean absolute error in estimated lane IoU on the 576 development frames. Lower is better.</caption>
+            <thead><tr><th scope="col">What the estimator could see</th><th scope="col">Features</th><th scope="col">IoU error</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Camera image alone</th><td>180</td><td>0.0892</td></tr>
+              <tr><th scope="row">Lane model outputs alone</th><td>80</td><td>0.0649</td></tr>
+              <tr><th scope="row">Image and model outputs together</th><td>260</td><td>0.0629</td></tr>
+            </tbody>
+          </table></div>
+          <p>The model outputs accounted for most of the gain over using the camera alone. Adding the camera features to the outputs gave a smaller gain. <a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/baselines/roi9_features_20261124/development_comparisons.json">Feature experiment results</a></p>
+          <p><strong>Why keep 28?</strong> We kept 10 image features and 18 from the predictions, including pixel uncertainty and near–far differences in predicted lane coverage. In a separate development comparison on 20,480 frames with earlier labels, the 28-feature GP had slightly lower error than the 49- and 69-feature versions. We then used the same 28 inputs for all three estimators in the corrected-label study below. <a href="https://github.com/ahnsh03/2026-2-ML/tree/main/scripts/experiments/curve_feature_width_20261207">Feature definitions and width comparison</a></p>
         </details>
         <!-- END example results -->
         <figure class="recorder" id="recorder" aria-labelledby="monitor-title">

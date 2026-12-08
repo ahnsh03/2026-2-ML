@@ -19,11 +19,11 @@ Look at the bright streak on the lower left. It is on our own hood. The left vie
 
 ## 2 · 0:50–1:45 · Learn what a good mask looks like
 
-**화면** 같은 장면의 전체 참조 마스크를 공개한다. 실제 차선은 도로에서 휘어지고 보닛에는 라벨이 없다. 28개 특징을 입력한 GP의 예상 IoU는 0.122, 전체 프레임 실측은 0.052다. 웹 첫 화면의 두 번째 사례에서 원본·추론·정답을 함께 확대할 수 있다. 방법 절에서는 9영역 경계를 열 수 있다.
+**화면** 같은 장면의 전체 참조 마스크를 공개한다. 보닛의 밝기는 카메라에서, 차선으로 예측한 면적과 불확실성은 인지모델에서 얻는다고 짚는다. 이 장면의 GP 예상 IoU는 0.122, 전체 프레임 실측은 0.052다. 웹 방법 절에서 9영역 그림과 입력 종류별 비교를 펼칠 수 있다.
 
 **English notes**
 
-Here is the reference for the full frame. Both lane markings curve along the road and the hood is clear. We can now measure how much of the predicted mask overlaps the reference. This value, intersection over union or IoU, ranges from zero to one. We train a separate estimator using earlier frames where that overlap is already known. On a new frame it uses 28 features from nine regions of the camera image and the predicted mask. The GP estimated 0.122 before selection. When we opened the reference the measured IoU was 0.052. Both numbers describe the whole frame, including the lane paint the model missed on the road.
+Here is the reference. Both lane markings curve along the road and the hood is clear. We measure the overlap between the prediction and the reference on a scale from zero to one. That gives us a training target called intersection over union, or IoU. For a new frame we use 28 clues. Hood brightness comes from the camera. Lane coverage and uncertainty come from the model. In our feature experiments, combining the two gave more accurate estimates than the camera alone. Here the GP estimated 0.122 before selection. When we opened the reference, the measured IoU for the whole frame was 0.052.
 
 ## 3 · 1:45–2:40 · Freeze the estimator before the next drive
 
@@ -79,7 +79,8 @@ With the same review budget, GP found about 97 important error frames per hundre
 
 - **라벨이 필요 없는가?** 이전 주행의 라벨이 선별기 학습에 필요하다. 새 후보를 점수화할 때 RGB와 인지모델 출력만 본다. 후보 정답은 선택을 마친 뒤 실측 또는 재학습에 사용한다.
 - **0.0623은 93.77% 정확도인가?** MAE는 프레임별 절대 오차의 평균이다. 0–1 IoU에서 0.0623이고, 0.10 이내는 79.03%, 90번째 백분위 절대 오차는 0.1373이다. 연속된 프레임이 있어 독립 표본 수로 유의성을 주장하지 않는다.
-- **왜 28열인가?** 같은 20,480장·같은 학습 ID·같은 GP로 확인한 개발 비교에서 통합 28/49/69열의 MAE는 0.08365/0.08639/0.08517이었다. 이 수치는 교정 이전 비교이고 최종 독립 실험의 머리 수치와 직접 비교하지 않는다. 69열이 모든 상황에서 불필요하다는 결론까지는 내릴 수 없다. [특징 목록과 비교](../../scripts/experiments/curve_feature_width_20261207/)
+- **어떤 특징이 도움이 됐나?** 같은 개발 576장에서 영상 특징만 쓰면 GP의 차선 IoU 추정 MAE가 0.0892, 인지 출력만 쓰면 0.0649, 두 묶음을 함께 쓰면 0.0629였다. 이 사례에서는 인지 출력에 큰 단서가 있었고 영상 특징을 추가한 이득은 작았다. [실험 조건과 입력별 비교](evidence.md#무엇을-보면-정답-없이-차선-iou를-추정할-수-있나)
+- **왜 28열인가?** 영상의 색·밝기 등 10개와 인지 출력의 면적·확률·불확실성·근원거리 차이 18개를 남겼다. 별도 교정 전 개발 20,480장에서 학습 ID와 GP 절차를 맞췄을 때 통합 28/49/69열의 MAE는 0.08365/0.08639/0.08517이었다. 최종 새 주행의 0.0623은 교정 라벨로 검증한 동결 추정기의 성적이다. [특징 목록과 비교](../../scripts/experiments/curve_feature_width_20261207/)
 - **GP가 가장 안정적인가?** 세 수집 묶음에서 추정 MAE의 순위가 반복됐다. 재학습 평균은 RF가 높고 회차별 1위도 바뀌었다. 새 두 세션을 링크 안에서 합치면 GP의 MAE가 RF보다 낮은 곳은 69곳 중 50곳이다. 링크 동일 비중 MAE는 GP 0.0626, RF 0.0712다. 단일 시드이므로 학습 안정성·통계적 우월성에는 추가 증거가 필요하다. [도로별 수치](https://ahnsh03.github.io/2026-2-ML/#quality-roads)
 - **GP와 RF 중 어떤 것을 선택하나?** 점수의 수치 정확도를 우선하면 이 m-v6 실험에서는 GP가 유리하다. 같은 검수 예산에서 RF의 중요 오류 발견은 11,957장, GP는 11,907장이었다. 학습 비용·실장 속도 비교는 이번 독립 연구의 성능 지표에 포함하지 않았다.
 - **왜 누적 실험을 별도로 보나?** 독립 3회는 모두 m-v6로 돌아간다. 누적 2·3단계는 각 방식이 자기 직전 모델과 과거 편입분을 이어받아 모델 의존 18개 특징을 다시 추출한다. 1단계 4개는 두 설계가 공유한다. [단계별 결과와 상태](https://ahnsh03.github.io/2026-2-ML/#cumulative)
