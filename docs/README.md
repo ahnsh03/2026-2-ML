@@ -4,9 +4,9 @@
 
 영어 프로젝트 페이지를 준비할 때는 [CURVE 제작 시작점](project-page/README.md)에서 실험 근거와 웹 작업 디렉터리로 이동한다.
 
-## 12월 8일 발표에 사용할 결과
+## 12월 9일 발표 · 12월 8일 확정 결과
 
-교정 GT를 사용한 3회 × 4방식 독립 실험이 완료됐다. 같은 예산에서 오류 발견은 약 2.47배, 무작위 대비 재학습 시험 IoU 이득은 평균 +2.11~+2.25%p였다. 아래 운영 모델 기록은 날짜별 이력이다. [발표 표·그림·영어 설명](project-page/independent-study.md) · [한국어 웹 요약](https://ahnsh03.github.io/2026-2-ML/results/independent/brief-ko.html)
+교정 GT로 독립 3회와 누적 3회에서 무작위·OLS·RF·GP를 비교했다. 독립 12건은 같은 m-v6에서 출발했고 RF의 평균 시험 IoU가 67.07%로 가장 높았다. 누적 12개 평가 지점 중 1단계 4개는 독립 1회차를 재사용했다. 마지막 12,288장에서는 GP가 69.09%로 무작위보다 0.45%p 높았다. [발표 표·그림·해석](project-page/independent-study.md) · [8분 영어 대본](project-page/final-presentation.md) · [온라인 기본 모델과 실행](guides/온라인_녹화_실행.md)
 
 ## 운영 모델과 이전 실험
 

@@ -1,10 +1,11 @@
 # CURVE 실험과 가중치
 
-동료가 같은 결과를 확인하는 가장 짧은 경로는 **독립 실험의 선별 원장 → 가중치 → 발표 자료** 순이다. 각 독립 회차는 같은 m-v6에서 시작한다. 각 누적 회차는 같은 방식의 직전 모델에서 이어간다. 온라인 모니터의 배포 모델과 연구용 체크포인트는 각각 모델 신원과 입력 정의를 따른다.
+[발표용 분석](../../project-page/independent-study.md)에서 두 설계를 나란히 볼 수 있다. 독립 실험은 회차마다 같은 원본 m-v6에서 시작하고, 누적 실험은 방식별 직전 모델을 이어간다. 아래 원장에는 같은 회차의 검수량, 평가 분모와 가중치가 기록돼 있다.
 
 | 확인할 자료 | 위치 |
 |---|---|
 | 교정 GT 독립 12건, 선별·시험 점수와 해시 | [공식 결과 원장](../../../scripts/experiments/three_round_corrected_20261207/results/), [공개 결과 페이지](https://ahnsh03.github.io/2026-2-ML/#quality) |
+| 누적 12개 평가 지점, 검수 당시 부모별 오류와 기존셋 유지 성능 | [누적 시험·유지 성능](../../../scripts/experiments/cumulative_corrected_20261208/results/cumulative.csv) · [부모별 선별 결과](../../../scripts/experiments/cumulative_corrected_20261208/results/cumulative_selection.csv) · [체크포인트 계보](cumulative-weights.csv) |
 | m-v6 원본, 12개 최종본, 12개 10k 중간본 | [인지 가중치 ZIP](https://github.com/ahnsh03/2026-2-ML/releases/download/curve-independent-20261208/independent-perception.zip), [모델별 SHA-256와 ZIP 안의 경로](independent-weights.csv) |
 | 도로 5분할 × OLS·RF·GP, 학습 및 보정 ID, 순위 보정값 | [선별기 ZIP](https://github.com/ahnsh03/2026-2-ML/releases/download/curve-independent-20261208/independent-selectors.zip) |
 | 61,417프레임의 예측·사후 정답·선택 ID, 특징, 체크포인트별 시험값 | [독립 실험 수치 ZIP](https://github.com/ahnsh03/2026-2-ML/releases/download/curve-independent-20261208/independent-evidence.zip) |
