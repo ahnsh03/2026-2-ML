@@ -279,8 +279,7 @@ def build(site, table, save_svg):
 {metric_table}
 <details class="result-detail" id="round-1-retraining"><summary>Where did the gains occur?</summary>
 <p>Night and twilight made up at least {min(night_day_fractions)*100:.1f}% of every learned selection. In the held-out night scenes, the GP-trained model gained {night_delta:.2f} points over random on average. Its daytime difference was {day_delta:+.2f} points.</p>
-{time_table}
-<p>Across the original 1,404 validation images, the starting model scored {float(parent['retention_1404_pooled']):.2%} pooled lane IoU. The retrained averages ranged from {min(mean(float(model[k,a]['retention_1404_pooled']) for k in ROUNDS) for a in ARMS):.2%} to {max(mean(float(model[k,a]['retention_1404_pooled']) for k in ROUNDS) for a in ARMS):.2%}.</p></details>"""
+{time_table}</details>"""
     retraining += f'<p>Across the three independent collections, RF had the highest mean held-out IoU ({avg["RF"]:.2%}). This application used one lane model and one training seed. A different perception model produces different features and needs its own calibration and evaluation.</p>'
     groups = {(r["round"], r["arm"], r["group"], r["value"]):float(r["lane_iou"])
               for r in load_rows(folder / "subgroups.csv") if r["panel"] == "confirmation" and r["step"] == str(spec["steps"])}
