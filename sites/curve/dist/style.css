@@ -92,6 +92,7 @@ a:hover { text-decoration-thickness: 2px; }
 .paper > section + section { margin-top: 2.8rem; border-top: 1px solid var(--rule); padding-top: 2.3rem; }
 .paper h2 { font-size: clamp(1.55rem, 3.5vw, 1.95rem); line-height: 1.2; letter-spacing: -.04em; font-weight: 650; margin-bottom: .9rem; }
 .paper h3 { margin: 1.5rem 0 .4rem; font-size: 1.12rem; font-weight: 650; }
+.paper :is(#abstract, #discussion) h3 { font-size: clamp(1.2rem, 2.4vw, 1.42rem); line-height: 1.25; text-wrap: balance; }
 .paper p, .study-design dd { color: #3d4447; }
 .paper p + p, .paper .source { margin-top: .8rem; }
 .paper strong, figcaption strong { font-weight: 650; color: var(--ink); }
