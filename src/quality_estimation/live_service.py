@@ -29,11 +29,13 @@ from .shadow_worker import PersistentReviewScorer
 class LiveGPScorer:
     def __init__(self,release,bundle,device='cuda',*,scene_monitor=False):
         self.scorer=PersistentReviewScorer(release,{'primary':bundle},device)
+        self.review=self.scorer.reviews['primary']
+        from .joint_review import JointReview
+        self.joint_display = isinstance(self.review, JointReview)
         self.scene_monitor = None
-        if scene_monitor:
+        if scene_monitor and not self.joint_display:
             from .joint_scene_monitor import JointSceneMonitor
             self.scene_monitor = JointSceneMonitor(self.scorer.device)
-        self.review=self.scorer.reviews['primary']
         if self.review.kind!='GP' or self.review.error_kind!='GP':
             raise ValueError('the live default requires both quality and review GP models')
         if self.review.policy['mode']not in['supported_utility','conditional_iou'] or self.review.policy['beta']!=0:
@@ -80,7 +82,9 @@ class LiveGPScorer:
             automatic_training_admission=False,acquisition='conditional quality-GP label information; pending labels are hypothetical until offline GT',
             acquisition_state_scope='per monitor session; starts with zero planned anchors')
 
-        if self.scene_monitor is not None:
+        if self.joint_display:
+            self.context['scene_monitor_sha256'] = self.scorer.bundle_hashes['primary']
+        elif self.scene_monitor is not None:
             self.context['scene_monitor_sha256'] = self.scene_monitor.identity
 
     def history(self,session_id):
@@ -123,7 +127,14 @@ class LiveGPScorer:
         if not ok:raise RuntimeError('cannot encode debug model-output mask')
         import hashlib
         scene = {}
-        if self.scene_monitor is not None:
+        mask_png = base64.b64encode(encoded.tobytes()).decode('ascii')
+        if self.joint_display:
+            scene['scene_review'] = dict(estimated_iou=pred['estimated_iou'], cutoff=pred['effective_predicted_IoU_cutoff'],
+                appearance_group=pred['environment_cluster'], outside_reference=pred['environment_ood'],
+                review_candidate=pred['quality_below_cutoff'], priority_percentile=pred['priority_percentile'],
+                error_means=pred['raw_error_task_mean'], weighted_error=pred['utility_raw_mean'],
+                quality_latent_sd=pred['quality_latent_sd'], marking_class_mask_png=mask_png)
+        elif self.scene_monitor is not None:
             try:
                 scene['scene_review'] = self.scene_monitor.score(tensor, rgb, geometry)
             except (ValueError, RuntimeError, cv2.error) as exc:
@@ -133,7 +144,7 @@ class LiveGPScorer:
             service_instance_id=self.context['service_instance_id'],
             pixel_sha256=decoded_pixel_sha256(rgb),prediction=pred,acquisition=acquisition,
             feature_vector=features[0].tolist(),ordered_features=self.scorer.columns,
-            marking_class_mask_png=base64.b64encode(encoded.tobytes()).decode('ascii'),
+            marking_class_mask_png=mask_png,
             service_seconds=time.monotonic()-started,completed_utc=utc(),
             perception_identity=self.scorer.identity,bundle_manifest_sha256=self.scorer.bundle_hashes['primary'],
             uses_ground_truth=False,automatic_training_admission=False)
@@ -152,7 +163,7 @@ def main():
     p.add_argument('--runtime',type=Path,help='Pinned online manifest; preferred for deployed containers')
     p.add_argument('--perception-release',type=Path)
     p.add_argument('--bundle',type=Path)
-    p.add_argument('--scene-monitor', action='store_true', help='Also score the same RGB with m-v6 and the Round 1 joint GP for display')
+    p.add_argument('--scene-monitor', action='store_true', help='Enable the legacy companion display for archival runtimes; the cumulative GP supplies its own HUD')
     p.add_argument('--device',default='cuda')
     p.add_argument('--host',default='0.0.0.0');p.add_argument('--port',type=int,default=8081)
     a=p.parse_args()

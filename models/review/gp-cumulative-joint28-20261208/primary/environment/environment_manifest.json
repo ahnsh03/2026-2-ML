@@ -1,0 +1,45 @@
+{
+  "version": "compact-RGB-appearance-1",
+  "representation": "photometric8",
+  "ordered_features": [
+    "hood.intensity",
+    "upper_top_left.intensity",
+    "upper_top_right.intensity",
+    "hood.dark_fraction",
+    "upper_top_left.dark_fraction",
+    "upper_top_right.dark_fraction",
+    "hood.intensity_p90_minus_p10",
+    "upper_top_left.intensity_p90_minus_p10",
+    "upper_top_right.intensity_p90_minus_p10",
+    "hood.blue_minus_red",
+    "upper_top_left.saturation_median",
+    "upper_top_right.saturation_median"
+  ],
+  "descriptor_names": [
+    "hood_brightness",
+    "upper_brightness",
+    "hood_dark_fraction",
+    "upper_dark_fraction",
+    "hood_contrast",
+    "upper_contrast",
+    "hood_blue_red",
+    "upper_saturation"
+  ],
+  "profile": "roi9-front-v1",
+  "regions_sha256": "96871a98fc7ce4f268c4d9aacbc34603c720e4c7bf70964e5b238aa2375a9786",
+  "k": 5,
+  "appearance_labels": [
+    "dark-0",
+    "dark-1",
+    "mixed-2",
+    "bright-3",
+    "bright-4"
+  ],
+  "coarse_brightness_edges": [
+    0.12670344983537993,
+    0.43715678155422205
+  ],
+  "artifact_sha256": {
+    "compact_state.npz": "77c72febed7fa74cd6f07ef7d366729bbde5677b0249dcca241b71240ab2b48a"
+  }
+}

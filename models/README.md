@@ -2,7 +2,9 @@
 
 12월 8일 통제 실험의 m-v6, 독립 재학습 12건과 중간본, 도로 분할별 OLS·RF·GP는 [실험 가중치 안내](../docs/experiments/controlled-202612/README.md)에서 받는다. 아래 카탈로그는 온라인 서비스와 배포 이력이다.
 
-현재 기본은 **`gp-downstream-20261202`**, 인지 **`m-v6-r4-20261202`**, 품질 **GP49**, 검수 **GP69**다. 9영역 정의와49/69 입력 순서는 r3와 같다. [current](online/current.json)·[catalog](catalog.json)·[새 결과와 한계](../docs/baselines/downstream_validation_20261202/START_HERE.md)가 정본이다.
+현재 온라인 기본은 **누적 GP 3회차 인지 + 통합 28열 GP**다. 인지 체크포인트와 GP를 한 쌍으로 검증하고 수동 주행 시 같은 추론값을 HUD와 녹화기에 전달한다. 최근 3회차에서 후보를 골랐던 선별기는 2회차 인지모델 기준이었다. 온라인에 사용한 GP는 3회차 출력으로 다시 적합했다. [실행 버전](online/current.json) · [보정과 검증](review/gp-cumulative-joint28-20261208/adoption.json) · [ROS 녹화 검증](review/gp-cumulative-joint28-20261208/ros_replay.json) · [실행 방법](../docs/guides/온라인_녹화_실행.md)
+
+## 12월 2일 r4 운영 이력
 
 새2,160장(6날씨×24시간×3짧은 구간×5장)의 조건 균등 차선 IoU는 r3 **0.73514→0.75233**이다.7개 방식에서 Dev로 고정한 무작위 선별 자식이며, GP/환경 균형 선별이 전체 IoU에서 무작위보다 좋다는 결과는 아니다. GP의 근거리 오류 개선과 평균 IoU는 상충 결과로 기록했다.
 
@@ -23,7 +25,7 @@ roslaunch ml_quality_monitor online.launch
 
 코드/모델을 pull했다면 관찰기 종료 후 `docker restart data-flywheel-inference`로 GPU 서비스를 다시 읽힌다. 브리지까지 재시작하지 않았다면 카메라 ROS 연결은 유지된다. 새 모델과 오래 실행 중인 다른 버전 GP를 섞으면 런치가 거절한다.
 
-새 쌍은 실제5070Ti/26R1 ROS의 정차·날씨 전환에서1.997Hz, 수신→수락 P95 0.2384초, 평상시 원본 저장0·정상 복귀·9anchor 재생 오차0을 확인했다. [native 영수증](review/gp-downstream-20261202/native_acceptance.json)을 따른다. 기록 진입/이탈은 **0.767046/0.690342**이며 IoU가 아닌 GP 효용 단위다. 실제 사람이 휠을 조작한 시험과40실기는 별도다.
+당시 r4 쌍은 실제5070Ti/26R1 ROS의 정차·날씨 전환에서1.997Hz, 수신→수락 P95 0.2384초, 평상시 원본 저장0·정상 복귀·9anchor 재생 오차0을 확인했다. [native 영수증](review/gp-downstream-20261202/native_acceptance.json)을 따른다. 기록 진입/이탈은 **0.767046/0.690342**이며 IoU가 아닌 GP 효용 단위다. 실제 사람이 휠을 조작한 시험과40실기는 별도다.
 
 번들 `policy.json`의 `adopted:false`/`frozen_confirmation_candidate`는 동결 당시 설정이다. 채택 사실은 별도 `adoption.json`·`native_acceptance.json`·catalog·current로 판단한다. 표시를 위해 검증한 모델/정책 바이트를 덮어쓰지 않는다.
 
@@ -33,4 +35,4 @@ roslaunch ml_quality_monitor online.launch
 
 r2/r3 가중치·번들·포인터를 보존했고 r3/op2는 [history](online/history/gp-event-20261130-op2.json)에서 확인한다. [11/30의576장 결과](../docs/baselines/gp_event_20261130/START_HERE.md)·r3 주행 영상은 당시 버전 근거다. 실제 모델/코드/정책/수치 환경을 맞춘 뒤 역사적 세션을 재생한다.
 
-`gp-compact-env-20261201-research`의RGB4/K5·개별IoU는 미채택 연구 버전이다. [기존 새960장 결과](../docs/baselines/compact_environment_20261201/START_HERE.md)와 이번 재학습의 전체 IoU 우위 미확인 결과를 보존했다. 연구용활성65열이나 야간0.5를 현행 기본에 섞지 않는다.40/50프로필은 [개발환경](../docs/guides/개발환경.md)을 따른다.
+`gp-compact-env-20261201-research`의RGB4/K5·개별IoU는 미채택 연구 버전이다. [기존 새960장 결과](../docs/baselines/compact_environment_20261201/START_HERE.md)와 이번 재학습의 전체 IoU 우위 미확인 결과를 보존했다. 40/50프로필은 [개발환경](../docs/guides/개발환경.md)을 따른다.

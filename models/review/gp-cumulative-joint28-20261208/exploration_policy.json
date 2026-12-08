@@ -1,0 +1,17 @@
+{
+  "perception_checkpoint_sha256": "b4257ffacbfbfd9a2018bb82c72f9a97902f388aeab68c45cecb3abf054f2308",
+  "bundle_manifest_sha256": "924c33817bcb7faefb6d1ca47ed4ae56ea0a249f8041f71a57a27352b44f8dea",
+  "uses_online_ground_truth": false,
+  "automatic_training_admission": false,
+  "version": "GP-label-acquisition-policy-1",
+  "enabled": true,
+  "information_gain_threshold_nats": 0.46207793718626144,
+  "cooldown_seconds": 60.0,
+  "quota_period_seconds": 600.0,
+  "maximum_requests_per_period": 4,
+  "consecutive_frames": 2,
+  "pending_anchor_limit": 16,
+  "declares_perception_failure": false,
+  "GT_labels_observed_online": false,
+  "calibration_rows": 1000
+}

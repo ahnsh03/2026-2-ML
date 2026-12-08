@@ -1,6 +1,6 @@
 {
   "schema_version": "perception-development-releases-1",
-  "active_development_version": "m-v6-r4-20261202",
+  "active_development_version": "m-v6-cumulative-gp3-20261208",
   "releases": {
     "m-v6": {
       "kind": "baseline",
@@ -58,6 +58,14 @@
         "decision_sha256": "56b506dd3cabdec9d3bdf7cc112952fad76b1a0fe561a7539be7ae4b8669b1f2"
       },
       "scope": "Confirmed neural development release; online identity remains separately bound."
+    },
+    "m-v6-cumulative-gp3-20261208": {
+      "kind": "adaptation",
+      "checkpoint_sha256": "b4257ffacbfbfd9a2018bb82c72f9a97902f388aeab68c45cecb3abf054f2308",
+      "adaptation_run_sha256": "b24dcb6f5ac471226b1e798e78bb3695913315a1811aa1d00ba3200523ae9d8a",
+      "parent_checkpoint_sha256": "811ea44ca9b6da505759c4be6e9d283fed308b0460873c085936070196169644",
+      "repository_model_release": "models/perception/m-v6-cumulative-gp3-20261208",
+      "repository_release_manifest_sha256": "25026623c353292449f996676ea17d393a37e1a33904496647198490225cdd64"
     }
   }
 }

@@ -17,7 +17,9 @@ def render_scene_hud(source, response, status, image_mode):
         cv2.putText(canvas, value, (x, y), cv2.FONT_HERSHEY_SIMPLEX, size, color, weight, cv2.LINE_AA)
 
     text('CURVE  /  Scene review monitor', 20, 38, .88, ink, 2)
-    text('m-v6  /  joint GP  /  28 features', 875, 35, .62, subtle)
+    joint = status.get('quality_columns') == 28 and status.get('review_columns') == 28
+    model_label = 'GP cycle 3' if joint else 'm-v6'
+    text(model_label + '  /  joint GP  /  28 features', 875, 35, .62, subtle)
     if source:
         rgb = cv2.imdecode(np.frombuffer(source['data'], np.uint8), cv2.IMREAD_COLOR)
         if rgb is not None:
@@ -25,7 +27,7 @@ def render_scene_hud(source, response, status, image_mode):
     cv2.rectangle(canvas, (23, 76), (182, 106), (23, 23, 23), -1)
     text('Front camera', 35, 98, .56)
     cv2.rectangle(canvas, (515, 324), (849, 533), (0, 0, 0), -1)
-    text('m-v6 prediction', 525, 346, .55, ink)
+    text(model_label + ' prediction', 525, 346, .55, ink)
     scene = response.get('scene_review') if response else None
     age = status.get('source_age_seconds')
     recent = response is not None and age is not None and age <= 2
@@ -53,6 +55,8 @@ def render_scene_hud(source, response, status, image_mode):
         text('Review priority', x, 302, .78, ink, 2)
         text(f"{100 * scene['priority_percentile']:.1f} / 100", x, 356, 1.1, ink, 2)
         text('Percentile on calibration frames', x, 389, .55, subtle)
+        if 'quality_latent_sd' in scene:
+            text(f"GP latent SD  {scene['quality_latent_sd']:.3f} IoU", x, 415, .52, subtle)
         text('Predicted error scores', x, 443, .63)
         for i, (name, value) in enumerate(zip(('Near lanes', 'Far lanes', 'Upper image + hood'), scene['error_means'])):
             y = 477 + i * 30

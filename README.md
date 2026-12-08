@@ -16,6 +16,10 @@
 
 누적 12,288장 단계의 공통 시험 IoU는 무작위 68.64%, OLS 68.66%, RF 68.36%, GP 69.09%였다. [방식별 부모를 이어간 3단계 결과](https://ahnsh03.github.io/2026-2-ML/#cumulative) · [누적 가중치](https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-cumulative-20261208)
 
+## 온라인 기본 모델
+
+수동 운전 모니터는 누적 GP 3회차 인지 체크포인트와 그 출력으로 보정한 통합 28열 GP를 사용한다. 품질 추정·검수·클립 녹화가 같은 모델에 연결된다. [실행 방법](docs/guides/온라인_녹화_실행.md) · [가중치와 검증](models/README.md)
+
 ## 12월 2일 운영 모델과 개발 이력
 
 **12월2일 갱신: 인지 `m-v6-r4-20261202`, 품질 GP49·검수 GP69, 실행 `gp-downstream-20261202`를 채택했다.** 9영역과 입력 열 순서는 유지하고 새 인지에 맞춰 GP·RF·Cal을 다시 검증했다. [결과와 한계](docs/experiments/환경균형_선별과_동일예산_재학습_20261202.md) · [수치·그림·GT 사례](docs/baselines/downstream_validation_20261202/START_HERE.md) · [실행 안내](docs/guides/온라인_녹화_실행.md)

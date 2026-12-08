@@ -1,0 +1,35 @@
+{
+  "identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "b4257ffacbfbfd9a2018bb82c72f9a97902f388aeab68c45cecb3abf054f2308",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "b24dcb6f5ac471226b1e798e78bb3695913315a1811aa1d00ba3200523ae9d8a"
+  },
+  "fit": 1400,
+  "calibration": 1000,
+  "protocol_fold": 0,
+  "held_rows": 540,
+  "held_roads": 6,
+  "defined_iou": 540,
+  "quality_mae": 0.0498117223791953,
+  "interval_coverage": 0.8777777777777778,
+  "pointwise_gated_selected": 26,
+  "critical_total": 20,
+  "critical_found": 6,
+  "cal_selected": 200,
+  "seed": 260512,
+  "profile": "roi9-front-v1",
+  "regions_sha256": "96871a98fc7ce4f268c4d9aacbc34603c720e4c7bf70964e5b238aa2375a9786",
+  "fit_id_sha256": "e37635d0a92f3e9c6e22a803182fc1f8f8e82c7fc9dc056c19525234a8587666",
+  "source_checkpoint": "b4257ffacbfbfd9a2018bb82c72f9a97902f388aeab68c45cecb3abf054f2308",
+  "source_admissions": [
+    "92001fd0dbe8b8a2641c09a90ecf895c3e5398a374ff720c12004b51cf232bc2",
+    "27d1f9dd3469410328b48f973578cd5a1787fa0490dbe7eacd3978670a3d9fd2",
+    "9b6187c07dd3a6702da28fbc25a54eaf2914ac98c853273364ba1deb88257c3a"
+  ],
+  "choice": "Cumulative GP3 endpoint, one fixed route-free joint28 model",
+  "calibration_scope": "Previously admitted labels; road-disjoint fit, calibration, diagnostic. No final-test fit.",
+  "held_metric_scope": "Pointwise diagnostic, excluding sites in GP admissions; not a live episode rate."
+}

@@ -1,26 +1,13 @@
 {
   "schema_version": "team-runtime-model-catalog-1",
-  "perception_version": "m-v6-r4-20261202",
-  "perception_release": "models/perception/m-v6-r4-20261202",
-  "reference_review_bundle": "models/review/gp-downstream-20261202/primary",
-  "reference_adoption": "models/review/gp-downstream-20261202/adoption.json",
-  "review_bundle_manifest_sha256": "0b6f31a8b10b4f558cd71237ba98ccb4099049713035e119ce8d42a75c9b54f3",
-  "reference_status": "Sealed r4 NN/GP49/69 passed equal-condition confirmation and native5070Ti parked-camera event/recovery/replay QA. Human wheel,40hardware and physical visibility remain separate.",
+  "perception_version": "m-v6-cumulative-gp3-20261208",
+  "perception_release": "models/perception/m-v6-cumulative-gp3-20261208",
+  "reference_review_bundle": "models/review/gp-cumulative-joint28-20261208/primary",
+  "reference_adoption": "models/review/gp-cumulative-joint28-20261208/adoption.json",
+  "review_bundle_manifest_sha256": "924c33817bcb7faefb6d1ca47ed4ae56ea0a249f8041f71a57a27352b44f8dea",
+  "reference_status": "Controlled cumulative GP arm, endpoint 3; single checkpoint-matched joint GP with road-disjoint calibration.",
   "default_demo_manifest": "models/examples/rgb.jsonl",
-  "comparison_review_bundles": {
-    "GP_only": {
-      "path": "models/review/gp-downstream-20261202/GP_only",
-      "bundle_manifest_sha256": "0b6f31a8b10b4f558cd71237ba98ccb4099049713035e119ce8d42a75c9b54f3",
-      "independent_confirmation_evaluated": true,
-      "control_scope": "GP alias of the accepted pair; RF fixed diagnostic. Q49 for both, E69/E49 differ. No post-test primary substitution."
-    },
-    "RF_only": {
-      "path": "models/review/gp-downstream-20261202/RF_only",
-      "bundle_manifest_sha256": "f4c5c834627bb0f9a457ae6420cc074478bc28467099e1e374daa9066eb0e474",
-      "independent_confirmation_evaluated": true,
-      "control_scope": "GP alias of the accepted pair; RF fixed diagnostic. Q49 for both, E69/E49 differ. No post-test primary substitution."
-    }
-  },
+  "comparison_review_bundles": {},
   "historical_runtimes": [
     {
       "perception_release": "models/perception/m-v6-r2-20261128",
@@ -105,12 +92,40 @@
         "actual_human_wheel_test": false,
         "actual_40_series_GPU_test": false
       }
+    },
+    {
+      "perception_release": "models/perception/m-v6-r4-20261202",
+      "review_bundles": {
+        "primary": {
+          "path": "models/review/gp-downstream-20261202/primary",
+          "bundle_manifest_sha256": "0b6f31a8b10b4f558cd71237ba98ccb4099049713035e119ce8d42a75c9b54f3"
+        },
+        "GP": {
+          "path": "models/review/gp-downstream-20261202/GP_only",
+          "bundle_manifest_sha256": "0b6f31a8b10b4f558cd71237ba98ccb4099049713035e119ce8d42a75c9b54f3",
+          "independent_confirmation_evaluated": true,
+          "control_scope": "GP alias of the accepted pair; RF fixed diagnostic. Q49 for both, E69/E49 differ. No post-test primary substitution."
+        },
+        "RF": {
+          "path": "models/review/gp-downstream-20261202/RF_only",
+          "bundle_manifest_sha256": "f4c5c834627bb0f9a457ae6420cc074478bc28467099e1e374daa9066eb0e474",
+          "independent_confirmation_evaluated": true,
+          "control_scope": "GP alias of the accepted pair; RF fixed diagnostic. Q49 for both, E69/E49 differ. No post-test primary substitution."
+        }
+      },
+      "operational_evidence": {
+        "path": "docs/baselines/downstream_validation_20261202/reports/native_validation.json",
+        "sha256": "8c83ef401b707a4fdd0bd614e7f8316e8e4e2bcc6a7f3929ce4f978e92dc254f",
+        "runtime_version": "gp-downstream-20261202",
+        "actual_human_wheel_test": false,
+        "actual_40_series_GPU_test": false
+      }
     }
   ],
   "online_operational_evidence": {
-    "path": "docs/baselines/downstream_validation_20261202/reports/native_validation.json",
-    "sha256": "8c83ef401b707a4fdd0bd614e7f8316e8e4e2bcc6a7f3929ce4f978e92dc254f",
-    "runtime_version": "gp-downstream-20261202",
+    "path": "models/review/gp-cumulative-joint28-20261208/ros_replay.json",
+    "sha256": "fcc88c4bb2f58db679781b47e6292e1cf06426ba4458f88cc9ea194b1d66880f",
+    "runtime_version": "gp-cumulative-joint28-20261208",
     "actual_human_wheel_test": false,
     "actual_40_series_GPU_test": false
   }

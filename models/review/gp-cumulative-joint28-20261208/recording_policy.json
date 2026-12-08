@@ -1,0 +1,16 @@
+{
+  "perception_checkpoint_sha256": "b4257ffacbfbfd9a2018bb82c72f9a97902f388aeab68c45cecb3abf054f2308",
+  "bundle_manifest_sha256": "924c33817bcb7faefb6d1ca47ed4ae56ea0a249f8041f71a57a27352b44f8dea",
+  "uses_online_ground_truth": false,
+  "automatic_training_admission": false,
+  "version": "review-recording-policy-1",
+  "review_policy_sha256": "ffea055a637dd9ad6781b6e94d4de8399ef061489869827a72492d88bc7532e0",
+  "entry_score": 0.6995,
+  "exit_score": 0.62955,
+  "consecutive_frames": 2,
+  "exit_consecutive_frames": 3,
+  "continuous_failure_recording": true,
+  "cooldown_seconds": 0.0,
+  "maximum_prediction_gap_seconds": 3.0,
+  "calibration_rows": 1000
+}

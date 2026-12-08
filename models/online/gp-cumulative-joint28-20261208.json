@@ -1,0 +1,23 @@
+{
+  "version": "online-review-runtime-1",
+  "runtime_version": "gp-cumulative-joint28-20261208",
+  "perception_release": "models/perception/m-v6-cumulative-gp3-20261208",
+  "review_root": "models/review/gp-cumulative-joint28-20261208",
+  "event_policy": "models/review/gp-cumulative-joint28-20261208/recording_policy.json",
+  "exploration_policy": "models/review/gp-cumulative-joint28-20261208/exploration_policy.json",
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "b4257ffacbfbfd9a2018bb82c72f9a97902f388aeab68c45cecb3abf054f2308",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "b24dcb6f5ac471226b1e798e78bb3695913315a1811aa1d00ba3200523ae9d8a"
+  },
+  "bundle_manifest_sha256": "924c33817bcb7faefb6d1ca47ed4ae56ea0a249f8041f71a57a27352b44f8dea",
+  "recording_policy_sha256": "644c6f700c68a8894e057870078bdfe094e58ccfba10c1a0e43d715d4803c91a",
+  "exploration_policy_sha256": "b4530ee53c4050dd1f911fa9e5f4f20dc5ff589c2a9d92beeef0e35c2aa06847",
+  "source_adoption_decision_sha256": "0046edac3d9c79270bf0a381e3b274899548e0a2492c57166a59f6b5c51fee90",
+  "default_GT_audit_recording_enabled": false,
+  "automatic_training_admission": false,
+  "uses_online_ground_truth": false
+}

@@ -1,0 +1,80 @@
+{
+  "perception_release": "m-v6-cumulative-gp3-20261208",
+  "quality_columns": 28,
+  "review_columns": 28,
+  "episodes": 1,
+  "failure_review_requests": 1,
+  "GT_audit_requests": 0,
+  "source_to_prediction_latency_seconds": {
+    "samples": 32,
+    "maximum_retained_samples": 2000,
+    "scope": "Last accepted predictions; receiver arrival to result acceptance, excludes camera exposure and rejected/stale requests.",
+    "percentile_estimator": "lower order statistic at floor((n-1)*q)",
+    "p50": 0.11642147699603811,
+    "p95": 0.16901206600596197,
+    "maximum": 0.18198073300300166
+  },
+  "realized_inference_hz": 1.2877877799259723,
+  "recording_blocked_reason": null,
+  "last_error": null,
+  "frame_files": 134,
+  "idle_files": 0,
+  "triggered": true,
+  "recovered": true,
+  "jpeg_hashes": [
+    "02df9c8391648ef357d4a54b66acda4be3d065d16a8d029c6e8644353fe91f77",
+    "13ebe173c55ff18bfe5734dff7b23d48fcd294b5d76731d0e40695a218739cfc"
+  ],
+  "source": "Held Camera-1 frames replayed over isolated ROS topic",
+  "physical_wheel_test": false,
+  "session": "20261208T033527-c39fbe08",
+  "recording_during_post_context": true,
+  "closed_after_post_context": true,
+  "completed_clip_receipts": 1,
+  "offline_prediction_parity_rows": 540,
+  "fixture_comparison": [
+    {
+      "source_id": "069e6bbccced1d4f2797d269b9b61b1af795d5e4d7e96b4be89773eac3272118",
+      "kind": "low",
+      "live_iou": 0.7318161687221004,
+      "offline_iou": 0.7318161791502708,
+      "live_priority": 0.0,
+      "latent_sd": 0.014116035679387918,
+      "gate": 0.5
+    },
+    {
+      "source_id": "0bf1bed087483c566063283f420cf49b66ebbe6cbb3d8b7b1bc7997c07ac6f47",
+      "kind": "high",
+      "live_iou": 0.6024382995560287,
+      "offline_iou": 0.6024383366594553,
+      "live_priority": 0.869,
+      "latent_sd": 0.007915713489796602,
+      "gate": 0.7
+    }
+  ],
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "physical_40_series_test": false,
+  "archive_replay": {
+    "version": "event-anchor-exact-replay-1",
+    "verified": true,
+    "anchors": 1,
+    "unique_scored_anchors": 1,
+    "acquisition_acknowledgments": 1,
+    "maximum_absolute_differences": {
+      "features": 0.0,
+      "predictions": 0.0,
+      "acquisition": 0.0
+    },
+    "absolute_tolerance": 1e-10,
+    "archived_unique_original_frames": 134,
+    "original_JPEG_bytes_verified": 8346682,
+    "context_sha256": "34e95f91dfa8bae9dae226100d81947533f48425653fd0e24ccdc913eac8a5e8",
+    "predictions_sha256": "e5ef425e16e048f38855e2d0297a3eeaebfb8397aa6a0e9dff4e3e6cfc0b9d6a",
+    "commits_sha256": "7423d8dce19c8d71c6753452183a869368df87b2236c28e4e20493c6ebffb5c0",
+    "source_sha256": "34931eab2e103b81cb8c8f7aa223c4c1eb079fffcdd478219043d720829fb8c6",
+    "GT_used": false,
+    "predictive_mean_updated": false,
+    "all_idle_frames_replayed": false,
+    "scope": "Exact inference and planned-label covariance replay of retained event anchors on the same numerical environment. Idle RGB was never written; no all-frame or operational accuracy claim."
+  }
+}

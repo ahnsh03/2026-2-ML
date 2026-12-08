@@ -15,7 +15,7 @@ import numpy as np
 from common.bridge import sha256_file
 from quality_estimation.event_runtime import event_runtime
 from quality_estimation.label_acquisition import conditional_label_information
-from quality_estimation.support_aware_review import SupportAwareReview
+from quality_estimation.joint_review import load_review
 
 
 def greedy_information_order(ids, covariance, noise, budget):
@@ -104,7 +104,7 @@ def main():
     if a.output.exists():
         raise ValueError('preserve an existing GT annotation plan')
     runtime, paths = event_runtime(a.runtime)
-    review = SupportAwareReview(paths['review_root'] / 'primary')
+    review = load_review(paths['review_root'] / 'primary')
     candidates = retained_candidates(a.sessions, runtime, a.data_root.resolve(), review.quality_columns)
     x = np.asarray([r['quality_vector'] for r in candidates], float)
     covariance = review.model.posterior_covariance(x)

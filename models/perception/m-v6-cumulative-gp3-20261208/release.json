@@ -1,0 +1,22 @@
+{
+  "schema_version": "public-perception-release-1",
+  "version": "m-v6-cumulative-gp3-20261208",
+  "architecture": "TwinLiteNetPlus Medium",
+  "checkpoint": "checkpoint.pt",
+  "perception_weights": "model_state_dict",
+  "inference_only": true,
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "b4257ffacbfbfd9a2018bb82c72f9a97902f388aeab68c45cecb3abf054f2308",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "b24dcb6f5ac471226b1e798e78bb3695913315a1811aa1d00ba3200523ae9d8a"
+  },
+  "parent_checkpoint_sha256": "811ea44ca9b6da505759c4be6e9d283fed308b0460873c085936070196169644",
+  "training_selection_arm": "GP",
+  "cumulative_round": 3,
+  "cumulative_new_labels": 12288,
+  "selected_checkpoint_step": 18000,
+  "source_weights_index": "docs/experiments/controlled-202612/cumulative-weights.csv"
+}

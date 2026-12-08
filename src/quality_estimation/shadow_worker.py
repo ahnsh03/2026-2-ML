@@ -10,7 +10,7 @@ import cv2,numpy as np,torch
 from common.bridge import load_target_model,sha256_file,git_head
 from .camera_udp import atomic_json,utc
 from .perception_identity import resolve_public_perception
-from .support_aware_review import SupportAwareReview
+from .joint_review import load_review
 from .infer_images import load_rgb_row
 from .roi10 import reduce_heads
 from .selected_region_features import extract_selected_features
@@ -27,7 +27,7 @@ class PersistentReviewScorer:
         checkpoint,self.identity,_=resolve_public_perception(release)
         self.device=torch.device(device);self.perception=load_target_model(checkpoint,self.device,weights='model')
         for path in bundles.values():verify_repository_bundle(path)
-        self.reviews={name:SupportAwareReview(path,perception_identity=self.identity)for name,path in bundles.items()}
+        self.reviews={name:load_review(path,perception_identity=self.identity)for name,path in bundles.items()}
         if 'primary'not in self.reviews:raise ValueError('primary reference bundle required')
         self.columns=list(dict.fromkeys(n for r in self.reviews.values()for n in r.columns+r.environment.columns));self.lookup={n:i for i,n in enumerate(self.columns)}
         self.bundle_hashes={name:sha256_file(Path(path)/'bundle_manifest.json')for name,path in bundles.items()}
@@ -75,7 +75,8 @@ def main():
                 'src/quality_estimation/event_recording.py','src/quality_estimation/runtime_catalog.py',
                 'src/quality_estimation/perception_identity.py','src/quality_estimation/spatial_features.py','src/common/bridge.py',
                 'src/quality_estimation/review_targets.py','src/quality_estimation/shadow_artifacts.py']
-    components += ['src/quality_estimation/conditioned_review.py',
+    components += ['src/quality_estimation/joint_review.py', 'src/quality_estimation/compact_environment.py',
+                   'src/quality_estimation/conditioned_review.py',
                    'src/quality_estimation/rgb_context_embedding.py',
                    'src/quality_estimation/tolerant_review.py',
                    'src/quality_estimation/visibility_targets.py']

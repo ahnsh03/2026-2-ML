@@ -1,0 +1,25 @@
+{
+  "mode": "conditional_iou",
+  "beta": 0,
+  "grouping": "RGB-appearance",
+  "group_map": [
+    0,
+    0,
+    1,
+    2,
+    2
+  ],
+  "ood_group": 3,
+  "cutoffs": [
+    0.5,
+    0.7,
+    0.7,
+    0.6
+  ],
+  "utility_weights": [
+    1,
+    0.25,
+    0.5
+  ],
+  "score": "gated calibration percentile of predicted weighted near/far/upper-hood errors"
+}
