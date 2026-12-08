@@ -1,28 +1,20 @@
 'use strict';
 
-const scenes = [
-  { title: 'Sunny midday', weather: 'Sunny' },
-  { title: 'Rainy morning', weather: 'Rainy' },
-  { title: 'Snowy night', weather: 'Snowy' },
-  { title: 'Foggy dawn', weather: 'Foggy' },
-  { title: 'Largest gain', weather: 'Cloudy' },
-  { title: 'Largest regression', weather: 'Cloudy' }
-];
 const get = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
-const framePath = (index, layer) => 'assets/' + studyCases[index].case + '-' + layer + '.webp';
+const framePath = (index, layer) => 'assets/frames/' + studyCases[index].case + '-' + layer + '.webp';
 const hour = index => String(studyCases[index].hour).padStart(2, '0') + ':00';
 const press = (buttons, active) => buttons.forEach(button => button.setAttribute('aria-pressed', String(button === active)));
 
 const heroButtons = all('[data-hero]');
 heroButtons.forEach(button => button.addEventListener('click', () => {
   const index = Number(button.dataset.hero);
-  const name = index === 5 ? 'Cloudy dawn' : scenes[index].title;
+  const name = studyCases[index].title;
   const img = get('hero-image');
-  img.src = framePath(index, 'r3');
-  img.alt = name + ' simulator frame with r3 lane pixels highlighted in turquoise.';
+  img.src = framePath(index, 'gpr3');
+  img.alt = name + ' simulator frame with GPr3 lane pixels highlighted in turquoise.';
   get('hero-name').textContent = name;
-  get('hero-time').textContent = hour(index) + ' · Confirmation frame';
+  get('hero-time').textContent = hour(index) + ' · Held-out test frame';
   press(heroButtons, button);
 }));
 
@@ -30,7 +22,7 @@ const scene = get('scene');
 const layer = get('layer');
 const baseLayer = get('base-layer');
 const thumbs = document.querySelector('.thumbs');
-const sceneButtons = scenes.map((example, index) => {
+const sceneButtons = studyCases.map((example, index) => {
   const button = document.createElement('button');
   button.type = 'button';
   button.title = example.title;
@@ -50,7 +42,7 @@ const sceneButtons = scenes.map((example, index) => {
 function updateFrame() {
   const index = Number(scene.value);
   const record = studyCases[index];
-  const name = scenes[index].title;
+  const name = record.title;
   const mode = layer.value;
   const label = layer.selectedOptions[0].textContent;
   const baseLabel = baseLayer.selectedOptions[0].textContent;
@@ -60,19 +52,11 @@ function updateFrame() {
   get('compare-overlay').src = framePath(index, mode);
   get('compare-overlay').alt = name + ' with ' + label.toLowerCase() + ' on the same frame';
   get('layer-name').textContent = label;
-  get('frame-time').textContent = hour(index) + ' · ' + scenes[index].weather;
-  get('r2-iou').textContent = (record.parent_iou * 100).toFixed(2);
-  get('r3-iou').textContent = (record.child_iou * 100).toFixed(2);
-  get('case-caption').textContent = (index < 4 ? 'Fixed condition midpoint. ' : 'Post-evaluation extreme. ') +
-    record.lane_GT_pixels.toLocaleString('en-US') + ' labeled lane pixels. IoU is shown on a 0–100 scale.';
-  const items = mode === 'errors' ? [['teal','Correct lane'],['violet','Missed lane'],['orange','False lane']] : [['teal','Lane pixels']];
-  get('legend').replaceChildren(...items.map(([color, text]) => {
-    const span = document.createElement('span');
-    const key = document.createElement('i');
-    key.className = color;
-    span.append(key, document.createTextNode(text));
-    return span;
-  }));
+  get('frame-time').textContent = hour(index) + ' · ' + record.weather;
+  get('baseline-iou').textContent = (record.baseline_iou * 100).toFixed(2) + '%';
+  get('gpr3-iou').textContent = (record.gpr3_iou * 100).toFixed(2) + '%';
+  get('case-caption').textContent = record.lane_GT_pixels.toLocaleString('en-US') +
+    ' labeled lane pixels in this frame. Both scores use the same reference mask.';
   press(sceneButtons, sceneButtons[index]);
 }
 scene.addEventListener('change', updateFrame);

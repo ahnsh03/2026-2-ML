@@ -1,11 +1,7 @@
-# Lanes in Focus
+# CURVE · interactive frame viewer
 
-This directory on `main` preserves the English draft. To edit either draft, open the [draft branch editing guide](https://github.com/ahnsh03/2026-2-ML/blob/lanes-in-focus-draft/sites/README.md). The new main project page is [CURVE](../curve/README.md).
+The English team-site layout pairs six held-out test frames with the original m-v6 (baseline), the corrected lane GT and the final cumulative GP checkpoint (GPr3). Open the viewer in `dist/index.html#frames`. The original English layout is preserved in [the November archive](https://github.com/ahnsh03/2026-2-ML/tree/539c76e/sites/lanes-in-focus). The [main CURVE research page](https://ahnsh03.github.io/2026-2-ML/) has the full study.
 
-[Public project page](https://lanes-in-focus-inha.minicargo4.chatgpt.site)
+From this directory, run `python3 -m http.server 8001 --bind 127.0.0.1 --directory dist`. The site uses static HTML, CSS and JavaScript.
 
-The static site in `dist/` includes the English project report, interactive lane-mask comparisons, frozen evaluation evidence and the captioned simulator demo. It needs no build step.
-
-From this directory, run `python3 -m http.server 8000 --directory dist` and open http://localhost:8000. The research evidence is pinned to repository commit `f1741e66`.
-
-A later visibility-aware review study is documented separately in the [follow-up brief](../../docs/baselines/visibility_policy_20261130/PROJECT_PAGE_BRIEF.md). It did not replace the deployed policy or establish physical visibility truth. The existing site and its pinned r3 evidence are retained; the follow-up was not published to the hosting service in this task.
+The [frame manifest](dist/assets/frame-evidence.json) lists the sampling rule, corrected test manifest, model hashes and per-frame TP/FP/FN. The [downloadable sample](dist/assets/curve-six-frame-sample.zip) contains the six evaluation-grid images and binary lane masks. The [checkpoint index](../../docs/experiments/controlled-202612/cumulative-weights.csv) identifies all four cumulative branches. The [recording evidence](dist/assets/monitor/snow-drive.json) identifies the perception model, review policy and saved camera frames in the demo.
