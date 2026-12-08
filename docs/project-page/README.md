@@ -32,6 +32,6 @@
 
 ## 전체 데이터셋 공개
 
-공용 폴더 이름은 **CURVE Dataset**으로 두고, 첫 배포본을 `v1.0/`에 묶는다. Paper의 Dataset 단추는 GitHub 샘플 12장과 전체판 Google Drive 폴더를 함께 안내한다. 현재 전체판은 업로드 예정으로 표시한다. 업로드 후 로그아웃한 브라우저에서 README와 각 분할의 다운로드를 확인하면 공개 상태를 갱신한다. [전체판 Google Drive 폴더](https://drive.google.com/drive/folders/1XQLaabY1dqrUProImYvyRLaRusKkHM_3?usp=drive_link)
+전체판은 `MORAI-Dataset/`의 디렉터리 구조를 그대로 사용한다. 2026년 12월 9일 기준 폴더 안의 파일 크기 합계는 **1,291,556,190,272바이트(약 1.29 TB)**다. 같은 내용을 가리키는 하드링크도 경로별로 집계했다. Paper와 Showcase는 Google Drive 링크에 이 용량을 표시한다. 실험에 쓴 파일은 전체판의 `START_HERE.txt`와 `releases/`에서 찾을 수 있다. [전체판 Google Drive 폴더](https://drive.google.com/drive/folders/1XQLaabY1dqrUProImYvyRLaRusKkHM_3?usp=drive_link)
 
 최초 수집 목표 61,440장 중 교정 실험에 사용한 후보 RGB 61,417장과 최종 시험 2,160장을 구분하고, 별도 고정 검증 1,260장은 재현에 사용할 분할로 명시한다. 각 회차의 `candidate_rgb.jsonl`에는 선별 입력을 두고, GT·날씨·시각은 선별 후 동일 ID로 `evaluation_join.jsonl`과 연결한다. 배포 README에는 분할별 파일과 크기, 해시, 이용 조건, 시뮬레이터 원본 라벨의 알려진 교차로 점선 문제를 적는다. 이후 보정본은 별도 버전과 변경 기록으로 구분한다.
