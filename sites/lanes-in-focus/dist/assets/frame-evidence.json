@@ -1,55 +1,70 @@
 {
-  "manifest_sha256": "b879e571f3d9c1513ef8eee25b056d38b3e43f7d69ada418105fb470015a4c60",
-  "corrected_manifest_sha256": "468b5f33c53f88dbfe511bb1b6307347eec8db4e2d925e9ce1ce38a38aa3a162",
+  "manifest_sha256": {
+    "round1": "0b8257b9e07da5cc9e6313d49d4f765a8df071a0f20dc52bb8d44f182f733e41",
+    "round2": "e6d73ee0f2449635020b0f3cebd6762d71bfbee58fefb53055d60fed4090a800",
+    "round3": "e13421bd7540f4d1378810571e98d805fad1ffa8a69ef45a8733fa8db33cc25a"
+  },
+  "corrected_manifest_sha256": {
+    "round1": "8aa572aa9efe56eede375888bb1e336ba55ebc84e882494de9264dcd90a4f2aa",
+    "round2": "1edfc36ec4d3666fa171183abfd8029007e1b29197dd6a41285c339681d46f76",
+    "round3": "f8bd1e79f4c578b0393ac791c5997aafa0a7da9c964f849712613042f41d2d64"
+  },
   "checkpoints": {
     "baseline": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
     "gpr3": "b4257ffacbfbfd9a2018bb82c72f9a97902f388aeab68c45cecb3abf054f2308"
   },
-  "evaluation_sha256": {
-    "baseline": "79d8af882acb74a6c870bd35e93cd6f40d01229c6e8d3677d566fccbecde91e6",
-    "gpr3": "b24d04077cac5fa53a35b435877dba10a5a71e5e5df1ba6cec4869e09df51f87"
+  "baseline_feature_receipts_sha256": {
+    "round1": "08fe27dd3dbc682f48294a7ba4efe4898983a49a3ce361e9084ffe4a2b0879c0",
+    "round2": "56779e86bf331921cb45f4c83d11728127b1b0c085e7440b43065f7cd525ca6d",
+    "round3": "e7999280a2e8c239a14649d1671ad098c3cb1f5d72be5817be930ca52adef206"
   },
+  "road_geometry_sha256": "5ce0fd57da07b83221c0a4d117b0606b2d9c094c8de476a7d1176c78a4dc5b0f",
+  "gpr3_training_membership_sha256": "36fa02c3ab7b1327693f570f2575deb84e0affd5a565ca50f2b23d1290914722",
   "frames": [
     {
       "case": "sunny-midday",
       "title": "Sunny midday",
       "weather": "Sunny",
       "hour": 13,
-      "site": "A2256W000124",
-      "sample_id": "8a7fb0c8ddf70bc080e23f6302b508ecbbc88f621b8e693ae3ea4ff18d0c4bfd",
-      "index": 1197,
-      "rgb_sha256": "8a7fb0c8ddf70bc080e23f6302b508ecbbc88f621b8e693ae3ea4ff18d0c4bfd",
-      "semantic_sha256": "6fbdb481dbbf59920ae711c9a370c9a42b58287af85a77e859d3442c15ca4b49",
-      "native_pixel_sha256": "d5403bec4cd4be7b9bd8ff874f2392d4b1b3ebb35237a13d8fbd20c84a837495",
-      "lane_GT_pixels": 2570,
+      "site": "A2256W000308",
+      "sample_id": "5f1de2e71defcb3bd26a7de708f1cdc732ece6cc235093d8790545e83b84540a",
+      "cohort": "round1",
+      "index": 9797,
+      "rgb_sha256": "5f1de2e71defcb3bd26a7de708f1cdc732ece6cc235093d8790545e83b84540a",
+      "semantic_sha256": "77dbb56cd3f13788fcb0447a7204ad786d46f0016543b5f44ce6bcfa5f9dc815",
+      "native_pixel_sha256": "714d2f8ab5ad9a8948112dc7ade94b08eb6cfb8134282ef472827c1b27fd8f74",
+      "ground_truth_override_applied": true,
+      "heading_span_degrees": 0.3681,
+      "forward_link_arc_m": 14.008,
+      "lane_GT_pixels": 1985,
       "baseline_counts": [
-        2329,
-        52,
-        241
+        1554,
+        19,
+        431
       ],
-      "baseline_iou": 0.8882532418001525,
+      "baseline_iou": 0.7754491017964071,
       "gpr3_counts": [
-        2350,
-        38,
-        220
+        1517,
+        24,
+        468
       ],
-      "gpr3_iou": 0.9010736196319018,
+      "gpr3_iou": 0.7551020408163265,
       "assets": {
         "rgb": {
           "path": "assets/frames/sunny-midday-rgb.webp",
-          "sha256": "e063d13464b1827f92405a89428832505ad67d575d28e1d80f952c81a22e0e93"
+          "sha256": "1e3a41b72e81915091b9c094c03a8d4dc8a4ebd79ef9c5be0ea1b9667ed5882f"
         },
         "gt": {
           "path": "assets/frames/sunny-midday-gt.webp",
-          "sha256": "e6087405e93e8d2091e8c074c626535244f3780d19ae0949ecc268584177c1e9"
+          "sha256": "420c73ed4eed6424a98c0c4f84afac9b8501c7dc6d42ba64f7cc727e244275ff"
         },
         "baseline": {
           "path": "assets/frames/sunny-midday-baseline.webp",
-          "sha256": "ce266d7db3cbb9471da9767a24f0825901213560e2820ebca1db07dac30ce87a"
+          "sha256": "1861df8e195c2db61f05bb986059a310593d04db316d8bdee0b506d460c3fd7c"
         },
         "gpr3": {
           "path": "assets/frames/sunny-midday-gpr3.webp",
-          "sha256": "4797c65201d05bb9ff8e9643c6581484d03e18803f1a2d340f93e50b57e91c92"
+          "sha256": "8dd3ed8c22e25184a07a466a6f5a27a7052f93e2b7115b055f480b09a96f5cd9"
         }
       }
     },
@@ -57,128 +72,140 @@
       "case": "rainy-morning",
       "title": "Rainy morning",
       "weather": "Rainy",
-      "hour": 8,
-      "site": "A2256W000546",
-      "sample_id": "8bb1ac2f6c8caa5129964d6f1746356e892bc039169ed25f084f462590c54a9a",
-      "index": 1208,
-      "rgb_sha256": "8bb1ac2f6c8caa5129964d6f1746356e892bc039169ed25f084f462590c54a9a",
-      "semantic_sha256": "f0f9e341b2840c88a721bbf1a1e684da7d10f52e97a47be33efafc5c9477eac6",
-      "native_pixel_sha256": "cbd23c5b1110f03121f230c53b74da899657777287fab2941552ef8361a6189c",
-      "lane_GT_pixels": 1279,
+      "hour": 10,
+      "site": "A2256W000422",
+      "sample_id": "3f1188d9b11738c10850f7716ab3e8f4c10e1ba21e41cdc2a78b3991bd99bee4",
+      "cohort": "round2",
+      "index": 5062,
+      "rgb_sha256": "3f1188d9b11738c10850f7716ab3e8f4c10e1ba21e41cdc2a78b3991bd99bee4",
+      "semantic_sha256": "79b38a2fd72114a8ab5889639a042dffb370f86472cc442f844e5691553f9824",
+      "native_pixel_sha256": "8a6ff379b6c579c75f06f35530381fe19ab43b8aaa6d73c708b55ae62394b169",
+      "ground_truth_override_applied": false,
+      "heading_span_degrees": 2.1913,
+      "forward_link_arc_m": 28.598,
+      "lane_GT_pixels": 4998,
       "baseline_counts": [
-        1074,
-        112,
-        205
+        3678,
+        130,
+        1320
       ],
-      "baseline_iou": 0.7721063982746226,
+      "baseline_iou": 0.7172386895475819,
       "gpr3_counts": [
-        1074,
-        121,
-        205
+        3469,
+        71,
+        1529
       ],
-      "gpr3_iou": 0.7671428571428571,
+      "gpr3_iou": 0.6843558887354508,
       "assets": {
         "rgb": {
           "path": "assets/frames/rainy-morning-rgb.webp",
-          "sha256": "a0263149330490693a879fbd965c019c2e8c472bef5229ff4a1d217a8d3bdacf"
+          "sha256": "f0818ff7a8057cf2933653e946c29db3f840f11b1b5252d695226964865c8f93"
         },
         "gt": {
           "path": "assets/frames/rainy-morning-gt.webp",
-          "sha256": "8da8a7389e1c66c30f68895a5c990b923c0a8e41a272c08b1e129f36b8614af8"
+          "sha256": "d978265d1a1c2b2af13cb1074191639e7ee7d4644723f6f7358146a9f317fbe9"
         },
         "baseline": {
           "path": "assets/frames/rainy-morning-baseline.webp",
-          "sha256": "99465c6e04589fc5f82d5fd5ffa59033b4df8987c9fe36ede040b1ff8cc79586"
+          "sha256": "ddcfad87ab7c1f9ebca3c472fc4c736af758229a41f720a90386ff51bad1e356"
         },
         "gpr3": {
           "path": "assets/frames/rainy-morning-gpr3.webp",
-          "sha256": "5f03cdcf50a25ab6f9b92eb049cc5af3dc5127912e2b520b774a89cbc128de40"
+          "sha256": "c4cca38af91c02dad58b313993800603460a30f2cb45acca4fcaf6f055e53327"
         }
       }
     },
     {
-      "case": "snowy-night",
-      "title": "Snowy night",
+      "case": "snowy-afternoon",
+      "title": "Snowy afternoon",
       "weather": "Snowy",
-      "hour": 21,
-      "site": "A2256W001094",
-      "sample_id": "9ae1f3f796280ebc1fcd4b7515df71d2cf7b34a2b8abd342eabf995acc49c526",
-      "index": 1341,
-      "rgb_sha256": "9ae1f3f796280ebc1fcd4b7515df71d2cf7b34a2b8abd342eabf995acc49c526",
-      "semantic_sha256": "3201b654eaad3898c21821c6e96dd534c3510e1c36138ceed6522ff5386f6a64",
-      "native_pixel_sha256": "f374ea470ea10ef8686e6af060dca5dad25b73aed87e7d6b61cf6d1eae55b432",
-      "lane_GT_pixels": 1620,
+      "hour": 14,
+      "site": "A2256W000213",
+      "sample_id": "086e9228180c9ece88ede4430bc9602e7bbc655fd995668463501cfd6ad77350",
+      "cohort": "round2",
+      "index": 715,
+      "rgb_sha256": "086e9228180c9ece88ede4430bc9602e7bbc655fd995668463501cfd6ad77350",
+      "semantic_sha256": "cadeca06aabc3e6b9b38c66044ec8d6eb80b8d711112687675a1868fa6d47c43",
+      "native_pixel_sha256": "20405fb0a7b5e582e398c5ba94355e251a1e4f3610cc7660d268f04bd9a7df6d",
+      "ground_truth_override_applied": false,
+      "heading_span_degrees": 3.1659,
+      "forward_link_arc_m": 12.483,
+      "lane_GT_pixels": 3719,
       "baseline_counts": [
-        136,
-        0,
-        1484
+        3075,
+        93,
+        644
       ],
-      "baseline_iou": 0.08395061728395062,
+      "baseline_iou": 0.8066631689401889,
       "gpr3_counts": [
-        770,
-        38,
-        850
+        3062,
+        58,
+        657
       ],
-      "gpr3_iou": 0.4644149577804584,
+      "gpr3_iou": 0.8106963198305533,
       "assets": {
         "rgb": {
-          "path": "assets/frames/snowy-night-rgb.webp",
-          "sha256": "e059e99cde347cca5182fb80e376c6b9c4f1f9afe418f8b71887c7802c5c18ac"
+          "path": "assets/frames/snowy-afternoon-rgb.webp",
+          "sha256": "fbd53f73508e2c77647760620266d9436352c7f60ad30be66465400621f927ae"
         },
         "gt": {
-          "path": "assets/frames/snowy-night-gt.webp",
-          "sha256": "9db1ff23440c7530137b729c993177024d28669b230ea07a3412a650ba4f326c"
+          "path": "assets/frames/snowy-afternoon-gt.webp",
+          "sha256": "d2c9503d916e69b4eae9cf4cd9ffded4cd38ee58c84160e1616dc174eb7e5b0b"
         },
         "baseline": {
-          "path": "assets/frames/snowy-night-baseline.webp",
-          "sha256": "6dcdd98b4d47205621ebb8442ed9f4c457c0b3e29531f1fe7ca90868243d920f"
+          "path": "assets/frames/snowy-afternoon-baseline.webp",
+          "sha256": "857b68471195a554dccc21eac1569a29b37522968a2f8f41bf15b666af282da6"
         },
         "gpr3": {
-          "path": "assets/frames/snowy-night-gpr3.webp",
-          "sha256": "b0c47adcf49e417c632b3d35e64fe1b3c0a1612b906ce4329b7ac63a24cf4983"
+          "path": "assets/frames/snowy-afternoon-gpr3.webp",
+          "sha256": "a3cb80861b32ef7743438c00ecf96188eccb3f7b10e65f1a8407c0bbeebb9048"
         }
       }
     },
     {
-      "case": "foggy-dawn",
-      "title": "Foggy dawn",
+      "case": "foggy-morning",
+      "title": "Foggy morning",
       "weather": "Foggy",
-      "hour": 5,
-      "site": "A2256W000124",
-      "sample_id": "73e010fc70841818153c7dc11bbd125d19bb5eb86aec60ffe57b94460a174a2d",
-      "index": 996,
-      "rgb_sha256": "73e010fc70841818153c7dc11bbd125d19bb5eb86aec60ffe57b94460a174a2d",
-      "semantic_sha256": "1c0314ca57a8866b31da52ba399853358522fa9f7922d91a16b6e864e6142e4c",
-      "native_pixel_sha256": "52f1b8b54776d6ed12de2d8b8ba9abeadda0e6596adaf59ee9977ad8d7347003",
-      "lane_GT_pixels": 1987,
+      "hour": 8,
+      "site": "A2256W000420",
+      "sample_id": "5554682ed7c4f49b185abb65a2688623e8fc04601ec63d47d36cdc301b7f8301",
+      "cohort": "round2",
+      "index": 6866,
+      "rgb_sha256": "5554682ed7c4f49b185abb65a2688623e8fc04601ec63d47d36cdc301b7f8301",
+      "semantic_sha256": "fc10da2abefa0b90caba65abcc671c9bea43cbefacbb154be549cb5593e218eb",
+      "native_pixel_sha256": "b17c7d0c4d6b173436894264f209ab5f284b496eac0ea96e8e4cba3069736c0e",
+      "ground_truth_override_applied": false,
+      "heading_span_degrees": 0.167,
+      "forward_link_arc_m": 40,
+      "lane_GT_pixels": 1412,
       "baseline_counts": [
-        666,
-        21,
-        1321
+        937,
+        88,
+        475
       ],
-      "baseline_iou": 0.33167330677290835,
+      "baseline_iou": 0.6246666666666667,
       "gpr3_counts": [
-        1385,
-        34,
-        602
+        939,
+        69,
+        473
       ],
-      "gpr3_iou": 0.6853043047996041,
+      "gpr3_iou": 0.6340310600945307,
       "assets": {
         "rgb": {
-          "path": "assets/frames/foggy-dawn-rgb.webp",
-          "sha256": "69fabc6805d9aef4457f43a808aa78adab3425ffd64fbf5f813270ea37c64002"
+          "path": "assets/frames/foggy-morning-rgb.webp",
+          "sha256": "50a87bc0d7f1655facf33357db782ce99a13d82677c1b6aa274b101ea73f6e49"
         },
         "gt": {
-          "path": "assets/frames/foggy-dawn-gt.webp",
-          "sha256": "48852bdc7664fc6ca5a5632206094bf9948813ca68128b303fb69e436e13d87d"
+          "path": "assets/frames/foggy-morning-gt.webp",
+          "sha256": "6c3fae05d22098bd2bb2baed05b8ace2e615f9e4d936ed9cfb679fa3ac742031"
         },
         "baseline": {
-          "path": "assets/frames/foggy-dawn-baseline.webp",
-          "sha256": "1aa2b5c69af8e351639311a836dd5cdfb0247cfb62946114afc3a01c2ece03ba"
+          "path": "assets/frames/foggy-morning-baseline.webp",
+          "sha256": "8686bdfcc00d7c3198c814d79800acb55dd1f6574bfa764ececda23ff1467d2c"
         },
         "gpr3": {
-          "path": "assets/frames/foggy-dawn-gpr3.webp",
-          "sha256": "63a3d4c0403b709e77906bb6671ddb2221d9e881d1e6c56377db0c44b86f40c1"
+          "path": "assets/frames/foggy-morning-gpr3.webp",
+          "sha256": "58d9d2f0464a4bd17dfb556155a547370df8a23996ebccc728b3693690af08c6"
         }
       }
     },
@@ -186,91 +213,99 @@
       "case": "cloudy-dusk",
       "title": "Cloudy dusk",
       "weather": "Cloudy",
-      "hour": 18,
-      "site": "A2256W000546",
-      "sample_id": "6d1d1a92c56318723a0f11cdd2cc02cd431716b1abfad664a0d01459c477b01e",
-      "index": 935,
-      "rgb_sha256": "6d1d1a92c56318723a0f11cdd2cc02cd431716b1abfad664a0d01459c477b01e",
-      "semantic_sha256": "5e8b4b5e9aa8a2eb3dc9786bfb3439ea942700face8e989d42f497a53ad78a5d",
-      "native_pixel_sha256": "1dfd9db28af0d6b0dd6a335c17361e15ade8c5922075956c59f5fe4b56c8bf1c",
-      "lane_GT_pixels": 1596,
+      "hour": 17,
+      "site": "A2256W000320",
+      "sample_id": "e20b5c7311d416371b12261b05c2cdb579eb37893914fe0f29c2558d4d2a373e",
+      "cohort": "round1",
+      "index": 18994,
+      "rgb_sha256": "e20b5c7311d416371b12261b05c2cdb579eb37893914fe0f29c2558d4d2a373e",
+      "semantic_sha256": "c186d2eb5df7c7988ea8139901f7333af1720c034a2168b6a63f86376cb45a20",
+      "native_pixel_sha256": "ab1f42f5a4492ed3d6e969191f920a80e6abce0122e5cf2b37818f3a3cb95dde",
+      "ground_truth_override_applied": false,
+      "heading_span_degrees": 0.4229,
+      "forward_link_arc_m": 21.902,
+      "lane_GT_pixels": 1524,
       "baseline_counts": [
-        95,
-        0,
-        1501
+        1121,
+        64,
+        403
       ],
-      "baseline_iou": 0.05952380952380952,
+      "baseline_iou": 0.7059193954659949,
       "gpr3_counts": [
-        1017,
-        9,
-        579
+        1149,
+        56,
+        375
       ],
-      "gpr3_iou": 0.6336448598130842,
+      "gpr3_iou": 0.7272151898734177,
       "assets": {
         "rgb": {
           "path": "assets/frames/cloudy-dusk-rgb.webp",
-          "sha256": "0132bd5037b9ddc3fb0793058a7b2c5e9d7ead5cdc8ed356058fa86976ed5771"
+          "sha256": "c41b612de13a9ac6ce0727753de158e951cbf44b9612e57243e92d308a755468"
         },
         "gt": {
           "path": "assets/frames/cloudy-dusk-gt.webp",
-          "sha256": "0882bce38171802dabe3b005e240ad2ffd22b263c405a6bf94ee90c6039ddaf0"
+          "sha256": "3da1ade609c5e12ba4a1c0df1567868267b868c2e632eb23fa71b4d6412d8f90"
         },
         "baseline": {
           "path": "assets/frames/cloudy-dusk-baseline.webp",
-          "sha256": "b2cd7f8f637d7daaab50a68d2044e2e4be5681ec629538c672ebdee3894e0392"
+          "sha256": "a10d35383f6b408e29e10e5bfa9501e7b8b5200fe2a4837e046b62bd92a3a2cc"
         },
         "gpr3": {
           "path": "assets/frames/cloudy-dusk-gpr3.webp",
-          "sha256": "d04e652e1ddf19b589827601b92aedf65007e5f16ccce9f63f7939662a79e517"
+          "sha256": "08e671cb6e334cb702036ffc74a1a6b0c8a00a94f507fba1972704480d5c2331"
         }
       }
     },
     {
-      "case": "stormy-night",
-      "title": "Stormy night",
+      "case": "stormy-morning",
+      "title": "Stormy morning",
       "weather": "Storm",
-      "hour": 23,
-      "site": "A2256W001094",
-      "sample_id": "44df9aea3af476805f2793324a435cacfcaa30322f61e510e2846d396b4eed75",
-      "index": 578,
-      "rgb_sha256": "44df9aea3af476805f2793324a435cacfcaa30322f61e510e2846d396b4eed75",
-      "semantic_sha256": "836a3473d50976710eba648a365de167902ed257468ac686119cbf57d51a0ef5",
-      "native_pixel_sha256": "dc231b9a899dd1b1d0dd70bbede6c1f3d1f4feb72a8d1ba79d67c7d9622c84ba",
-      "lane_GT_pixels": 1761,
+      "hour": 7,
+      "site": "A2256W000302",
+      "sample_id": "41a788b37a4ae76a5a67db53945d2dc8f32b5560d7cc3d3e7532f62b76fbea74",
+      "cohort": "round3",
+      "index": 5204,
+      "rgb_sha256": "41a788b37a4ae76a5a67db53945d2dc8f32b5560d7cc3d3e7532f62b76fbea74",
+      "semantic_sha256": "d646e5207d9e00b7f27efcdfb9ce3df83b8e1182bd2c414d56718f3ed6bad862",
+      "native_pixel_sha256": "79c57fea4e16c03fa9df042097dc7b6d8bf851e5bf634a0129a3684668048905",
+      "ground_truth_override_applied": false,
+      "heading_span_degrees": 0.2751,
+      "forward_link_arc_m": 40,
+      "lane_GT_pixels": 2224,
       "baseline_counts": [
-        69,
-        0,
-        1692
+        1511,
+        53,
+        713
       ],
-      "baseline_iou": 0.039182282793867124,
+      "baseline_iou": 0.6635924462011419,
       "gpr3_counts": [
-        1175,
-        36,
-        586
+        1865,
+        22,
+        359
       ],
-      "gpr3_iou": 0.6538675570395103,
+      "gpr3_iou": 0.8303650934995548,
       "assets": {
         "rgb": {
-          "path": "assets/frames/stormy-night-rgb.webp",
-          "sha256": "b600580f10a96d48c2f229a0fce1f70b05328285be73efe5b9172cf951980216"
+          "path": "assets/frames/stormy-morning-rgb.webp",
+          "sha256": "c940e383c200d985bffad1ddd063a2bb9a855b18c9e7908e17e6b50abeb58662"
         },
         "gt": {
-          "path": "assets/frames/stormy-night-gt.webp",
-          "sha256": "c97a944afedae16ff3740a94fddb3c820ccf251ddca601a7cedc87663bf4c7a0"
+          "path": "assets/frames/stormy-morning-gt.webp",
+          "sha256": "8d26b4d0241fae1b1b7f46a133b6659e8dcdd64e35fc6144e50c29fe2f01a1b3"
         },
         "baseline": {
-          "path": "assets/frames/stormy-night-baseline.webp",
-          "sha256": "7a2158d3da3e9961bd48b5c7691dde21bdab74645d4b5e993900214a150cb364"
+          "path": "assets/frames/stormy-morning-baseline.webp",
+          "sha256": "247c1483856e72b3c431e390e4ab6f99cd7641c6a582a105aadf8e526731fa4b"
         },
         "gpr3": {
-          "path": "assets/frames/stormy-night-gpr3.webp",
-          "sha256": "c1274b8c34685f7647f6dcf6c47bd9328d67205428b2d4ff8ee0852d881bce94"
+          "path": "assets/frames/stormy-morning-gpr3.webp",
+          "sha256": "6a5a4b579c89f7ee01e1561ec17112a5e41b1e6e8a2128b78279d7b45df3a2ba"
         }
       }
     }
   ],
-  "split": "Final confirmation test: 2,160 frames; 3 roads \u00d7 6 weathers \u00d7 24 simulator hours \u00d7 5 frames.",
-  "selection": "Six weather/hour cells chosen without using predictions or IoU. Sorted road links assigned cyclically; each of the three roads contributes two frames. In each cell take the third of five sample IDs in lexical order.",
+  "split": "Six illustrative candidate-collection frames from the controlled study, across six distinct road links. None is in the original baseline training or cumulative GPr3 training membership. Quantitative final-test results are measured separately on 2,160 held-out frames.",
+  "selection": "Before opening model outputs, inspect RGB, corrected-GT support and route geometry. Select one scene per weather condition with visible lane paint, straight road geometry and roadside context. Maximum link-heading span over the available forward 40 m is 3.2 degrees.",
   "iou_definition": "Frame-level intersection / union of predicted and corrected reference white/yellow lane pixels at 640 \u00d7 360.",
   "mask_rules": "Semantic color white or yellow after nearest-neighbor resize; take road-marking argmax classes 1 and 2; exclude 12 top and bottom padding rows.",
   "preprocessing": "Original Camera-1 RGB encoded and decoded once with OpenCV JPEG quality 90, then project letterbox preprocessing. Mask overlay and camera view share the same original RGB resized with area interpolation.",
@@ -301,10 +336,10 @@
     "baseline": "ema_state_dict",
     "gpr3": "model_state_dict"
   },
-  "verification": "Each rebuilt RGB tensor and GT mask matched the locked evaluation input; both models\u2019 per-frame TP, FP and FN matched their official confirmation archives exactly.",
+  "verification": "Rebuilt inputs from the locked candidate RGB/semantic digests and original batch ordering. All baseline pixel counts must match the frozen official candidate-collection target shards. GPr3 is a new inference on these illustration frames, using the deployed checkpoint and the same pipeline. All counts and image round trips are checked.",
   "roi": {
     "path": "assets/frames/sunny-midday-regions.webp",
-    "sha256": "27a371ba0082a5dd34bdd7aa69edef3f82d2085cff4e93bd43ce3cca547b2921",
+    "sha256": "5fa98a377a4d6e76be13299075dc13ee52d3cfdee56d2f454dbb3ace46e55c0e",
     "case": "sunny-midday",
     "profile": "roi9-front-v1",
     "source_mask_sha256": "96871a98fc7ce4f268c4d9aacbc34603c720e4c7bf70964e5b238aa2375a9786",

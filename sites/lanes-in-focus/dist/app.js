@@ -6,18 +6,6 @@ const framePath = (index, layer) => 'assets/frames/' + studyCases[index].case + 
 const hour = index => String(studyCases[index].hour).padStart(2, '0') + ':00';
 const press = (buttons, active) => buttons.forEach(button => button.setAttribute('aria-pressed', String(button === active)));
 
-const heroButtons = all('[data-hero]');
-heroButtons.forEach(button => button.addEventListener('click', () => {
-  const index = Number(button.dataset.hero);
-  const name = studyCases[index].title;
-  const img = get('hero-image');
-  img.src = framePath(index, 'gpr3');
-  img.alt = name + ' simulator frame with GPr3 lane pixels highlighted in turquoise.';
-  get('hero-name').textContent = name;
-  get('hero-time').textContent = hour(index) + ' · Held-out test frame';
-  press(heroButtons, button);
-}));
-
 const scene = get('scene');
 const layer = get('layer');
 const baseLayer = get('base-layer');

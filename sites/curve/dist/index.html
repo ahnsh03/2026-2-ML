@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="CURVE estimates lane-mask quality before a frame is labeled. See how closely its estimates match measured IoU on 40,937 new simulator frames and how that guides review.">
-  <meta property="og:title" content="CURVE — Curating Unlabeled Road Video for Evaluation">
+  <meta property="og:title" content="CURVE: Curating Unlabeled Road Video for Evaluation">
   <meta property="og:description" content="How well did the model draw the lanes? CURVE estimates frame-level IoU from the camera image and the predicted mask, then prioritizes scenes for review.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/assets/hood-reflection/prediction.webp">
-  <title>CURVE — Curating Unlabeled Road Video for Evaluation</title>
+  <title>CURVE: Curating Unlabeled Road Video for Evaluation</title>
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -17,11 +17,11 @@
   <a class="skip" href="#scene-comparison">Skip to the driving examples</a>
   <main>
     <header class="masthead">
-      <h1><span class="short-title">CURVE</span><span class="full-title">Curating Unlabeled Road Video for Evaluation</span></h1>
+      <h1><span class="short-title">CURVE:</span> <span class="full-title">Curating Unlabeled Road Video for Evaluation</span></h1>
       <ul class="authors" aria-label="Authors in credit order">
         <li>Seunghyun Ahn</li>
-        <li>Jaeho Son</li>
         <li>Wontae Jang</li>
+        <li>Jaeho Son</li>
       </ul>
       <p class="affiliation">Smart Mobility Engineering, Inha University</p>
       <p class="project-lead">CURVE estimates lane-mask quality during a drive, records scenes worth reviewing, and uses the reviewed frames to retrain the lane model.</p>
@@ -109,7 +109,7 @@
           </div>
         </div>
       </fieldset>
-      <figcaption class="figure-caption">Colored overlays mark lane pixels. IoU measures overlap between a prediction and a reference label. A score of 1 means a perfect match. <a href="results/independent/scene-decisions.json">Frame scores and audit counts</a></figcaption>
+      <figcaption class="figure-caption">Colored overlays mark lane pixels. IoU measures overlap between a prediction and a reference label. A score of 1 means a perfect match. <a href="results/independent/scene-decisions.json">Frame scores and audit counts</a> · <a href="https://ahnsh03.github.io/2026-2-ML/curve/#frames">Compare baseline and GPr3 on six straight roads</a></figcaption>
     </figure>
 
     <article class="paper">
@@ -127,23 +127,23 @@
       <section id="recorder" aria-labelledby="monitor-title">
         <h2 id="monitor-title">When does a drive become a saved clip?</h2>
         <figure class="recorder">
-          <p id="recorded-drive">On the same road, a clear afternoon gives way to snow before sunrise. Watch the IoU estimate on the right and the recorder state at the bottom. The monitor has no reference labels during the drive.</p>
-          <video id="recorder-video" controls playsinline preload="none" width="1280" height="784" poster="assets/monitor/snow-drive-poster.jpg" aria-label="Continuous MORAI drive showing the transition from buffering to saving an event clip" aria-describedby="recorded-drive">
-            <source src="assets/monitor/snow-drive.mp4" type="video/mp4">
-            <track kind="captions" srclang="en" label="English" src="assets/monitor/snow-drive.vtt">
-            <a href="assets/monitor/snow-drive.mp4">Open the driving video</a>
+          <p id="recorded-drive">On a straight multi-lane road, the simulator switches from a clear afternoon to snow before sunrise. Watch the IoU estimate on the right and the recorder state at the bottom. The monitor has no reference labels during the drive.</p>
+          <video id="recorder-video" controls playsinline preload="none" width="1280" height="784" poster="assets/monitor/straight-drive-poster.jpg" aria-label="Continuous MORAI drive showing the transition from buffering to saving an event clip" aria-describedby="recorded-drive">
+            <source src="assets/monitor/straight-drive.mp4" type="video/mp4">
+            <track kind="captions" srclang="en" label="English" src="assets/monitor/straight-drive.vtt">
+            <a href="assets/monitor/straight-drive.mp4">Open the driving video</a>
           </video>
           <figcaption><nav class="chapters" aria-label="Video chapters">
-            <a href="assets/monitor/snow-drive.mp4#t=0" data-seconds="0"><time datetime="PT0S">0:00</time> Buffering</a>
-            <a href="assets/monitor/snow-drive.mp4#t=8.6" data-seconds="8.6"><time datetime="PT8.6S">0:08.6</time> Recording starts</a>
-            <a href="assets/monitor/snow-drive.mp4#t=33.7" data-seconds="33.7"><time datetime="PT33.7S">0:33.7</time> Clip closes</a>
-          </nav><p>Estimated lane IoU falls to <strong>0.651</strong>, below the appearance group’s 0.70 cutoff. Two successive high review scores trigger recording, including the moments before the trigger.</p>
+            <a href="assets/monitor/straight-drive.mp4#t=0" data-seconds="0"><time datetime="PT0S">0:00</time> Buffering</a>
+            <a href="assets/monitor/straight-drive.mp4#t=8.3" data-seconds="8.3"><time datetime="PT8.3S">0:08.3</time> Recording starts</a>
+            <a href="assets/monitor/straight-drive.mp4#t=33.4" data-seconds="33.4"><time datetime="PT33.4S">0:33.4</time> Clip closes</a>
+          </nav><p>Estimated lane IoU falls to <strong>0.505</strong>, below the appearance group’s 0.70 cutoff. Two successive high review scores trigger recording, including the moments before the trigger.</p>
           <p>When daylight returns, the monitor closes the clip and resumes buffering. We verified <strong>79 original camera frames</strong> in the saved clip and zero idle frames written to disk. The video ends with three frames from that clip.</p>
           <details class="result-detail" id="monitor-guide"><summary>What triggers recording?</summary>
-            <p>The GP estimates overlap with a future label and scores likely near-lane, far-lane and off-road marking errors. Image appearance sets the IoU cutoff. Frames below it receive a review score. In this drive the scores reached 0.785 and 0.714 in succession, both above the 0.6995 entry threshold. The recorder wrote zero idle camera frames to disk.</p>
+            <p>The GP estimates overlap with a future label and scores likely near-lane, far-lane and off-road marking errors. Image appearance sets the IoU cutoff. Frames below it receive a review score. In this drive the scores reached 0.771 and 0.875 in succession, both above the 0.6995 entry threshold. The recorder wrote zero idle camera frames to disk.</p>
             <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/guides/온라인_녹화_실행.md">Run the monitor</a> · <a href="https://github.com/ahnsh03/2026-2-ML/blob/main/models/online/current.json">Model and policy</a></p>
           </details>
-          <p class="source"><a href="assets/monitor/snow-drive.mp4">Open the 39-second video</a> · <a href="assets/monitor/snow-drive.json">Timing and recording evidence</a></p></figcaption>
+          <p class="source"><a href="assets/monitor/straight-drive.mp4">Open the 38-second video</a> · <a href="assets/monitor/straight-drive.json">Timing and recording evidence</a></p></figcaption>
         </figure>
       </section>
 
@@ -179,7 +179,15 @@
         <figure class="feature-map" id="feature-regions">
           <a class="roi-photo" href="assets/hood-reflection/regions.webp" aria-label="Open the full nine-region image">
             <img src="assets/hood-reflection/regions.webp" width="640" height="360" loading="lazy" alt="The camera view is split left and right in four bands above the hood. A turquoise lane prediction crosses the hood at the lower left.">
-            <span aria-hidden="true">Upper band</span><span aria-hidden="true">Horizon band</span><span aria-hidden="true">Far road</span><span aria-hidden="true">Near road</span><span aria-hidden="true">Hood</span>
+          <span class="roi-label upper left" aria-hidden="true">Upper band · left</span>
+          <span class="roi-label upper right" aria-hidden="true">Upper band · right</span>
+          <span class="roi-label horizon left" aria-hidden="true">Horizon band · left</span>
+          <span class="roi-label horizon right" aria-hidden="true">Horizon band · right</span>
+          <span class="roi-label far left" aria-hidden="true">Far road · left</span>
+          <span class="roi-label far right" aria-hidden="true">Far road · right</span>
+          <span class="roi-label near left" aria-hidden="true">Near road · left</span>
+          <span class="roi-label near right" aria-hidden="true">Near road · right</span>
+          <span class="roi-label hood center" aria-hidden="true">Hood</span>
           </a>
           <figcaption><strong>Where the 28 features come from</strong>
             Four bands each have a left and a right half. The hood is the ninth region.

@@ -4,53 +4,53 @@ const studyCases = [
     "title": "Sunny midday",
     "weather": "Sunny",
     "hour": 13,
-    "lane_GT_pixels": 2570,
-    "baseline_iou": 0.8882532418001525,
-    "gpr3_iou": 0.9010736196319018
+    "lane_GT_pixels": 1985,
+    "baseline_iou": 0.7754491017964071,
+    "gpr3_iou": 0.7551020408163265
   },
   {
     "case": "rainy-morning",
     "title": "Rainy morning",
     "weather": "Rainy",
-    "hour": 8,
-    "lane_GT_pixels": 1279,
-    "baseline_iou": 0.7721063982746226,
-    "gpr3_iou": 0.7671428571428571
+    "hour": 10,
+    "lane_GT_pixels": 4998,
+    "baseline_iou": 0.7172386895475819,
+    "gpr3_iou": 0.6843558887354508
   },
   {
-    "case": "snowy-night",
-    "title": "Snowy night",
+    "case": "snowy-afternoon",
+    "title": "Snowy afternoon",
     "weather": "Snowy",
-    "hour": 21,
-    "lane_GT_pixels": 1620,
-    "baseline_iou": 0.08395061728395062,
-    "gpr3_iou": 0.4644149577804584
+    "hour": 14,
+    "lane_GT_pixels": 3719,
+    "baseline_iou": 0.8066631689401889,
+    "gpr3_iou": 0.8106963198305533
   },
   {
-    "case": "foggy-dawn",
-    "title": "Foggy dawn",
+    "case": "foggy-morning",
+    "title": "Foggy morning",
     "weather": "Foggy",
-    "hour": 5,
-    "lane_GT_pixels": 1987,
-    "baseline_iou": 0.33167330677290835,
-    "gpr3_iou": 0.6853043047996041
+    "hour": 8,
+    "lane_GT_pixels": 1412,
+    "baseline_iou": 0.6246666666666667,
+    "gpr3_iou": 0.6340310600945307
   },
   {
     "case": "cloudy-dusk",
     "title": "Cloudy dusk",
     "weather": "Cloudy",
-    "hour": 18,
-    "lane_GT_pixels": 1596,
-    "baseline_iou": 0.05952380952380952,
-    "gpr3_iou": 0.6336448598130842
+    "hour": 17,
+    "lane_GT_pixels": 1524,
+    "baseline_iou": 0.7059193954659949,
+    "gpr3_iou": 0.7272151898734177
   },
   {
-    "case": "stormy-night",
-    "title": "Stormy night",
+    "case": "stormy-morning",
+    "title": "Stormy morning",
     "weather": "Storm",
-    "hour": 23,
-    "lane_GT_pixels": 1761,
-    "baseline_iou": 0.039182282793867124,
-    "gpr3_iou": 0.6538675570395103
+    "hour": 7,
+    "lane_GT_pixels": 2224,
+    "baseline_iou": 0.6635924462011419,
+    "gpr3_iou": 0.8303650934995548
   }
 ];
