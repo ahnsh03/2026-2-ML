@@ -1,13 +1,15 @@
-# CURVE 발표 자료 · 교정 GT 독립 실험
+# CURVE 최종 발표 근거 · m-v6 독립 3회와 누적 3회
 
-**발표 첫 수치**는 새 주행 40,937프레임에서 측정한 차선 IoU 추정 오차다. 동결한 GP의 MAE는 0.0623, RF 0.0707, OLS 0.0875였다. 같은 지리 분할의 과거 학습 라벨 중앙값을 주는 사후 비교 기준은 0.2603이었다. GP의 추정이 실측의 ±0.10 안에 들어온 장면은 32,351장(79.03%)이다. 1회차 개발 자료까지 같은 비중으로 평균하면 GP 0.0668, RF 0.0773, OLS 0.0905다. [추정값–실측값 그림](https://ahnsh03.github.io/2026-2-ML/#quality) · [최종 발표 대본·목차·편집용 PPT](https://github.com/ahnsh03/2026-2-ML/blob/main/docs/project-page/final-presentation.md)
+**같은 검수량에서 OLS·RF·GP는 무작위보다 중요 오류를 더 찾았고, 같은 양을 학습해도 독립 세 회차 모두 무작위보다 차선 IoU가 높았다. 누적 학습에서는 초기에 컸던 차이가 줄었다.** 독립 평균은 RF가 가장 높았고, 누적 12,288장 시점은 GP가 가장 높았다. [독립 비교표](https://github.com/ahnsh03/2026-2-ML/blob/main/scripts/experiments/cumulative_corrected_20261208/results/independent_table.png) · [누적 IoU 그래프](https://github.com/ahnsh03/2026-2-ML/blob/main/scripts/experiments/cumulative_corrected_20261208/results/cumulative_curve.png) · [영어 8분 대본](https://github.com/ahnsh03/2026-2-ML/blob/main/docs/project-page/final-presentation.md)
 
-새 두 세션을 링크 안에서 합쳤을 때 GP의 MAE가 RF보다 작은 곳은 69개 중 50개, OLS보다 작은 곳은 65개였다. 링크마다 동일 비중을 줘도 GP 0.0626, RF 0.0712, OLS 0.0880 순이었다. 한 링크에서 GP의 MAE는 최대 0.1694까지 커졌다. 이 결과는 새 세션에서의 반복성과 도로별 편차를 함께 보여준다. [도로별 표](https://ahnsh03.github.io/2026-2-ML/results/independent/quality-by-road.csv)
+| 비교 설계 | 매 회차 무엇에서 시작했나? | 발표에서 답할 질문 |
+|---|---|---|
+| 독립 3회 × 4방식 | 서로 다른 후보 묶음에서 매번 같은 원본 m-v6로 돌아간다. 각 방식이 고른 목록을 같은 후보 묶음에서 m-v6가 실제로 낸 오류에 대조한다. | 방식마다 4,096장씩 검수할 때 어떤 방식이 오류를 더 찾고, 재학습 이득이 세 묶음에서 반복되는가? |
+| 누적 3단계 × 4방식 | 독립 1회차의 모델 4개를 공유한다. 이후 각 방식은 자기 직전 인지모델로 새 묶음을 추론하고, 기존 자료와 자기 과거 편입분을 재사용한다. | 개선된 모델로 다음 데이터를 골라도 공통 시험에서 같은 예산의 무작위보다 앞서는가? |
 
+두 설계는 같은 교정 GT와 고정 시험 도로를 사용하며, 각각 12개 최종 평가 지점이 있다. 독립 학습 12건에 누적 2·3단계 학습 8건을 더해 서로 다른 최종 가중치는 20개다. 후보 GT는 각 회차 선택 목록을 고정한 뒤 연결했다. 누적 선별기 재보정에는 각 방식이 앞선 단계에 확보한 라벨을 사용했다. [부모 체크포인트와 선별 목록 원장](https://github.com/ahnsh03/2026-2-ML/blob/main/scripts/experiments/cumulative_corrected_20261208/results/checkpoints.csv)
 
-**12월 8일 기준, 독립 실험 12건이 완료됐다.** 회차마다 방식별로 4,096장씩 검수했을 때 학습 기반 세 방식은 무작위보다 약 2.47배 많은 중요 오류 장면을 찾았다. 고른 장면으로 재학습한 뒤 별도 도로에서 측정한 차선 IoU도 모든 회차에서 해당 회차 무작위보다 높았다. 전체 평균의 무작위 대비 차이는 +2.11~+2.25%p였다. [영문 프로젝트 페이지](https://ahnsh03.github.io/2026-2-ML/#review) · [한국어 요약](https://ahnsh03.github.io/2026-2-ML/results/independent/brief-ko.html)
-
-## 검수한 것과 학습한 것을 구분하기
+## 독립 실험에서 같은 검수량으로 찾은 중요 오류
 
 | 선별 방식 | 중요 오류 발견 / 12,288장 | 검수 정밀도 | 전체 중요 오류 회수율 | 예상 IoU 오차 MAE ↓ | 재학습 후 시험 IoU ↑ | 무작위 대비 차이 | 시험 중요 오류율 ↓ |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -18,7 +20,7 @@
 
 세 후보 묶음에 판정된 중요 오류 장면은 총 **23,803장**이다. 검수 정밀도의 분모는 방식당 검수한 12,288장, 회수율의 분모는 후보 전체의 중요 오류 23,803장이다. 앞의 네 수치 열은 원래 m-v6의 출력을 대상으로 한다. 오른쪽 세 열은 각 선별 목록으로 **재학습한 차선 모델**의 결과다. 중요 오류는 근거리 차선 누락·오검출 또는 상부·보닛의 차선 오검출이다. 원거리 오류는 순위 점수에 가중치 0.25로 반영한다. [집계표](https://ahnsh03.github.io/2026-2-ML/results/independent/summary.csv) · [선별 원장](https://ahnsh03.github.io/2026-2-ML/results/independent/selection.csv)
 
-## 회차마다 무엇이 달랐나
+## 독립 실험에서 재학습한 모델의 차선 IoU
 
 | 수집 묶음 | 후보 장수 | 중요 오류 전체 | 무작위 IoU | OLS IoU | RF IoU | GP IoU |
 |---|---:|---:|---:|---:|---:|---:|
@@ -29,6 +31,37 @@
 방식별로 매번 같은 m-v6에서 시작했다. OLS(선형회귀)·RF(랜덤 포리스트)·GP(가우시안 프로세스)는 같은 영상·추론 특징 28개, 분할별 동일한 1,400개 학습 장면과 동일한 환경별 문턱을 썼다. 무작위는 전체 후보에서 뽑았다. 각 방식은 신규 4,096장, 기존 자료 26,001장, 배치 4+4, 같은 시드와 18,000스텝을 사용했다. 기존에 보유한 선별기 학습용 라벨은 신규 편입 예산 밖에 있다.
 
 시험 2,160장은 후보와 도로가 분리된 세 시뮬레이터 도로 × 6개 날씨 × 24시간 × 5장이다. 조합 안에서 픽셀 TP·FP·FN을 합쳐 차선 IoU를 계산하고 432개 조합을 동일 가중했다. 결과표는 18,000스텝만 사용한다. 1회차는 정책 개발에 사용했다. 2·3회차는 같은 69개 도로 링크에서 다른 세션으로 촬영했으며 1회차 선별기를 동결해 적용했다. 학습 시드는 하나다. [최종 및 중간 체크포인트 원장](https://ahnsh03.github.io/2026-2-ML/results/independent/perception.csv) · [집계 출처 해시](https://ahnsh03.github.io/2026-2-ML/results/independent/study.json)
+
+## 누적 실험의 최종 비교
+
+아래 값은 독립 실험과 동일한 고정 시험 2,160장의 조건 균등 차선 IoU다. 네 경로 모두 41.74%에서 출발했다.
+
+| 누적 신규 라벨 | 무작위 | OLS | RF | GP |
+|---:|---:|---:|---:|---:|
+| 0 | 41.74% | 41.74% | 41.74% | 41.74% |
+| 4,096 | 62.39% | 65.45% | 65.90% | 65.13% |
+| 8,192 | 67.34% | 67.67% | 67.72% | 67.75% |
+| 12,288 | 68.64% | 68.66% | 68.36% | 69.09% |
+
+같은 예산에서 GP와 무작위의 차이는 **+2.74 → +0.41 → +0.45%p**였다. 마지막 단계에서 OLS는 무작위보다 +0.03%p, RF는 −0.27%p였다. 예를 들어 GP가 출발점에서 얻은 +27.35%p에는 추가 라벨과 학습 자체의 효과도 들어 있다. 무작위 경로에서도 +26.90%p 올랐다. 차이는 반올림 전 원수치에서 계산했다. [시험 IoU와 무작위 대비 차이](https://github.com/ahnsh03/2026-2-ML/blob/main/scripts/experiments/cumulative_corrected_20261208/results/cumulative.csv)
+
+기존 1,404장에서는 전체 픽셀을 합산해 차선 IoU를 따로 계산했다. m-v6의 89.55%에서 누적 3단계 무작위 88.95%, OLS 89.06%, RF 89.09%, GP 89.03%로 모두 소폭 하락했다. 두 시험은 데이터 구성과 평균 방식이 다르다.
+
+**오류 회수와 학습 이득의 차이.** 누적 3단계에서 GP 경로의 직전 인지모델은 새 후보 20,469장 중 907장에서 중요 오류를 냈다. GP는 그중 639장을 찾아 **회수율 70.45%**를 기록했다. 검수한 4,096장 중 중요 오류의 비율은 **15.60%**였다. 907장을 모두 골라도 이 예산에서 가능한 수율은 22.14%다. 이 수치는 오류가 줄어든 뒤 고정 예산에서 생기는 제약을 보여준다. 재학습 격차가 좁아진 원인이나 더 복잡한 인지 과제에서의 효과는 이번 실험으로 판별할 수 없다. 2단계부터는 방식마다 부모 모델과 후보의 실제 오류 수가 달라지므로, 방식 간 재학습 효과는 위 공통 시험으로 비교한다. [누적 선별 원장](https://github.com/ahnsh03/2026-2-ML/blob/main/scripts/experiments/cumulative_corrected_20261208/results/cumulative_selection.csv)
+
+같은 GP 경로에서 부모 모델의 프레임 IoU를 추정한 MAE는 2단계 0.1735, 3단계 0.0476이었다. GP 불확실성은 통제 실험에서 진단값으로 저장했고, 검수 순위에는 평균 예측을 사용했다. 방식당 학습 시드는 하나이며 누적 경로도 하나다. [부모별 품질 추정 결과](https://ahnsh03.github.io/2026-2-ML/#quality-transfer)
+
+## 영어 발표에서 읽을 문장
+
+> We tested selection in two ways. First, we restarted the same lane model on each of three collections. With the same review budget, GP found 11,907 important error frames and random sampling found 4,827. All three learned selectors beat random sampling on held-out roads in every collection. Random forest had the highest average test IoU, 67.07%. Then we let each method continue from its own checkpoint. GP finished highest at 69.09%, compared with 68.64% for random sampling. Its lead was 2.74 percentage points after the first round and 0.45 at the end.
+
+발표는 보닛 반사 사례로 선별 방법을 소개한다. 웹 첫 화면은 세 가지 결정을 보여준다. 기존 교차로 라벨은 점선 10개를 수정했다(당시 GP 예상 0.503, 원본 실측 0.124, 수정 후 0.655). 맑은 06시의 보닛 오검출은 GP가 선별했고(예상 0.122, 실측 0.052), 폭풍우 속에서 차선이 잘 맞은 장면은 선별 목록 밖에 있었다(예상 0.823, 실측 0.885). 교차로 점선 오류에 대한 오프라인 검수 집계는 1회차의 후향적 결과다. [세 장면과 원장](https://ahnsh03.github.io/2026-2-ML/#scene-comparison)
+
+## m-v6 프레임별 품질 추정
+
+새로 수집한 2·3회차 40,937프레임에서 m-v6의 예상 차선 IoU와 교정 GT로 얻은 실측 IoU를 비교했다. 동결한 GP의 MAE는 0.0623, RF 0.0707, OLS 0.0875였다. 같은 지리 분할의 과거 학습 라벨 중앙값을 주는 사후 비교 기준은 0.2603이었다. GP의 추정이 실측의 ±0.10 안에 들어온 장면은 32,351장(79.03%)이다. 1회차 개발 자료까지 같은 비중으로 평균하면 GP 0.0668, RF 0.0773, OLS 0.0905다. [추정값–실측값 그림](https://ahnsh03.github.io/2026-2-ML/#quality) · [최종 발표 대본·목차·편집용 PPT](https://github.com/ahnsh03/2026-2-ML/blob/main/docs/project-page/final-presentation.md)
+
+새 두 세션을 링크 안에서 합쳤을 때 GP의 MAE가 RF보다 작은 곳은 69개 중 50개, OLS보다 작은 곳은 65개였다. 링크마다 동일 비중을 줘도 GP 0.0626, RF 0.0712, OLS 0.0880 순이었다. 한 링크에서 GP의 MAE는 최대 0.1694까지 커졌다. 이 결과는 새 세션에서의 반복성과 도로별 편차를 함께 보여준다. [도로별 표](https://ahnsh03.github.io/2026-2-ML/results/independent/quality-by-road.csv)
 
 ## 어떤 장점을 발표할 수 있나
 
@@ -52,24 +85,3 @@
 **“GP가 제일 안정적이었나?”** 모니터의 예상 IoU는 세 회차 모두 GP가 가장 정확했다. 재학습 후 회차 간 시험 IoU의 최고–최저 폭은 RF 1.77%p, OLS 2.53%p, GP 2.76%p, 무작위 4.08%p였다. 근거리 차선 누락률은 RF가 10.65%로 가장 낮았고, 근거리 오검출률은 OLS가 6.13%로 가장 낮았다. GP는 각각 11.30%, 6.44%였다. 무엇을 안정성으로 부르는지 먼저 지표를 명시한다. 실제 차량의 안전 성능은 측정 범위 밖이다.
 
 **“모니터의 예상 IoU가 0.5면 어느 정도 정확한가?”** 새 주행 두 묶음 40,937장에 대해 기존 GP 예측값과 교정 GT를 연결했다. 예상 IoU가 0.4 이상 0.6 미만인 5,257장에서 예측 평균은 0.496, 실제 평균은 0.541이었고 개별 절대오차의 평균은 0.110이었다. 0.8 이상인 10,524장의 평균 절대오차는 0.025였다. 예상 IoU는 차선 마스크가 정답과 겹칠 정도이며, 한 장면이 실패할 확률은 이 값으로 해석할 수 없다. [구간별 오차와 표본 수](https://ahnsh03.github.io/2026-2-ML/#quality-bands)
-
-## 영어 발표에서 읽을 문장
-
-> On two new driving sessions, the Gaussian process estimated frame-level lane IoU with a mean absolute error of 0.0623 across 40,937 frames. With the same review budget, GP selection found about 97 important error frames per 100 reviewed, compared with 39 under random sampling. In a separate retraining test, random forest had the highest average lane IoU.
-
-발표의 첫 그림은 같은 13시의 날씨·장소·라벨 차이를 설명한다. 맑은 교차로 장면은 시뮬레이터가 유도 점선을 정지선으로 분류한 예다. 같은 예측에 검수 라벨을 적용하면 프레임 IoU가 0.124에서 0.655가 된다. 독립 실험은 이 유형의 확정 교정을 반영한 GT를 사용한다. 시간 절약을 숫자로 환산하거나 이 사례를 인지모델 실패로 집계해 소개하지 않는다. [장면 근거](https://ahnsh03.github.io/2026-2-ML/#scene-comparison)
-
-## 누적 실험의 최종 비교
-
-재학습 후에도 IoU 추정 오차가 일정할지는 단계별로 확인했다. 각 선별 목록을 확정하고 교정 GT를 열어 대조한 결과, GP 분기의 직전 차선 모델에 대한 MAE는 단계 2에서 0.1735, 단계 3에서 0.0476이었다. GP가 회수한 해당 부모의 중요 오류는 각각 1,019/1,705장(59.77%), 639/907장(70.45%)이었다. 모델과 학습 이력에 따라 같은 후보의 실제 오류가 달라진다. 이 분모를 이용해 OLS·RF·GP를 같은 목표물에 대한 측정처럼 순위를 매기지 않는다. [부모 바뀐 뒤의 품질 추정](https://ahnsh03.github.io/2026-2-ML/#quality-transfer)
-
-
-
-| 누적 신규 라벨 | 무작위 | OLS | RF | GP |
-|---:|---:|---:|---:|---:|
-| 0 | 41.74% | 41.74% | 41.74% | 41.74% |
-| 4,096 | 62.39% | 65.45% | 65.90% | 65.13% |
-| 8,192 | 67.34% | 67.67% | 67.72% | 67.75% |
-| 12,288 | 68.64% | 68.66% | 68.36% | 69.09% |
-
-같은 시험 2,160장에서 4,096장 단계의 세 학습 방식은 무작위보다 2.74~3.52%p 높았다. 8,192장에서는 0.33~0.41%p였다. 12,288장의 무작위 대비 차이는 OLS +0.03%p, RF -0.27%p, GP +0.45%p였다. 이 경로의 최종 최고값은 GP 69.09%였다. 이 경로에서는 선별 방식 간 재학습 격차가 초기보다 작아졌다. 1단계 체크포인트 4개는 독립 1회차와 공유하고 2·3단계는 새로 학습한 8개다. 방식마다 한 경로를 관측했다. [공개 단계별 수치](https://ahnsh03.github.io/2026-2-ML/#cumulative) · [모델 계보와 가중치](https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-cumulative-20261208)
