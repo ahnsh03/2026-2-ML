@@ -52,77 +52,87 @@
 
       <section class="teaser" id="scene-comparison" aria-labelledby="teaser-title">
         <h2 id="teaser-title">Which driving scenes are worth labeling?</h2>
-        <p class="figure-intro"><strong>Before labeling,</strong> the Gaussian process (GP) ranks frames using the image and predicted lanes. <strong>After labeling,</strong> a large gap between estimated and measured lane overlap (IoU) can help reviewers find incorrect or inconsistent labels.</p>
-        <fieldset class="scene-picker">
-          <legend class="visually-hidden">Compare three review decisions</legend>
-          <input type="radio" name="scene" id="clear-road" aria-controls="hood-reflection" checked>
-          <label for="clear-road">Label the clear road</label>
-          <input type="radio" name="scene" id="storm-approach" aria-controls="storm-approach-frames">
-          <label for="storm-approach">Defer the storm frame</label>
-          <input type="radio" name="scene" id="sunny-junction" aria-controls="sunny-junction-frames">
-          <label for="sunny-junction">Recheck the junction label</label>
-          <label class="zoom-control"><input type="checkbox" id="scene-zoom"> Enlarge the same detail in all views</label>
+        <p class="figure-intro">Can you tell where the lane model went wrong from the camera image alone? Pick a scene and decide whether you’d review it. Then compare the baseline prediction with the ground truth (GT).</p>
+        <div class="inspector" id="frame-inspector" hidden>
+          <div class="inspector-canvas">
+            <div class="inspector-photo" id="frame-photo">
+              <img id="frame-left" src="assets/hood-reflection/camera.webp" width="640" height="360" alt="A clear road bending away from the car at dawn.">
+              <div class="inspector-overlay" hidden><img id="frame-right" width="640" height="360" alt=""></div>
+              <span class="frame-tag" id="left-tag">Camera RGB</span>
+              <span class="frame-tag" id="right-tag" hidden></span>
+              <span class="frame-divider" aria-hidden="true" hidden><span>↔</span></span>
+              <input id="frame-split" type="range" min="0" max="100" value="50" aria-label="Comparison divider" hidden>
+            </div>
+            <div class="frame-controls" id="frame-controls" hidden>
+              <label>Compare <select id="frame-pair">
+                <option value="prediction-reference">Baseline / Ground truth</option>
+                <option value="camera-prediction">Camera RGB / Baseline</option>
+                <option value="camera-reference">Camera RGB / Ground truth</option>
+              </select></label>
+              <label id="junction-reference" hidden>Ground truth <select id="frame-reference">
+                <option value="original">Original label</option>
+                <option value="corrected">Corrected label</option>
+              </select></label>
+              <label class="frame-zoom"><input id="scene-zoom" type="checkbox"> Enlarge detail</label>
+            </div>
+            <p id="frame-help" class="inspector-help" hidden>Drag the divider or use the arrow keys to compare the same road markings.</p>
+          </div>
 
-          <div class="scene" id="hood-reflection">
-            <p class="scene-guide"><strong>Label this frame.</strong> At 06:00 the lane model mistook a reflection on the hood for a lane and missed much of the bend.</p>
-            <div class="scene-note">
-            <!-- BEGIN case results -->
-        <p>GP estimate <strong>0.122 IoU</strong> · Measured after selection <strong>0.052</strong></p>
-        <!-- END case results -->
-              <a class="region-link" href="#feature-regions">See how the camera view is divided</a>
+          <div class="inspector-side">
+            <fieldset class="frame-gallery">
+              <legend>Choose a scene</legend>
+              <button id="clear-road" type="button" aria-pressed="true" aria-controls="hood-reflection"><img src="assets/hood-reflection/camera.webp" width="160" height="90" alt=""><span>Clear morning</span></button>
+              <button id="storm-approach" type="button" aria-pressed="false" aria-controls="storm-approach-frames"><img src="assets/storm-approach/camera.webp" width="160" height="90" alt=""><span>Heavy rain</span></button>
+              <button id="sunny-junction" type="button" aria-pressed="false" aria-controls="sunny-junction-frames"><img src="assets/sunny-junction/camera.webp" width="160" height="90" alt=""><span>Sunny junction</span></button>
+            </fieldset>
+
+            <div id="frame-guess" class="frame-decision">
+              <h3>Would you send this frame for review?</h3>
+              <div class="guess-actions">
+                <button type="button" data-guess="Review">Review it</button>
+                <button type="button" data-guess="Pass">Pass for now</button>
+              </div>
+              <button class="frame-text-button" type="button" data-guess="">Reveal without guessing</button>
             </div>
-            <figure><figcaption>Camera image</figcaption>
-              <a href="assets/hood-reflection/camera.webp"><img width="640" height="360" src="assets/hood-reflection/camera.webp" alt="A bright streak runs across the front left of the hood as the road bends left."></a>
-            </figure>
-            <figure><figcaption>Lane model prediction</figcaption>
-              <a href="assets/hood-reflection/prediction.webp"><img width="640" height="360" src="assets/hood-reflection/prediction.webp" alt="Turquoise covers the reflection on the hood and a short piece of the right lane."></a>
-            </figure>
-            <figure><figcaption>Reference checked after selection</figcaption>
-              <a href="assets/hood-reflection/reference.webp"><img width="640" height="360" src="assets/hood-reflection/reference.webp" alt="The reference follows both markings around the bend and leaves the hood clear."></a>
-            </figure>
-          </div>
-          <div class="scene" id="storm-approach-frames">
-            <p class="scene-guide"><strong>Defer this frame.</strong> Even in heavy rain, the predicted lanes follow the markings around the bend. The frame stayed outside the first collection’s 4,096 review slots.</p>
-            <p class="scene-note">GP estimate <strong>0.823 IoU</strong> · Measured after selection <strong>0.885</strong></p>
-            <figure>
-              <figcaption>Camera image</figcaption>
-              <a href="assets/storm-approach/RGB.png"><img loading="lazy" width="640" height="360" src="assets/storm-approach/camera.webp" alt="Rain streaks cross the dark road. A yellow line and a white edge line curve toward the covered section."></a>
-            </figure>
-            <figure>
-              <figcaption>Lane model prediction</figcaption>
-              <a href="assets/storm-approach/m-v6.png"><img class="lane-layer" loading="lazy" width="640" height="360" src="assets/storm-approach/prediction.webp" alt="The model picks up the yellow lines near the hood and follows the white line on the right through the curve."></a>
-            </figure>
-            <figure>
-              <figcaption>Reference checked after selection</figcaption>
-              <a href="assets/storm-approach/GT_lane_overlay.png"><img class="lane-layer" loading="lazy" width="640" height="360" src="assets/storm-approach/simulator.webp" alt="The simulator labels trace the same curve and lane edges toward the entrance."></a>
-            </figure>
-          </div>
-          <div class="scene" id="sunny-junction-frames">
-            <p class="scene-guide"><strong>This junction already has a label.</strong> In an offline check, a reviewer can compare the GP estimate with the IoU measured against that label. Here the model traced the two rows of white dashes, but the simulator labeled them as stop lines.</p>
-            <figure>
-              <figcaption>Camera image</figcaption>
-              <a href="assets/sunny-junction/RGB.png"><img loading="lazy" width="640" height="360" src="assets/sunny-junction/camera.webp" alt="Two rows of white dashes fork ahead of the hood at a sunlit intersection."></a>
-            </figure>
-            <figure>
-              <figcaption>Lane model prediction</figcaption>
-              <a href="assets/sunny-junction/m-v6.png"><img class="lane-layer" loading="lazy" width="640" height="360" src="assets/sunny-junction/prediction.webp" alt="Green predictions follow the two rows of dashes in the foreground."></a>
-            </figure>
-            <figure id="junction-reference">
-              <figcaption><span class="as-recorded">Simulator label</span><span class="after-review">Reviewed label</span></figcaption>
-              <a class="as-recorded" href="assets/sunny-junction/GT_lane_overlay.png"><img class="lane-layer" loading="lazy" width="640" height="360" src="assets/sunny-junction/simulator.webp" alt="The simulator labels the lane edges farther ahead and leaves the two rows of foreground dashes out of its lane mask."></a>
-              <a class="after-review" href="assets/sunny-junction/reviewed-lanes.png"><img class="lane-layer" loading="lazy" width="640" height="360" src="assets/sunny-junction/reviewed.webp" alt="The reviewed lane mask includes the forked white dashes in front of the hood."></a>
-            </figure>
-            <div class="scene-note">
-              <label class="audit-toggle"><input type="checkbox" aria-controls="junction-reference"> Show reviewed label</label>
-              <p>The GP estimated <strong>0.503 IoU</strong>. The same lane prediction scored <strong>0.124</strong> against the original label and <strong>0.655</strong> after a reviewer corrected ten dashes. Toggle the label to see which pixels changed.</p>
-              <details class="result-detail" id="label-audit"><summary>How can this help audit existing labels?</summary>
-                <p>When the two IoU values differ sharply, a reviewer checks the image, the predicted mask and the stored label to see what caused the gap. Comparing similar frames can also reveal inconsistent labeling, such as the same kind of road marking being assigned different classes across scenes.</p>
-                <p>We replayed the first collection using the original labels and the saved pilot GP scores. Reviewing the 4,096 frames where the estimate most exceeded the measurement would have surfaced <strong>638 of 1,988</strong> known dash-label errors. Taking the 4,096 lowest measured IoUs would have surfaced 549. This retrospective check covers one simulator labeling issue.</p>
+            <div id="frame-result" class="frame-decision" hidden>
+              <p id="frame-choice" hidden></p>
+              <div id="hood-reflection" class="frame-case" data-record="hood-reflection" data-prediction="prediction.webp" data-reference="reference.webp" hidden>
+                <h3>Review the clear road</h3>
+                <p>The baseline drew a lane on a hood reflection and missed much of the bend. The GP flagged this frame for review. <a href="#feature-regions">See the regions used to estimate quality</a>.</p>
+              </div>
+              <div id="storm-approach-frames" class="frame-case" data-record="storm-approach" data-prediction="m-v6.png" data-reference="GT_lane_overlay.png" hidden>
+                <h3>Pass on this rain scene</h3>
+                <p>The baseline followed the lane markings through heavy rain. The GP gave this frame a high quality estimate and left it outside the review budget.</p>
+              </div>
+              <div id="sunny-junction-frames" class="frame-case" data-record="Relabel the junction" data-prediction="m-v6.png" data-reference="GT_lane_overlay.png" data-corrected="reviewed-lanes.png" hidden>
+                <h3>Recheck the junction label</h3>
+                <p>The baseline traced the visible guide dashes. The simulator labeled them as stop lines. Switch the ground truth from original to corrected to see what changed.</p>
+              </div>
+              <dl class="frame-metrics">
+                <div><dt>GP-estimated IoU</dt><dd id="frame-estimate"></dd></div>
+                <div><dt id="frame-measure-label">Measured IoU</dt><dd id="frame-measure"></dd></div>
+              </dl>
+              <p class="inspector-help">The GP estimates quality before labeling. Measured IoU is the overlap between the baseline lane mask and the selected reference, on a scale from 0 to 1.</p>
+              <details class="result-detail" id="label-audit" hidden><summary>What did the label audit find?</summary>
+                <p>Correcting ten guide dashes changed this frame’s measured IoU from 0.124 to 0.655. The baseline prediction stayed the same.</p>
+                <p>In a retrospective check, reviewing the 4,096 frames where the pilot GP estimate most exceeded the original measurement would have surfaced 638 of 1,988 known dash-label errors. Selecting the lowest measured IoUs would have surfaced 549.</p>
               </details>
+              <button id="frame-reset" class="frame-text-button" type="button">Back to camera RGB</button>
             </div>
+            <span class="visually-hidden" role="status" id="frame-announcement"></span>
           </div>
-        </fieldset>
-        <p class="figure-caption">Colored overlays mark lane pixels. IoU measures overlap between a prediction and a reference label. A score of 1 means a perfect match. <a href="results/independent/scene-decisions.json">Frame scores and audit counts</a></p>
+        </div>
+        <!-- BEGIN case results -->
+        <script type="application/json" id="frame-score-data">{"Relabel the junction": {"estimated_iou": 0.5034503711692078, "original_measured_iou": 0.12448132780082988, "reviewed_measured_iou": 0.6548196015078083}, "hood-reflection": {"estimated_iou": 0.12231119676877333, "measured_iou": 0.052028491793124805}, "storm-approach": {"estimated_iou": 0.8227922313734981, "measured_iou": 0.8849307322589766}}</script>
+        <!-- END case results -->
+        <noscript>
+          <p>Choose a camera image first, then open its baseline prediction and reference mask.</p>
+          <ul>
+            <li>Clear morning · <a href="assets/hood-reflection/camera.webp">Camera</a> · <a href="assets/hood-reflection/prediction.webp">Baseline</a> · <a href="assets/hood-reflection/reference.webp">GT</a></li>
+            <li>Heavy rain · <a href="assets/storm-approach/RGB.png">Camera</a> · <a href="assets/storm-approach/m-v6.png">Baseline</a> · <a href="assets/storm-approach/GT_lane_overlay.png">GT</a></li>
+            <li>Sunny junction · <a href="assets/sunny-junction/RGB.png">Camera</a> · <a href="assets/sunny-junction/m-v6.png">Baseline</a> · <a href="assets/sunny-junction/GT_lane_overlay.png">Original GT</a> · <a href="assets/sunny-junction/reviewed-lanes.png">Corrected GT</a></li>
+          </ul>
+        </noscript>
       </section>
 
       <section id="abstract" aria-labelledby="flywheel-title">
@@ -293,6 +303,7 @@
         </div>
 
         <h3 id="retraining">Do the selected frames improve lane detection?</h3>
+        <p><a href="https://ahnsh03.github.io/2026-2-ML/showcase/#frames">Compare baseline and GPr3 predictions on held-out frames</a> to see how the lane masks changed after retraining.</p>
         <p id="iou-definition">Lane intersection over union (IoU) measures the overlap between the predicted and reference white and yellow lane pixels. We give equal weight to each road, weather and hour combination on the final test.</p>
         <!-- BEGIN retraining results -->
         <p>We retrained one copy of m-v6 per selector and collection. All nine learned selections beat their matched random baseline. RF led in collection 1, GP in collection 2 and OLS in collection 3.</p>
@@ -391,6 +402,7 @@
       </section>
     </article>
   </main>
+  <script src="scene-inspector.js"></script>
   <script>
     const player = document.getElementById("recorder-video");
     document.querySelector(".chapters").addEventListener("click", event => {
@@ -407,7 +419,7 @@
       if (!panel) return;
       const details = panel.closest("details");
       if (details) details.open = true;
-      const view = panel.closest(".scene, .delta-panel");
+      const view = panel.closest(".delta-panel");
       if (view) {
         const radio = document.querySelector('input[type="radio"][aria-controls="' + view.id + '"]');
         if (radio) radio.checked = true;

@@ -403,9 +403,11 @@ def build(site, table, save_svg):
 <section id="files"><h2>실험 결과 내려받기</h2><p><a href="summary.csv" download>요약 CSV</a> · <a href="selection.csv" download>선별 원장</a> · <a href="perception.csv" download>체크포인트 점수</a> · <a href="review-yield.svg">검수 수율 그림</a> · <a href="retraining-gain.svg">재학습 비교 그림</a> · <a href="../../index.html#weather-hour">날씨·시각별 차이</a></p></section>
 </main></body></html>"""
     (folder / "brief-ko.html").write_text(brief + "\n")
-    sample=spec['example']
-    case = (f"<p>GP estimate <strong>{sample['estimated_iou']:.3f} IoU</strong> · "
-            f"Measured after selection <strong>{sample['measured_iou']:.3f}</strong></p>")
+    scene_records = json.loads((folder / "scene-decisions.json").read_text())["cases"]
+    scene_scores = {r["case"]: {key: r[key] for key in (
+        "estimated_iou", "measured_iou", "original_measured_iou", "reviewed_measured_iou"
+    ) if key in r} for r in scene_records}
+    case = f'<script type="application/json" id="frame-score-data">{json.dumps(scene_scores)}</script>'
     blocks={"overview":overview,"comparison":comparison,"case":case,"review":review_block,"retraining":retraining,"quality":quality,"cumulative":cumulative,"protocol":protocol}
     index=site/'index.html'
     page=index.read_text()

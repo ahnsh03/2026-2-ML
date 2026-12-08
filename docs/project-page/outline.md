@@ -4,7 +4,7 @@ CURVE Paper는 세 장면으로 연구 질문을 소개하고, 데이터 플라�
 
 | 순서 | Paper 섹션 | 들어가는 근거와 자료 |
 |---|---|---|
-| 1 | [Which driving scenes are worth labeling?](https://ahnsh03.github.io/2026-2-ML/paper/#scene-comparison) | 보닛 반사 오검출, 폭풍우 속 정상 예측, 교차로 점선 라벨 교정을 원본·예측·참조로 비교한다. 처음 두 장면은 라벨링 전 선별, 마지막은 라벨링 후 검수 사례다. |
+| 1 | [Which driving scenes are worth labeling?](https://ahnsh03.github.io/2026-2-ML/paper/#scene-comparison) | 세 장면의 RGB만 보고 검수 여부를 먼저 선택한다. 결과를 열면 같은 프레임의 baseline·GT를 슬라이더로 대조하고 GP 추정 IoU, GT 실측 IoU, 검수 이유를 확인한다. 교차로에서는 원본·교정 GT를 전환한다. 처음 두 장면은 라벨링 전 선별, 마지막은 라벨링 후 검수 사례다. |
 | 2 | [How does CURVE work?](https://ahnsh03.github.io/2026-2-ML/paper/#abstract) | 온라인에서는 트리거가 클립을 저장한다. 오프라인 실험에서는 회차당 약 2만 장에서 라벨을 가리고 4,096장을 선별해 검수에 보낸다. GT 검수와 차선 모델 재학습, 갱신된 출력으로 GP를 재보정하는 순서를 설명한다. |
 | 3 | [How well can we estimate lane quality without labels?](https://ahnsh03.github.io/2026-2-ML/paper/#method) | 9영역 그림에서 카메라 특징 10개와 모델 출력 특징 18개를 설명한다. 새 주행 40,937장의 예측·실측 IoU 밀도 그림과 OLS·RF·GP 오차 비교로 GP의 MAE 0.0623과 ±0.10 이내 79.0%를 제시한다. 특징 축소 실험, 도로별 편차, 모델 갱신 후 보정 결과는 펼침 자료로 둔다. |
 | 4 | [Online · When should the system record?](https://ahnsh03.github.io/2026-2-ML/paper/#recorder) | 시연 영상에서 버퍼 대기(0:00), 트리거 녹화 시작(0:08.3), 종료(0:33.4)를 확인한다. 저장된 클립의 원본은 트리거 직전을 포함해 79장이다. |

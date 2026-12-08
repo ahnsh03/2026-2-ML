@@ -128,6 +128,19 @@ class CorrectedStudyPublicationTests(unittest.TestCase):
             self.assertTrue(all(not r["test_macro_iou"] for r in stages if r["status"] == "pending"))
             self.assertIn("11,907", (folder / "brief-ko.html").read_text())
             page = (site / "index.html").read_text()
+            score_data = re.search(r'<script type="application/json" id="frame-score-data">(.*?)</script>', page)
+            self.assertIsNotNone(score_data)
+            scores = json.loads(score_data.group(1))
+            decisions = json.loads((folder / "scene-decisions.json").read_text())["cases"]
+            self.assertEqual(set(scores), {case["case"] for case in decisions})
+            for case in decisions:
+                rendered = scores[case["case"]]
+                self.assertEqual(rendered["estimated_iou"], case["estimated_iou"])
+                for counts, target in (("pixel_counts", "measured_iou"),
+                                       ("original_pixel_counts", "original_measured_iou"),
+                                       ("reviewed_pixel_counts", "reviewed_measured_iou")):
+                    if counts in case:
+                        self.assertAlmostEqual(rendered[target], case[counts][0] / sum(case[counts]))
             self.assertNotIn("3,812", page)
             comparison = page.split("<!-- BEGIN comparison results -->")[1].split("<!-- END comparison results -->")[0]
             for value in ("0.0623", "11,957", "67.07%"):
