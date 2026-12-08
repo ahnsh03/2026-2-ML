@@ -301,12 +301,12 @@ def build(site, table, save_svg):
                           [(a, *(f"{float(diagnostics[k,a]['mae']):.4f}" for k in ROUNDS),
                             f"{mean(float(diagnostics[k,a]['mae']) for k in ROUNDS):.4f}")
                            for a in ("Fold median","OLS","RF","GP")])
-    quality = f"""<p>The Gaussian process (GP) had the smallest frame-level mean absolute error in all three collections. On the two new drives the score was within 0.10 IoU of the measured overlap on <strong>{int(fresh['within_0_10']):,} of {new_count:,} frames ({within:.1%})</strong>. Mean absolute error was {new_mae:.4f}. The 90th percentile of absolute error was {float(fresh['p90_absolute_error']):.3f}.</p>
+    quality = f"""<p>The Gaussian process (GP) had the smallest frame-level mean absolute error in all three collections. On the two new drives the score was within 0.10 IoU of the measured overlap on <strong>{int(fresh['within_0_10']):,} of {new_count:,} frames ({within:.1%})</strong>. Mean absolute error was {new_mae:.4f}. For 90% of frames, the estimate was within {float(fresh['p90_absolute_error']):.3f} of measured IoU.</p>
 <figure class="study-chart"><a href="{FILES}estimated-vs-measured.svg"><img src="{FILES}estimated-vs-measured.svg" width="560" height="365" loading="lazy" alt="Density plot of predicted and measured lane IoU for the two new drives. Frames concentrate near the agreement diagonal. GP mean absolute error {new_mae:.4f}."></a><figcaption>One square groups frames with similar predicted and measured IoU. Darker squares contain more frames. On the dashed diagonal the estimate equals the later measurement. The two dotted lines mark estimates within 0.10 of the measured IoU.</figcaption></figure>
 <p>On the two new drives, mean absolute error was <strong>GP {new_mae:.4f}</strong>, RF {float(diagnostics['new_sessions','RF']['mae']):.4f} and OLS {float(diagnostics['new_sessions','OLS']['mae']):.4f}.</p>
-<details class="result-detail"><summary>Compare each collection and the fold-median reference</summary>
+<details class="result-detail"><summary>Scores by collection, including a simple median estimate</summary>
 {quality_table}
-<p>Each regressor used the same 28 features and 1,400 earlier labeled frames per geographic fold. The fold median is a post-hoc reference that gives each frame its fold’s median training IoU. Collections 2 and 3 use frozen estimators on new sessions over the same 69 road links.</p></details>
+<p>We split the data by road. For each split, all three models trained on the same 1,400 earlier labeled frames and used the same 28 features. For a simple comparison after the experiment, we also used the median training IoU as the estimate for every frame in that split. We tested the trained models on collections 2 and 3, two new drives on the same 69 road links.</p></details>
 <p class="source"><a href="{FILES}quality-diagnostics.csv" download>Estimation metrics (CSV)</a> · <a href="{FILES}quality-density.csv" download>Figure counts (CSV)</a> · <a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208">Fitted models and frame-level evidence</a></p>"""
     bin_source = [r for r in load_rows(folder / "quality-bins.csv") if r["selector"] == "GP"]
     bins = []
@@ -387,23 +387,23 @@ def build(site, table, save_svg):
             or replay_rd["reviewed"] != replay_gp["reviewed"] or replay_gp["reviewed"] != budget):
         raise ValueError("RD20 replay does not match the original first-round control")
     replay_ratio = replay_gp["errors_found"] / replay_rd["errors_found"]
-    cumulative = f"""<p>In a separate random-only run, night and twilight made up 20% of one pool of 20,480 frames. We sampled without replacement and trained for 10,000 steps per round. As errors became rarer, the same review budget found fewer of them, and test IoU leveled off.</p>
+    cumulative = f"""<p>In a separate random-only run, night and twilight made up 20% of one pool of 20,480 frames. Each round used new frames from that pool and 10,000 training steps. As errors became rarer, the same review budget found fewer of them, and test IoU leveled off.</p>
 {rd20_table}
-<p><strong>On the same first-round pool, GP found {replay_ratio:.2f}× as many important errors as random sampling.</strong> RD20 draws from the three original collections. We replayed their frozen GP scores using the same starting lane model and {budget:,} review slots before retraining. Of {replay['important_error_frames']:,} error frames, GP recovered {replay_gp['errors_found']:,} ({replay_gp['recall']:.1%}) and the original random draw recovered {replay_rd['errors_found']:,} ({replay_rd['recall']:.1%}). This comparison measures which frames reach review. The training results in the table are from the random runs.</p>
+<p><strong>On the same first-round pool, GP found {replay_ratio:.2f}× as many important errors as random sampling.</strong> The follow-up pool (RD20) contains frames from the three original collections. Before retraining, we used their existing GP scores to select {budget:,} frames. Both methods started with the same lane model. Of {replay['important_error_frames']:,} error frames, GP recovered {replay_gp['errors_found']:,} ({replay_gp['recall']:.1%}) and the original random draw recovered {replay_rd['errors_found']:,} ({replay_rd['recall']:.1%}). This comparison measures which frames reach review. The training results in the table are from the random runs.</p>
 <details class="result-detail"><summary>Retraining gains and remaining errors in the original study</summary>
 <p>In three matched experiments, GP selection improved lane IoU over random sampling by <strong>{delta['GP']:+.2f} percentage points overall</strong>. The gain was largest at night ({night_delta:+.2f} points), followed by dawn and dusk ({twilight_delta:+.2f}). In daylight the difference was {day_delta:+.2f} points.</p>
 <p>CURVE can still direct reviewers to errors after the lane model improves. In the original cumulative study’s third round, GP found <strong>{int(last_gp['confirmed_errors']):,} of {int(last_gp['all_parent_errors']):,} remaining errors ({float(last_gp['recall']):.1%})</strong>. Random sampling found {int(last_random['confirmed_errors']):,} of {int(last_random['all_parent_errors']):,} ({float(last_random['recall']):.1%}) at the same review budget. Each count is relative to that method’s own updated lane model.</p></details>
 <details class="result-detail"><summary>Final scores across the two training setups</summary>
-<p>On the same 2,160 test frames, the original GPr3 scored {gp_endpoint:.2f}% and RD20-r3 scored {rd20_iou[-1]:.2f}%. The displayed endpoints are {displayed_gap:.2f} points apart ({gp_endpoint - rd20_iou[-1]:.5f} before rounding). GPr3 used a fresh pool each round, about 50% night and twilight, and 18,000 steps per round. Pool composition, reuse and training time all affect this comparison.</p></details>
+<p>On the same 2,160 test frames, the original GPr3 scored {gp_endpoint:.2f}% and RD20-r3 scored {rd20_iou[-1]:.2f}%. The two reported scores differ by {displayed_gap:.2f} percentage points ({gp_endpoint - rd20_iou[-1]:.5f} before rounding). GPr3 used a fresh pool each round, about 50% night and twilight, and 18,000 steps per round. Pool composition, reuse and training time all affect this comparison.</p></details>
 <p class="source"><a href="results/rd20-rounds.csv" download>Random-only rounds (CSV)</a> · <a href="results/rd20-selection-replay.json" download>First-round selection replay (JSON)</a> · <a href="{FILES}confirmation_dayparts.csv" download>Matched time-of-day results (CSV)</a> · <a href="{FILES}cumulative-parent-quality.csv" download>Remaining errors by model (CSV)</a> · <a href="results/cumulative-rd-follow-up.csv" download>Training setups (CSV)</a></p>"""
     transfer_rows = [(k[-1], f"{int(v['defined_frames']):,}", f"{float(v['mae']):.4f}",
                       f"{float(v['mean_estimated']):.3f}", f"{float(v['mean_measured']):.3f}")
                      for k,v in sorted(transfer.items())]
     transfer_table = table("Recalibrated GP on its own preceding lane model", ("Stage", "Scored frames", "IoU MAE", "Mean estimate", "Mean measured"), transfer_rows)
     quality += f"""<details class="result-detail" id="quality-transfer"><summary>GP accuracy after each lane-model update</summary>
-<p>The GP’s mean absolute error was {float(transfer['round2']['mae']):.4f} after the first retraining and {float(transfer['round3']['mae']):.4f} after the second. We refreshed the mask-dependent features and fitted the GP on that branch’s earlier reviewed labels at each stage. The table compares the score with the overlap of the corresponding parent mask.</p>
+<p>The GP’s mean absolute error was {float(transfer['round2']['mae']):.4f} after the first retraining and {float(transfer['round3']['mae']):.4f} after the second. At each stage, we used the updated lane predictions to calculate the features and trained the GP again on frames previously reviewed by that method. We compared its estimates with the measured IoU for the same lane model.</p>
 {transfer_table}
-<p>Each branch now sees a different pattern of errors on the same frames. The independent comparison above holds the lane model fixed and directly compares estimators. <a href="{FILES}cumulative-parent-quality.csv" download>All parent-specific measures and checkpoint IDs (CSV)</a></p></details>"""
+<p>After retraining, each lane model can make different mistakes on the same frames. In the independent comparison above, we tested all three estimators on predictions from the same lane model. <a href="{FILES}cumulative-parent-quality.csv" download>Scores and model versions by round (CSV)</a></p></details>"""
     protocol = table("Eligible frames in each independent collection", ("Collection","Day","Dawn / dusk","Night","Total"),
                [(str(i),f"{sum(v for n,v in spec['collection_strata'][k].items() if n.startswith('day_')):,}", f"{spec['collection_strata'][k]['transition']:,}", f"{spec['collection_strata'][k]['night']:,}",f"{spec['counts'][k]:,}") for i,k in enumerate(ROUNDS,1)])
     summary_rows = [(a,total_budget,totals[a],precision[a],totals[a]/qualify,mae.get(a),avg[a],delta[a],error_rates[a],mean(float(model[k,a]['retention_1404_pooled']) for k in ROUNDS)) for a in ARMS]
@@ -438,18 +438,18 @@ def build(site, table, save_svg):
     scene_scores = {name: {key: row[key] for key in ("estimated_iou", "measured_iou")}
                     for name, row in scenes.items() if "selected_for_review" in row}
     case = f'<script type="application/json" id="frame-score-data">{json.dumps(scene_scores)}</script>'
-    abstract = (f"<p>On a long drive, it is impractical to check every video frame by hand for mistakes in a model’s predictions. "
-                f"We applied CURVE to lane segmentation, using 28 features from each front-camera image "
+    abstract = (f"<p>On a long drive, checking every video frame by hand for model errors takes too much time. "
+                f"We tested CURVE on a model that marks lane pixels. CURVE uses 28 features from each camera image "
                 f"and its predicted lane mask to choose which frames to review. "
-                f"A Gaussian process (GP) estimated lane-mask overlap, measured as intersection over union (IoU), "
-                f"with a mean absolute error of {new_mae:.4f} on {new_count:,} new simulator frames. "
+                f"A Gaussian process (GP) estimates how closely the predicted mask matches the simulator’s label. We measure this overlap using intersection over union (IoU). "
+                f"On {new_count:,} new simulator frames, the estimates differed from the measured IoU by {new_mae:.4f} on average (mean absolute error). "
                 f"Across three offline collections, {qualify:,} of {sum(pools):,} candidates ({qualify/sum(pools):.1%}) "
-                f"contained an important lane error. With candidate labels hidden during selection, the GP sent "
+                f"contained an important lane error. With the labels hidden, the GP selected "
                 f"{total_budget:,} frames ({total_budget/sum(pools):.0%}) for review. "
                 f"Of those, <strong>{precision['GP']:.1%} ({totals['GP']:,} frames) contained a confirmed error</strong>, "
-                f"compared with {precision['Random']:.1%} under random sampling at the same budget. "
-                f"Retraining on GP selections yielded higher lane IoU on held-out roads than retraining on random "
-                f"selections in each independent experiment.</p>")
+                f"compared with {precision['Random']:.1%} for random sampling with the same number of frames reviewed. "
+                f"In each independent experiment, training on GP-selected frames gave higher lane IoU on roads kept for testing "
+                f"than training on randomly selected frames.</p>")
     junction = scenes["Relabel the junction"]
     audit = evidence["label_audit"]
     audit_view = f"""<fieldset class="audit-pair" id="junction-reference">
@@ -462,8 +462,8 @@ def build(site, table, save_svg):
   <figure class="corrected-mask"><a href="assets/sunny-junction/reviewed-lanes.png"><img loading="lazy" src="assets/sunny-junction/reviewed-lanes.png" width="640" height="360" alt="The corrected lane mask includes both rows of guide dashes."></a><figcaption>Corrected label · Measured <strong>{junction['reviewed_measured_iou']:.3f} IoU</strong></figcaption></figure>
 </div></fieldset>
 <p class="source"><a href="assets/sunny-junction/RGB.png">Inspect the original camera image</a></p>
-<details class="result-detail"><summary>Using the GP to prioritize a label audit</summary>
-<p>In a retrospective check of the first collection, we ranked frames by how much the pilot GP estimate exceeded the IoU measured against the stored label. At a budget of {audit['budget']:,} frames, this ranking surfaced {audit['by_estimated_minus_original']:,} of {audit['confirmed_junction_dash_corrections']:,} confirmed labeling errors. Ranking by the lowest measured IoU alone surfaced {audit['by_lowest_original_iou']:,}. A reviewer still has to inspect the image to tell a labeling mistake from a prediction error.</p></details>"""
+<details class="result-detail"><summary>How we chose labels to check</summary>
+<p>We later checked the first collection again. We ranked frames by how far the pilot GP’s estimate was above the IoU measured with the original label. The first {audit['budget']:,} frames included {audit['by_estimated_minus_original']:,} of {audit['confirmed_junction_dash_corrections']:,} confirmed labeling errors. Choosing the frames with the lowest measured IoU found {audit['by_lowest_original_iou']:,}. A reviewer still has to inspect the image to tell a labeling mistake from a prediction error.</p></details>"""
     blocks={"overview":overview,"abstract":abstract,"comparison":comparison,"case":case,"audit":audit_view,"review":review_block,"retraining":retraining,"quality":quality,"cumulative":cumulative,"protocol":protocol}
     index=site/'index.html'
     page=index.read_text()
