@@ -36,7 +36,7 @@
 
     <figure class="teaser" id="scene-comparison" aria-labelledby="teaser-title">
       <h2 id="teaser-title">Which driving scenes are worth labeling?</h2>
-      <p class="figure-intro"><strong>Before labeling,</strong> a Gaussian process (GP) uses the camera image and predicted lanes to estimate lane overlap (IoU). It selected the clear road for review and deferred the storm frame. <strong>After labeling,</strong> the junction example shows how a reviewer can use the estimate to check an existing label offline.</p>
+      <p class="figure-intro"><strong>Before labeling,</strong> a Gaussian process (GP) uses the camera image and predicted lanes to estimate lane overlap (IoU). It selected the clear road for review and deferred the storm frame. <strong>After labeling,</strong> a large gap between the GP estimate and the IoU measured against a stored label can help reviewers find incorrect or inconsistent labels.</p>
       <fieldset class="scene-picker">
         <legend class="visually-hidden">Compare three review decisions</legend>
         <input type="radio" name="scene" id="clear-road" aria-controls="hood-reflection" checked>
@@ -99,7 +99,7 @@
             <label class="audit-toggle"><input type="checkbox" aria-controls="junction-reference"> Show reviewed label</label>
             <p>The GP estimated <strong>0.503 IoU</strong>. The same lane prediction scored <strong>0.124</strong> against the original label and <strong>0.655</strong> after a reviewer corrected ten dashes. Toggle the label to see which pixels changed.</p>
             <details class="result-detail" id="label-audit"><summary>How can this help audit existing labels?</summary>
-              <p>For labeled footage, compare the GP estimate with the IoU measured against the stored label. A large gap gives a reviewer a reason to check both the prediction and the annotation.</p>
+              <p>When the two IoU values differ sharply, a reviewer checks the image, the predicted mask and the stored label to see what caused the gap. Comparing similar frames can also reveal inconsistent labeling, such as the same kind of road marking being assigned different classes across scenes.</p>
               <p>We replayed the first collection using the original labels and the saved pilot GP scores. Reviewing the 4,096 frames where the estimate most exceeded the measurement would have surfaced <strong>638 of 1,988</strong> known dash-label errors. Taking the 4,096 lowest measured IoUs would have surfaced 549. This retrospective check covers one simulator labeling issue.</p>
             </details>
           </div>
