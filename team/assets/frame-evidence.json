@@ -1,0 +1,323 @@
+{
+  "manifest_sha256": "b879e571f3d9c1513ef8eee25b056d38b3e43f7d69ada418105fb470015a4c60",
+  "corrected_manifest_sha256": "468b5f33c53f88dbfe511bb1b6307347eec8db4e2d925e9ce1ce38a38aa3a162",
+  "checkpoints": {
+    "baseline": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "gpr3": "b4257ffacbfbfd9a2018bb82c72f9a97902f388aeab68c45cecb3abf054f2308"
+  },
+  "evaluation_sha256": {
+    "baseline": "79d8af882acb74a6c870bd35e93cd6f40d01229c6e8d3677d566fccbecde91e6",
+    "gpr3": "b24d04077cac5fa53a35b435877dba10a5a71e5e5df1ba6cec4869e09df51f87"
+  },
+  "frames": [
+    {
+      "case": "sunny-midday",
+      "title": "Sunny midday",
+      "weather": "Sunny",
+      "hour": 13,
+      "site": "A2256W000124",
+      "sample_id": "8a7fb0c8ddf70bc080e23f6302b508ecbbc88f621b8e693ae3ea4ff18d0c4bfd",
+      "index": 1197,
+      "rgb_sha256": "8a7fb0c8ddf70bc080e23f6302b508ecbbc88f621b8e693ae3ea4ff18d0c4bfd",
+      "semantic_sha256": "6fbdb481dbbf59920ae711c9a370c9a42b58287af85a77e859d3442c15ca4b49",
+      "native_pixel_sha256": "d5403bec4cd4be7b9bd8ff874f2392d4b1b3ebb35237a13d8fbd20c84a837495",
+      "lane_GT_pixels": 2570,
+      "baseline_counts": [
+        2329,
+        52,
+        241
+      ],
+      "baseline_iou": 0.8882532418001525,
+      "gpr3_counts": [
+        2350,
+        38,
+        220
+      ],
+      "gpr3_iou": 0.9010736196319018,
+      "assets": {
+        "rgb": {
+          "path": "assets/frames/sunny-midday-rgb.webp",
+          "sha256": "e063d13464b1827f92405a89428832505ad67d575d28e1d80f952c81a22e0e93"
+        },
+        "gt": {
+          "path": "assets/frames/sunny-midday-gt.webp",
+          "sha256": "e6087405e93e8d2091e8c074c626535244f3780d19ae0949ecc268584177c1e9"
+        },
+        "baseline": {
+          "path": "assets/frames/sunny-midday-baseline.webp",
+          "sha256": "ce266d7db3cbb9471da9767a24f0825901213560e2820ebca1db07dac30ce87a"
+        },
+        "gpr3": {
+          "path": "assets/frames/sunny-midday-gpr3.webp",
+          "sha256": "4797c65201d05bb9ff8e9643c6581484d03e18803f1a2d340f93e50b57e91c92"
+        }
+      }
+    },
+    {
+      "case": "rainy-morning",
+      "title": "Rainy morning",
+      "weather": "Rainy",
+      "hour": 8,
+      "site": "A2256W000546",
+      "sample_id": "8bb1ac2f6c8caa5129964d6f1746356e892bc039169ed25f084f462590c54a9a",
+      "index": 1208,
+      "rgb_sha256": "8bb1ac2f6c8caa5129964d6f1746356e892bc039169ed25f084f462590c54a9a",
+      "semantic_sha256": "f0f9e341b2840c88a721bbf1a1e684da7d10f52e97a47be33efafc5c9477eac6",
+      "native_pixel_sha256": "cbd23c5b1110f03121f230c53b74da899657777287fab2941552ef8361a6189c",
+      "lane_GT_pixels": 1279,
+      "baseline_counts": [
+        1074,
+        112,
+        205
+      ],
+      "baseline_iou": 0.7721063982746226,
+      "gpr3_counts": [
+        1074,
+        121,
+        205
+      ],
+      "gpr3_iou": 0.7671428571428571,
+      "assets": {
+        "rgb": {
+          "path": "assets/frames/rainy-morning-rgb.webp",
+          "sha256": "a0263149330490693a879fbd965c019c2e8c472bef5229ff4a1d217a8d3bdacf"
+        },
+        "gt": {
+          "path": "assets/frames/rainy-morning-gt.webp",
+          "sha256": "8da8a7389e1c66c30f68895a5c990b923c0a8e41a272c08b1e129f36b8614af8"
+        },
+        "baseline": {
+          "path": "assets/frames/rainy-morning-baseline.webp",
+          "sha256": "99465c6e04589fc5f82d5fd5ffa59033b4df8987c9fe36ede040b1ff8cc79586"
+        },
+        "gpr3": {
+          "path": "assets/frames/rainy-morning-gpr3.webp",
+          "sha256": "5f03cdcf50a25ab6f9b92eb049cc5af3dc5127912e2b520b774a89cbc128de40"
+        }
+      }
+    },
+    {
+      "case": "snowy-night",
+      "title": "Snowy night",
+      "weather": "Snowy",
+      "hour": 21,
+      "site": "A2256W001094",
+      "sample_id": "9ae1f3f796280ebc1fcd4b7515df71d2cf7b34a2b8abd342eabf995acc49c526",
+      "index": 1341,
+      "rgb_sha256": "9ae1f3f796280ebc1fcd4b7515df71d2cf7b34a2b8abd342eabf995acc49c526",
+      "semantic_sha256": "3201b654eaad3898c21821c6e96dd534c3510e1c36138ceed6522ff5386f6a64",
+      "native_pixel_sha256": "f374ea470ea10ef8686e6af060dca5dad25b73aed87e7d6b61cf6d1eae55b432",
+      "lane_GT_pixels": 1620,
+      "baseline_counts": [
+        136,
+        0,
+        1484
+      ],
+      "baseline_iou": 0.08395061728395062,
+      "gpr3_counts": [
+        770,
+        38,
+        850
+      ],
+      "gpr3_iou": 0.4644149577804584,
+      "assets": {
+        "rgb": {
+          "path": "assets/frames/snowy-night-rgb.webp",
+          "sha256": "e059e99cde347cca5182fb80e376c6b9c4f1f9afe418f8b71887c7802c5c18ac"
+        },
+        "gt": {
+          "path": "assets/frames/snowy-night-gt.webp",
+          "sha256": "9db1ff23440c7530137b729c993177024d28669b230ea07a3412a650ba4f326c"
+        },
+        "baseline": {
+          "path": "assets/frames/snowy-night-baseline.webp",
+          "sha256": "6dcdd98b4d47205621ebb8442ed9f4c457c0b3e29531f1fe7ca90868243d920f"
+        },
+        "gpr3": {
+          "path": "assets/frames/snowy-night-gpr3.webp",
+          "sha256": "b0c47adcf49e417c632b3d35e64fe1b3c0a1612b906ce4329b7ac63a24cf4983"
+        }
+      }
+    },
+    {
+      "case": "foggy-dawn",
+      "title": "Foggy dawn",
+      "weather": "Foggy",
+      "hour": 5,
+      "site": "A2256W000124",
+      "sample_id": "73e010fc70841818153c7dc11bbd125d19bb5eb86aec60ffe57b94460a174a2d",
+      "index": 996,
+      "rgb_sha256": "73e010fc70841818153c7dc11bbd125d19bb5eb86aec60ffe57b94460a174a2d",
+      "semantic_sha256": "1c0314ca57a8866b31da52ba399853358522fa9f7922d91a16b6e864e6142e4c",
+      "native_pixel_sha256": "52f1b8b54776d6ed12de2d8b8ba9abeadda0e6596adaf59ee9977ad8d7347003",
+      "lane_GT_pixels": 1987,
+      "baseline_counts": [
+        666,
+        21,
+        1321
+      ],
+      "baseline_iou": 0.33167330677290835,
+      "gpr3_counts": [
+        1385,
+        34,
+        602
+      ],
+      "gpr3_iou": 0.6853043047996041,
+      "assets": {
+        "rgb": {
+          "path": "assets/frames/foggy-dawn-rgb.webp",
+          "sha256": "69fabc6805d9aef4457f43a808aa78adab3425ffd64fbf5f813270ea37c64002"
+        },
+        "gt": {
+          "path": "assets/frames/foggy-dawn-gt.webp",
+          "sha256": "48852bdc7664fc6ca5a5632206094bf9948813ca68128b303fb69e436e13d87d"
+        },
+        "baseline": {
+          "path": "assets/frames/foggy-dawn-baseline.webp",
+          "sha256": "1aa2b5c69af8e351639311a836dd5cdfb0247cfb62946114afc3a01c2ece03ba"
+        },
+        "gpr3": {
+          "path": "assets/frames/foggy-dawn-gpr3.webp",
+          "sha256": "63a3d4c0403b709e77906bb6671ddb2221d9e881d1e6c56377db0c44b86f40c1"
+        }
+      }
+    },
+    {
+      "case": "cloudy-dusk",
+      "title": "Cloudy dusk",
+      "weather": "Cloudy",
+      "hour": 18,
+      "site": "A2256W000546",
+      "sample_id": "6d1d1a92c56318723a0f11cdd2cc02cd431716b1abfad664a0d01459c477b01e",
+      "index": 935,
+      "rgb_sha256": "6d1d1a92c56318723a0f11cdd2cc02cd431716b1abfad664a0d01459c477b01e",
+      "semantic_sha256": "5e8b4b5e9aa8a2eb3dc9786bfb3439ea942700face8e989d42f497a53ad78a5d",
+      "native_pixel_sha256": "1dfd9db28af0d6b0dd6a335c17361e15ade8c5922075956c59f5fe4b56c8bf1c",
+      "lane_GT_pixels": 1596,
+      "baseline_counts": [
+        95,
+        0,
+        1501
+      ],
+      "baseline_iou": 0.05952380952380952,
+      "gpr3_counts": [
+        1017,
+        9,
+        579
+      ],
+      "gpr3_iou": 0.6336448598130842,
+      "assets": {
+        "rgb": {
+          "path": "assets/frames/cloudy-dusk-rgb.webp",
+          "sha256": "0132bd5037b9ddc3fb0793058a7b2c5e9d7ead5cdc8ed356058fa86976ed5771"
+        },
+        "gt": {
+          "path": "assets/frames/cloudy-dusk-gt.webp",
+          "sha256": "0882bce38171802dabe3b005e240ad2ffd22b263c405a6bf94ee90c6039ddaf0"
+        },
+        "baseline": {
+          "path": "assets/frames/cloudy-dusk-baseline.webp",
+          "sha256": "b2cd7f8f637d7daaab50a68d2044e2e4be5681ec629538c672ebdee3894e0392"
+        },
+        "gpr3": {
+          "path": "assets/frames/cloudy-dusk-gpr3.webp",
+          "sha256": "d04e652e1ddf19b589827601b92aedf65007e5f16ccce9f63f7939662a79e517"
+        }
+      }
+    },
+    {
+      "case": "stormy-night",
+      "title": "Stormy night",
+      "weather": "Storm",
+      "hour": 23,
+      "site": "A2256W001094",
+      "sample_id": "44df9aea3af476805f2793324a435cacfcaa30322f61e510e2846d396b4eed75",
+      "index": 578,
+      "rgb_sha256": "44df9aea3af476805f2793324a435cacfcaa30322f61e510e2846d396b4eed75",
+      "semantic_sha256": "836a3473d50976710eba648a365de167902ed257468ac686119cbf57d51a0ef5",
+      "native_pixel_sha256": "dc231b9a899dd1b1d0dd70bbede6c1f3d1f4feb72a8d1ba79d67c7d9622c84ba",
+      "lane_GT_pixels": 1761,
+      "baseline_counts": [
+        69,
+        0,
+        1692
+      ],
+      "baseline_iou": 0.039182282793867124,
+      "gpr3_counts": [
+        1175,
+        36,
+        586
+      ],
+      "gpr3_iou": 0.6538675570395103,
+      "assets": {
+        "rgb": {
+          "path": "assets/frames/stormy-night-rgb.webp",
+          "sha256": "b600580f10a96d48c2f229a0fce1f70b05328285be73efe5b9172cf951980216"
+        },
+        "gt": {
+          "path": "assets/frames/stormy-night-gt.webp",
+          "sha256": "c97a944afedae16ff3740a94fddb3c820ccf251ddca601a7cedc87663bf4c7a0"
+        },
+        "baseline": {
+          "path": "assets/frames/stormy-night-baseline.webp",
+          "sha256": "7a2158d3da3e9961bd48b5c7691dde21bdab74645d4b5e993900214a150cb364"
+        },
+        "gpr3": {
+          "path": "assets/frames/stormy-night-gpr3.webp",
+          "sha256": "c1274b8c34685f7647f6dcf6c47bd9328d67205428b2d4ff8ee0852d881bce94"
+        }
+      }
+    }
+  ],
+  "split": "Final confirmation test: 2,160 frames; 3 roads \u00d7 6 weathers \u00d7 24 simulator hours \u00d7 5 frames.",
+  "selection": "Six weather/hour cells chosen without using predictions or IoU. Sorted road links assigned cyclically; each of the three roads contributes two frames. In each cell take the third of five sample IDs in lexical order.",
+  "iou_definition": "Frame-level intersection / union of predicted and corrected reference white/yellow lane pixels at 640 \u00d7 360.",
+  "mask_rules": "Semantic color white or yellow after nearest-neighbor resize; take road-marking argmax classes 1 and 2; exclude 12 top and bottom padding rows.",
+  "preprocessing": "Original Camera-1 RGB encoded and decoded once with OpenCV JPEG quality 90, then project letterbox preprocessing. Mask overlay and camera view share the same original RGB resized with area interpolation.",
+  "original_camera_wh": [
+    1280,
+    720
+  ],
+  "display_wh": [
+    640,
+    360
+  ],
+  "counts_order": [
+    "true_positive",
+    "false_positive",
+    "false_negative"
+  ],
+  "overlay_color_rgb": [
+    15,
+    210,
+    176
+  ],
+  "overlay_opacity": 0.84,
+  "model_label": {
+    "baseline": "m-v6 (original EMA)",
+    "gpr3": "GPr3 (cumulative GP, stage 3, 18,000 updates in the last stage)"
+  },
+  "weights_used": {
+    "baseline": "ema_state_dict",
+    "gpr3": "model_state_dict"
+  },
+  "verification": "Each rebuilt RGB tensor and GT mask matched the locked evaluation input; both models\u2019 per-frame TP, FP and FN matched their official confirmation archives exactly.",
+  "roi": {
+    "path": "assets/frames/sunny-midday-regions.webp",
+    "sha256": "27a371ba0082a5dd34bdd7aa69edef3f82d2085cff4e93bd43ce3cca547b2921",
+    "case": "sunny-midday",
+    "profile": "roi9-front-v1",
+    "source_mask_sha256": "96871a98fc7ce4f268c4d9aacbc34603c720e4c7bf70964e5b238aa2375a9786",
+    "regions": [
+      "upper_top_left",
+      "upper_top_right",
+      "upper_bottom_left",
+      "upper_bottom_right",
+      "far_left",
+      "far_right",
+      "near_left",
+      "near_right",
+      "hood"
+    ]
+  }
+}
