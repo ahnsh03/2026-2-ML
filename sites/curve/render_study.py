@@ -364,20 +364,21 @@ def build(site, table, save_svg):
 <body><main class="paper brief"><nav class="contents"><a href="../../index.html">CURVE 프로젝트 페이지</a> · <a href="#files">수치 내려받기</a></nav>
 <p class="study-dateline">CURVE · 교정 GT 독립 실험 12건 · <time datetime="{spec['date']}">{spec['date']}</time></p>
 <h1>정답을 열기 전에 차선 인지 품질을 추정할 수 있을까?</h1>
-<p>새 주행 {new_count:,}프레임에서 GP의 차선 IoU 평균 절대오차는 {new_mae:.4f}였다. 실측 IoU와 0.10 이내로 맞은 프레임은 {int(fresh['within_0_10']):,}장({within:.1%})이다. 비교한 세 추정기는 모두 같은 28개 특징과 분할별 기존 라벨 1,400장을 사용했다. <a href="../../index.html#quality">추정값과 실측값 밀도 그림</a></p>
+<p>새 주행 {new_count:,}프레임에서 GP의 차선 IoU 평균 절대오차는 {new_mae:.4f}이었다. 실측 IoU와 0.10 이내로 맞은 프레임은 {int(fresh['within_0_10']):,}장({within:.1%})이다. RF는 {float(diagnostics['new_sessions','RF']['mae']):.4f}, OLS는 {float(diagnostics['new_sessions','OLS']['mae']):.4f}였다. 세 방식의 입력과 학습 라벨은 같았다. <a href="../../index.html#quality">추정값과 실측값 밀도 그림</a></p>
 <section><h2>같은 검수 예산의 효과</h2>
 <p>각 방식은 회차당 {budget:,}장, 총 {total_budget:,}장을 골랐다. 정답은 목록 확정 뒤에 연결했다. 중요 오류는 근거리 차선을 놓치거나 잘못 그린 경우, 또는 화면 상부·보닛에 차선을 잘못 그린 경우다. 한 프레임은 한 번만 센다.</p>{korean_summary}
 <p>분모가 다르다. 검수 정밀도는 선택한 {total_budget:,}장 중 중요 오류의 비율이고, 회수율은 후보 전체에서 확인한 중요 오류 {qualify:,}장 중 선택한 비율이다. GP의 회수율은 {totals['GP']/qualify:.2%}, 무작위는 {totals['Random']/qualify:.2%}였다. 사람의 라벨링 시간과 비용은 별도로 측정해야 한다. <a href="../../index.html#within-time">같은 시간대 안에서의 오류 발견율</a></p></section>
 <section><h2>다른 도로에서도 차선을 더 잘 그렸나?</h2>{korean_rounds}
 <p>모든 회차를 같은 m-v6에서 시작했다. 3개 도로 × 6개 날씨 × 24시간 × 5장으로 구성한 같은 시험 2,160장을 썼다. 세 방식은 매 회차 무작위보다 높았다. 1회차에는 RF, 2회차에는 GP, 3회차에는 OLS가 가장 높았다. 1회차는 선별 정책 개발에 썼고 2·3회차는 같은 69개 도로 링크에서 다른 세션으로 촬영했다. 학습 시드는 하나다.</p>
 <p>시간대 효과도 달랐다. GP의 무작위 대비 차이는 야간 평균 +{night_delta:.2f}%p, 주간 평균 {day_delta:+.2f}%p였다.</p></section>
-<section><h2>추정 정확도와 재학습 성과</h2><p>원본 m-v6가 그린 차선의 IoU를 정답 없이 추정했을 때 평균 절대오차는 GP {mae['GP']:.4f}, RF {mae['RF']:.4f}, OLS {mae['OLS']:.4f}였다. GP는 세 회차 모두 개별 프레임의 품질을 가장 정확히 추정했다. 별도 도로에서 재학습 모델의 중요 오류율은 GP {error_rates['GP']:.2%}, RF {error_rates['RF']:.2%}, OLS {error_rates['OLS']:.2%}로 차이가 작았다.</p></section>
+<section><h2>기존 라벨도 다시 볼 수 있나?</h2><p>교차로 점선의 GP 예상 IoU는 0.503, 기존 라벨로 계산한 값은 0.124였다. 점선 10개의 분류를 고치자 같은 예측의 실측값이 0.655가 됐다. 추정과 실측이 크게 어긋난 장면을 모아 사람이 라벨을 검토할 수 있다. <a href="../../index.html#label-audit">원래 라벨과 검수본 비교</a></p></section>
 <section><h2>누적 실험</h2><p>{cumulative_brief} <a href="../../index.html#cumulative">누적 검수 예산과 결과</a></p></section>
 <section id="files"><h2>발표 자료</h2><p><a href="brief-ko.pdf" download>발표 요약 한 장 (PDF)</a> · <a href="handout.ko.md" download>발표 문구와 표 받기 (Markdown)</a> · <a href="summary.csv" download>요약 CSV</a> · <a href="selection.csv" download>선별 원장</a> · <a href="perception.csv" download>체크포인트 점수</a> · <a href="review-yield.svg">검수 수율 그림</a> · <a href="retraining-gain.svg">재학습 비교 그림</a> · <a href="../../index.html#weather-hour">날씨·시각별 차이</a></p></section>
 </main></body></html>"""
     (folder / "brief-ko.html").write_text(brief + "\n")
     sample=spec['example']
-    case=f"<p><strong>Before labeling</strong> the GP estimated lane IoU at {sample['estimated_iou']:.3f}. <strong>After selection</strong> the reference mask gave a measured <a href=\"#iou-definition\">frame IoU</a> of {sample['measured_iou']:.3f}.</p>"
+    case = (f"<p>The GP estimated <strong>{sample['estimated_iou']:.3f} IoU</strong> and selected this frame "
+            f"for review on the second drive. The reference later gave <strong>{sample['measured_iou']:.3f}</strong>.</p>")
     blocks={"overview":overview,"case":case,"review":review_block,"retraining":retraining,"quality":quality,"cumulative":cumulative,"protocol":protocol}
     index=site/'index.html'
     page=index.read_text()

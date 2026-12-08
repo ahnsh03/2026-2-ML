@@ -24,30 +24,31 @@
         <li>Wontae Jang</li>
       </ul>
       <p class="affiliation">Smart Mobility Engineering, Inha University</p>
-      <p class="project-lead">How well did the model draw the lanes? CURVE estimates the overlap with a future label from the camera image and the predicted mask, so reviewers can start with likely errors.</p>
+      <p class="project-lead">CURVE estimates how well a lane model sees the road and ranks unlabeled frames for review.</p>
       <nav class="resources" aria-label="Project resources">
         <a href="https://github.com/ahnsh03/2026-2-ML"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg>GitHub</a>
         <a href="#dataset"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v13c0 4 16 4 16 0V5M4 11c0 4 16 4 16 0"/></svg>Dataset</a>
         <a href="#quality"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v17h17M8 16v-4m5 4V7m5 9V4"/></svg>Results</a>
-        <a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208">Model weights</a>
+        <a href="https://github.com/ahnsh03/2026-2-ML/tree/main/docs/experiments/controlled-202612">Model weights</a>
         <a href="#recorder-video"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Online monitor</a>
       </nav>
     </header>
 
     <figure class="teaser" id="scene-comparison" aria-labelledby="teaser-title">
       <h2 id="teaser-title">Which driving scenes are worth labeling?</h2>
-      <p class="figure-intro">Three scenes at 13:00. Compare two locations in sunshine, then revisit the same approach in a storm. Green marks the pixels identified as lanes.</p>
+      <p class="figure-intro">Would you review a clear road or a storm first? Weather alone tells you little about a lane prediction. CURVE uses the image and predicted lanes to estimate their overlap with a reference label (IoU). A score of 1 means a perfect match.</p>
       <fieldset class="scene-picker">
-        <legend class="visually-hidden">Choose a scene to compare</legend>
+        <legend class="visually-hidden">Compare three review decisions</legend>
         <input type="radio" name="scene" id="sunny-junction" aria-controls="sunny-junction-frames" checked>
-        <label for="sunny-junction">Sunny junction</label>
-        <input type="radio" name="scene" id="sunny-approach" aria-controls="sunny-approach-frames">
-        <label for="sunny-approach">Sunny approach</label>
+        <label for="sunny-junction">Relabel the junction</label>
+        <input type="radio" name="scene" id="clear-road" aria-controls="hood-reflection">
+        <label for="clear-road">Label the clear road</label>
         <input type="radio" name="scene" id="storm-approach" aria-controls="storm-approach-frames">
-        <label for="storm-approach">Stormy approach</label>
-        <label class="zoom-control"><input type="checkbox" id="scene-zoom"> Enlarge lane detail</label>
+        <label for="storm-approach">Defer the storm frame</label>
+        <label class="zoom-control"><input type="checkbox" id="scene-zoom"> Enlarge the same detail in all views</label>
 
         <div class="scene" id="sunny-junction-frames">
+          <p class="scene-guide"><strong>This label needs correcting.</strong> Follow the two rows of white dashes at the sunny junction. The model traced them. The simulator labeled them as stop lines.</p>
           <figure>
             <figcaption>Camera image</figcaption>
             <a href="assets/sunny-junction/RGB.png"><img width="640" height="360" src="assets/sunny-junction/camera.webp" alt="Two rows of white dashes fork ahead of the hood at a sunlit intersection."></a>
@@ -63,25 +64,32 @@
           </figure>
           <div class="scene-note">
             <label class="audit-toggle"><input type="checkbox" aria-controls="junction-reference"> Show reviewed label</label>
-            <p>The model follows the white dashes ahead. The simulator classified them as stop lines. A reviewer relabeled ten dashes as lanes. With the same prediction, <a href="#iou-definition">frame IoU</a> rises from <strong>0.124 to 0.655</strong>.</p>
+            <p>Before the labels were corrected, the Gaussian process (GP) estimated <strong>0.503 IoU</strong>. Against the original label the prediction scored <strong>0.124</strong>. A reviewer relabeled ten dashes as lanes. The same prediction then scored <strong>0.655</strong>.</p>
+            <details class="result-detail" id="label-audit"><summary>How can this help audit existing labels?</summary>
+              <p>For labeled footage, compare the GP estimate with the IoU measured against the stored label. A large gap gives a reviewer a reason to check both the prediction and the annotation.</p>
+              <p>We replayed the first collection using the original labels and the saved pilot GP scores. Reviewing the 4,096 frames where the estimate most exceeded the measurement would have surfaced <strong>638 of 1,988</strong> known dash-label errors. Taking the 4,096 lowest measured IoUs would have surfaced 549. This retrospective check covers one simulator labeling issue.</p>
+            </details>
           </div>
         </div>
-        <div class="scene" id="sunny-approach-frames">
-          <figure>
-            <figcaption>Camera image</figcaption>
-            <a href="assets/sunny-approach/RGB.png"><img loading="lazy" width="640" height="360" src="assets/sunny-approach/camera.webp" alt="Yellow and white lines curve toward the entrance to a covered section of road under a clear sky."></a>
+        <div class="scene" id="hood-reflection">
+          <p class="scene-guide"><strong>This clear-road frame is worth labeling.</strong> At 06:00, a reflection runs across the lower-left corner of the hood. The baseline model painted it as a lane and missed much of the bend.</p>
+          <figure><figcaption>Camera image</figcaption>
+            <a href="assets/hood-reflection/camera.webp"><img loading="lazy" width="640" height="360" src="assets/hood-reflection/camera.webp" alt="A bright streak runs across the front left of the hood as the road bends left."></a>
           </figure>
-          <figure>
-            <figcaption>m-v6 prediction</figcaption>
-            <a href="assets/sunny-approach/m-v6.png"><img class="lane-layer" loading="lazy" width="640" height="360" src="assets/sunny-approach/prediction.webp" alt="The prediction traces the yellow lines and the white line curving along the right edge."></a>
+          <figure><figcaption>m-v6 prediction</figcaption>
+            <a href="assets/hood-reflection/prediction.webp"><img loading="lazy" width="640" height="360" src="assets/hood-reflection/prediction.webp" alt="Turquoise covers the reflection on the hood and a short piece of the right lane."></a>
           </figure>
-          <figure>
-            <figcaption>Ground truth</figcaption>
-            <a href="assets/sunny-approach/GT_lane_overlay.png"><img class="lane-layer" loading="lazy" width="640" height="360" src="assets/sunny-approach/simulator.webp" alt="The simulator labels follow the same lines into the covered section."></a>
+          <figure><figcaption>Reference label</figcaption>
+            <a href="assets/hood-reflection/reference.webp"><img loading="lazy" width="640" height="360" src="assets/hood-reflection/reference.webp" alt="The reference follows both markings around the bend and leaves the hood clear."></a>
           </figure>
-          <p class="scene-note">Follow the yellow lines and the white line on the right toward the covered road. The model traces them closely, even where they curve. <span class="scene-score"><a href="#iou-definition">Frame IoU</a> 0.930</span></p>
+          <div class="scene-note">
+            <!-- BEGIN case results -->
+        <p>The GP estimated <strong>0.122 IoU</strong> and selected this frame for review on the second drive. The reference later gave <strong>0.052</strong>.</p>
+        <!-- END case results -->
+          </div>
         </div>
         <div class="scene" id="storm-approach-frames">
+          <p class="scene-guide"><strong>This storm frame can wait.</strong> Heavy rain darkens the road, but the baseline model still follows the curving lane markings up to the covered section.</p>
           <figure>
             <figcaption>Camera image</figcaption>
             <a href="assets/storm-approach/RGB.png"><img loading="lazy" width="640" height="360" src="assets/storm-approach/camera.webp" alt="Rain streaks cross the dark road. A yellow line and a white edge line curve toward the covered section."></a>
@@ -94,10 +102,10 @@
             <figcaption>Ground truth</figcaption>
             <a href="assets/storm-approach/GT_lane_overlay.png"><img class="lane-layer" loading="lazy" width="640" height="360" src="assets/storm-approach/simulator.webp" alt="The simulator labels trace the same curve and lane edges toward the entrance."></a>
           </figure>
-          <p class="scene-note">Rain darkens the approach. The model still traces the yellow markings near the hood and the white line on the right. The simulator labels extend farther toward the entrance. <span class="scene-score"><a href="#iou-definition">Frame IoU</a> 0.885</span></p>
+          <p class="scene-note">The GP estimated <strong>0.823 IoU</strong>. The frame stayed outside the first collection’s 4,096 review slots. The reference later gave <strong>0.885</strong>.</p>
         </div>
       </fieldset>
-      <figcaption class="figure-caption">We chose these examples to show why a scene may deserve review. The model follows the lanes even in the storm. At the sunny junction the labels needed a second look. <a href="#hood-reflection">See a model mistake on the hood.</a></figcaption>
+      <figcaption class="figure-caption">Green marks lane pixels. CURVE ranks new frames before a reviewer opens them or draws a label. For footage that already has labels, a large gap between estimated and measured IoU can flag an annotation to recheck. <a href="results/independent/scene-decisions.json">Frame scores and audit counts</a></figcaption>
     </figure>
 
     <article class="paper">
@@ -113,7 +121,7 @@
       <section id="abstract">
         <h2>Abstract</h2>
         <p>One hour of driving at 30 frames per second produces 108,000 images. Labeling a lane means tracing its pixels, often in frames that look nearly identical. CURVE uses the camera image and a lane model’s prediction to choose frames before anyone labels them.</p>
-        <p>In three collections of simulated drives, we hid the corrected reference masks until each method fixed its review list. We first checked each predicted quality score against its measured lane-mask overlap (IoU). We then measured how many errors the review list contained and tested retraining on separate roads.</p>
+        <p>We developed the policy on the first collection and froze the estimators for two new drives. Reference masks let us check the estimates and count errors in each fixed review list. We then tested whether retraining on the selected frames improved lane recognition on separate roads.</p>
         <!-- BEGIN overview results -->
         <aside class="overview" aria-label="Independent study findings">
         <p><strong>On 40,937 frames from two new drives, the GP estimated lane IoU with a mean absolute error of 0.0623 on a 0–1 scale.</strong> Its estimates were within 0.10 of the measured overlap for 79.0% of frames.</p>
@@ -123,35 +131,20 @@
 
       <section id="method">
         <h2>How does CURVE choose a scene?</h2>
-        <p>A lane model draws the paint it sees. From nine image regions we extract 28 features, including brightness near the hood and the shape of predicted markings. A second model learns from earlier labeled drives to estimate lane-mask overlap and score likely errors on the next drive.</p>
-        <!-- BEGIN example results -->
-        <figure class="selection-photo" id="hood-reflection">
-          <figcaption><strong>Would you label the reflection on the hood as a lane?</strong> The GP flagged this clear 06:00 frame on the second drive.</figcaption>
-          <label class="audit-toggle"><input type="checkbox" id="hood-zoom" aria-controls="hood-views"> Enlarge the hood in all three views</label>
-          <div class="hood-views" id="hood-views">
-            <figure><figcaption>Camera image</figcaption><a href="assets/hood-reflection/camera.webp"><img src="assets/hood-reflection/camera.webp" width="640" height="360" loading="lazy" alt="Low sun reflects off the front left of the hood as the road curves left."></a></figure>
-            <figure><figcaption>m-v6 prediction</figcaption><a href="assets/hood-reflection/prediction.webp"><img src="assets/hood-reflection/prediction.webp" width="640" height="360" loading="lazy" alt="Turquoise marks the reflection on the hood and a short segment of the right lane."></a></figure>
-            <figure><figcaption>Reference label</figcaption><a href="assets/hood-reflection/reference.webp"><img src="assets/hood-reflection/reference.webp" width="640" height="360" loading="lazy" alt="The turquoise reference traces the lane markings on the road and leaves the hood clear."></a></figure>
-          </div>
-          <p>Look at the lower left. The prediction paints a turquoise stripe on the hood. The reference keeps both lane markings on the road.</p>
-          <!-- BEGIN case results -->
-        <p><strong>Before labeling</strong> the GP estimated lane IoU at 0.122. <strong>After selection</strong> the reference mask gave a measured <a href="#iou-definition">frame IoU</a> of 0.052.</p>
-        <!-- END case results -->
-          <details class="result-detail"><summary>See the nine regions used for feature extraction</summary>
-            <img class="hood-regions" src="assets/hood-reflection/regions.webp" width="640" height="360" loading="lazy" alt="The nine fixed regions over the prediction, including the hood at the bottom.">
-            <p>Four regions cover the upper image, four cover the road, and one covers the hood.</p>
-          </details>
-        </figure>
-        <!-- END example results -->
         <ol class="method-steps">
-          <li><strong>Observe.</strong> The lane model marks white and yellow lane paint. The monitor summarizes the image and prediction, including brightness, the fraction marked as lane and the confidence of those predictions.</li>
-          <li><strong>Choose before labeling.</strong> Three selectors use the same 28 features from the image and lane prediction. Ordinary least squares (OLS), a random forest (RF) and a Gaussian process (GP) estimate lane overlap and likely errors. We screen for low estimated quality within similar-looking scenes, then rank those frames by predicted errors. Random sampling draws from the entire pool.</li>
-          <li><strong>Reveal and test.</strong> Once the selection is fixed, simulator masks show which errors it contains. We train a fresh copy of the starting lane model on the selected frames alongside earlier data, then evaluate it on separate roads.</li>
+          <li><strong>Learn from earlier labels.</strong> Compare each predicted lane mask with its reference. Use that overlap and the location of errors to train a quality estimator.</li>
+          <li><strong>Rank new frames.</strong> Extract 28 features from the image and the baseline model’s output. Ordinary least squares (OLS), random forest (RF) and GP each estimate IoU and spatial errors. Screen for low estimated IoU within each appearance group, then rank those candidates by their predicted errors.</li>
+          <li><strong>Review and measure.</strong> Open the references after fixing the review list. Count how many selected frames contain important errors, then test whether retraining improves lane recognition on separate roads.</li>
         </ol>
-        <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/tree/bd87f3c8ef35b76c00ec87992d8599d88c032787/config/roi9_front_v1">Camera region definitions</a></p>
+        <!-- BEGIN example results -->
+        <details class="result-detail" id="feature-regions"><summary>Where do the 28 features come from?</summary>
+          <img class="hood-regions" src="assets/hood-reflection/regions.webp" width="640" height="360" loading="lazy" alt="Nine outlined image regions over the baseline prediction on the clear-road frame.">
+          <p>Four regions cover the upper image, four cover the road and one covers the hood. Features describe the image, such as brightness, and what the model drew in these regions. <a href="https://github.com/ahnsh03/2026-2-ML/tree/bd87f3c8ef35b76c00ec87992d8599d88c032787/config/roi9_front_v1">Region definitions</a></p>
+        </details>
+        <!-- END example results -->
         <figure class="recorder" id="recorder" aria-labelledby="monitor-title">
           <h3 id="monitor-title">Which frames need review, and when does recording start?</h3>
-          <p>The black inset shows what m-v6 sees in the front-camera image. On the right, one GP uses 28 features to estimate lane IoU and prioritize frames for review. The lower-right status shows when the separate r4 event recorder saves a clip.</p>
+          <p>The recording below shows the original m-v6 mask, the GP’s estimated IoU and the earlier r4 recorder saving a clip. The current release pairs the third-round lane model with a recalibrated 28-feature GP for both review and recording. <a href="https://github.com/ahnsh03/2026-2-ML/blob/main/models/online/current.json">Current model and policy</a></p>
           <video id="recorder-video" controls playsinline preload="none" width="1280" height="720" poster="assets/monitor/joint28-pid-poster.jpg" aria-label="One-minute PID drive with a separate m-v6 prediction window, estimated lane IoU, review decisions and actual r4 clip recording">
             <source src="assets/monitor/joint28-pid.mp4" type="video/mp4">
             <track kind="captions" srclang="en" label="English" src="assets/monitor/joint28-pid.vtt">
@@ -162,7 +155,7 @@
             <p><strong>Estimated lane IoU.</strong> The joint GP predicts how closely white and yellow lanes would overlap a reference label. The cutoff adapts to camera appearance. It is 0.50 in the two darker groups, 0.70 in the other three and 0.60 outside the reference range. Reference labels are used later for evaluation.</p>
             <p><strong>Review priority.</strong> Near-lane errors, far-lane errors and false markings in the upper image or on the hood carry weights of 1, 0.25 and 0.5. A priority of 90 places the weighted score around the 90th percentile of calibration frames. The labeling budget determines which candidates are selected.</p>
             <p><strong>Recorder.</strong> The r4 recorder keeps recent frames in memory until its own score meets the 0.767 entry threshold twice in succession. It saves the approach, the event and a short period afterward.</p>
-            <p>This demonstration used the original m-v6 and an earlier GP fit. It shows review and recording decisions during one drive. The corrected independent study below measures accuracy against reference labels.</p>
+            <p>The times and thresholds above refer to this recording. The independent study below evaluates the starting m-v6 on held-out sessions.</p>
           </details>
           <p class="source"><a href="assets/monitor/joint28-pid.mp4">Open the 1-minute video</a> · <a href="assets/monitor/joint28-pid.json">Timing and recording data</a> · <a href="assets/recorder/pid-drive.mp4">Earlier exterior driving view</a></p></figcaption>
         </figure>
@@ -339,5 +332,21 @@
       </section>
     </article>
   </main>
+  <script>
+    // A link to a specific example should open its native radio panel.
+    function showLinkedScene() {
+      const panel = document.getElementById(location.hash.slice(1));
+      const scene = panel?.closest(".scene");
+      if (!scene) return;
+      const radio = document.querySelector('input[name="scene"][aria-controls="' + scene.id + '"]');
+      if (radio && !radio.checked) {
+        radio.checked = true;
+        panel.scrollIntoView();
+      }
+      if (panel instanceof HTMLDetailsElement) panel.open = true;
+    }
+    window.addEventListener("hashchange", showLinkedScene);
+    showLinkedScene();
+  </script>
 </body>
 </html>

@@ -15,11 +15,11 @@
 
 **English notes**
 
-Look at the bright streak on the lower left. It is on our own hood. The left view is the camera image. On the right you can see the same reflection painted turquoise by the lane model. You can spot the mistake before seeing a reference label. Could we find scenes like this in hours of unlabeled driving video? CURVE uses signals from the image and the model’s prediction to decide which frames a reviewer should open first. This example came from the review list on our second collection.
+Look at the bright streak on the lower left. It is on our own hood. The left view is the camera image. On the right you can see the same reflection painted turquoise by the lane model. You can spot the mistake here. On a stormy drive the same model followed the paint well. Weather alone tells us little about which mask needs review. Could we find scenes like this in hours of unlabeled driving video? CURVE uses signals from the image and the model’s prediction to decide which frames a reviewer should open first. This example came from the review list on our second collection.
 
 ## 2 · 0:50–1:45 · Learn what a good mask looks like
 
-**화면** 같은 장면의 전체 참조 마스크를 공개한다. 실제 차선은 도로에서 휘어지고 보닛에는 라벨이 없다. 28개 특징을 입력한 GP의 예상 IoU는 0.122, 전체 프레임 실측은 0.052다. 웹에서는 원본·추론·정답을 함께 확대하고 9영역 경계도 열 수 있다.
+**화면** 같은 장면의 전체 참조 마스크를 공개한다. 실제 차선은 도로에서 휘어지고 보닛에는 라벨이 없다. 28개 특징을 입력한 GP의 예상 IoU는 0.122, 전체 프레임 실측은 0.052다. 웹 첫 화면의 두 번째 사례에서 원본·추론·정답을 함께 확대할 수 있다. 방법 절에서는 9영역 경계를 열 수 있다.
 
 **English notes**
 
@@ -67,11 +67,11 @@ Now follow each method through time. The first column starts at the same baselin
 
 ## 7 · 7:20–8:00 · What a reviewer can use
 
-**화면** 한 문장과 대표 수치 두 개로 닫고 프로젝트 페이지·가중치 링크를 둔다. 종료 화면에 누적·GT·입력열 세부 표를 추가하지 않는다.
+**화면** 같은 예산의 검수 효과와 독립·누적 결과를 요약한다. 웹의 세 사례로 이어지는 링크와 가중치 링크를 둔다. 라벨 교정은 질문이 있을 때 웹에서 시연한다.
 
 **English notes**
 
-With the same review budget, GP found about 97 important error frames per hundred reviewed. Random sampling found 39. All three learned selectors also improved independent retraining over random. When we carried the models forward, the gap narrowed. The final gain for GP was under half a percentage point. These are results for one lane model on three test roads. Our project page includes the round-by-round scores, weights and monitor demonstration. Thank you.
+With the same review budget, GP found about 97 important error frames per hundred reviewed. Random sampling found 39. All three learned selectors also improved independent retraining over random. When we carried the models forward, the gap narrowed. The final gain for GP was under half a percentage point. These are results for one lane model on three test roads. The page shows these comparisons and an offline use for existing labels. When estimated and measured IoU disagree, a reviewer can check the annotation. Thank you.
 
 ## 질문이 나오면
 
@@ -85,4 +85,4 @@ With the same review budget, GP found about 97 important error frames per hundre
 - **왜 누적 실험을 별도로 보나?** 독립 3회는 모두 m-v6로 돌아간다. 누적 2·3단계는 각 방식이 자기 직전 모델과 과거 편입분을 이어받아 모델 의존 18개 특징을 다시 추출한다. 1단계 4개는 두 설계가 공유한다. [단계별 결과와 상태](https://ahnsh03.github.io/2026-2-ML/#cumulative)
 - **오류를 잘 찾았는데 왜 마지막 IoU 차이는 작았나?** GP 경로의 3단계 직전 모델은 후보 20,469장 중 907장에서 중요 오류를 냈다. 639장을 찾아 회수율은 70.45%였고, 검수한 4,096장 기준의 수율은 15.60%였다. 모든 오류를 찾아도 그 예산에서 수율 상한은 22.14%였다. 오류 장수와 재학습 이득은 별도로 측정했다. 더 복잡한 모델에서 이득이 커지는지는 후속 가설이다. [부모별 선별 원장](../../scripts/experiments/cumulative_corrected_20261208/results/cumulative_selection.csv)
 - **부모 모델이 달라져도 0.0623을 유지하나?** 누적 선별 때 각 단계의 직전 차선 모델에 맞춰 다시 보정한 GP의 MAE는 2단계 0.1735, 3단계 0.0476이었다. 2단계에서는 평균 0.5866으로 예측했지만 실측 평균은 0.7349였다. 부모·과거 편입 라벨·후보 수집 묶음이 함께 변하므로 한 요인을 원인으로 지목하기 어렵다. 방식별 부모도 달라 이 단계의 MAE 순위로 추정기 자체를 비교하지 않는다. [부모별 후보 추정 원장](https://ahnsh03.github.io/2026-2-ML/#quality-transfer)
-- **시뮬레이터 GT도 틀릴 수 있나?** 맑은 교차로 예시의 점선 10개를 차선으로 바로잡자 같은 모델의 실측 IoU가 0.124에서 0.655로 바뀌었다. 라벨 검수 확장 가능성을 보여주는 한 사례다. 자동 라벨 오류 검출기의 정밀도는 측정하지 않았다. [원본·예측·라벨 비교](https://ahnsh03.github.io/2026-2-ML/#scene-comparison)
+- **기존 라벨에 문제가 있어도 찾을 수 있나?** 교정 전 GP는 맑은 교차로의 IoU를 0.503으로 추정했고 당시 실측은 0.124였다. 유도 점선 10개를 고치자 같은 예측이 0.655로 측정됐다. 1회차에서 추정 IoU가 원 라벨 실측을 크게 웃돈 순으로 4,096장을 검토하면 확정 교정 1,988장 중 638장이 포함됐다. 이 후향적 결과의 범위는 시뮬레이터의 해당 점선 오류다. [웹에서 원 라벨과 검수본 전환](https://ahnsh03.github.io/2026-2-ML/#label-audit)

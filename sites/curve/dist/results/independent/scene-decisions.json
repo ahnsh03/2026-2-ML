@@ -1,0 +1,74 @@
+{
+  "perception": "m-v6 baseline EMA",
+  "pixel_count_order": [
+    "intersection",
+    "false positive",
+    "false negative"
+  ],
+  "cases": [
+    {
+      "case": "Relabel the junction",
+      "frame_id": "1d4af170fbc6487c494c0c09da4cb86f6d3c3e626ef50baaf4d5844e87da48ee",
+      "collection": "round1, pre-correction pilot estimates",
+      "estimated_iou": 0.5034503711692078,
+      "original_pixel_counts": [
+        210,
+        1051,
+        426
+      ],
+      "original_measured_iou": 0.12448132780082988,
+      "reviewed_pixel_counts": [
+        1216,
+        45,
+        596
+      ],
+      "reviewed_measured_iou": 0.6548196015078083,
+      "rank_by_absolute_gap": 185,
+      "rank_by_estimated_minus_original": 151
+    },
+    {
+      "case": "hood-reflection",
+      "frame_id": "b003c5373d2ad0742778acc430f1d8d5608bc1054125f3e7042417dce33498eb",
+      "collection": "round2",
+      "estimated_iou": 0.12231119676877333,
+      "pixel_counts": [
+        168,
+        1292,
+        1769
+      ],
+      "measured_iou": 0.052028491793124805,
+      "selected_for_review": true,
+      "review_budget": 4096
+    },
+    {
+      "case": "storm-approach",
+      "frame_id": "1bbaacef0fd3654f332caf6969cd5d39396e170ee86b46477df0914cbe1e0c8b",
+      "collection": "round1",
+      "estimated_iou": 0.8227922313734981,
+      "pixel_counts": [
+        3130,
+        90,
+        317
+      ],
+      "measured_iou": 0.8849307322589766,
+      "selected_for_review": false,
+      "review_budget": 4096
+    }
+  ],
+  "label_audit": {
+    "pool": 20480,
+    "confirmed_junction_dash_corrections": 1988,
+    "budget": 4096,
+    "by_estimated_minus_original": 638,
+    "by_lowest_original_iou": 549,
+    "by_uniform_sample": 446,
+    "scope": "Retrospective on the original first-collection labels. A reviewer determines the cause of disagreement.",
+    "original_comparison_report_sha256": "b4a6cffb737311bf27416d7fecec3bfa730952b3563386819f542b21f4f940bb"
+  },
+  "sources": {
+    "pre_correction": "https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-feature-development-20261205",
+    "controlled_study": "https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208",
+    "full_label_audit": "https://github.com/ahnsh03/2026-2-ML/blob/main/docs/experiments/controlled-202612/gt-audit.json",
+    "audit_comparison": "https://github.com/ahnsh03/2026-2-ML/blob/main/docs/experiments/%EB%B9%84%EA%B5%90%EC%B0%A8%EB%A1%9C_%ED%99%98%EA%B2%BD%EC%9E%84%EA%B3%84_%ED%9A%8C%EC%B0%A8%ED%8F%89%EA%B0%80_20261205.md"
+  }
+}

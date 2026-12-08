@@ -1,10 +1,10 @@
-"""Encode each opening scene once and preserve the exact pixels of its overlays."""
+"""Encode the transparent overlays for the junction and storm examples."""
 from pathlib import Path
 
 from PIL import Image, ImageChops
 
 ASSETS = Path(__file__).resolve().parent / "dist" / "assets"
-SCENES = ("sunny-junction", "sunny-approach", "storm-approach")
+SCENES = ("sunny-junction", "storm-approach")
 
 
 def main():
