@@ -29,37 +29,40 @@ def write_csv(path, columns, rows):
 
 
 def plot_study(folder, found, scores, budget, save_svg):
-    fig = Figure(figsize=(5.6, 2.15))
-    ax = fig.subplots()
-    fig.subplots_adjust(left=.14, right=.84, top=.93, bottom=.22)
-    for i, arm in enumerate(ARMS):
-        value = found[arm] / budget * 100
-        ax.barh(i, 100, color="#ecf0ef", height=.40)
-        ax.barh(i, value, color=COLORS[arm], height=.40)
-        ax.text(103, i, f"{value:.1f}%", va="center", size=10)
-    ax.set(xlim=(0, 102), ylim=(3.55, -.55), yticks=range(4), yticklabels=ARMS,
-           xticks=[0, 25, 50, 75, 100], xlabel="Confirmed errors per 100 frames reviewed")
-    ax.spines[["top", "left", "right"]].set_visible(False)
-    ax.tick_params(length=0, pad=5)
-    ax.set_axisbelow(True)
+    fig = Figure(figsize=(5.6, 2.65))
+    axes = fig.subplots(1, 2)
+    fig.subplots_adjust(left=.06, right=.94, top=.78, bottom=.06, wspace=.24)
+    x = np.tile(np.arange(10), 10)
+    y = np.repeat(np.arange(10), 10)
+    for ax, arm in zip(axes, ("Random", "GP")):
+        per_hundred = round(100 * found[arm] / budget)
+        ax.scatter(x, y, marker="s", s=59, color="#e1e6e5", linewidths=0)
+        ax.scatter(x[:per_hundred], y[:per_hundred], marker="s", s=59,
+                   color="#286763", linewidths=0)
+        ax.set(xlim=(-.6, 9.6), ylim=(9.6, -.6), aspect="equal")
+        ax.set_title(f"{arm}  ·  {per_hundred} of 100", fontsize=13, weight="bold", pad=8)
+        ax.set_axis_off()
     save_svg(fig, folder / "review-yield.svg")
 
     fig = Figure(figsize=(5.8, 2.65))
     ax = fig.subplots()
-    fig.subplots_adjust(left=.16, right=.96, bottom=.24, top=.82)
-    for arm, marker, offset in zip(ARMS[1:], ("o", "s", "D"), (-.17, 0, .17)):
-        delta = [100 * (scores[r, arm] - scores[r, "Random"]) for r in ROUNDS]
-        ax.scatter([i + offset for i in range(3)], delta, color=COLORS[arm],
-                   marker=marker, s=50, label=arm, zorder=3)
-    ax.set(xlim=(-.48, 2.48), ylim=(-.16, max(4, max(100*(scores[r, a]-scores[r, 'Random']) for r in ROUNDS for a in ARMS)) + .1),
-           xticks=range(3), xticklabels=["1 · development", "2 · new drive", "3 · new drive"],
-           ylabel="Lane IoU gain (pp)", xlabel="Independent collection")
-    ax.yaxis.set_major_locator(MultipleLocator(1))
-    ax.grid(axis="y", alpha=.22)
-    ax.axhline(0, color="#586164", lw=1)
-    ax.legend(loc="lower center", bbox_to_anchor=(.5, 1.00), ncol=3, frameon=False)
-    ax.spines[["left","top","right","bottom"]].set_visible(False)
-    ax.tick_params(length=0)
+    fig.subplots_adjust(left=.17, right=.75, bottom=.23, top=.90)
+    values = [[100 * (scores[r, arm] - scores[r, "Random"]) for arm in ARMS[1:]] for r in ROUNDS]
+    largest = max(max(row) for row in values)
+    ax.axvline(0, color="#526463", lw=1.1)
+    for i, row in enumerate(values):
+        ax.hlines(i, min(row), max(row), color="#397675", linewidth=2)
+        ax.scatter(row, [i]*len(row), color="#286763", s=31, zorder=3)
+        ax.text(1.03, i, f"{min(row):+.2f} to {max(row):+.2f}",
+                transform=ax.get_yaxis_transform(), va="center", fontsize=10)
+    ax.set(ylim=(2.55, -.55), xlim=(-.14, max(4, math.ceil(largest))),
+           yticks=range(3), yticklabels=["Collection 1", "Collection 2", "Collection 3"],
+           xlabel="Test IoU gain over random (percentage points)")
+    ax.xaxis.set_major_locator(MultipleLocator(1))
+    ax.grid(axis="x", color="#dbe2e1", linewidth=.6)
+    ax.set_axisbelow(True)
+    ax.spines[["top", "left", "right"]].set_visible(False)
+    ax.tick_params(axis="y", length=0)
     save_svg(fig, folder / "retraining-gain.svg")
 
 
@@ -112,6 +115,9 @@ def quality_figure(folder, total, save_svg):
     bins = ax.imshow(np.ma.masked_equal(counts, 0), origin="lower", extent=(0, 1, 0, 1),
                      cmap=colors, norm=LogNorm(vmin=1, vmax=counts.max()), interpolation="nearest")
     ax.plot([0, 1], [0, 1], color="#352d32", linestyle="--", linewidth=1.1)
+    for offset in (-.10, .10):
+        start, end = max(0, -offset), min(1, 1-offset)
+        ax.plot([start, end], [start+offset, end+offset], color="#605854", linestyle=":", linewidth=.95)
     ticks = [0, .25, .5, .75, 1]
     ax.set(xticks=ticks, yticks=ticks, xlabel="Estimated IoU before labeling",
            ylabel="Measured IoU after labeling", xlim=(0, 1), ylim=(0, 1))
@@ -122,20 +128,23 @@ def quality_figure(folder, total, save_svg):
 
 
 def cumulative_gains(folder, stages, budget, save_svg):
-    fig = Figure(figsize=(5.8, 2.95))
-    ax = fig.subplots()
-    fig.subplots_adjust(left=.16, right=.94, bottom=.25, top=.84)
-    x = (1, 2, 3)
-    ax.axhline(0, color=COLORS['Random'], linewidth=1, linestyle='--')
-    for arm, marker in zip(ARMS[1:], ('s','^','D')):
-        y = [100*(stages[n,arm][0] - stages[n,'Random'][0]) for n in x]
-        ax.plot(x,y,color=COLORS[arm],marker=marker,markersize=6,linewidth=1.6,label=arm)
-    ax.set(xlim=(.84,3.16), xticks=x, xticklabels=[f'{n*budget:,}' for n in x],
-           ylabel='Test IoU gain (pp)', xlabel='Distinct frames labeled per method')
-    ax.spines[['top','right']].set_visible(False)
-    ax.grid(axis='y',color='#ced8d6',alpha=.7,linewidth=.55)
-    ax.legend(loc='lower center',bbox_to_anchor=(.5,1.01),frameon=False,ncols=3,fontsize=9)
-    save_svg(fig,folder/'cumulative-gain.svg')
+    fig = Figure(figsize=(6, 2.8))
+    axes = fig.subplots(1, 3, sharey=True)
+    fig.subplots_adjust(left=.11, right=.97, bottom=.29, top=.83, wspace=.18)
+    x = np.arange(1, 4)
+    changes = [[100 * (stages[n, arm][0] - stages[n, "Random"][0]) for n in x] for arm in ARMS[1:]]
+    low = min(-1, math.floor(min(min(row) for row in changes)))
+    high = max(1, math.ceil(max(max(row) for row in changes)))
+    for ax, arm, values in zip(axes, ARMS[1:], changes):
+        ax.axhline(0, color="#526463", lw=.9, linestyle="--")
+        ax.plot(x, values, marker="o", lw=1.6, markersize=5, color=COLORS[arm])
+        ax.set(title=arm, xticks=x, xticklabels=["1", "2", "3"],
+               xlim=(.8, 3.36), ylim=(low-.12, high+.12))
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.grid(axis="y", alpha=.19)
+    axes[0].set_ylabel("IoU gain (pp)")
+    fig.supxlabel(f"Cumulative stage  ·  {budget:,} new labels per stage", y=.05, fontsize=11)
+    save_svg(fig, folder / "cumulative-gain.svg")
 
 
 def cumulative_endpoints(folder, first_round, parent, budget):
@@ -209,7 +218,7 @@ def build(site, table, save_svg):
     yield_table = table("Counts after revealing the corrected labels", ("Collection", "Eligible frames", "All error frames", *ARMS),
                        [(f"{i} · {'development' if i==1 else 'new drive'}", f"{spec['counts'][k]:,}", f"{int(review[k,'GP']['critical_total']):,}", *(f"{int(review[k,a]['critical_found']):,}" for a in ARMS)) for i,k in enumerate(ROUNDS,1)])
     review_block = f"""<p>Each method selected {budget:,} frames from each of three collections. Across {total_budget:,} review slots per method, about <strong>97 of every 100</strong> frames chosen by a learned selector contained a confirmed lane error. Random sampling found about <strong>39 in 100</strong>.</p>
-<figure class="study-chart"><a href="{FILES}review-yield.svg"><img src="{FILES}review-yield.svg" width="560" height="215" loading="lazy" alt="Confirmed error frames among all selections. {', '.join(f'{a} {precision[a]:.1%}' for a in ARMS)}."></a><figcaption>The denominator is all reviewed frames. A frame counts as an error only when its reference provides enough evidence.</figcaption></figure>
+<figure class="study-chart"><a href="{FILES}review-yield.svg"><img src="{FILES}review-yield.svg" width="560" height="265" loading="lazy" alt="Out of 100 reviewed frames, about 39 random frames and 97 GP-selected frames contain a confirmed error."></a><figcaption>Each square is one review slot per 100, rounded to whole frames. Filled squares contain confirmed errors. OLS ({totals['OLS']/total_budget:.1%}), RF ({totals['RF']/total_budget:.1%}) and GP ({totals['GP']/total_budget:.1%}) had similar yields.</figcaption></figure>
 <details class="result-detail" id="round-1-review"><summary>Counts and recall for all three collections</summary>
 {yield_table}
 <p>Across {sum(pools):,} candidates, {qualify:,} had a confirmed error. The three learned methods each recovered {min(totals[a]/qualify*100 for a in ARMS[1:]):.1f}–{max(totals[a]/qualify*100 for a in ARMS[1:]):.1f}% of them, using about one fifth of the pool. Random sampling recovered {totals['Random']/qualify:.1%}.</p></details>"""
@@ -241,7 +250,7 @@ def build(site, table, save_svg):
     night_delta = mean(float(v["delta_vs_paired_random"]) for v in periods if v["arm"]=="GP" and v["daypart"]=="night")*100
     day_delta = mean(float(v["delta_vs_paired_random"]) for v in periods if v["arm"]=="GP" and v["daypart"]=="day")*100
     retraining = f"""<p>We retrained one copy of m-v6 per selector and collection. All nine learned selections beat their matched random baseline. RF led in collection 1, GP in collection 2 and OLS in collection 3.</p>
-<figure class="study-chart"><a href="{FILES}retraining-gain.svg"><img src="{FILES}retraining-gain.svg" width="580" height="265" loading="lazy" alt="Lane IoU gains over random selection, in percentage points. {'; '.join(k.replace('round','Collection ')+' '+', '.join(a+' '+format(100*(scores[k,a]-scores[k,'Random']),'.2f') for a in ARMS[1:]) for k in ROUNDS)}."></a><figcaption>Each dot compares two models trained from the same start on the same collection. Zero is that collection’s random baseline.</figcaption></figure>
+<figure class="study-chart"><a href="{FILES}retraining-gain.svg"><img src="{FILES}retraining-gain.svg" width="580" height="265" loading="lazy" alt="Lane IoU gains over random selection, in percentage points. {'; '.join(k.replace('round','Collection ')+' '+', '.join(a+' '+format(100*(scores[k,a]-scores[k,'Random']),'.2f') for a in ARMS[1:]) for k in ROUNDS)}."></a><figcaption>Each row shows the smallest to largest gain among OLS, RF and GP. The three dots are the observed results. Nearby scores can overlap. Zero is that collection’s random baseline.</figcaption></figure>
 {metric_table}
 <details class="result-detail" id="round-1-retraining"><summary>Where did the gains occur?</summary>
 <p>Night and twilight made up at least {min(night_day_fractions)*100:.1f}% of every learned selection. In the held-out night scenes, the GP-trained model gained {night_delta:.2f} points over random on average. Its daytime difference was {day_delta:+.2f} points.</p>
@@ -269,9 +278,11 @@ def build(site, table, save_svg):
                             f"{mean(float(diagnostics[k,a]['mae']) for k in ROUNDS):.4f}")
                            for a in ("Fold median","OLS","RF","GP")])
     quality = f"""<p>The Gaussian process (GP) had the smallest frame-level mean absolute error in all three collections. On the two new drives the score was within 0.10 IoU of the measured overlap on <strong>{int(fresh['within_0_10']):,} of {new_count:,} frames ({within:.1%})</strong>. Mean absolute error was {new_mae:.4f}. The 90th percentile of absolute error was {float(fresh['p90_absolute_error']):.3f}.</p>
-<figure class="study-chart"><a href="{FILES}estimated-vs-measured.svg"><img src="{FILES}estimated-vs-measured.svg" width="560" height="365" loading="lazy" alt="Density plot of predicted and measured lane IoU for the two new drives. Frames concentrate near the agreement diagonal. GP mean absolute error {new_mae:.4f}."></a><figcaption>One square groups frames with similar predicted and measured IoU. Darker squares contain more frames. On the dashed diagonal the estimate equals the later measurement. Above it, the model’s mask was better than estimated.</figcaption></figure>
+<figure class="study-chart"><a href="{FILES}estimated-vs-measured.svg"><img src="{FILES}estimated-vs-measured.svg" width="560" height="365" loading="lazy" alt="Density plot of predicted and measured lane IoU for the two new drives. Frames concentrate near the agreement diagonal. GP mean absolute error {new_mae:.4f}."></a><figcaption>One square groups frames with similar predicted and measured IoU. Darker squares contain more frames. On the dashed diagonal the estimate equals the later measurement. The two dotted lines mark estimates within 0.10 of the measured IoU.</figcaption></figure>
+<p>On the two new drives, mean absolute error was <strong>GP {new_mae:.4f}</strong>, RF {float(diagnostics['new_sessions','RF']['mae']):.4f} and OLS {float(diagnostics['new_sessions','OLS']['mae']):.4f}.</p>
+<details class="result-detail"><summary>Compare each collection and the fold-median reference</summary>
 {quality_table}
-<p>Each regressor used the same 28 features and 1,400 earlier labeled frames per geographic fold. The fold median is a post-hoc reference that gives each frame its fold’s median training IoU. Collections 2 and 3 use frozen estimators on new sessions over the same 69 road links.</p>
+<p>Each regressor used the same 28 features and 1,400 earlier labeled frames per geographic fold. The fold median is a post-hoc reference that gives each frame its fold’s median training IoU. Collections 2 and 3 use frozen estimators on new sessions over the same 69 road links.</p></details>
 <p class="source"><a href="{FILES}quality-diagnostics.csv" download>Estimation metrics (CSV)</a> · <a href="{FILES}quality-density.csv" download>Figure counts (CSV)</a> · <a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208">Fitted models and frame-level evidence</a></p>"""
     bin_source = [r for r in load_rows(folder / "quality-bins.csv") if r["selector"] == "GP"]
     bins = []
@@ -322,7 +333,7 @@ def build(site, table, save_svg):
         best = max(ARMS, key=lambda a: stages[3,a][0])
         cumulative += f"""<p>At {budget:,} labels, learned selectors led the random branch by {min(first_gaps):.2f}–{max(first_gaps):.2f} percentage points. At {3*budget:,} labels, the differences were <strong>{gaps} points</strong>. {best} finished highest at {stages[3,best][0]:.2%} test IoU. These are four trajectories on one lane model and one training seed.</p>
 <details class="result-detail" id="cumulative-gains"><summary>See how the gap changed with each labeling round</summary>
-<figure class="study-chart"><a href="{FILES}cumulative-gain.svg"><img src="{FILES}cumulative-gain.svg" width="580" height="295" loading="lazy" alt="Difference in held-out test IoU against random selection at each cumulative budget. The exact scores are in the stage table above."></a><figcaption>Zero is the random branch at the same labeling budget. Each line follows one method from its previous checkpoint.</figcaption></figure></details>
+<figure class="study-chart"><a href="{FILES}cumulative-gain.svg"><img src="{FILES}cumulative-gain.svg" width="600" height="280" loading="lazy" alt="Difference in held-out test IoU against random selection at each cumulative budget. The exact scores are in the stage table above."></a><figcaption>Zero is the random branch at the same labeling budget. The three panels use the same vertical scale. Each traces one method through its own checkpoints.</figcaption></figure></details>
 <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-cumulative-20261208">Cumulative model weights, selections and lineage</a></p>"""
     transfer = {r['round']:r for r in load_rows(folder/'cumulative-parent-quality.csv') if r['method']=='GP'}
     transfer_rows = [(k[-1], f"{int(v['defined_frames']):,}", f"{float(v['mae']):.4f}",

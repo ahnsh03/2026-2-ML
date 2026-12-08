@@ -15,7 +15,7 @@
 
 현재 발표에 쓸 수치와 영어 문장은 [팀 발표 요약](independent-study.md)에 있다. 팀 작업 디렉터리의 `outputs/three_round_corrected_20261207/results/release.json`과 완료 표식으로 원장을 확인했다. 공개 CSV와 실험 정의의 SHA-256은 [출처 색인](../../sites/curve/dist/results/independent/study.json)에 있다. 12월 5일 원 라벨 1회차와 12월 2일 r3/r4 실험은 당시 방법·영상과 비교 조건을 추적하는 역사 자료다.
 
-방법 절의 비 오는 횡단보도는 교정 후 1회차 GP 편입 목록에서 확인했다. 도로 `A2256W000392`, 13시, RGB `fa8b309c8b987ae39845ad908259325744bf1069921f0108323995027561247f`의 GP 예상 IoU는 0.20369이고, 참조 마스크로 측정한 m-v6 IoU는 0.13504다. 새 선별 점수·목록·표적 파일의 해시와 정확한 측정값은 공개 색인의 `example`에 있다. 사진은 같은 RGB의 m-v6 예측과 시뮬레이터 라벨을 보존한 것이다.
+방법 절과 발표 첫 두 장의 사진은 교정된 독립 2회차 GP 검수 목록의 맑은 06시 프레임이다. 도로는 `A2256W000250`, RGB ID는 `b003c5373d2ad0742778acc430f1d8d5608bc1054125f3e7042417dce33498eb`이다. m-v6는 보닛의 반사를 차선으로 표시했다. 공개 EMA 가중치로 CPU 추론을 재생해 전체 640×360 격자의 교집합 168픽셀, 오검출 1,292픽셀, 누락 1,769픽셀이 저장 원장과 같은지 확인했다. 당시 GP 추정값은 0.122311, 실측은 168 / (168 + 1,292 + 1,769) = 0.052028이었다. 화면 확대는 세 이미지에 같은 범위로 적용된다. 이 사례는 오류의 모양을 설명하기 위해 골랐다. [RGB·표적·선별 목록 해시](../../sites/curve/dist/results/independent/study.json) · [추론 마스크](../../sites/curve/dist/assets/hood-reflection/prediction-mask.png) · [참조 마스크](../../sites/curve/dist/assets/hood-reflection/reference-mask.png)
 
 ## 첫 화면의 13시 비교 장면
 

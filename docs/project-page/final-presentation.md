@@ -11,19 +11,19 @@
 
 ## 1 · 0:00–0:50 · How well did the model draw the lanes?
 
-**화면** CURVE 제목과 영어 이름을 제시한다. 같은 13시의 폭풍우 진입로 예측(실측 IoU 0.885)과 비가 오는 횡단보도 예측(0.135)을 나란히 둔다. 기상 악화 정도만으로 두 장면의 품질을 설명하기 어렵다는 질문을 던진다. 두 장은 의도적으로 고른 설명 사례다. 요약 통계는 4번에서 제시한다.
+**화면** 2회차의 맑은 06시, 보닛 왼쪽에 빛이 반사된 실제 편입 장면이다. 같은 영역을 확대한 카메라와 m-v6 추론을 나란히 보여준다. 보닛에서 청록색으로 칠해진 부분을 가리키고, 다음 장에서 전체 프레임의 정답을 공개한다.
 
 **English notes**
 
-Look at these two predictions. In the storm on the left, the model follows the visible lane paint surprisingly well. In the rainy crosswalk on the right, much less of its prediction matches the reference. Both scenes were recorded at one in the afternoon. If you had just received a folder of unlabeled video, which frame would you open first? CURVE asks whether we can answer that question using the camera image and the lane model’s own output. We tested it first as a measurement problem, and then as a way to spend a fixed review budget.
+Look at the bright streak on the lower left. It is on our own hood. The left view is the camera image. On the right you can see the same reflection painted turquoise by the lane model. You can spot the mistake before seeing a reference label. Could we find scenes like this in hours of unlabeled driving video? CURVE uses signals from the image and the model’s prediction to decide which frames a reviewer should open first. This example came from the review list on our second collection.
 
 ## 2 · 0:50–1:55 · Learn what a good mask looks like
 
-**화면** 9영역이 그려진 실제 편입 프레임과 추정값 0.204, 측정값 0.135를 보여준다. 이전 라벨로 학습 → 새 RGB·예측 마스크의 28열 → 예상 IoU → 사후 GT 공개의 순서를 따라간다. 영상이 필요하면 대표 영상 0:39–0:45로 이 장의 설명 일부를 대체한다. 데모의 GP 버전과 최종 실험 버전을 구분한다.
+**화면** 같은 장면의 전체 참조 마스크를 공개한다. 실제 차선은 도로에서 휘어지고 보닛에는 라벨이 없다. 28개 특징을 입력한 GP의 예상 IoU는 0.122, 전체 프레임 실측은 0.052다. 웹에서는 원본·추론·정답을 함께 확대하고 9영역 경계도 열 수 있다.
 
 **English notes**
 
-For earlier labeled drives we can measure the overlap between a predicted lane mask and its reference. That overlap is intersection over union, or IoU. It ranges from zero to one. We use those measurements to train a second model. When a new frame arrives, it receives 28 features from nine regions of the camera image and the predicted segmentation. Some describe the scene, such as brightness near the hood. Others describe what the perception model actually drew. For this frame the GP estimated an IoU of 0.204. Later, the reference gave 0.135. We also estimate spatial errors, because missing a marking near the car and drawing one on the hood give reviewers different reasons to inspect a frame.
+Here is the reference for the full frame. Both lane markings curve along the road and the hood is clear. We can now measure how much of the predicted mask overlaps the reference. This value, intersection over union or IoU, ranges from zero to one. We train a separate estimator using earlier frames where that overlap is already known. On a new frame it uses 28 features from nine regions of the camera image and the predicted mask. The GP estimated 0.122 before selection. When we opened the reference the measured IoU was 0.052. Both numbers describe the whole frame, including the lane paint the model missed on the road.
 
 ## 3 · 1:55–3:00 · Freeze the estimator before the next drive
 
@@ -51,7 +51,7 @@ A useful score should help someone decide where to look. Each method selected ex
 
 ## 6 · 5:45–7:05 · Does that help retraining?
 
-**화면** 각 모델이 같은 m-v6에서 시작한 독립 실험 12건. 도로·날씨·시각을 동일 가중한 시험 IoU와 같은 회차 무작위 대비 차이를 제시한다. 각 회차의 점을 평균보다 먼저 가리킨다. [대응 비교 그림](https://ahnsh03.github.io/2026-2-ML/#retraining)
+**화면** 각 모델이 같은 m-v6에서 시작한 독립 실험 12건. 도로·날씨·시각을 동일 가중한 시험 IoU와 같은 회차 무작위 대비 차이를 제시한다. 각 가로선은 한 회차 세 방식의 최솟값과 최댓값을 잇는다. 세 회차 모두 0 오른쪽에 있다는 점을 먼저 가리킨다. [대응 비교 그림](https://ahnsh03.github.io/2026-2-ML/#retraining)
 
 **English notes**
 
