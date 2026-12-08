@@ -355,6 +355,10 @@
         </table></div>
         <p>Each branch now sees a different pattern of errors on the same frames. The independent comparison above holds the lane model fixed and directly compares estimators. <a href="results/independent/cumulative-parent-quality.csv" download>All parent-specific measures and checkpoint IDs (CSV)</a></p></details>
         <!-- END cumulative results -->
+        <h3 id="rd20">Random sampling with fewer night and twilight frames</h3>
+        <p>In a separate random-only run (RD20), night and twilight made up 20% of a single 20,480-frame pool. Each round drew 4,096 unused frames and trained for 10,000 steps. The original study drew from a fresh pool each round, with about 50% night and twilight, and trained for 18,000 steps. Both used the same 2,160 test frames.</p>
+        <p>RD20 reached 60.80%, 64.91% and 64.83% lane IoU in rounds 1–3. At 12,288 labels, GPr3 from the original study (69.09%) and RD20-r3 from the follow-up (64.83%) differ by <strong>4.26 percentage points using the displayed scores</strong> (4.25476 points before rounding). This comparison also reflects the different candidate pools and training schedules. With matched conditions, GPr3 scored 0.45 points above the original RDr3 (68.64%).</p>
+        <p class="source"><a href="results/cumulative-rd-follow-up.csv" download>Download scores and training conditions for all three rounds (CSV)</a></p>
       </section>
 
       <section id="protocol">
