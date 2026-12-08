@@ -38,10 +38,10 @@
     <a class="secondary" href="https://github.com/ahnsh03/2026-2-ML">GitHub</a>
   </nav>
 </header>
-<div class="metrics"><div class="metric-lead"><span class="eyebrow">Held-out test</span><b>2,160 frames<br>on three roads</b></div>
-<div><strong>69.09%</strong><span>GPr3 lane IoU</span></div>
-<div><strong>2.47<small>×</small></strong><span>Important errors found by GP vs. random</span></div>
-<div><strong>+0.45 <small>pp</small></strong><span>GPr3 over RDr3 on the same test</span></div></div>
+<div class="review-highlight">
+  <p>GP found <strong>2.47×</strong> as many frames with important lane errors as random sampling.</p>
+  <p>Each method selected 12,288 frames for review. GP found 11,907 error frames and random sampling found 4,827.</p>
+</div>
 </div></section>
 <section class="section wrap" id="method"><div class="section-head"><div><p class="eyebrow"><span class="rule"></span> Method</p><h2>From a frame to a training decision.</h2></div><p>While driving, CURVE sees the front-camera image and the predicted lane mask. Reference labels are used offline to check the ranking and train the next model.</p></div>
 <div class="method-layout"><figure class="roi" id="feature-regions"><div class="roi-photo"><img src="assets/frames/sunny-midday-regions.webp" width="640" height="360" loading="lazy" alt="Upper band, horizon band, far road and near road are each split left and right. The hood is the ninth region.">
