@@ -43,8 +43,9 @@ function updateFrame() {
   get('frame-time').textContent = hour(index) + ' · ' + record.weather;
   get('baseline-iou').textContent = (record.baseline_iou * 100).toFixed(2) + '%';
   get('gpr3-iou').textContent = (record.gpr3_iou * 100).toFixed(2) + '%';
-  get('case-caption').textContent = record.lane_GT_pixels.toLocaleString('en-US') +
-    ' labeled lane pixels in this frame. Both scores use the same reference mask.';
+  const gain = (100 * (record.gpr3_iou - record.baseline_iou)).toFixed(2);
+  get('case-caption').textContent = 'GPr3 gained ' + gain + ' percentage points on this frame. ' +
+    record.lane_GT_pixels.toLocaleString('en-US') + ' lane pixels are labeled.';
   press(sceneButtons, sceneButtons[index]);
 }
 scene.addEventListener('change', updateFrame);
