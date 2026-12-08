@@ -32,6 +32,6 @@
 
 ## 전체 데이터셋 공개
 
-공용 폴더 이름은 **CURVE Dataset**으로 두고, 첫 배포본을 `v1.0/`에 묶는다. 현재 홈페이지의 Dataset 단추는 12장 샘플과 전체판 준비 상태를 안내한다. 파일 업로드 후 로그아웃한 브라우저에서 README와 각 분할의 다운로드를 확인하면 같은 절에 전체판 링크를 추가한다. [예정된 Google Drive 폴더](https://drive.google.com/drive/folders/1XQLaabY1dqrUProImYvyRLaRusKkHM_3?usp=drive_link)
+공용 폴더 이름은 **CURVE Dataset**으로 두고, 첫 배포본을 `v1.0/`에 묶는다. Paper의 Dataset 단추는 GitHub 샘플 12장과 전체판 Google Drive 폴더를 함께 안내한다. 현재 전체판은 업로드 예정으로 표시한다. 업로드 후 로그아웃한 브라우저에서 README와 각 분할의 다운로드를 확인하면 공개 상태를 갱신한다. [전체판 Google Drive 폴더](https://drive.google.com/drive/folders/1XQLaabY1dqrUProImYvyRLaRusKkHM_3?usp=drive_link)
 
 최초 수집 목표 61,440장 중 교정 실험에 사용한 후보 RGB 61,417장과 최종 시험 2,160장을 구분하고, 별도 고정 검증 1,260장은 재현에 사용할 분할로 명시한다. 각 회차의 `candidate_rgb.jsonl`에는 선별 입력을 두고, GT·날씨·시각은 선별 후 동일 ID로 `evaluation_join.jsonl`과 연결한다. 배포 README에는 분할별 파일과 크기, 해시, 이용 조건, 시뮬레이터 원본 라벨의 알려진 교차로 점선 문제를 적는다. 이후 보정본은 별도 버전과 변경 기록으로 구분한다.
