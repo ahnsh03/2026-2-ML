@@ -15,7 +15,7 @@
 
 현재 발표에 쓸 수치와 영어 문장은 [팀 발표 요약](independent-study.md)에 있다. 팀 작업 디렉터리의 `outputs/three_round_corrected_20261207/results/release.json`과 완료 표식으로 원장을 확인했다. 공개 CSV와 실험 정의의 SHA-256은 [출처 색인](../../sites/curve/dist/results/independent/study.json)에 있다. 12월 5일 원 라벨 1회차와 12월 2일 r3/r4 실험은 당시 방법·영상과 비교 조건을 추적하는 역사 자료다.
 
-첫 화면의 두 번째 사례와 발표 첫 두 장의 사진은 교정된 독립 2회차 GP 검수 목록의 맑은 06시 프레임이다. 도로는 `A2256W000250`, RGB ID는 `b003c5373d2ad0742778acc430f1d8d5608bc1054125f3e7042417dce33498eb`이다. m-v6는 보닛의 반사를 차선으로 표시했다. 공개 EMA 가중치로 CPU 추론을 재생해 전체 640×360 격자의 교집합 168픽셀, 오검출 1,292픽셀, 누락 1,769픽셀이 저장 원장과 같은지 확인했다. 당시 GP 추정값은 0.122311, 실측은 168 / (168 + 1,292 + 1,769) = 0.052028이었다. 화면 확대는 세 이미지에 같은 범위로 적용된다. 이 사례는 오류의 모양을 설명하기 위해 골랐다. [RGB·표적·선별 목록 해시](../../sites/curve/dist/results/independent/study.json) · [추론 마스크](../../sites/curve/dist/assets/hood-reflection/prediction-mask.png) · [참조 마스크](../../sites/curve/dist/assets/hood-reflection/reference-mask.png)
+첫 화면의 보닛 반사 사례와 발표 첫 두 장의 사진은 교정된 독립 2회차 GP 검수 목록의 맑은 06시 프레임이다. 도로는 `A2256W000250`, RGB ID는 `b003c5373d2ad0742778acc430f1d8d5608bc1054125f3e7042417dce33498eb`이다. m-v6는 보닛의 반사를 차선으로 표시했다. 공개 EMA 가중치로 CPU 추론을 재생해 전체 640×360 격자의 교집합 168픽셀, 오검출 1,292픽셀, 누락 1,769픽셀이 저장 원장과 같은지 확인했다. 당시 GP 추정값은 0.122311, 실측은 168 / (168 + 1,292 + 1,769) = 0.052028이었다. 화면 확대는 세 이미지에 같은 범위로 적용된다. 이 사례는 오류의 모양을 설명하기 위해 골랐다. [RGB·표적·선별 목록 해시](../../sites/curve/dist/results/independent/study.json) · [추론 마스크](../../sites/curve/dist/assets/hood-reflection/prediction-mask.png) · [참조 마스크](../../sites/curve/dist/assets/hood-reflection/reference-mask.png)
 
 ## 무엇을 보면 정답 없이 차선 IoU를 추정할 수 있나?
 
@@ -31,7 +31,9 @@
 
 최종 28개는 영상 특징 10개, 인지 출력의 면적·확률 통계 14개, 픽셀 불확실성 1개, 근거리와 원거리의 출력 차이 3개다. 별도의 교정 전 20,480장 개발 비교에서 동일한 분할·학습 ID·GP 절차를 썼을 때 통합 28·49·69열의 MAE는 각각 0.08365·0.08639·0.08517이었다. 이후 교정 GT로 동결 추정기를 평가한 새 주행 40,937장의 MAE 0.0623은 최종 시스템의 성적이다. 특징 선택에 따른 효과 크기는 같은 자료 안에서 비교한다. [28개 특징의 선정 과정](../experiments/ROI9_GP와_26R1_검증_20261126.md) · [특징 목록과 폭 비교 원장](../../scripts/experiments/curve_feature_width_20261207/)
 
-## 첫 화면의 세 가지 검수 결정
+<a id="첫-화면의-세-가지-검수-결정"></a>
+
+## 신규 장면 선별과 기존 라벨 검수
 
 세 사례 모두 원본 m-v6의 흰색·노란색 차선 예측이다. RGB와 추론만으로 매긴 점수와 라벨을 연 뒤에 확인한 값을 구분한다. 교차로는 기존 라벨을 다시 검토한 사례이고, 나머지 두 장은 실제 회차별 검수 목록에 비추어 확인했다. [프레임 ID·모델 점수·선택 여부](../../sites/curve/dist/results/independent/scene-decisions.json)
 

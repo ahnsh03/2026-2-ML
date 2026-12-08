@@ -55,7 +55,7 @@
 
 > We tested selection in two ways. First, we restarted the same lane model on each of three collections. With the same review budget, GP found 11,907 important error frames and random sampling found 4,827. All three learned selectors beat random sampling on held-out roads in every collection. Random forest had the highest average test IoU, 67.07%. Then we let each method continue from its own checkpoint. GP finished highest at 69.09%, compared with 68.64% for random sampling. Its lead was 2.74 percentage points after the first round and 0.45 at the end.
 
-발표는 보닛 반사 사례로 선별 방법을 소개한다. 웹 첫 화면은 세 가지 결정을 보여준다. 기존 교차로 라벨은 점선 10개를 수정했다(당시 GP 예상 0.503, 원본 실측 0.124, 수정 후 0.655). 맑은 06시의 보닛 오검출은 GP가 선별했고(예상 0.122, 실측 0.052), 폭풍우 속에서 차선이 잘 맞은 장면은 선별 목록 밖에 있었다(예상 0.823, 실측 0.885). 교차로 점선 오류에 대한 오프라인 검수 집계는 1회차의 후향적 결과다. [세 장면과 원장](https://ahnsh03.github.io/2026-2-ML/paper/#scene-comparison)
+발표는 보닛 반사 사례로 선별 방법을 소개한다. 웹 1번은 신규 장면 선별을, 5번은 기존 라벨 검수를 보여준다. 기존 교차로 라벨은 점선 10개를 수정했다(당시 GP 예상 0.503, 원본 실측 0.124, 수정 후 0.655). 맑은 06시의 보닛 오검출은 GP가 선별했고(예상 0.122, 실측 0.052), 폭풍우 속에서 차선이 잘 맞은 장면은 선별 목록 밖에 있었다(예상 0.823, 실측 0.885). 교차로 점선 오류에 대한 오프라인 검수 집계는 1회차의 후향적 결과다. [신규 장면 선별](https://ahnsh03.github.io/2026-2-ML/paper/#scene-comparison) · [교차로 라벨 검수](https://ahnsh03.github.io/2026-2-ML/paper/#label-audit)
 
 ## m-v6 프레임별 품질 추정
 

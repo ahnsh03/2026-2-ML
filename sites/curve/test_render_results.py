@@ -132,15 +132,23 @@ class CorrectedStudyPublicationTests(unittest.TestCase):
             self.assertIsNotNone(score_data)
             scores = json.loads(score_data.group(1))
             decisions = json.loads((folder / "scene-decisions.json").read_text())["cases"]
-            self.assertEqual(set(scores), {case["case"] for case in decisions})
+            self.assertEqual(set(scores), {"hood-reflection", "storm-approach"})
+            intro = page.split('id="scene-comparison"', 1)[1].split('</section>', 1)[0]
+            self.assertNotIn("junction", intro)
+            offline = page.split('id="results"', 1)[1].split('</section>', 1)[0]
+            self.assertIn('id="label-audit"', offline)
+            audit = offline.split("<!-- BEGIN audit results -->")[1].split("<!-- END audit results -->")[0]
             for case in decisions:
-                rendered = scores[case["case"]]
-                self.assertEqual(rendered["estimated_iou"], case["estimated_iou"])
-                for counts, target in (("pixel_counts", "measured_iou"),
-                                       ("original_pixel_counts", "original_measured_iou"),
-                                       ("reviewed_pixel_counts", "reviewed_measured_iou")):
-                    if counts in case:
-                        self.assertAlmostEqual(rendered[target], case[counts][0] / sum(case[counts]))
+                if case["case"] in scores:
+                    rendered = scores[case["case"]]
+                    self.assertEqual(rendered["estimated_iou"], case["estimated_iou"])
+                    counts = case["pixel_counts"]
+                    self.assertAlmostEqual(rendered["measured_iou"], counts[0] / sum(counts))
+                else:
+                    self.assertIn(f"{case['estimated_iou']:.3f} IoU", audit)
+                    for key in ("original_pixel_counts", "reviewed_pixel_counts"):
+                        counts = case[key]
+                        self.assertIn(f"{counts[0] / sum(counts):.3f} IoU", audit)
             self.assertNotIn("3,812", page)
             comparison = page.split("<!-- BEGIN comparison results -->")[1].split("<!-- END comparison results -->")[0]
             for value in ("0.0623", "11,957", "67.07%"):

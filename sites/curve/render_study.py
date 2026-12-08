@@ -403,12 +403,34 @@ def build(site, table, save_svg):
 <section id="files"><h2>실험 결과 내려받기</h2><p><a href="summary.csv" download>요약 CSV</a> · <a href="selection.csv" download>선별 원장</a> · <a href="perception.csv" download>체크포인트 점수</a> · <a href="review-yield.svg">검수 수율 그림</a> · <a href="retraining-gain.svg">재학습 비교 그림</a> · <a href="../../index.html#weather-hour">날씨·시각별 차이</a></p></section>
 </main></body></html>"""
     (folder / "brief-ko.html").write_text(brief + "\n")
-    scene_records = json.loads((folder / "scene-decisions.json").read_text())["cases"]
-    scene_scores = {r["case"]: {key: r[key] for key in (
-        "estimated_iou", "measured_iou", "original_measured_iou", "reviewed_measured_iou"
-    ) if key in r} for r in scene_records}
+    evidence = json.loads((folder / "scene-decisions.json").read_text())
+    scenes = {scene["case"]: scene for scene in evidence["cases"]}
+    scene_scores = {name: {key: scenes[name][key] for key in ("estimated_iou", "measured_iou")}
+                    for name in ("hood-reflection", "storm-approach")}
     case = f'<script type="application/json" id="frame-score-data">{json.dumps(scene_scores)}</script>'
-    blocks={"overview":overview,"comparison":comparison,"case":case,"review":review_block,"retraining":retraining,"quality":quality,"cumulative":cumulative,"protocol":protocol}
+    abstract = (f"<p>Tracing lane markings by hand takes time, even when consecutive frames look nearly identical. "
+                f"CURVE uses 28 features from the camera image and the lane model’s output to estimate how closely "
+                f"its prediction would overlap a reference mask. A Gaussian process predicted this overlap, measured "
+                f"as intersection over union (IoU), with a mean absolute error of {new_mae:.4f} on {new_count:,} new simulator frames. We used the estimates "
+                f"to trigger recording during simulated drives. In three independent offline experiments, "
+                f"GP selection recovered {totals['GP']/qualify:.1%} of important error frames while sending one fifth "
+                f"of the candidates to review. Retraining with these selections improved lane IoU over equal-budget "
+                f"random sampling in each round on held-out roads.</p>")
+    junction = scenes["Relabel the junction"]
+    audit = evidence["label_audit"]
+    audit_view = f"""<fieldset class="audit-pair" id="junction-reference">
+<legend id="frame-reference">Reference for the same prediction</legend>
+<input type="radio" name="audit-reference" id="audit-original" checked><label for="audit-original">Original GT</label>
+<input type="radio" name="audit-reference" id="audit-corrected"><label for="audit-corrected">Corrected GT</label>
+<div class="audit-figures" id="sunny-junction-frames">
+  <figure id="sunny-junction"><a href="assets/sunny-junction/m-v6.png"><img loading="lazy" src="assets/sunny-junction/m-v6.png" width="640" height="360" alt="The baseline prediction traces two rows of guide dashes at a junction."></a><figcaption>Baseline prediction · Pilot GP estimate <strong>{junction['estimated_iou']:.3f} IoU</strong></figcaption></figure>
+  <figure class="original-mask"><a href="assets/sunny-junction/GT_lane_overlay.png"><img loading="lazy" src="assets/sunny-junction/GT_lane_overlay.png" width="640" height="360" alt="The original lane mask omits the guide dashes ahead of the car."></a><figcaption>Original GT · Measured <strong>{junction['original_measured_iou']:.3f} IoU</strong></figcaption></figure>
+  <figure class="corrected-mask"><a href="assets/sunny-junction/reviewed-lanes.png"><img loading="lazy" src="assets/sunny-junction/reviewed-lanes.png" width="640" height="360" alt="The corrected lane mask includes both rows of guide dashes."></a><figcaption>Corrected GT · Measured <strong>{junction['reviewed_measured_iou']:.3f} IoU</strong></figcaption></figure>
+</div></fieldset>
+<p class="source"><a href="assets/sunny-junction/RGB.png">Inspect the original camera image</a></p>
+<details class="result-detail"><summary>How many known labeling errors would this check have surfaced?</summary>
+<p>In a retrospective check of the first collection, we ranked frames by how much the pilot GP estimate exceeded the IoU measured against the stored label. At a budget of {audit['budget']:,} frames, this ranking surfaced {audit['by_estimated_minus_original']:,} of {audit['confirmed_junction_dash_corrections']:,} confirmed labeling errors. Ranking by the lowest measured IoU alone surfaced {audit['by_lowest_original_iou']:,}. A reviewer still has to inspect the image to tell a labeling mistake from a prediction error.</p></details>"""
+    blocks={"overview":overview,"abstract":abstract,"comparison":comparison,"case":case,"audit":audit_view,"review":review_block,"retraining":retraining,"quality":quality,"cumulative":cumulative,"protocol":protocol}
     index=site/'index.html'
     page=index.read_text()
     for name, content in blocks.items():

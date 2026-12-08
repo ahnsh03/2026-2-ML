@@ -65,7 +65,7 @@ a:hover { text-decoration-thickness: 2px; }
 .frame-zoom input { accent-color: var(--link); }
 .inspector .inspector-help, #frame-choice { font-size: .85rem; line-height: 1.5; color: var(--secondary); }
 .inspector-canvas .inspector-help { margin-top: .55rem; }
-.frame-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; min-width: 0; margin: 0; border: 0; padding: 0; }
+.frame-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; min-width: 0; margin: 0; border: 0; padding: 0; }
 .frame-gallery legend { padding: 0; margin-bottom: .55rem; font-weight: 650; }
 .frame-gallery button { background: transparent; border: 0; padding: 0; border-radius: .25rem; text-align: left; font-size: .81rem; line-height: 1.35; }
 .frame-gallery img { display: block; width: 100%; height: auto; border-radius: .25rem; }
@@ -94,6 +94,16 @@ a:hover { text-decoration-thickness: 2px; }
 .paper { max-width: 49rem; width: calc(100% - 3rem); margin: clamp(3rem, 6vw, 5rem) auto 5rem; font-size: 1.07rem; line-height: 1.65; }
 .paper-sections { max-width: 70rem; margin-top: clamp(1.75rem, 4vw, 3rem); }
 .paper-sections > section:not(.teaser), .paper-contents { max-width: 49rem; margin-inline: auto; }
+.paper-abstract { max-width: 49rem; margin: 0 auto 1.4rem; }
+.audit-pair { min-width: 0; margin: 1rem 0 .5rem; padding: 0; border: 0; }
+.audit-pair legend { padding: 0; font-weight: 600; }
+.audit-pair > input { margin: .5rem .25rem .5rem 0; accent-color: var(--link); }
+.audit-pair > label { margin-right: .8rem; cursor: pointer; }
+.audit-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .85rem; margin-top: .4rem; }
+.audit-figures img { display: block; width: 100%; height: auto; border-radius: .3rem; }
+.audit-figures figcaption { margin-top: .25rem; color: var(--secondary); font-size: .9rem; }
+#audit-original:checked ~ .audit-figures .corrected-mask,
+#audit-corrected:checked ~ .audit-figures .original-mask { display: none; }
 .paper-contents { border-block: 1px solid var(--rule); margin-bottom: 2.2rem; }
 .paper-contents ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem 1.6rem; margin: 0; padding: .8rem 0 .8rem 1.6rem; }
 .paper-contents li { font-size: .97rem; padding-left: .1rem; }
