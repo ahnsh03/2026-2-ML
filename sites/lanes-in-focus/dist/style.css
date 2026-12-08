@@ -24,11 +24,7 @@ h1,h2,h3,h4,p,figure,ol{margin:0}img,video{display:block;max-width:100%}img{heig
 .paper-links .secondary { border: 1px solid #788986; }
 .paper-links .secondary:hover { background: #344247; }
 @media (max-width: 480px) {
-  .paper-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .paper-links a { padding-inline: .35rem; font-size: .88rem; }
-}
-@media (max-width: 359px) {
-  .paper-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .frame-bar { height: 2.5rem; display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: 0 1rem; background: #242e31; color: #c5d1d0; }
 .demo-section .eyebrow { color: var(--accent); }
