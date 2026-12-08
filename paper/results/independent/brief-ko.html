@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CURVE · 독립 실험 결과</title><link rel="stylesheet" href="../../style.css"></head>
+<body><main class="paper brief"><nav class="contents"><a href="../../index.html">CURVE 프로젝트 페이지</a> · <a href="#files">수치 내려받기</a></nav>
+<p class="study-dateline">CURVE · 교정 GT 독립 실험 12건 · <time datetime="2026-12-08">2026-12-08</time></p>
+<h1>정답을 열기 전에 차선 인지 품질을 추정할 수 있을까?</h1>
+<p>새 주행 40,937프레임에서 GP의 차선 IoU 평균 절대오차는 0.0623이었다. 실측 IoU와 0.10 이내로 맞은 프레임은 32,351장(79.0%)이다. RF는 0.0707, OLS는 0.0875였다. 세 방식의 입력과 학습 라벨은 같았다. <a href="../../index.html#quality">추정값과 실측값 밀도 그림</a></p>
+<section><h2>같은 검수 예산의 효과</h2>
+<p>각 방식은 회차당 4,096장, 총 12,288장을 골랐다. 정답은 목록 확정 뒤에 연결했다. 중요 오류는 근거리 차선을 놓치거나 잘못 그린 경우, 또는 화면 상부·보닛에 차선을 잘못 그린 경우다. 한 프레임은 한 번만 센다.</p><div class="table-wrap"><table>
+  <caption>세 회차를 합친 검수 결과와 회차별 시험 IoU의 평균</caption>
+  <thead><tr><th scope="col">선별 방식</th><th scope="col">중요 오류 발견</th><th scope="col">검수 정밀도</th><th scope="col">시험 IoU</th><th scope="col">무작위 대비</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">무작위</th><td>4,827장</td><td>39.28%</td><td>64.82%</td><td>기준</td></tr>
+    <tr><th scope="row">OLS</th><td>11,903장</td><td>96.87%</td><td>66.94%</td><td>+2.12%p</td></tr>
+    <tr><th scope="row">RF</th><td>11,957장</td><td>97.31%</td><td>67.07%</td><td>+2.25%p</td></tr>
+    <tr><th scope="row">GP</th><td>11,907장</td><td>96.90%</td><td>66.93%</td><td>+2.11%p</td></tr>
+  </tbody>
+</table></div>
+<p>분모가 다르다. 검수 정밀도는 선택한 12,288장 중 중요 오류의 비율이고, 회수율은 후보 전체에서 확인한 중요 오류 23,803장 중 선택한 비율이다. GP의 회수율은 50.02%, 무작위는 20.28%였다. 사람의 라벨링 시간과 비용은 별도로 측정해야 한다. <a href="../../index.html#within-time">같은 시간대 안에서의 오류 발견율</a></p></section>
+<section><h2>다른 도로에서도 차선을 더 잘 그렸나?</h2><div class="table-wrap"><table>
+  <caption>같은 도로·날씨·시간대에 같은 비중을 준 시험 IoU</caption>
+  <thead><tr><th scope="col">수집 묶음</th><th scope="col">후보 장수</th><th scope="col">무작위</th><th scope="col">OLS</th><th scope="col">RF</th><th scope="col">GP</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">1</th><td>20,480</td><td>62.39%</td><td>65.45%</td><td>65.90%</td><td>65.13%</td></tr>
+    <tr><th scope="row">2</th><td>20,468</td><td>65.60%</td><td>67.37%</td><td>67.67%</td><td>67.77%</td></tr>
+    <tr><th scope="row">3</th><td>20,469</td><td>66.47%</td><td>67.98%</td><td>67.65%</td><td>67.89%</td></tr>
+  </tbody>
+</table></div>
+<p>모든 회차를 같은 m-v6에서 시작했다. 3개 도로 × 6개 날씨 × 24시간 × 5장으로 구성한 같은 시험 2,160장을 썼다. 세 방식은 매 회차 무작위보다 높았다. 1회차에는 RF, 2회차에는 GP, 3회차에는 OLS가 가장 높았다. 1회차는 선별 정책 개발에 썼고 2·3회차는 같은 69개 도로 링크에서 다른 세션으로 촬영했다. 학습 시드는 하나다.</p>
+<p>시간대 효과도 달랐다. GP의 무작위 대비 차이는 야간 평균 +3.88%p, 주간 평균 -0.16%p였다.</p></section>
+<section><h2>기존 라벨도 다시 볼 수 있나?</h2><p>교차로 점선의 GP 예상 IoU는 0.503, 기존 라벨로 계산한 값은 0.124였다. 점선 10개의 분류를 고치자 같은 예측의 실측값이 0.655가 됐다. 이처럼 GP 예상 IoU와 기존 라벨로 계산한 IoU가 크게 어긋난 장면을 우선 검수하면 잘못 붙은 라벨을 찾을 수 있다. 비슷한 장면끼리 대조해 같은 종류의 도로 표시가 서로 다른 클래스로 기록됐는지도 확인할 수 있다. <a href="../../index.html#label-audit">원래 라벨과 검수본 비교</a></p></section>
+<section><h2>누적 실험</h2><p>각 방식이 자기 모델을 이어받아 12,288장의 신규 라벨을 쓴 뒤 같은 시험에서 무작위 68.64%, OLS 68.66%, RF 68.36%, GP 69.09%를 기록했다. 1단계 가중치 4개는 독립 실험과 공유했다. <a href="../../index.html#cumulative">누적 검수 예산과 결과</a></p></section>
+<section id="files"><h2>실험 결과 내려받기</h2><p><a href="summary.csv" download>요약 CSV</a> · <a href="selection.csv" download>선별 원장</a> · <a href="perception.csv" download>체크포인트 점수</a> · <a href="review-yield.svg">검수 수율 그림</a> · <a href="retraining-gain.svg">재학습 비교 그림</a> · <a href="../../index.html#weather-hour">날씨·시각별 차이</a></p></section>
+</main></body></html>

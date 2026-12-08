@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CURVE Showcase — Curating Unlabeled Road Video for Evaluation</title>
+<meta name="description" content="A camera-only lane perception study from Inha University. Explore real simulator frames, compare model predictions, and see what a fixed review budget buys.">
+<meta property="og:title" content="CURVE Showcase — Curating Unlabeled Road Video for Evaluation"><meta property="og:description" content="Explore lane masks, review yield and retraining results from the CURVE study at Inha University.">
+<link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/showcase/"><meta property="og:url" content="https://ahnsh03.github.io/2026-2-ML/showcase/">
+<meta property="og:type" content="website"><meta property="og:image" content="https://raw.githubusercontent.com/ahnsh03/2026-2-ML/main/sites/lanes-in-focus/dist/assets/frames/sunny-midday-rgb.webp">
+<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=6e45b015dc">
+<script defer src="cases.js"></script><script defer src="app.js"></script>
+</head>
+<body id="top"><a class="skip" href="#main">Skip to research</a>
+<header class="mast">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="assets/icon.png?v=8e77ba6a85" width="30" height="30" alt="">CURVE Showcase</a>
+    <nav aria-label="Page sections">
+      <a href="#method">Method</a><a href="#frames">Frames</a><a href="#results">Results</a><a href="#demo">Demo</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="opening" aria-labelledby="title"><div class="wrap">
+<header class="paper-intro">
+  <h1 id="title"><span class="paper-mark">CURVE:</span> <span class="paper-title">Curating Unlabeled Road Video for Evaluation</span></h1>
+  <ul class="authors" aria-label="Authors in credit order">
+    <li>Seunghyun Ahn</li><li>Wontae Jang</li><li>Jaeho Son</li>
+  </ul>
+  <p class="affiliation">Smart Mobility Engineering, Inha University</p>
+  <p class="dek">We estimate lane quality during a drive and use it to choose which frames to label for retraining.</p>
+  <nav class="paper-links" aria-label="Project resources">
+    <a class="primary" href="https://github.com/ahnsh03/2026-2-ML">GitHub</a>
+    <a class="secondary" href="#resources">Dataset</a>
+    <a class="secondary" href="https://github.com/ahnsh03/2026-2-ML/tree/main/docs/experiments/controlled-202612">Model weights</a>
+  </nav>
+</header>
+<div class="review-highlight">
+  <div class="review-highlight-inner">
+    <p class="review-claim">
+      <span class="review-multiple">GP found <strong>2.47<span>×</span></strong></span>
+      <span class="review-description">as many frames with important lane errors as random sampling.</span>
+    </p>
+    <figure class="review-counts">
+      <figcaption>12,288 frames reviewed per method</figcaption>
+      <div class="review-count">
+        <span>Gaussian process</span><b>11,907</b>
+        <meter min="0" max="12288" value="11907" aria-hidden="true"></meter>
+      </div>
+      <div class="review-count">
+        <span>Random sampling</span><b>4,827</b>
+        <meter min="0" max="12288" value="4827" aria-hidden="true"></meter>
+      </div>
+    </figure>
+  </div>
+</div>
+</div></section>
+<section class="section wrap" id="method"><div class="section-head"><div><p class="eyebrow"><span class="rule"></span> Method</p><h2>From a frame to a training decision.</h2></div><p>While driving, CURVE sees the front-camera image and the predicted lane mask. Reference labels are used offline to check the ranking and train the next model.</p></div>
+<div class="method-layout"><figure class="roi" id="feature-regions"><div class="roi-photo"><img src="assets/frames/sunny-midday-regions.webp" width="640" height="360" loading="lazy" alt="A sunny straight road divided into nine regions. The upper band, horizon band, far road and near road each split at the center. The hood forms one region.">
+          <span class="roi-label upper" aria-hidden="true">Upper band</span>
+          <span class="roi-label horizon" aria-hidden="true">Horizon band</span>
+          <span class="roi-label far" aria-hidden="true">Far road</span>
+          <span class="roi-label near" aria-hidden="true">Near road</span>
+          <span class="roi-label hood" aria-hidden="true">Hood</span>
+        </div><figcaption>Nine fixed image regions <span>Front camera · model coordinates</span></figcaption></figure>
+<ol class="steps"><li><h3>Read the scene</h3><p>TwinLiteNet+ Medium predicts lane pixels. The system measures color, contrast and model-output statistics across the hood and four left/right image bands.</p></li><li><h3>Estimate quality and prioritize review</h3><p>A Gaussian process uses 28 features from the camera image and lane predictions to estimate lane IoU and likely spatial errors. The recording policy screens frames using an appearance-specific IoU cutoff and triggers on sustained high review scores.</p></li><li><h3>Attach labels and test an update</h3><p>After fixing each review list, we reveal its labels, count confirmed errors and retrain the lane model. We compare all four selection methods on the same held-out roads.</p></li></ol></div></section>
+<section id="frames" class="frame-section"><div class="wrap section">
+<div class="section-head"><div><p class="eyebrow"><span class="rule"></span> Frame inspector</p><h2>Where did the lanes go?</h2></div><p>Which scene will give the lane model the most trouble? Make a guess from the camera thumbnails, then drag the divider to check the baseline prediction.</p></div>
+<div class="inspector">
+<div class="viewer"><div class="frame-bar"><span class="mono">Driving example</span><span class="mono" id="frame-time">13:00 · Sunny</span></div>
+<div class="compare" id="compare"><img id="compare-base" src="assets/frames/sunny-midday-rgb.webp" width="640" height="360" loading="lazy" alt="Unannotated front-camera frame"><img id="compare-overlay" class="comparison-overlay" src="assets/frames/sunny-midday-baseline.webp" width="640" height="360" loading="lazy" alt="Baseline lane prediction on the same camera frame"><span class="left-label" id="base-name">Camera RGB</span><span class="right-label" id="layer-name">baseline</span><div class="divider"><span aria-hidden="true">‹ ›</span></div><input id="divider-control" type="range" min="0" max="100" value="80" aria-label="Position of image comparison divider" aria-valuetext="80 percent left view"></div>
+<div class="frame-controls">
+<label for="base-layer">Left</label><select id="base-layer"><option value="rgb" selected>Camera RGB</option><option value="baseline">baseline</option><option value="gt">GT</option></select>
+<label for="layer">Right</label><select id="layer"><option value="baseline" selected>baseline</option><option value="gpr3">GPr3</option><option value="gt">GT</option></select>
+</div><div id="legend" class="legend"><span><i class="teal"></i> White and yellow lane pixels</span></div></div>
+<div class="case-info"><p class="eyebrow">Scene selection</p><label class="sr" for="scene">Select a recorded scene</label><select id="scene"><option value="0">Sunny midday</option><option value="1">Rainy morning</option><option value="2">Snowy afternoon</option><option value="3">Foggy morning</option><option value="4">Cloudy dusk</option><option value="5">Stormy morning</option></select>
+<div class="thumbs" aria-label="Scene thumbnails"></div><div class="case-stats" id="frame-scores" hidden><div><small>baseline IoU</small><b id="baseline-iou">56.96%</b></div><div id="gpr3-score" hidden><small>GPr3 IoU</small><b id="gpr3-iou">62.16%</b></div></div>
+<p class="case-caption" id="case-caption" aria-live="polite">Choose GT to check the baseline against the label, or GPr3 to see how much it improved.</p><a href="assets/frame-evidence.json">Frame measurements and checkpoint IDs</a></div></div>
+<p class="note">These six examples highlight gains over baseline on six different road links. Both models are scored against the same corrected lane mask. For average lane IoU, see the <a href="#results">results on the separate 2,160-frame test set</a>.</p>
+</div></section>
+<section class="section wrap" id="results"><div class="section-head"><div><p class="eyebrow"><span class="rule"></span> Controlled experiments</p><h2>What did the review budget buy?</h2></div><p>Four methods each chose 4,096 frames from each collection. Every trained lane model took the same final test across 432 combinations of road, weather and hour.</p></div>
+<div class="result-switch" role="group" aria-label="Result to explore"><button type="button" data-result="review" aria-pressed="true">Error retrieval</button><button type="button" data-result="training" aria-pressed="false">Cumulative training</button><button type="button" data-result="independent" aria-pressed="false">Independent training</button></div>
+<article class="result" id="result-review"><div class="result-text"><h3>Which frames were worth a label?</h3><p>GP found <b>11,907</b> important error frames in 12,288 reviews. Random sampling (RD) found <b>4,827</b>. We counted a frame once when the model missed or invented a nearby lane, or drew a lane in the upper image or on the hood.</p>
+<p>RF found the most errors (11,957). Across the 61,417 candidates, GP recovered 50.02% of all 23,803 important errors. RD recovered 20.28%.</p><a href="https://ahnsh03.github.io/2026-2-ML/paper/results/independent/selection.csv">Review counts by collection (CSV)</a></div>
+<div class="chart"><h4>Confirmed errors per review</h4><p>Share of the 12,288 reviewed frames with an important error</p><div class="bars"><div class="barrow"><div>RD <b>39.28%</b></div><span><i style="--w:39.28%"></i></span></div>
+<div class="barrow"><div>OLS <b>96.87%</b></div><span><i style="--w:96.87%"></i></span></div>
+<div class="barrow"><div>RF <b>97.31%</b></div><span><i style="--w:97.31%"></i></span></div>
+<div class="barrow active"><div>GP <b>96.90%</b></div><span><i style="--w:96.90%"></i></span></div></div><div class="axis"><span>0%</span><span>100%</span></div><small>RD samples at random. Ordinary least squares (OLS), random forest (RF) and Gaussian process (GP) use the same 28 inputs.</small></div></article>
+<article class="result" id="result-training"><div class="result-text"><h3>Does the gain last across drives?</h3><p>All four branches start at <b>41.74%</b> lane IoU with the original m-v6 checkpoint, called <b>baseline</b>. Each branch continues from its own previous model as another 4,096 labels become available.</p><p>GP’s lead over random went from <b>+2.74 percentage points</b> after the first round to <b>+0.45</b> after the third. GPr3 finished highest in this single-seed experiment.</p><a href="https://ahnsh03.github.io/2026-2-ML/paper/results/independent/cumulative.csv">Cumulative results (CSV)</a></div>
+<div class="chart"><h4>Lane IoU by cumulative round</h4><p>New labels to date, per branch</p><table><caption class="sr">Cumulative lane IoU on the same 2,160 test frames</caption><thead><tr><th>Branch</th><th>r1 · 4,096</th><th>r2 · 8,192</th><th>r3 · 12,288</th></tr></thead><tbody><tr><th scope="row">RD</th><td>62.39%</td><td>67.34%</td><td>68.64%</td></tr>
+<tr><th scope="row">OLS</th><td>65.45%</td><td>67.67%</td><td>68.66%</td></tr>
+<tr><th scope="row">RF</th><td>65.90%</td><td>67.72%</td><td>68.36%</td></tr>
+<tr class="chosen"><th scope="row">GP</th><td>65.13%</td><td>67.75%</td><td>69.09%</td></tr></tbody></table><small>Read a checkpoint name as branch + round. RDr1, OLSr2, RFr3 and GPr3 all belong to this cumulative study.</small></div></article>
+<article class="result" id="result-independent"><div class="result-text"><h3>What if each round starts over?</h3><p>In each independent round all four methods restarted from <b>baseline</b> and added only that collection’s 4,096 labels. RF had the highest three-round mean (67.07%). Every learned selector beat the matched random run in each collection.</p><p>All runs used the same training seed and 18,000 updates. The first round is shared with the cumulative experiment.</p><a href="https://ahnsh03.github.io/2026-2-ML/paper/results/independent/perception.csv">Independent checkpoint results (CSV)</a></div>
+<div class="chart"><h4>Lane IoU by independent collection</h4><p>4,096 new labels per run</p><table><thead><tr><th>Method</th><th>Collection 1</th><th>Collection 2</th><th>Collection 3</th></tr></thead><tbody><tr><th scope="row">RD</th><td>62.39%</td><td>65.60%</td><td>66.47%</td></tr>
+<tr><th scope="row">OLS</th><td>65.45%</td><td>67.37%</td><td>67.98%</td></tr>
+<tr><th scope="row">RF</th><td>65.90%</td><td>67.67%</td><td>67.65%</td></tr>
+<tr class="chosen"><th scope="row">GP</th><td>65.13%</td><td>67.77%</td><td>67.89%</td></tr></tbody></table><small>Scores average the 432 road, weather and hour combinations equally. Each contains five test frames.</small></div></article>
+<details class="aside-detail"><summary>How well does the GP estimate lane quality?</summary><p>On 40,937 fresh candidate frames from collections 2 and 3, the frozen GP estimated baseline lane IoU with mean absolute error 0.0623. RF scored 0.0707 and OLS 0.0875. Each estimate used only the camera image and the lane model’s outputs. <a href="https://ahnsh03.github.io/2026-2-ML/paper/#quality">Quality-estimation evidence</a></p></details>
+<details class="aside-detail"><summary>Which checkpoint does each name identify?</summary><p><b>baseline</b> is the original m-v6. The prefix names the data selector (RD, OLS, RF or GP) and r1, r2 or r3 counts cumulative rounds. GPr3 is the lane model trained on three successive GP selections, with 12,288 new labels in total. <a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/experiments/controlled-202612/cumulative-weights.csv">Checkpoint and parent hashes</a></p></details></section>
+<section class="demo-section" id="demo"><div class="wrap section"><div class="section-head"><div><p class="eyebrow"><span class="rule"></span> Online monitor</p><h2>Watch the observer on a drive.</h2></div><p>On a straight multi-lane road, the simulator switches from sunny 13:00 to snowy 05:00. Watch the estimated lane IoU and see the recorder switch from buffering to saving an event.</p></div>
+<div class="demo-grid"><figure><video id="video" controls playsinline preload="none" poster="assets/monitor/straight-drive-poster.jpg" width="1280" height="784" aria-label="GPr3 driving monitor buffering, recording and saving a clip"><source src="assets/monitor/straight-drive.mp4" type="video/mp4"><track kind="captions" src="assets/monitor/straight-drive.vtt" srclang="en" label="English">Your browser can <a href="assets/monitor/straight-drive.mp4">download the demonstration</a>.</video><figcaption>Native MORAI 26R1 capture <span>00:38.3 · 1× playback · English captions</span></figcaption></figure>
+<div class="chapters"><h3>Inside the clip</h3>
+<button type="button" data-seek="0"><time>00:00</time><span>Buffering on a clear road</span></button>
+<button type="button" data-seek="8.3"><time>00:08.3</time><span>Two high review scores start recording</span></button>
+<button type="button" data-seek="33.4"><time>00:33.4</time><span>The clip closes as daylight returns</span></button>
+<p>At the trigger, estimated IoU was 0.505 against a 0.70 cutoff. The recorder saved 79 original camera frames for this event and wrote zero idle frames to disk.</p><a href="assets/monitor/straight-drive.json">Recording log</a>
+</div></div></div></section>
+<section id="evidence" class="wrap section ending"><div><p class="eyebrow"><span class="rule"></span> Research record</p><h2>What we can conclude.</h2><p>Quality estimates helped reviewers find about 97 important errors per 100 GP-selected frames, compared with 39 per 100 random frames. The downstream improvement was smaller. At 12,288 new labels, GPr3 reached 69.09% lane IoU and RDr3 reached 68.64%.</p><p class="note">These measurements cover one lane model, one simulator map and one training seed. Human labeling time and transfer to other models and real roads remain open questions.</p></div>
+<div class="resources" id="resources"><h3>Dataset &amp; model weights</h3><a href="assets/curve-six-frame-sample.zip" download>Download the six frames and GT masks (ZIP)</a><a href="https://drive.google.com/drive/folders/1XQLaabY1dqrUProImYvyRLaRusKkHM_3?usp=drive_link">CURVE Dataset · Google Drive (full upload pending)</a>
+<a href="https://raw.githubusercontent.com/ahnsh03/2026-2-ML/main/models/perception/m-v6-cumulative-gp3-20261208/checkpoint.pt">Download GPr3 lane model (.pt)</a>
+<a href="https://github.com/ahnsh03/2026-2-ML/releases/download/curve-independent-20261208/independent-perception.zip">baseline and independent weights (ZIP)</a><a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-cumulative-20261208">Cumulative checkpoints by branch and round</a><a href="https://ahnsh03.github.io/2026-2-ML/paper/">Read the full study and reproducibility records in CURVE Paper</a></div></section>
+</main>
+<footer><div class="wrap footer"><a class="brand" href="#top"><img src="assets/icon.png?v=8e77ba6a85" width="30" height="30" alt="">CURVE Showcase</a><p>Smart Mobility Engineering · Inha University<br>Machine Learning Project · Presentation on December 9, 2026</p><a href="#top">Back to top</a></div></footer></body></html>

@@ -1,0 +1,82 @@
+{
+  "version": "curve-native-online-pid-1",
+  "route": "A2256W000334",
+  "simulator": "MORAI 26.R1, K-City",
+  "controller": "aimdrive-expert-udp-v1",
+  "target_speed_kph": 20,
+  "speed_control": "PID",
+  "steering": "pure pursuit",
+  "actual_vehicle_motion": true,
+  "elapsed_clip_seconds": 60,
+  "playback_speed": 1,
+  "frames": 600,
+  "fps": 10,
+  "width": 1280,
+  "height": 720,
+  "clip_distance_m": 133.95,
+  "median_speed_kph": 20.0,
+  "max_cross_track_m": 0.265,
+  "confirmed_condition_changes": [
+    {
+      "clip_s": 10.58,
+      "weather": 4,
+      "hour": 13
+    },
+    {
+      "clip_s": 40.59,
+      "weather": 4,
+      "hour": 18
+    }
+  ],
+  "clip_start_utc": "2026-12-07T05:18:57.542753+00:00",
+  "source_offset_s": 21.2,
+  "scored_frames_in_excerpt": 134,
+  "scope": "Uninterrupted real-time screen recording. Native MORAI Camera-1 RGB delivered through an isolated SDK transfer; one Q90 JPEG per input. Paired-image HUD, live CPU inference and the model-bound event gate. No simulator labels provided to the monitor. This is a functional example, not a measured accuracy result.",
+  "perception": "m-v6-r4-20261202",
+  "checkpoint_sha256": "8875580401a1791d82bbaa65aba68b14e5b47d5dfe94400b34f859fc5fb77147",
+  "bundle_sha256": "0b6f31a8b10b4f558cd71237ba98ccb4099049713035e119ce8d42a75c9b54f3",
+  "recording_policy_sha256": "b62a565f9bbfea6d8d4116760d3e701ae6ef813d5f2ede18449137310a730cad",
+  "recording_entry_review_score": 0.7670462582041462,
+  "required_consecutive_scores": 2,
+  "review_begins_s": 40.0,
+  "post_event_context_begins_s": 41.4,
+  "monitoring_resumes_s": 51.2,
+  "observations": [
+    {
+      "screen_s": 33.5,
+      "estimated_iou": 0.83,
+      "model_estimated_iou": 0.8296571967654216,
+      "review_score": 0.30356235129749115,
+      "status": "MONITORING / RGB IN RAM",
+      "source_jpeg_sha256": "d49201d282665bea6592df2b6c3fade8e1477011890f7ff20fa7a0d5b59397ea"
+    },
+    {
+      "screen_s": 40.0,
+      "estimated_iou": 0.423,
+      "model_estimated_iou": 0.4234062164041139,
+      "review_score": 0.9617974260095669,
+      "status": "RECORDING: REVIEW EPISODE",
+      "source_jpeg_sha256": "6ec5f186e1dbc4d152012087737e6b20830102b98c6919ec6c45ef11eb580d06"
+    }
+  ],
+  "ledger_matched_fraction": 0.949,
+  "monitor_idle_rgb_files_written": 0,
+  "real_event_recorder": true,
+  "uses_online_ground_truth": false,
+  "simulator_restoration_verified": true,
+  "full_drive_conclusion": "The longer take ended at the configured driving time limit after the published excerpt.",
+  "source_sha256": {
+    "native-online.mp4": "75ae88ae2d1f5806a8070b8bf88aa8ee46ba0055dd6ac56006ce631e68630990",
+    "native-online.json": "c3161c91884e26202542dfe879deb23df5e586c6361729a4cbfa9e5784ad4405",
+    "live-predictions.jsonl": "6e008e3ee6909e53cebb4aa9a5f15926cacf802c39880d649fd13a6153c060a0",
+    "source-times.jsonl": "d1fdabbf9549e61296ee5837175e7d482b03b0769d4c9e6d4aef06eaf66da421",
+    "control.jsonl": "bfd776d720679d6fba174389f5c34d6cdbbf579a2538342339e27dcfd97dee58",
+    "phases.jsonl": "ab34dfe4373c4fba855b73ecc99007118b09681961faea7b004cff0e0a205906",
+    "triggers.jsonl": "96882528c3444bbd22327d0baee69907832426acecb65494d53ac18f9527cbc5"
+  },
+  "media_sha256": {
+    "online-pid.mp4": "278de4c04e4c33e3bc7da1a2e857981137304709374b26c29417dfa74f1e1b4f",
+    "online-pid.vtt": "1048c390df6e9885d88c02a2d823637eda6554a4c66b461e7023ea9f82bfa9f1",
+    "online-pid-poster.jpg": "9a76baa6fd82a44a98b753910455335043fad7e1f6729cb0f42c591baf5e6425"
+  }
+}

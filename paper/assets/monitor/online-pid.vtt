@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+The car follows the curve under PID speed control. Lane predictions are drawn live on the camera frame that produced them.
+
+00:00:08.000 --> 00:00:11.000
+The simulator switches on rain at 13:00.
+
+00:00:11.000 --> 00:00:33.500
+MONITORING. Camera frames are held in memory. EST. is the model’s estimate of lane overlap before any reference labels are seen.
+
+00:00:33.500 --> 00:00:40.000
+Estimated IoU reads 0.830 at 33.5 seconds. The review score controls when a clip is saved.
+
+00:00:40.000 --> 00:00:41.400
+Review recording starts.
+
+00:00:41.400 --> 00:00:51.200
+Post-event recording. At the trigger, estimated IoU was 0.423 and the separate review score was 0.962.
+
+00:00:51.200 --> 00:01:00.000
+MONITORING. The review clip has closed. New frames are buffered in memory.

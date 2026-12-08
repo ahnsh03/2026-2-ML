@@ -1,0 +1,358 @@
+{
+  "manifest_sha256": {
+    "round1": "0b8257b9e07da5cc9e6313d49d4f765a8df071a0f20dc52bb8d44f182f733e41",
+    "round2": "e6d73ee0f2449635020b0f3cebd6762d71bfbee58fefb53055d60fed4090a800",
+    "round3": "e13421bd7540f4d1378810571e98d805fad1ffa8a69ef45a8733fa8db33cc25a"
+  },
+  "corrected_manifest_sha256": {
+    "round1": "8aa572aa9efe56eede375888bb1e336ba55ebc84e882494de9264dcd90a4f2aa",
+    "round2": "1edfc36ec4d3666fa171183abfd8029007e1b29197dd6a41285c339681d46f76",
+    "round3": "f8bd1e79f4c578b0393ac791c5997aafa0a7da9c964f849712613042f41d2d64"
+  },
+  "checkpoints": {
+    "baseline": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "gpr3": "b4257ffacbfbfd9a2018bb82c72f9a97902f388aeab68c45cecb3abf054f2308"
+  },
+  "baseline_feature_receipts_sha256": {
+    "round1": "08fe27dd3dbc682f48294a7ba4efe4898983a49a3ce361e9084ffe4a2b0879c0",
+    "round2": "56779e86bf331921cb45f4c83d11728127b1b0c085e7440b43065f7cd525ca6d",
+    "round3": "e7999280a2e8c239a14649d1671ad098c3cb1f5d72be5817be930ca52adef206"
+  },
+  "road_geometry_sha256": "5ce0fd57da07b83221c0a4d117b0606b2d9c094c8de476a7d1176c78a4dc5b0f",
+  "gpr3_training_membership_sha256": "36fa02c3ab7b1327693f570f2575deb84e0affd5a565ca50f2b23d1290914722",
+  "frames": [
+    {
+      "case": "sunny-midday",
+      "title": "Sunny midday",
+      "weather": "Sunny",
+      "hour": 13,
+      "site": "A2256W000098",
+      "sample_id": "3e41a7e3728fe4a494f664f87e35bdb99354060e01f4d7ca5feeffb15f2ab42b",
+      "cohort": "round1",
+      "index": 6656,
+      "rgb_sha256": "3e41a7e3728fe4a494f664f87e35bdb99354060e01f4d7ca5feeffb15f2ab42b",
+      "semantic_sha256": "498295f8d8c21e118a5550cc921fc9b855385a6f66cdf7f061944177cbede833",
+      "native_pixel_sha256": "051143be40e241cd01ed129e5c754e1124f8be8a705ab343e6de48c3e28389ca",
+      "ground_truth_override_applied": false,
+      "heading_span_degrees": 0.621,
+      "forward_link_arc_m": 24.593,
+      "lane_GT_pixels": 2789,
+      "baseline_counts": [
+        1628,
+        69,
+        1161
+      ],
+      "baseline_iou": 0.56962911126662,
+      "gpr3_counts": [
+        1789,
+        89,
+        1000
+      ],
+      "gpr3_iou": 0.6216122307157749,
+      "assets": {
+        "rgb": {
+          "path": "assets/frames/sunny-midday-rgb.webp",
+          "sha256": "7ecb2f5607465435eb2ff510f39a1d214afc7089ab7905e49ec22b1c66ca7be5"
+        },
+        "gt": {
+          "path": "assets/frames/sunny-midday-gt.webp",
+          "sha256": "cb76cf24fc02747e09dc08b88c342b81ff46fccbc03afaedad36775d1cbbcb0a"
+        },
+        "baseline": {
+          "path": "assets/frames/sunny-midday-baseline.webp",
+          "sha256": "2a67b8eedfe8d3d18a7334aa1115c7979af32de3fb79a2305a9c97e08e677f7c"
+        },
+        "gpr3": {
+          "path": "assets/frames/sunny-midday-gpr3.webp",
+          "sha256": "af3c5a32549792c862c5aff211d16186bd13895ff12d9fe14f7fcfcc96eed01c"
+        }
+      }
+    },
+    {
+      "case": "rainy-morning",
+      "title": "Rainy morning",
+      "weather": "Rainy",
+      "hour": 7,
+      "site": "A2256W000254",
+      "sample_id": "df3020d81c781a396cc7c61f4c2f626aaed089462f7e9eb93bf5a7e5593ec128",
+      "cohort": "round2",
+      "index": 17894,
+      "rgb_sha256": "df3020d81c781a396cc7c61f4c2f626aaed089462f7e9eb93bf5a7e5593ec128",
+      "semantic_sha256": "3a7d471221ebf4227cf372c26ecd89e08394ad7e4344d5d577c10efe33a09d86",
+      "native_pixel_sha256": "1b3ce76d1d2af07be81ea4d2c822ba0cd5002503303075f315d1cb9a7a22c57b",
+      "ground_truth_override_applied": false,
+      "heading_span_degrees": 1.5359,
+      "forward_link_arc_m": 34.685,
+      "lane_GT_pixels": 5131,
+      "baseline_counts": [
+        2643,
+        86,
+        2488
+      ],
+      "baseline_iou": 0.5066129959746981,
+      "gpr3_counts": [
+        3583,
+        110,
+        1548
+      ],
+      "gpr3_iou": 0.6836481587483305,
+      "assets": {
+        "rgb": {
+          "path": "assets/frames/rainy-morning-rgb.webp",
+          "sha256": "5df7a389ab769ccbc73ae9ca915b60dd3908e02354ab0fa9811f1cafb1d13389"
+        },
+        "gt": {
+          "path": "assets/frames/rainy-morning-gt.webp",
+          "sha256": "d5e6bcff164a620086ebd5d3f775b4f0620708fcb536064102b3f952eda7307c"
+        },
+        "baseline": {
+          "path": "assets/frames/rainy-morning-baseline.webp",
+          "sha256": "09d8cab2f5de34aa145a8acc41aa64680629825d1df5dab79854c0db2dbf5366"
+        },
+        "gpr3": {
+          "path": "assets/frames/rainy-morning-gpr3.webp",
+          "sha256": "b74f235ddbf4137f07657e2b34156b04521c12596a2636e1d11d0b6d353a39c6"
+        }
+      }
+    },
+    {
+      "case": "snowy-afternoon",
+      "title": "Snowy afternoon",
+      "weather": "Snowy",
+      "hour": 14,
+      "site": "A2256W000213",
+      "sample_id": "086e9228180c9ece88ede4430bc9602e7bbc655fd995668463501cfd6ad77350",
+      "cohort": "round2",
+      "index": 715,
+      "rgb_sha256": "086e9228180c9ece88ede4430bc9602e7bbc655fd995668463501cfd6ad77350",
+      "semantic_sha256": "cadeca06aabc3e6b9b38c66044ec8d6eb80b8d711112687675a1868fa6d47c43",
+      "native_pixel_sha256": "20405fb0a7b5e582e398c5ba94355e251a1e4f3610cc7660d268f04bd9a7df6d",
+      "ground_truth_override_applied": false,
+      "heading_span_degrees": 3.1659,
+      "forward_link_arc_m": 12.483,
+      "lane_GT_pixels": 3719,
+      "baseline_counts": [
+        3075,
+        93,
+        644
+      ],
+      "baseline_iou": 0.8066631689401889,
+      "gpr3_counts": [
+        3062,
+        58,
+        657
+      ],
+      "gpr3_iou": 0.8106963198305533,
+      "assets": {
+        "rgb": {
+          "path": "assets/frames/snowy-afternoon-rgb.webp",
+          "sha256": "fbd53f73508e2c77647760620266d9436352c7f60ad30be66465400621f927ae"
+        },
+        "gt": {
+          "path": "assets/frames/snowy-afternoon-gt.webp",
+          "sha256": "d2c9503d916e69b4eae9cf4cd9ffded4cd38ee58c84160e1616dc174eb7e5b0b"
+        },
+        "baseline": {
+          "path": "assets/frames/snowy-afternoon-baseline.webp",
+          "sha256": "857b68471195a554dccc21eac1569a29b37522968a2f8f41bf15b666af282da6"
+        },
+        "gpr3": {
+          "path": "assets/frames/snowy-afternoon-gpr3.webp",
+          "sha256": "a3cb80861b32ef7743438c00ecf96188eccb3f7b10e65f1a8407c0bbeebb9048"
+        }
+      }
+    },
+    {
+      "case": "foggy-morning",
+      "title": "Foggy morning",
+      "weather": "Foggy",
+      "hour": 8,
+      "site": "A2256W000420",
+      "sample_id": "5554682ed7c4f49b185abb65a2688623e8fc04601ec63d47d36cdc301b7f8301",
+      "cohort": "round2",
+      "index": 6866,
+      "rgb_sha256": "5554682ed7c4f49b185abb65a2688623e8fc04601ec63d47d36cdc301b7f8301",
+      "semantic_sha256": "fc10da2abefa0b90caba65abcc671c9bea43cbefacbb154be549cb5593e218eb",
+      "native_pixel_sha256": "b17c7d0c4d6b173436894264f209ab5f284b496eac0ea96e8e4cba3069736c0e",
+      "ground_truth_override_applied": false,
+      "heading_span_degrees": 0.167,
+      "forward_link_arc_m": 40,
+      "lane_GT_pixels": 1412,
+      "baseline_counts": [
+        937,
+        88,
+        475
+      ],
+      "baseline_iou": 0.6246666666666667,
+      "gpr3_counts": [
+        939,
+        69,
+        473
+      ],
+      "gpr3_iou": 0.6340310600945307,
+      "assets": {
+        "rgb": {
+          "path": "assets/frames/foggy-morning-rgb.webp",
+          "sha256": "50a87bc0d7f1655facf33357db782ce99a13d82677c1b6aa274b101ea73f6e49"
+        },
+        "gt": {
+          "path": "assets/frames/foggy-morning-gt.webp",
+          "sha256": "6c3fae05d22098bd2bb2baed05b8ace2e615f9e4d936ed9cfb679fa3ac742031"
+        },
+        "baseline": {
+          "path": "assets/frames/foggy-morning-baseline.webp",
+          "sha256": "8686bdfcc00d7c3198c814d79800acb55dd1f6574bfa764ececda23ff1467d2c"
+        },
+        "gpr3": {
+          "path": "assets/frames/foggy-morning-gpr3.webp",
+          "sha256": "58d9d2f0464a4bd17dfb556155a547370df8a23996ebccc728b3693690af08c6"
+        }
+      }
+    },
+    {
+      "case": "cloudy-dusk",
+      "title": "Cloudy dusk",
+      "weather": "Cloudy",
+      "hour": 17,
+      "site": "A2256W000320",
+      "sample_id": "e20b5c7311d416371b12261b05c2cdb579eb37893914fe0f29c2558d4d2a373e",
+      "cohort": "round1",
+      "index": 18994,
+      "rgb_sha256": "e20b5c7311d416371b12261b05c2cdb579eb37893914fe0f29c2558d4d2a373e",
+      "semantic_sha256": "c186d2eb5df7c7988ea8139901f7333af1720c034a2168b6a63f86376cb45a20",
+      "native_pixel_sha256": "ab1f42f5a4492ed3d6e969191f920a80e6abce0122e5cf2b37818f3a3cb95dde",
+      "ground_truth_override_applied": false,
+      "heading_span_degrees": 0.4229,
+      "forward_link_arc_m": 21.902,
+      "lane_GT_pixels": 1524,
+      "baseline_counts": [
+        1121,
+        64,
+        403
+      ],
+      "baseline_iou": 0.7059193954659949,
+      "gpr3_counts": [
+        1149,
+        56,
+        375
+      ],
+      "gpr3_iou": 0.7272151898734177,
+      "assets": {
+        "rgb": {
+          "path": "assets/frames/cloudy-dusk-rgb.webp",
+          "sha256": "c41b612de13a9ac6ce0727753de158e951cbf44b9612e57243e92d308a755468"
+        },
+        "gt": {
+          "path": "assets/frames/cloudy-dusk-gt.webp",
+          "sha256": "3da1ade609c5e12ba4a1c0df1567868267b868c2e632eb23fa71b4d6412d8f90"
+        },
+        "baseline": {
+          "path": "assets/frames/cloudy-dusk-baseline.webp",
+          "sha256": "a10d35383f6b408e29e10e5bfa9501e7b8b5200fe2a4837e046b62bd92a3a2cc"
+        },
+        "gpr3": {
+          "path": "assets/frames/cloudy-dusk-gpr3.webp",
+          "sha256": "08e671cb6e334cb702036ffc74a1a6b0c8a00a94f507fba1972704480d5c2331"
+        }
+      }
+    },
+    {
+      "case": "stormy-morning",
+      "title": "Stormy morning",
+      "weather": "Storm",
+      "hour": 7,
+      "site": "A2256W000302",
+      "sample_id": "41a788b37a4ae76a5a67db53945d2dc8f32b5560d7cc3d3e7532f62b76fbea74",
+      "cohort": "round3",
+      "index": 5204,
+      "rgb_sha256": "41a788b37a4ae76a5a67db53945d2dc8f32b5560d7cc3d3e7532f62b76fbea74",
+      "semantic_sha256": "d646e5207d9e00b7f27efcdfb9ce3df83b8e1182bd2c414d56718f3ed6bad862",
+      "native_pixel_sha256": "79c57fea4e16c03fa9df042097dc7b6d8bf851e5bf634a0129a3684668048905",
+      "ground_truth_override_applied": false,
+      "heading_span_degrees": 0.2751,
+      "forward_link_arc_m": 40,
+      "lane_GT_pixels": 2224,
+      "baseline_counts": [
+        1511,
+        53,
+        713
+      ],
+      "baseline_iou": 0.6635924462011419,
+      "gpr3_counts": [
+        1865,
+        22,
+        359
+      ],
+      "gpr3_iou": 0.8303650934995548,
+      "assets": {
+        "rgb": {
+          "path": "assets/frames/stormy-morning-rgb.webp",
+          "sha256": "c940e383c200d985bffad1ddd063a2bb9a855b18c9e7908e17e6b50abeb58662"
+        },
+        "gt": {
+          "path": "assets/frames/stormy-morning-gt.webp",
+          "sha256": "8d26b4d0241fae1b1b7f46a133b6659e8dcdd64e35fc6144e50c29fe2f01a1b3"
+        },
+        "baseline": {
+          "path": "assets/frames/stormy-morning-baseline.webp",
+          "sha256": "247c1483856e72b3c431e390e4ab6f99cd7641c6a582a105aadf8e526731fa4b"
+        },
+        "gpr3": {
+          "path": "assets/frames/stormy-morning-gpr3.webp",
+          "sha256": "6a5a4b579c89f7ee01e1561ec17112a5e41b1e6e8a2128b78279d7b45df3a2ba"
+        }
+      }
+    }
+  ],
+  "split": "Six illustrative candidate-collection frames from the controlled study, across six distinct road links. None is in the original baseline training or cumulative GPr3 training membership. Quantitative final-test results are measured separately on 2,160 held-out frames.",
+  "selection": "Purposive examples of improvement with visible lane markings on six distinct straight roads. Four previously chosen cases are retained. For sunny and rainy views, two earlier examples were replaced after screening 79 sunny and 48 rainy frames and comparing their actual baseline and GPr3 IoUs. This gallery is conditioned on gains and does not estimate how often GPr3 improves. Use the separate fixed final test for aggregate performance.",
+  "iou_definition": "Frame-level intersection / union of predicted and corrected reference white/yellow lane pixels at 640 \u00d7 360.",
+  "mask_rules": "Semantic color white or yellow after nearest-neighbor resize; take road-marking argmax classes 1 and 2; exclude 12 top and bottom padding rows.",
+  "preprocessing": "Original Camera-1 RGB encoded and decoded once with OpenCV JPEG quality 90, then project letterbox preprocessing. Mask overlay and camera view share the same original RGB resized with area interpolation.",
+  "original_camera_wh": [
+    1280,
+    720
+  ],
+  "display_wh": [
+    640,
+    360
+  ],
+  "counts_order": [
+    "true_positive",
+    "false_positive",
+    "false_negative"
+  ],
+  "overlay_color_rgb": [
+    15,
+    210,
+    176
+  ],
+  "overlay_opacity": 0.84,
+  "model_label": {
+    "baseline": "m-v6 (original EMA)",
+    "gpr3": "GPr3 (cumulative GP, stage 3, 18,000 updates in the last stage)"
+  },
+  "weights_used": {
+    "baseline": "ema_state_dict",
+    "gpr3": "model_state_dict"
+  },
+  "verification": "Rebuilt inputs from the locked candidate RGB/semantic digests and original batch ordering. All baseline pixel counts must match the frozen official candidate-collection target shards. GPr3 is a new inference on these illustration frames, using the deployed checkpoint and the same pipeline. All counts and image round trips are checked.",
+  "roi": {
+    "path": "assets/frames/sunny-midday-regions.webp",
+    "sha256": "af99b6d47eb35a58e4ffa5697fabbc92a6beade5c209051a2fc249f6ba4c450f",
+    "case": "sunny-midday",
+    "profile": "roi9-front-v1",
+    "source_mask_sha256": "96871a98fc7ce4f268c4d9aacbc34603c720e4c7bf70964e5b238aa2375a9786",
+    "regions": [
+      "upper_top_left",
+      "upper_top_right",
+      "upper_bottom_left",
+      "upper_bottom_right",
+      "far_left",
+      "far_right",
+      "near_left",
+      "near_right",
+      "hood"
+    ]
+  }
+}

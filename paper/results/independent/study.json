@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-08",
+  "design": "Independent retraining from m-v6 with corrected simulator masks. One training seed (20261205).",
+  "release_sha256": "412ecb1936a0c7845911093152915354022531ab0d443ed47cd9f68a3193c8d6",
+  "experiment_sha256": "53f01b98748cb8d2183ecf0f0dd65f96085f7165c1937d16e8220228f34909b8",
+  "starting_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+  "files_sha256": {
+    "selection.csv": "d2a4435d0f2422c18bf742e9cc7a2906733438f02be915d7827a594876d0bed3",
+    "perception.csv": "a7197b14a0d4c149a27597bbca5693827598e02709a07bf9dcd130653b73c936",
+    "confirmation_dayparts.csv": "73d7a800955e254d2d966ef4dfc57ce1a70276fda02a67b43e87f7679b42697e",
+    "coverage.csv": "77aec618a51bbc84bdddafdda358e604ea43852170e0fc026423735e71d2b1dc",
+    "subgroups.csv": "ef113c8dc49619f6d37b3c38b67fc28e49a6cb8ec6772eb5ea3552f17f67e057",
+    "weather-hour.csv": "01fac01d53ba133b3997c74e2c01d2e7c41929435b44f9a859f17e5968cfcc5d",
+    "stratum-review.csv": "daa3768df3999214284eda27ff9da75c27627e52e18191970c4d4d004f50b7c1",
+    "quality-bins.csv": "5223d0effba749595e76a2a6ebc945c3458cc9efc2757c5ba5a5b100a06b19f5",
+    "quality-diagnostics.csv": "6706618ee1801a64cc8b29bc1e31172d32a15a748e0cc26f9ab1463d36fe7f7e",
+    "quality-density.csv": "699ecf23a8331f63045bfa94ea2da94decb4be655ce8943c9e3f57303c352edc",
+    "quality-by-road.csv": "fe844c10e23f942e12762c53363e96255bc73c7c833c1246e6d97d38910c55fc",
+    "cumulative-parent-quality.csv": "6d29990880674670c046e3137806539b0cc5b1472cd2fe91322ca21e36ca4dc3",
+    "cumulative-endpoints.csv": "a9aa5d6adf26235c65dc3f8754416bd92e1c2a2621e02d2df2a61421daee93b9",
+    "cumulative-final-audit.json": "a5d23ad82aa26a5e3b9416e1b0cd13e773e42f4c05bec0dae882a1e2234026a0"
+  },
+  "counts": {
+    "round1": 20480,
+    "round2": 20468,
+    "round3": 20469,
+    "general_validation": 1260,
+    "confirmation": 2160,
+    "mv6_train": 26001,
+    "mv6_val": 1404
+  },
+  "collection_strata": {
+    "round1": {
+      "day_sunny_cloudy": 4608,
+      "day_precip": 4096,
+      "night": 5120,
+      "transition": 5120,
+      "day_fog": 1536
+    },
+    "round2": {
+      "night": 5120,
+      "transition": 5120,
+      "day_sunny_cloudy": 4608,
+      "day_fog": 1536,
+      "day_precip": 4084
+    },
+    "round3": {
+      "night": 5115,
+      "transition": 5120,
+      "day_precip": 4096,
+      "day_sunny_cloudy": 4602,
+      "day_fog": 1536
+    }
+  },
+  "test_cells": 432,
+  "test_frames_per_cell": 5,
+  "new_frames_per_round": 4096,
+  "steps": 18000,
+  "replay_frames": 26001,
+  "example": {
+    "collection": "round2",
+    "rgb_sha256": "b003c5373d2ad0742778acc430f1d8d5608bc1054125f3e7042417dce33498eb",
+    "semantic_sha256": "8681b1b153585031b8c4775dc427cc9cfcdc6b0dbccee53c88d08961c739ef09",
+    "checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "road_link": "A2256W000250",
+    "weather": "Sunny",
+    "simulator_hour": 6,
+    "estimated_iou": 0.12231119676877333,
+    "measured_iou": 0.052028491793124805,
+    "true_positive_pixels": 168,
+    "false_positive_pixels": 1292,
+    "false_negative_pixels": 1769,
+    "selection_sha256": "d11f87d04ab06d55a380fd514fa92535b288a0fb9b028d2b6818bbaf998f5346",
+    "scores_sha256": "afcdc9b52b6bde1e8c235d54a5cdb50de0417411025c32850c40802cc507dc9d",
+    "targets_sha256": "782474b1df74e0f3a004a883571b3aeb11a7d41106cde5a797c3f3af22a1700d"
+  },
+  "weather_hour_source_sha256": "8ffbaac96dabefaf0ed7baf411c153175d30d2a251ed6a95ca02e7a62be92a54",
+  "stratum_review_sources": {
+    "round1": {
+      "collection_manifest": "0b8257b9e07da5cc9e6313d49d4f765a8df071a0f20dc52bb8d44f182f733e41",
+      "corrected_targets": "564dcd89b7a11fba5206debf6a30271f6c983fc755673cfd6f371fd6d12edffd",
+      "sealed_selection": "225c63efec037cb65f56bc10823ec6ff1d366edf1cdabe8ee0fdbdd49a76e52d"
+    },
+    "round2": {
+      "collection_manifest": "e6d73ee0f2449635020b0f3cebd6762d71bfbee58fefb53055d60fed4090a800",
+      "corrected_targets": "782474b1df74e0f3a004a883571b3aeb11a7d41106cde5a797c3f3af22a1700d",
+      "sealed_selection": "354054b03a5896388dc5f8bf4f89c0f2e5c5f5b5c770a34ee46be3a4cb3f31a8"
+    },
+    "round3": {
+      "collection_manifest": "e13421bd7540f4d1378810571e98d805fad1ffa8a69ef45a8733fa8db33cc25a",
+      "corrected_targets": "a5ed5097480908935c5ed9c94b505cb448c99eabbd8261d6ed7f2d2a9d63aa2f",
+      "sealed_selection": "0d5e6e5296edacf72277c520614a1c265903c362f8e334ff4f2d6b696f52ad7b"
+    }
+  },
+  "quality_bin_sources": {
+    "round2": {
+      "scores.npz": "afcdc9b52b6bde1e8c235d54a5cdb50de0417411025c32850c40802cc507dc9d",
+      "corrected_targets.npz": "782474b1df74e0f3a004a883571b3aeb11a7d41106cde5a797c3f3af22a1700d"
+    },
+    "round3": {
+      "scores.npz": "dd21a77e9e3b5439ce6bf02f37e2625d6d3427e007a655caabffe94c72e7f9c1",
+      "corrected_targets.npz": "a5ed5097480908935c5ed9c94b505cb448c99eabbd8261d6ed7f2d2a9d63aa2f"
+    }
+  },
+  "quality_diagnostics": {
+    "scope": "Post-hoc CPU analysis of frozen predictions; new_sessions pools rounds 2 and 3. The fold-median reference uses only the same 1,400 labeled R1 fit IDs as each regressor.",
+    "density": "32 × 32 equal-width bins, x estimated IoU and y measured IoU; 1.0 included in last bin.",
+    "source": "https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208"
+  },
+  "cumulative_parent_quality": {
+    "source": "Per-parent candidate audit after sealing all four selection lists; values compare each estimator with its own parent perception mask.",
+    "reports_sha256": {
+      "round2": "b033868a9544a0f72d2472ae0dc961443a68040fc4274fee6a9f1129cffc4817",
+      "round3": "abf328a64e528599fc7acf3a15940663a44b519f8fea20b7d3cc38811bc28a33"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "route_geometry": {
+    "link": "A2256W000408",
+    "shown_distance_m": 88.8,
+    "vehicle_heading_span_deg": 0.408,
+    "shown_xy_start": [
+      67.15413,
+      -14.9614773
+    ],
+    "shown_xy_end": [
+      67.55914,
+      -103.761078
+    ],
+    "start_station_m": 13.586374803678194,
+    "end_station_m": 102.38721596986504,
+    "external_controller_target_kmh": 20,
+    "map_route_heading_span_deg": 0.531,
+    "vehicle_net_heading_change_deg": 0.199,
+    "complete_drive_vehicle_heading_span_deg": 2.053,
+    "shown_control_samples": 692,
+    "road_context": "Marked multi-lane simulator road with roadside buildings and barriers."
+  },
+  "source": "Continuous straight-road MORAI 26.R1 Camera-1 simulated drive. Native RGB transfer, production GPU scoring service and event recorder. Live HUD frames presented at their original elapsed times.",
+  "seconds": 38.3,
+  "live_seconds": 34.7,
+  "receipt_card_seconds": 3.6,
+  "fps": 10,
+  "location": "A2256W000408",
+  "distance_m": 134.0160282546274,
+  "cruise_standstill_samples": 0,
+  "perception_sha256": "b4257ffacbfbfd9a2018bb82c72f9a97902f388aeab68c45cecb3abf054f2308",
+  "quality_bundle_sha256": "924c33817bcb7faefb6d1ca47ed4ae56ea0a249f8041f71a57a27352b44f8dea",
+  "recording_policy_sha256": "644c6f700c68a8894e057870078bdfe094e58ccfba10c1a0e43d715d4803c91a",
+  "conditions": [
+    "sunny 13:00",
+    "snowy 05:00",
+    "sunny 13:00"
+  ],
+  "on_screen_events": [
+    {
+      "seconds": 0,
+      "description": "On a clear road, recent frames stay in memory."
+    },
+    {
+      "seconds": 4.0,
+      "description": "The simulator changes to snow before sunrise."
+    },
+    {
+      "seconds": 8.3,
+      "description": "Two high review scores trigger recording."
+    },
+    {
+      "seconds": 30.0,
+      "description": "The drive returns to daylight."
+    },
+    {
+      "seconds": 31.2,
+      "description": "The recorder keeps a short post-event context."
+    },
+    {
+      "seconds": 33.4,
+      "description": "The clip closes and the monitor resumes buffering."
+    },
+    {
+      "seconds": 34.7,
+      "description": "The saved clip contains 79 original camera frames."
+    }
+  ],
+  "trigger": {
+    "estimated_iou": 0.5052761901190872,
+    "appearance_iou_cutoff": 0.7,
+    "previous_score": 0.771,
+    "review_score": 0.875,
+    "consecutive_frames": 2,
+    "entry_score": 0.6995
+  },
+  "clip": {
+    "verified_original_jpegs": 79,
+    "original_bytes": 4894515,
+    "idle_jpegs_written": 0,
+    "closed_reason": "post_window_complete",
+    "receipt_sha256": "10168a3c4c13fa1c0f5a81a54f580eb295e2016ff71aac23742e3f0f4e51cfd9",
+    "frames_manifest_sha256": "300a6ae83781a168b8ac7c5d7082ad66564994624830e1da8371ab1a43903dc4"
+  },
+  "uses_online_ground_truth": false,
+  "simulator_restored": true,
+  "source_prediction_log_sha256": "b256a31836a63d534c54056f61e43483a11ddb4b9db90f28e7d983e5086e6b75",
+  "source_controls_sha256": "3a3222893ea15089a3378b7c948480a7fc67a37e753ad61ce5d383c392068dd9",
+  "movie_sha256": "e8542924b2bcab2a160b58da40d1124e4193555fe633ce0ec94b82c486e55e63"
+}

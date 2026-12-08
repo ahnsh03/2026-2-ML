@@ -1,0 +1,275 @@
+{
+  "title": "Round 1 · development",
+  "date": "2026-12-05",
+  "candidate_mix": {
+    "Daylight": 10240,
+    "Dawn / dusk": 5120,
+    "Night": 5120
+  },
+  "budget": 4096,
+  "qualifying_in_pool": 7754,
+  "review": {
+    "Uniform random": {
+      "errors_found": 1594,
+      "undetermined": 90,
+      "selected_mix": {
+        "Daylight": 2048,
+        "Dawn / dusk": 1007,
+        "Night": 1041
+      }
+    },
+    "CURVE (GP)": {
+      "errors_found": 3812,
+      "undetermined": 164,
+      "selected_mix": {
+        "Daylight": 40,
+        "Dawn / dusk": 1260,
+        "Night": 2796
+      }
+    }
+  },
+  "training": {
+    "starting_model": "m-v6",
+    "new_frames": 4096,
+    "replay_pool": 26001,
+    "optimizer_steps": 18000,
+    "seed": 20261205,
+    "per_batch_new": 4,
+    "per_batch_replay": 4
+  },
+  "panels": {
+    "development": {
+      "name": "4 development roads",
+      "frames": 360
+    },
+    "confirmation": {
+      "name": "2 additional roads",
+      "frames": 180
+    },
+    "clock": {
+      "name": "1 road over 24 hours",
+      "frames": 720
+    }
+  },
+  "condition_balanced_lane_iou": {
+    "Starting m-v6": {
+      "development": 0.6283421907032567,
+      "confirmation": 0.6007669606517416,
+      "clock": 0.5740537056951565
+    },
+    "Uniform random": {
+      "development": 0.7428136120842795,
+      "confirmation": 0.7167272901735976,
+      "clock": 0.7424349445077058
+    },
+    "CURVE (GP)": {
+      "development": 0.7599292541665951,
+      "confirmation": 0.732887679508136,
+      "clock": 0.7616904157428009
+    }
+  },
+  "historical_retention": {
+    "frames": 1404,
+    "pooled_lane_iou": {
+      "Starting m-v6": 0.8954648287945199,
+      "Uniform random": 0.8892425241968461,
+      "CURVE (GP)": 0.88701756508324
+    }
+  },
+  "validation_manifest_sha256": "16816f85f5f740ef59c5217cf27d49856a742ab1c2d24a9374559a228b9d7ada",
+  "source_file_sha256": {
+    "nonjunction_cycle/admission_truth.json": "d8838150a3edc8f7c5d677c7097a9c1f11d612305794fdc64f04d3e738011056",
+    "nonjunction_cycle/gp/metrics.json": "481926a0118fe0e3b3f798cf320501393b9a7e4e0c654ba4704bcf2c291d3ecd",
+    "nonjunction_cycle/frozen_validation_v1/metrics.json": "97bc203c6d89b7155f7d833ba9ea84525f5e266af85c1e798637ddf34fbf81ab",
+    "nonjunction_cycle/duration_18k/results.json": "1066964657c5d2c7b0b1934cedd6de7a2521444e9de00d1995aab10cb8fd59be",
+    "nonjunction_cycle/round01_review.json": "fa4f496c7687d4f4b6d1103ba0d8bd416fe27218a32ec5c5c94b34e3f7f050c3",
+    "evaluation_join.jsonl": "bd7436d66e500d4be7db1c40e15f7a7440c6dff0498c05cb990968c9e841b7be",
+    "nonjunction_cycle/frozen_validation_v1/cells.csv": "87147c69585c1f848a22d73101baca7f245bf2c40eb90570514012be9089f2ba",
+    "nonjunction_cycle/frozen_validation_v1/offline_cycle_policy.json": "04621aa68e75b2620a88435088e9b661cf80856c5a48744a72adf2d9a1862048"
+  },
+  "interpretation": "GP selection gave higher lane IoU than uniform random selection on all three road panels in Round 1. These archived roads also informed policy choice. The two replication rounds will test whether this ordering holds.",
+  "clock_hourly_lane_iou": {
+    "frames_per_hour": 30,
+    "scores": {
+      "Starting m-v6": [
+        0.3168283540994881,
+        0.3072288188407188,
+        0.31547276271608915,
+        0.5156597023514953,
+        0.6022042010353517,
+        0.6709819440070206,
+        0.3635211748694889,
+        0.7753515852849419,
+        0.7903983373137726,
+        0.8164909109033431,
+        0.8373466368463631,
+        0.844111864812343,
+        0.8457075669403898,
+        0.8413721234695993,
+        0.8090641121222358,
+        0.832877627137534,
+        0.7879120988409529,
+        0.5642828795152549,
+        0.360915535808552,
+        0.3085604390647372,
+        0.30421935621576407,
+        0.31746204328671856,
+        0.32540575687805207,
+        0.3239131043235481
+      ],
+      "Uniform random": [
+        0.7005913323183366,
+        0.6933636429947078,
+        0.7320733754317763,
+        0.7302976828576355,
+        0.7321358553546811,
+        0.7409353196586032,
+        0.7265656756430559,
+        0.8086738437176951,
+        0.792957197910751,
+        0.8102356243269447,
+        0.8308552474255618,
+        0.8359228877217669,
+        0.8377852059598659,
+        0.8346072042372823,
+        0.8042407086584722,
+        0.8254067334981771,
+        0.7819343160140587,
+        0.6526376114496346,
+        0.5931054416813272,
+        0.6700982070548999,
+        0.6670441119961174,
+        0.660239302973294,
+        0.664193947777431,
+        0.6925381915228616
+      ],
+      "CURVE (GP)": [
+        0.7412070547721552,
+        0.7346616556513976,
+        0.755144685199301,
+        0.74725403064761,
+        0.7401215190898056,
+        0.7431497007359655,
+        0.7519939780346139,
+        0.8141599306540216,
+        0.8022562209123374,
+        0.8165772056737959,
+        0.8350732320716716,
+        0.8400956609796644,
+        0.8423721838603849,
+        0.8387031242374279,
+        0.8087357087796649,
+        0.828927174804384,
+        0.7826777089492076,
+        0.6609404815660356,
+        0.6417064734681927,
+        0.704520199812616,
+        0.7010878828126472,
+        0.7007493800727813,
+        0.7119760806349165,
+        0.7364787044066249
+      ]
+    }
+  },
+  "review_reference": "Original MORAI lane masks. The illustrative junction label audit is reported separately and is not applied to the round aggregates.",
+  "frame_examples": {
+    "selection": "Both images come from the same road position, within two centimetres. We took the third of five frames in each time slot under the clear weather preset.",
+    "checkpoint_sha256": {
+      "Starting m-v6": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+      "Uniform random": "5f3708c9c2f44a85b28fe044ada017adcfdd764f9f3114600b1a4006002a3f98",
+      "CURVE (GP)": "100b1d253ce6b9db2a7be3d477acc6a7f480ef3aa4e9ab40b28912f81ef9ba84"
+    },
+    "frames": [
+      {
+        "hour": 0,
+        "weather": "Clear",
+        "road": "A2256W000334",
+        "rgb_sha256": "acd18e0a78e6b0fb70e11775a103e75d8c7744428a112fba28d7963fa6a098f9",
+        "semantic_sha256": "dc845e2bd79c8a384f431ef3f5b5c2198aa11875d499ce52b869f26f392ce038",
+        "simulator_label": "assets/round-1/h00-label.webp",
+        "predictions": {
+          "Starting m-v6": {
+            "overlay": "assets/round-1/h00-start.webp",
+            "tp": 725,
+            "fp": 28,
+            "fn": 1416
+          },
+          "Uniform random": {
+            "overlay": "assets/round-1/h00-random.webp",
+            "tp": 1566,
+            "fp": 9,
+            "fn": 575
+          },
+          "CURVE (GP)": {
+            "overlay": "assets/round-1/h00-gp.webp",
+            "tp": 1656,
+            "fp": 6,
+            "fn": 485
+          }
+        }
+      },
+      {
+        "hour": 12,
+        "weather": "Clear",
+        "road": "A2256W000334",
+        "rgb_sha256": "5743ea855225f457815e8dc442aaccbc538108d888b3570b987265967de1fb0b",
+        "semantic_sha256": "4e502db705b9f0b073111c6533722db8f148cc1a63b520baff6f93ed453c96b5",
+        "simulator_label": "assets/round-1/h12-label.webp",
+        "predictions": {
+          "Starting m-v6": {
+            "overlay": "assets/round-1/h12-start.webp",
+            "tp": 1877,
+            "fp": 21,
+            "fn": 273
+          },
+          "Uniform random": {
+            "overlay": "assets/round-1/h12-random.webp",
+            "tp": 1871,
+            "fp": 17,
+            "fn": 279
+          },
+          "CURVE (GP)": {
+            "overlay": "assets/round-1/h12-gp.webp",
+            "tp": 1876,
+            "fp": 18,
+            "fn": 274
+          }
+        }
+      }
+    ],
+    "title": "Compare predictions on the same road at midnight and noon",
+    "observation": "At midnight, follow the centre line toward the hood. Both retrained models trace more of it than the starting model. At noon their overlays nearly coincide."
+  },
+  "selected_example": {
+    "rgb_sha256": "fa8b309c8b987ae39845ad908259325744bf1069921f0108323995027561247f",
+    "semantic_sha256": "4500441aee723accff009ec8bea90e9bb378fcddab116a2162ef803f75f6e804",
+    "checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "road": "A2256W000392",
+    "hour": 13,
+    "weather": "Rainy",
+    "estimated_iou": 0.20817407711159008,
+    "critical_targets": {
+      "near_fn": false,
+      "near_fp": true,
+      "off_fp": false
+    },
+    "selection_position": 10,
+    "subgroup_count": 18,
+    "source_sha256": {
+      "predictions.npz": "80fd0933df06d924d8d0ffedb4877044d64f8319b5f369dd2222a993c4de133f",
+      "targets.npz": "09f7af4ba45df3467fca5671b5361503857c0c6adf7f4138049a8d4a52a8a659",
+      "new_manifest.jsonl": "9363cb396334fc2e2619d01a78db0b163776ceab11557956dc69038248466762"
+    },
+    "tp": 74,
+    "fp": 277,
+    "fn": 197,
+    "scene": "Rain at a crosswalk",
+    "observation": "Follow the bright green line along the curb on the right. The starting model called it lane paint. The simulator lane label omits that stretch of curb.",
+    "selection_rule": "Among the 18 GP-selected daytime precipitation frames that met the review criteria, sort by predicted review score and take number 10.",
+    "images": {
+      "prediction": "assets/round-1/selected-prediction.webp",
+      "regions": "assets/round-1/selected-regions.webp",
+      "label": "assets/round-1/selected-label.webp"
+    }
+  }
+}
