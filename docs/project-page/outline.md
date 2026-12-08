@@ -5,7 +5,7 @@ CURVE Paper는 제목 아래 영문 Abstract에서 실험을 요약한다. 본�
 | 순서 | Paper 섹션 | 들어가는 근거와 자료 |
 |---|---|---|
 | 1 | [Which driving scenes would you review first?](https://ahnsh03.github.io/2026-2-ML/paper/#scene-comparison) | 여섯 장면의 RGB를 보고 검수 여부를 먼저 선택한다. 결과를 열면 같은 프레임의 baseline·GT를 슬라이더로 대조하고 GP 추정 IoU, GT 실측 IoU, 검수 이유를 확인한다. |
-| 2 | [How does CURVE work?](https://ahnsh03.github.io/2026-2-ML/paper/#abstract) | 온라인에서는 트리거가 클립을 저장한다. 오프라인 실험에서는 회차당 약 2만 장에서 라벨을 가리고 4,096장을 선별해 검수에 보낸다. GT 검수와 차선 모델 재학습, 갱신된 출력으로 GP를 재보정하는 순서를 설명한다. |
+| 2 | [How does CURVE work?](https://ahnsh03.github.io/2026-2-ML/paper/#abstract) | 장면 읽기(영상·차선 예측에서 특징 28개 추출) → 품질 추정과 검수 우선순위 결정 → 정답 대조와 모델 갱신 검증 순으로 설명한다. 온라인은 위험 신호가 지속되면 클립을 저장하고, 오프라인 시험은 회차당 약 2만 장에서 정답을 가리고 4,096장을 고른다. 같은 평가 도로에서 재학습 결과를 비교하고 누적 회차에서는 갱신된 차선 예측으로 GP를 재보정한다. |
 | 3 | [How well can we estimate lane quality without labels?](https://ahnsh03.github.io/2026-2-ML/paper/#method) | 9영역 그림에서 카메라 특징 10개와 모델 출력 특징 18개를 설명한다. 새 주행 40,937장의 예측·실측 IoU 밀도 그림과 OLS·RF·GP 오차 비교로 GP의 MAE 0.0623과 ±0.10 이내 79.0%를 제시한다. 특징 축소 실험, 도로별 편차, 모델 갱신 후 보정 결과는 펼침 자료로 둔다. |
 | 4 | [Online · When should the system record?](https://ahnsh03.github.io/2026-2-ML/paper/#recorder) | 시연 영상에서 버퍼 대기(0:00), 트리거 녹화 시작(0:08.3), 종료(0:33.4)를 확인한다. 저장된 클립의 원본은 트리거 직전을 포함해 79장이다. |
 | 5 | [Offline · What do the selected scenes teach us?](https://ahnsh03.github.io/2026-2-ML/paper/#results) | 같은 예산의 오류 발견 수와 검수 수율, OLS·RF·GP·무작위 비교, 독립 재학습, 누적 시의 GP 재보정, 별도 RD20 그래프와 실험 조건, 평가 설계·CSV를 묶는다. 오프라인 라벨 검수에서는 교차로 점선의 원본·교정 GT를 전환하며 같은 예측의 실측 IoU 변화를 확인한다. 독립 후보는 20,480 / 20,468 / 20,469장, 고정 시험은 도로·날씨·시각 432개 조합의 2,160장이다. |
