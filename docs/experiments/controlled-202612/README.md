@@ -19,7 +19,7 @@
 
 | 확인할 자료 | 위치 |
 |---|---|
-| 교정 GT 독립 12건, 선별·시험 점수와 해시 | [공식 결과 원장](../../../scripts/experiments/three_round_corrected_20261207/results/), [공개 결과 페이지](https://ahnsh03.github.io/2026-2-ML/#quality) |
+| 교정 GT 독립 12건, 선별·시험 점수와 해시 | [공식 결과 원장](../../../scripts/experiments/three_round_corrected_20261207/results/), [공개 결과 페이지](https://ahnsh03.github.io/2026-2-ML/paper/#quality) |
 | 누적 12개 평가 지점, 검수 당시 부모별 오류와 기존셋 유지 성능 | [누적 시험·유지 성능](../../../scripts/experiments/cumulative_corrected_20261208/results/cumulative.csv) · [부모별 선별 결과](../../../scripts/experiments/cumulative_corrected_20261208/results/cumulative_selection.csv) · [체크포인트 계보](cumulative-weights.csv) |
 | m-v6 원본, 12개 최종본, 12개 10k 중간본 | [인지 가중치 ZIP](https://github.com/ahnsh03/2026-2-ML/releases/download/curve-independent-20261208/independent-perception.zip), [모델별 SHA-256와 ZIP 안의 경로](independent-weights.csv) |
 | 도로 5분할 × OLS·RF·GP, 학습 및 보정 ID, 순위 보정값 | [선별기 ZIP](https://github.com/ahnsh03/2026-2-ML/releases/download/curve-independent-20261208/independent-selectors.zip) |

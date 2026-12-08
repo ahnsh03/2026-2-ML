@@ -15,8 +15,8 @@
 | 이번에 적용한 사진·영상·그래프의 근거와 갱신 기준 확인 | [레퍼런스와 CURVE의 편집 결정](references.md) |
 | 검수·라벨링 부담, 검수 수율, 재학습 효과를 설명할 자료 찾기 | [실험별 수치와 자료 원본](evidence.md) |
 | 현재 개발 범위, 결과와 한계 확인 | [팀 문서 시작점](../README.md) · [실험 목차](../experiments/README.md) |
-| CURVE Paper · 논문형 페이지 편집 | [소스와 미리보기 안내](../../sites/curve/README.md) · [공개 페이지](https://ahnsh03.github.io/2026-2-ML/) |
-| CURVE Showcase · 시각 중심 페이지 편집 | [소스와 미리보기 안내](../../sites/lanes-in-focus/README.md) · [공개 페이지](https://ahnsh03.github.io/2026-2-ML/curve/) |
+| CURVE Paper · 논문형 페이지 편집 | [소스와 미리보기 안내](../../sites/curve/README.md) · [공개 페이지](https://ahnsh03.github.io/2026-2-ML/paper/) |
+| CURVE Showcase · 시각 중심 페이지 편집 | [소스와 미리보기 안내](../../sites/lanes-in-focus/README.md) · [공개 페이지](https://ahnsh03.github.io/2026-2-ML/showcase/) |
 
 ## 합의한 설명 방향
 
@@ -27,7 +27,7 @@
 ## 발표와 공개본
 
 1. **독립 3회.** 같은 m-v6에서 각 묶음을 학습한 결과와 단계별 검수 예산은 [발표용 비교표와 영어 문장](independent-study.md)에 있다. 별도 도로에서 RF가 평균 67.07%, 무작위가 64.82%였다. [독립 비교 그림](../../scripts/experiments/cumulative_corrected_20261208/results/independent_table.png)
-2. **누적 실험.** [단계별 누적 표](https://ahnsh03.github.io/2026-2-ML/#cumulative)의 시작 모델과 1단계를 독립 실험과 공유한다. 2·3단계는 각 방식의 직전 모델에서 이어갔다. 공통 시험 2,160장에서 마지막 GP의 차선 IoU는 69.09%, 무작위는 68.64%였다. [수치 갱신 절차](../../sites/curve/README.md#실험-수치-갱신)
+2. **누적 실험.** [단계별 누적 표](https://ahnsh03.github.io/2026-2-ML/paper/#cumulative)의 시작 모델과 1단계를 독립 실험과 공유한다. 2·3단계는 각 방식의 직전 모델에서 이어갔다. 공통 시험 2,160장에서 마지막 GP의 차선 IoU는 69.09%, 무작위는 68.64%였다. [수치 갱신 절차](../../sites/curve/README.md#실험-수치-갱신)
 3. **시연과 원자료.** 모니터 영상은 실제 기록 과정, 맑은 교차로는 라벨 검수의 의미를 보여준다. 라벨 오류 사례는 인지모델의 실패 사례와 구분한다. [장면의 원본과 기록](evidence.md) · [시연 화면 해설](monitor.md)
 
 ## 전체 데이터셋 공개

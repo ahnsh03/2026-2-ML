@@ -8,14 +8,14 @@
 
 **CURVE 프로젝트 페이지** · [연구 질문과 제작 순서](docs/project-page/README.md) · [주장별 실험 근거](docs/project-page/evidence.md)
 
-- **CURVE Paper**는 연구 질문, 방법, 실험 결과를 순서대로 읽는 논문형 버전이다. [페이지 열기](https://ahnsh03.github.io/2026-2-ML/) · [편집 디렉터리](sites/curve/)
-- **CURVE Showcase**는 같은 주행 장면에서 모델별 차선 예측을 겹쳐 보며 비교하는 시각 중심 버전이다. [페이지 열기](https://ahnsh03.github.io/2026-2-ML/curve/) · [편집 디렉터리](sites/lanes-in-focus/)
+- **CURVE Paper**는 연구 질문, 방법, 실험 결과를 순서대로 읽는 논문형 버전이다. [페이지 열기](https://ahnsh03.github.io/2026-2-ML/paper/) · [편집 디렉터리](sites/curve/)
+- **CURVE Showcase**는 같은 주행 장면에서 모델별 차선 예측을 겹쳐 보며 비교하는 시각 중심 버전이다. [페이지 열기](https://ahnsh03.github.io/2026-2-ML/showcase/) · [편집 디렉터리](sites/lanes-in-focus/)
 
 [이전 한국어 r4 기록](sites/lanes-in-focus-ko/)
 
 ## 12월 9일 발표 · 12월 8일 확정 결과
 
-새 수집 두 묶음 40,937장에서 m-v6의 프레임별 차선 IoU 추정 MAE는 **GP 0.0623**, RF 0.0707, OLS 0.0875였다. 평가 대상 도로와 분리한 기존 라벨로 추정기를 학습했고 새 후보에는 RGB와 모델 출력만 사용했다. 세 묶음에서 방식마다 12,288장씩 검수했을 때 GP는 중요 오류 11,907장, 무작위는 4,827장을 찾았다. 독립 재학습의 평균 시험 IoU는 RF 67.07%, GP 66.93%, OLS 66.94%, 무작위 64.82%였다. [영문 웹사이트](https://ahnsh03.github.io/2026-2-ML/#quality) · [영어 8분 발표와 PPT](docs/project-page/final-presentation.md) · [실험·가중치 다운로드](docs/experiments/controlled-202612/README.md)
+새 수집 두 묶음 40,937장에서 m-v6의 프레임별 차선 IoU 추정 MAE는 **GP 0.0623**, RF 0.0707, OLS 0.0875였다. 평가 대상 도로와 분리한 기존 라벨로 추정기를 학습했고 새 후보에는 RGB와 모델 출력만 사용했다. 세 묶음에서 방식마다 12,288장씩 검수했을 때 GP는 중요 오류 11,907장, 무작위는 4,827장을 찾았다. 독립 재학습의 평균 시험 IoU는 RF 67.07%, GP 66.93%, OLS 66.94%, 무작위 64.82%였다. [영문 웹사이트](https://ahnsh03.github.io/2026-2-ML/paper/#quality) · [영어 8분 발표와 PPT](docs/project-page/final-presentation.md) · [실험·가중치 다운로드](docs/experiments/controlled-202612/README.md)
 
 독립 실험은 같은 m-v6에서 매번 다시 시작했고, 세 선별기 모두 세 묶음에서 무작위보다 높은 시험 IoU를 기록했다. 누적 실험은 각 방식의 직전 모델을 이어갔다. GP의 무작위 대비 이득은 **+2.74 → +0.41 → +0.45%p**였고, 최종 IoU는 무작위 68.64%, OLS 68.66%, RF 68.36%, GP 69.09%였다. [발표용 독립·누적 비교와 해석](docs/project-page/independent-study.md) · [누적 가중치](https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-cumulative-20261208)
 

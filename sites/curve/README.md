@@ -1,6 +1,6 @@
 # CURVE Paper
 
-논문형 버전 [CURVE Paper](https://ahnsh03.github.io/2026-2-ML/)의 소스는 이 디렉터리에 있다. [페이지 준비 문서](../../docs/project-page/README.md)에서 목차와 본문을 정하고 [근거 색인](../../docs/project-page/evidence.md)에서 수치와 그림의 출처를 확인한다.
+논문형 버전 [CURVE Paper](https://ahnsh03.github.io/2026-2-ML/paper/)의 소스는 이 디렉터리에 있다. [페이지 준비 문서](../../docs/project-page/README.md)에서 목차와 본문을 정하고 [근거 색인](../../docs/project-page/evidence.md)에서 수치와 그림의 출처를 확인한다.
 
 | 경로 | 역할 |
 |---|---|
@@ -8,7 +8,7 @@
 | [sites/curve/dist](dist/) | 빌드 없이 게시하는 영어 초안. [본문](dist/index.html), [스타일](dist/style.css), 공개 이미지와 글꼴을 포함한다. |
 | [sites/curve/demo](demo/) | 본문 확정 후 보조자료를 검토할 때 사용하는 조사 메모. |
 
-[CURVE Showcase](https://ahnsh03.github.io/2026-2-ML/curve/)는 [별도 영어 사이트 소스](../lanes-in-focus/)에서 관리한다. [한국어판](../lanes-in-focus-ko/README.md)은 이전 실험을 정리한 스냅샷이다.
+[CURVE Showcase](https://ahnsh03.github.io/2026-2-ML/showcase/)는 [별도 영어 사이트 소스](../lanes-in-focus/)에서 관리한다. [한국어판](../lanes-in-focus-ko/README.md)은 이전 실험을 정리한 스냅샷이다.
 
 저장소 루트에서 다음 명령으로 로컬 미리보기를 연다. 주소는 `http://127.0.0.1:8000/`이다.
 
@@ -16,7 +16,9 @@
 python3 -m http.server 8000 --bind 127.0.0.1 --directory sites/curve/dist
 ```
 
-GitHub Pages의 배포 원본은 `gh-pages` 브랜치의 루트다. 게시할 때는 최신 원격 `gh-pages`를 별도 체크아웃하고 `sites/curve/dist/`에서 변경한 정적 파일만 대응 위치에 복사한다. 경로별 차이를 확인한 뒤 일반 fast-forward push로 게시한다. 실험이 실행 중인 연구 체크아웃과 기존 초안 브랜치는 그대로 사용할 수 있다.
+GitHub Pages에서 논문형은 `/paper/`, 시각 중심형은 `/showcase/`를 사용한다. 기존 기본 주소는 Paper로, `/curve/`와 `/team/`은 Showcase로 연결된다. 이전 주소의 섹션 링크와 쿼리도 전달한다.
+
+게시할 때는 소스 저장소 루트에서 `python3 sites/stage_pages.py /path/to/gh-pages-checkout`을 실행한다. 최신 `gh-pages` 체크아웃에 두 사이트와 이전 주소의 연결 파일을 배치한다. 이전에 공유한 이미지·영상·CSV는 기존 주소에서도 열 수 있도록 배포 브랜치에 보존한다. 같은 명령에 빈 미리보기 디렉터리를 주고 그 폴더에서 `python3 -m http.server`를 실행하면 두 버전의 경로를 함께 확인할 수 있다.
 
 첫 그림의 맑은 도로·폭풍우 사례는 라벨을 열기 전 검수 우선순위를 보여준다. 세 번째 교차로 사례는 기존 라벨과 실측한 IoU를 GP 추정치와 비교해 오프라인에서 라벨을 재검토하는 예다. 교차로에서는 검수 라벨을 전환하고, 맑은 도로에서는 보닛 오검출을 확대한다. 폭풍우 장면은 실제 GP 목록 밖에 있었다. 각 사례의 해시와 수치를 [공개 원장](dist/results/independent/scene-decisions.json)과 [근거 색인](../../docs/project-page/evidence.md#첫-화면의-세-가지-검수-결정)에 기록했다.
 

@@ -8,7 +8,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 
 SITE = Path(__file__).resolve().parent / "dist"
-PUBLIC = "https://ahnsh03.github.io/2026-2-ML/"
+PUBLIC = "https://ahnsh03.github.io/2026-2-ML/paper/"
 
 
 def main():
