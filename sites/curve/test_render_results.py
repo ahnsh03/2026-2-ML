@@ -124,7 +124,15 @@ class CorrectedStudyPublicationTests(unittest.TestCase):
             self.assertTrue(all(r["test_macro_iou"] for r in stages if r["status"] == "shared"))
             self.assertTrue(all(not r["test_macro_iou"] for r in stages if r["status"] == "pending"))
             self.assertIn("11,907", (folder / "brief-ko.html").read_text())
-            self.assertNotIn("3,812", (site / "index.html").read_text())
+            page = (site / "index.html").read_text()
+            self.assertNotIn("3,812", page)
+            comparison = page.split("<!-- BEGIN comparison results -->")[1].split("<!-- END comparison results -->")[0]
+            for value in ("0.0623", "11,957", "67.07%", "69.09%"):
+                self.assertIn(value, comparison)
+            cumulative = page.split("<!-- BEGIN cumulative results -->")[1]
+            self.assertLess(cumulative.index("cumulative-trajectories.svg"), cumulative.index("<table>"))
+            for name in ("brief-ko.pdf", "handout.ko.md"):
+                self.assertFalse((folder / name).exists())
             with (folder / "selection.csv").open("a") as stream:
                 stream.write("unexpected input")
             with patch.object(render_results, "SITE", site), self.assertRaisesRegex(ValueError, "digest mismatch"):

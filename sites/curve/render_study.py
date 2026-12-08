@@ -127,6 +127,29 @@ def quality_figure(folder, total, save_svg):
     save_svg(fig, folder / "estimated-vs-measured.svg")
 
 
+def cumulative_trajectories(folder, stages, budget, save_svg):
+    labels = [stage * budget for stage in range(4)]
+    fig = Figure(figsize=(6.1, 3.55))
+    ax = fig.subplots()
+    fig.subplots_adjust(left=.14, right=.97, top=.79, bottom=.20)
+    styles = {"Random": ("--", "s"), "OLS": (":", "^"), "RF": ("-.", "D"), "GP": ("-", "o")}
+    for arm in ARMS:
+        values = [100 * stages[stage, arm][0] for stage in range(4)]
+        line, marker = styles[arm]
+        ax.plot(labels, values, label=arm, color=COLORS[arm], linestyle=line, marker=marker,
+                linewidth=1.9, markersize=6, markerfacecolor="white", markeredgewidth=1.35)
+    ax.set(xlabel="Cumulative new labels", ylabel="Held-out lane IoU (%)",
+           xticks=labels, xticklabels=[f"{n:,}" for n in labels])
+    ax.yaxis.set_major_locator(MultipleLocator(5))
+    ax.margins(x=.045, y=.12)
+    ax.grid(axis="y", color="#dbe2e1", linewidth=.7)
+    ax.set_axisbelow(True)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.03), ncol=4, frameon=False,
+              borderaxespad=0, handlelength=2, columnspacing=1.2)
+    save_svg(fig, folder / "cumulative-trajectories.svg")
+
+
 def cumulative_gains(folder, stages, budget, save_svg):
     fig = Figure(figsize=(6, 2.8))
     axes = fig.subplots(1, 3, sharey=True)
@@ -213,8 +236,8 @@ def build(site, table, save_svg):
     within = int(fresh["within_0_10"]) / new_count
     quality_figure(folder, new_count, save_svg)
     overview = f"""<aside class="overview" aria-label="Independent study findings">
-<p><strong>On {new_count:,} frames from two new drives, the GP estimated lane IoU with a mean absolute error of {new_mae:.4f} on a 0–1 scale.</strong> Its estimates were within 0.10 of the measured overlap for {within:.1%} of frames.</p>
-<p>At the same review budget, GP selection surfaced {totals['GP']/totals['Random']:.2f} times as many important error frames as random sampling across the three collections. <a href="#quality">Check the estimates</a> · <a href="#review">Compare review yield</a></p></aside>"""
+<p><strong>At the same review budget, the Gaussian process (GP) found {totals['GP']/totals['Random']:.2f}× as many important errors as random sampling.</strong> Reviewers found errors in {totals['GP']:,} GP-selected frames and {totals['Random']:,} randomly selected frames across {total_budget:,} slots per method.</p>
+<p>Linear regression and random forest found similar numbers of errors. The GP gave the closest estimates of lane quality on the two new drives. <a href="#findings">Compare the four methods</a>.</p></aside>"""
     yield_table = table("Counts after revealing the corrected labels", ("Collection", "Eligible frames", "All error frames", *ARMS),
                        [(f"{i} · {'development' if i==1 else 'new drive'}", f"{spec['counts'][k]:,}", f"{int(review[k,'GP']['critical_total']):,}", *(f"{int(review[k,a]['critical_found']):,}" for a in ARMS)) for i,k in enumerate(ROUNDS,1)])
     review_block = f"""<p>Each method selected {budget:,} frames from each of three collections. Across {total_budget:,} review slots per method, about <strong>97 of every 100</strong> frames chosen by a learned selector contained a confirmed lane error. Random sampling found about <strong>39 in 100</strong>.</p>
@@ -305,6 +328,24 @@ def build(site, table, save_svg):
 <p>Pooling the two new drives within each of their {len(roads)} road links, GP had lower mean absolute error than RF on {gp_beats_rf} links and lower error than OLS on {gp_beats_ols}. Giving each road equal weight yielded MAE {mean(float(v["GP_mae"]) for v in roads):.4f} for GP, {mean(float(v["RF_mae"]) for v in roads):.4f} for RF and {mean(float(v["OLS_mae"]) for v in roads):.4f} for OLS.</p>
 <p class="source"><a href="{FILES}quality-by-road.csv" download>Paired road-level errors and frame counts (CSV)</a></p></details>"""
     stages = cumulative_endpoints(folder, {a:model["round1",a] for a in ARMS}, parent, budget)
+    has_final = all((3, arm) in stages for arm in ARMS)
+    comparison_rows = [
+        ("IoU estimation error ↓", "—", *(f"{float(diagnostics['new_sessions', arm]['mae']):.4f}" for arm in ARMS[1:])),
+        ("Important errors found ↑", *(f"{totals[arm]:,}" for arm in ARMS)),
+        ("Independent test IoU ↑", *(f"{avg[arm]:.2%}" for arm in ARMS)),
+    ]
+    if has_final:
+        comparison_rows.append(("Final cumulative IoU ↑", *(f"{stages[3, arm][0]:.2%}" for arm in ARMS)))
+    comparison = (f"<p>While driving, we need an estimate of how well the lane mask matches what a reviewer would label. "
+                  f"The GP had the lowest mean absolute error on {new_count:,} new frames. We use it to score the live camera feed.</p>"
+                  + table("Quality estimation, review yield and held-out lane recognition", ("Measure", *ARMS), comparison_rows)
+                  + f"<p>Each method had {total_budget:,} review slots. The independent runs restarted from the same lane model on each collection. "
+                  "RF had the highest mean test IoU across those runs.</p>")
+    if has_final:
+        gain = 100 * (stages[3, "GP"][0] - stages[3, "Random"][0])
+        comparison += (f"<p>In the cumulative study each method continued from its own previous checkpoint. At {3*budget:,} new labels "
+                       f"the GP branch finished {gain:.2f} percentage points above random on the same 2,160 test frames. "
+                       '<a href="#cumulative">See all three stages</a>.</p>')
     stage_table = []
     csv_stages = []
     for a in ARMS:
@@ -326,7 +367,16 @@ def build(site, table, save_svg):
         stage_note = (f"At {datestr} KST, stage 2 had {len(counts['stage2'])}/4 final checkpoint evaluations "
                       f"and stage 3 had {len(counts['stage3'])}/4. Scores will follow the full lineage check.")
     cumulative += f'<p class="source">{stage_note} <a href="{FILES}cumulative.csv" download>Download the staged results (CSV)</a></p>'
-    if all((3,a) in stages for a in ARMS):
+    if has_final:
+        cumulative_trajectories(folder, stages, budget, save_svg)
+        gp_gain_first = 100 * (stages[1, "GP"][0] - stages[1, "Random"][0])
+        gp_gain_final = 100 * (stages[3, "GP"][0] - stages[3, "Random"][0])
+        cumulative = (f'<figure class="study-chart"><a href="{FILES}cumulative-trajectories.svg">'
+                      f'<img src="{FILES}cumulative-trajectories.svg" width="610" height="355" loading="lazy" '
+                      'alt="Four lines start together and rise as labels are added. Their largest separation is at the first stage."></a>'
+                      f'<figcaption>All four branches start at {stages[0, "GP"][0]:.2%} on the same test. '
+                      f'The GP branch leads random by {gp_gain_first:.2f} percentage points at {budget:,} new labels '
+                      f'and {gp_gain_final:.2f} at {3*budget:,}. Exact scores follow.</figcaption></figure>' + cumulative)
         cumulative_gains(folder, stages, budget, save_svg)
         gaps = ", ".join(f"{a} {100*(stages[3,a][0]-stages[3,'Random'][0]):+.2f}" for a in ARMS[1:])
         first_gaps = [100*(stages[1,a][0]-stages[1,'Random'][0]) for a in ARMS[1:]]
@@ -373,13 +423,13 @@ def build(site, table, save_svg):
 <p>시간대 효과도 달랐다. GP의 무작위 대비 차이는 야간 평균 +{night_delta:.2f}%p, 주간 평균 {day_delta:+.2f}%p였다.</p></section>
 <section><h2>기존 라벨도 다시 볼 수 있나?</h2><p>교차로 점선의 GP 예상 IoU는 0.503, 기존 라벨로 계산한 값은 0.124였다. 점선 10개의 분류를 고치자 같은 예측의 실측값이 0.655가 됐다. 추정과 실측이 크게 어긋난 장면을 모아 사람이 라벨을 검토할 수 있다. <a href="../../index.html#label-audit">원래 라벨과 검수본 비교</a></p></section>
 <section><h2>누적 실험</h2><p>{cumulative_brief} <a href="../../index.html#cumulative">누적 검수 예산과 결과</a></p></section>
-<section id="files"><h2>발표 자료</h2><p><a href="brief-ko.pdf" download>발표 요약 한 장 (PDF)</a> · <a href="handout.ko.md" download>발표 문구와 표 받기 (Markdown)</a> · <a href="summary.csv" download>요약 CSV</a> · <a href="selection.csv" download>선별 원장</a> · <a href="perception.csv" download>체크포인트 점수</a> · <a href="review-yield.svg">검수 수율 그림</a> · <a href="retraining-gain.svg">재학습 비교 그림</a> · <a href="../../index.html#weather-hour">날씨·시각별 차이</a></p></section>
+<section id="files"><h2>실험 결과 내려받기</h2><p><a href="summary.csv" download>요약 CSV</a> · <a href="selection.csv" download>선별 원장</a> · <a href="perception.csv" download>체크포인트 점수</a> · <a href="review-yield.svg">검수 수율 그림</a> · <a href="retraining-gain.svg">재학습 비교 그림</a> · <a href="../../index.html#weather-hour">날씨·시각별 차이</a></p></section>
 </main></body></html>"""
     (folder / "brief-ko.html").write_text(brief + "\n")
     sample=spec['example']
     case = (f"<p>The GP estimated <strong>{sample['estimated_iou']:.3f} IoU</strong> and selected this frame "
             f"for review on the second drive. The reference later gave <strong>{sample['measured_iou']:.3f}</strong>.</p>")
-    blocks={"overview":overview,"case":case,"review":review_block,"retraining":retraining,"quality":quality,"cumulative":cumulative,"protocol":protocol}
+    blocks={"overview":overview,"comparison":comparison,"case":case,"review":review_block,"retraining":retraining,"quality":quality,"cumulative":cumulative,"protocol":protocol}
     index=site/'index.html'
     page=index.read_text()
     for name, content in blocks.items():

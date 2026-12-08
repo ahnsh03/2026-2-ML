@@ -80,7 +80,17 @@ a:hover { text-decoration-thickness: 2px; }
 .paper p, .study-design dd { color: #3d4447; }
 .paper p + p, .paper .source { margin-top: .8rem; }
 .paper strong, figcaption strong { font-weight: 650; color: var(--ink); }
-.hood-regions { display: block; width: min(100%, 32rem); height: auto; margin-block: .7rem; }
+.feature-map { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.1rem; align-items: center; margin: 1.35rem 0; }
+.feature-map img { display: block; width: 100%; height: auto; }
+.feature-map figcaption { color: var(--secondary); font-size: .96rem; line-height: 1.55; }
+.feature-map figcaption strong { display: block; margin-bottom: .3rem; }
+#findings table { font-variant-numeric: tabular-nums; }
+#findings td { white-space: nowrap; }
+#findings th:first-child { white-space: normal; }
+@media (max-width: 640px) {
+  .feature-map { grid-template-columns: 1fr; gap: .65rem; }
+  #findings th, #findings td { padding-inline: .16rem; font-size: .80rem; }
+}
 .review-figure img { display: block; width: 100%; height: auto; }
 .review-figure figcaption { color: var(--secondary); font-size: .94rem; line-height: 1.5; }
 .method-steps { padding-left: 1.65rem; margin: 1.2rem 0; }

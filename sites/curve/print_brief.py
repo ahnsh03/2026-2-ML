@@ -13,8 +13,11 @@ PUBLIC = "https://ahnsh03.github.io/2026-2-ML/"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path, help="Local PDF path outside the published site")
     parser.add_argument("--chrome", help="Path to an installed Chromium browser")
     args = parser.parse_args()
+    if args.output.resolve().is_relative_to(SITE.resolve()):
+        parser.error("Choose an output outside the public site directory")
     with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=SITE)) as server:
         Thread(target=server.serve_forever, daemon=True).start()
         with sync_playwright() as pw:
@@ -32,7 +35,7 @@ def main():
                 }
             }""", PUBLIC)
             pdf = page.pdf(prefer_css_page_size=True, print_background=True, tagged=True)
-            (SITE / "results/independent/brief-ko.pdf").write_bytes(pdf)
+            args.output.write_bytes(pdf)
             browser.close()
 
 

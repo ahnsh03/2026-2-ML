@@ -18,7 +18,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory sites/curve/dist
 
 GitHub Pages의 배포 원본은 `gh-pages` 브랜치의 루트다. 게시할 때는 최신 원격 `gh-pages`를 별도 체크아웃하고 `sites/curve/dist/`에서 변경한 정적 파일만 대응 위치에 복사한다. 경로별 차이를 확인한 뒤 일반 fast-forward push로 게시한다. 실험이 실행 중인 연구 체크아웃과 기존 초안 브랜치는 그대로 사용할 수 있다.
 
-첫 그림의 세 선택지는 기존 라벨 수정, 신규 라벨 우선 배정, 이번 검수 보류다. 교차로에서는 검수 라벨을 전환하고, 맑은 도로에서는 보닛 오검출을 확대한다. 폭풍우 장면은 실제 GP 목록 밖에 있었다. 각 사례의 해시와 수치를 [공개 원장](dist/results/independent/scene-decisions.json)과 [근거 색인](../../docs/project-page/evidence.md#첫-화면의-세-가지-검수-결정)에 기록했다.
+첫 그림의 세 선택지는 맑은 도로의 보닛 오검출 검수, 폭풍우 검수 보류, 기존 교차로 라벨 수정다. 교차로에서는 검수 라벨을 전환하고, 맑은 도로에서는 보닛 오검출을 확대한다. 폭풍우 장면은 실제 GP 목록 밖에 있었다. 각 사례의 해시와 수치를 [공개 원장](dist/results/independent/scene-decisions.json)과 [근거 색인](../../docs/project-page/evidence.md#첫-화면의-세-가지-검수-결정)에 기록했다.
 
 ## 실험 수치 갱신
 
@@ -28,9 +28,9 @@ GitHub Pages의 배포 원본은 `gh-pages` 브랜치의 루트다. 게시할 �
 2. 저장소 루트에서 `python3 sites/curve/render_results.py`, 이어서 `python3 -m unittest discover -s sites/curve -p 'test_render_results.py'`를 실행한다(Matplotlib 필요). 결과는 HTML에 미리 렌더링돼 자바스크립트 없이도 읽고 내려받을 수 있다. 팀 문서와 한국어 웹 요약은 같은 결과 원장을 인용한다.
 3. 누적 0·1단계는 시작 모델과 독립 1회차를 재사용한다. 후속 공개 시 `outputs/cumulative_corrected_20261208/results/`의 검증 계보에서 방식별 부모 가중치, 4,096개 선택, 최종 시험과 체크포인트를 대조한다. 확인된 누적 결과만 단계표에 추가한다. 독립 결과표 및 개발 파일럿은 보존한다.
 
-누적 실험이 확정됐을 때 공식 결과의 `final_audit.json`과 `cumulative.csv`를 공개 자료 폴더에 각각 `cumulative-final-audit.json`, `cumulative-endpoints.csv`로 넣고 같은 렌더러를 실행한다. 두 파일이 없는 동안은 공유 1단계 뒤의 수치를 비운다. 다음 배포에 맞춰 [발표 문구 원본](../../docs/project-page/independent-study.md)의 해석과 검증 시점을 갱신한다. 이 문서는 다운로드용 `handout.ko.md`에도 그대로 복사된다.
+누적 실험이 확정됐을 때 공식 결과의 `final_audit.json`과 `cumulative.csv`를 공개 자료 폴더에 각각 `cumulative-final-audit.json`, `cumulative-endpoints.csv`로 넣고 같은 렌더러를 실행한다. 두 파일이 없는 동안은 공유 1단계 뒤의 수치를 비운다. 다음 배포에 맞춰 [발표 문구 원본](../../docs/project-page/independent-study.md)의 해석과 검증 시점을 갱신한다. 한국어 웹 요약은 결과 원장에서 생성한다.
 
-한국어 웹 요약의 한 장 인쇄본은 `python3 sites/curve/print_brief.py`로 만든다(Playwright 및 Chromium 필요, 설치 경로는 `--chrome`으로 지정). 먼저 결과 렌더러를 실행한다. PDF의 자료 링크는 공개 GitHub Pages 주소를 사용한다. 한글 시스템 글꼴이 없는 환경에는 Google Fonts의 Noto Sans KR에서 공개 본문·발표 문서의 글자를 추린 WOFF를 제공한다. [원본 폰트와 라이선스](https://github.com/google/fonts/tree/main/ofl/notosanskr) · [동봉한 라이선스](dist/assets/noto-sans-kr-license.txt)
+내부 인쇄본이 필요하면 결과 렌더러를 실행한 뒤 `python3 sites/curve/print_brief.py /tmp/curve-study.pdf`로 로컬 PDF를 만든다(Playwright와 Chromium 사용). PDF의 자료 링크는 공개 GitHub Pages 주소를 사용한다. 한글 시스템 글꼴이 없는 환경에는 Google Fonts의 Noto Sans KR에서 공개 본문·발표 문서의 글자를 추린 WOFF를 제공한다. [원본 폰트와 라이선스](https://github.com/google/fonts/tree/main/ofl/notosanskr) · [동봉한 라이선스](dist/assets/noto-sans-kr-license.txt)
 
 
 ## 최종 발표의 품질 추정 근거
