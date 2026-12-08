@@ -370,33 +370,38 @@
         <div id="cumulative">
           <h3 id="rd20">How does random sampling perform with fewer night and twilight frames?</h3>
         <!-- BEGIN cumulative results -->
-        <p>RD20 sampled 4,096 unused frames per round from one pool of 20,480 frames. Night and twilight together made up 20% of the pool. Each round trained for 10,000 steps.</p><figure class="study-chart"><a href="results/rd20-trajectory.svg"><img src="results/rd20-trajectory.svg" width="580" height="305" loading="lazy" alt="RD20 rises from baseline to round two and levels off in round three. The diamond marks the original study’s final GP score."></a><figcaption>Same 2,160 test frames. The line follows RD20. The diamond marks GPr3 from a separate experiment.</figcaption></figure><div class="table-wrap"><table>
-          <caption>RD20 lane IoU by round and time of day</caption>
-          <thead><tr><th scope="col">Model</th><th scope="col">Overall</th><th scope="col">Day</th><th scope="col">Twilight</th><th scope="col">Night</th></tr></thead>
+        <p>In three matched experiments, GP selection improved lane IoU over random sampling by <strong>+2.11 percentage points overall</strong>. The gain was largest at night (+3.88 points), followed by dawn and dusk (+2.18). In daylight the difference was -0.16 points.</p>
+        <p>In a separate random-only run, night and twilight made up 20% of one pool of 20,480 frames. We sampled without replacement and trained for 10,000 steps per round. As errors became rarer, the same review budget found fewer of them, and test IoU leveled off.</p>
+        <div class="table-wrap"><table>
+          <caption>Random-only follow-up · 4,096 new frames reviewed each round</caption>
+          <thead><tr><th scope="col">Round</th><th scope="col">Error share in remaining pool</th><th scope="col">Errors found</th><th scope="col">Test lane IoU</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Baseline</th><td>41.74%</td><td>77.14%</td><td>39.94%</td><td>14.50%</td></tr>
-            <tr><th scope="row">RD20-r1</th><td>60.80%</td><td>77.67%</td><td>59.52%</td><td>48.06%</td></tr>
-            <tr><th scope="row">RD20-r2</th><td>64.91%</td><td>78.86%</td><td>62.96%</td><td>54.93%</td></tr>
-            <tr><th scope="row">RD20-r3</th><td>64.83%</td><td>78.36%</td><td>63.03%</td><td>55.09%</td></tr>
+            <tr><th scope="row">1</th><td>17.3%</td><td>695</td><td>60.80%</td></tr>
+            <tr><th scope="row">2</th><td>6.7%</td><td>265</td><td>64.91%</td></tr>
+            <tr><th scope="row">3</th><td>5.0%</td><td>190</td><td>64.83%</td></tr>
           </tbody>
-        </table></div><p>At 12,288 labels, RD20-r3 scored <strong>64.83%</strong>. The original GPr3 scored <strong>69.09%</strong> using fresh candidate pools with about 50% night and twilight and 18,000 steps per round. The displayed scores differ by <strong>4.26 percentage points across experiments</strong> (4.25476 before rounding). The selector, candidate pools and training schedule all changed.</p><p class="source"><a href="results/rd20-rounds.csv" download>RD20 results by round (CSV)</a> · <a href="results/cumulative-rd-follow-up.csv" download>Study conditions and checkpoints (CSV)</a></p>
+        </table></div>
+        <p>CURVE can still direct reviewers to errors after the lane model improves. In the original cumulative study’s third round, GP found <strong>639 of 907 remaining errors (70.5%)</strong>. Random sampling found 248 of 1,228 (20.2%) at the same review budget. Each count is relative to that method’s own updated lane model. Whether GP would also improve retraining more in the 20% pool remains an open question.</p>
+        <details class="result-detail"><summary>Final scores across the two training setups</summary>
+        <p>On the same 2,160 test frames, the original GPr3 scored 69.09% and RD20-r3 scored 64.83%. The displayed endpoints are 4.26 points apart (4.25476 before rounding). GPr3 used a fresh pool each round, about 50% night and twilight, and 18,000 steps per round. Pool composition, reuse and training time all affect this comparison.</p></details>
+        <p class="source"><a href="results/rd20-rounds.csv" download>Random-only rounds (CSV)</a> · <a href="results/independent/confirmation_dayparts.csv" download>Matched time-of-day results (CSV)</a> · <a href="results/independent/cumulative-parent-quality.csv" download>Remaining errors by model (CSV)</a> · <a href="results/cumulative-rd-follow-up.csv" download>Training setups (CSV)</a></p>
         <!-- END cumulative results -->
         </div>
 
-        <h3 id="label-audit">Can a quality estimate help find inconsistent labels?</h3>
-        <p>At this junction the baseline traced the visible guide dashes, but the simulator classified them as stop lines. A reviewer corrected ten dashes. Switch the reference mask to see how the measured IoU changes while the camera image and baseline prediction stay fixed.</p>
+        <h3 id="label-audit">Finding and correcting inconsistent training labels</h3>
+        <p>An offline audit of our labeled retraining data uncovered missing lane markings. Here, a reviewer checked the camera image and restored ten visible dashes to the label. In a retrospective check, this frame made the GP review list because its estimated quality was much higher than the score against the original label. Switch labels below to see how the same prediction scores against each one.</p>
         <!-- BEGIN audit results -->
         <fieldset class="audit-pair" id="junction-reference">
-        <legend id="frame-reference">Reference for the same prediction</legend>
-        <input type="radio" name="audit-reference" id="audit-original" checked><label for="audit-original">Original GT</label>
-        <input type="radio" name="audit-reference" id="audit-corrected"><label for="audit-corrected">Corrected GT</label>
+        <legend id="frame-reference">Compare labels for the same prediction</legend>
+        <input type="radio" name="audit-reference" id="audit-original" checked><label for="audit-original">Original label</label>
+        <input type="radio" name="audit-reference" id="audit-corrected"><label for="audit-corrected">Corrected label</label>
         <div class="audit-figures" id="sunny-junction-frames">
           <figure id="sunny-junction"><a href="assets/sunny-junction/m-v6.png"><img loading="lazy" src="assets/sunny-junction/m-v6.png" width="640" height="360" alt="The baseline prediction traces two rows of guide dashes at a junction."></a><figcaption>Baseline prediction · Pilot GP estimate <strong>0.503 IoU</strong></figcaption></figure>
-          <figure class="original-mask"><a href="assets/sunny-junction/GT_lane_overlay.png"><img loading="lazy" src="assets/sunny-junction/GT_lane_overlay.png" width="640" height="360" alt="The original lane mask omits the guide dashes ahead of the car."></a><figcaption>Original GT · Measured <strong>0.124 IoU</strong></figcaption></figure>
-          <figure class="corrected-mask"><a href="assets/sunny-junction/reviewed-lanes.png"><img loading="lazy" src="assets/sunny-junction/reviewed-lanes.png" width="640" height="360" alt="The corrected lane mask includes both rows of guide dashes."></a><figcaption>Corrected GT · Measured <strong>0.655 IoU</strong></figcaption></figure>
+          <figure class="original-mask"><a href="assets/sunny-junction/GT_lane_overlay.png"><img loading="lazy" src="assets/sunny-junction/GT_lane_overlay.png" width="640" height="360" alt="The original lane mask omits the guide dashes ahead of the car."></a><figcaption>Original label · Measured <strong>0.124 IoU</strong></figcaption></figure>
+          <figure class="corrected-mask"><a href="assets/sunny-junction/reviewed-lanes.png"><img loading="lazy" src="assets/sunny-junction/reviewed-lanes.png" width="640" height="360" alt="The corrected lane mask includes both rows of guide dashes."></a><figcaption>Corrected label · Measured <strong>0.655 IoU</strong></figcaption></figure>
         </div></fieldset>
         <p class="source"><a href="assets/sunny-junction/RGB.png">Inspect the original camera image</a></p>
-        <details class="result-detail"><summary>How many known labeling errors would this check have surfaced?</summary>
+        <details class="result-detail"><summary>Using the GP to prioritize a label audit</summary>
         <p>In a retrospective check of the first collection, we ranked frames by how much the pilot GP estimate exceeded the IoU measured against the stored label. At a budget of 4,096 frames, this ranking surfaced 638 of 1,988 confirmed labeling errors. Ranking by the lowest measured IoU alone surfaced 549. A reviewer still has to inspect the image to tell a labeling mistake from a prediction error.</p></details>
         <!-- END audit results -->
 
@@ -418,7 +423,7 @@
           </tbody>
         </table></div>
         <!-- END protocol results -->
-        <p>Some simulated junction guide dashes were coded as stop lines. The team corrected confirmed instances in 1,988 first-collection frames before evaluating selection and retraining. The <a href="#label-audit">junction audit</a> shows how a reference error can change one frame’s score.</p>
+        <p>Before evaluating selection and retraining, the team corrected inconsistent lane labels in 1,988 frames from the first collection. The <a href="#label-audit">offline label audit</a> shows a correction on one frame.</p>
         </details>
         <p class="source"><a href="results/independent/summary.csv" download>Study summary (CSV)</a> · <a href="results/independent/selection.csv" download>Review counts (CSV)</a> · <a href="results/independent/perception.csv" download>Checkpoint scores (CSV)</a> · <a href="results/independent/study.json">Source hashes</a> · <a lang="ko" href="results/independent/brief-ko.html">한국어 결과 요약</a></p>
       </section>

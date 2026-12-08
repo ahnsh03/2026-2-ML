@@ -11,7 +11,7 @@ def read_csv(path):
         return list(csv.DictReader(stream))
 
 
-def render(results, table, save_svg):
+def read_follow_up(results):
     rounds = sorted(read_csv(results / "rd20-rounds.csv"), key=lambda r: int(r["round"]))
     if [r["model"] for r in rounds] != ["baseline", "RD20-r1", "RD20-r2", "RD20-r3"]:
         raise ValueError("Expected baseline and three cumulative RD20 checkpoints")
@@ -30,6 +30,12 @@ def render(results, table, save_svg):
             "matched_four_selector", "18000", "2160"):
         raise ValueError("Unexpected GPr3 reference protocol")
     gp = Decimal(reference["fixed_test_lane_iou_pct"])
+    return rounds, scores, gp
+
+
+def render(results, table, save_svg):
+    rounds, scores, gp = read_follow_up(results)
+    labels = [int(r["new_labels"]) for r in rounds]
     precision = Decimal(".01")
     gap = gp.quantize(precision) - scores[-1].quantize(precision)
 

@@ -161,13 +161,15 @@ class CorrectedStudyPublicationTests(unittest.TestCase):
                 self.assertIn(value, comparison)
             self.assertEqual(re.findall(r"<td><strong>([^<]+)</strong></td>", comparison),
                              ["0.0623", "11,957", "67.07%"])
-            cumulative = page.split("<!-- BEGIN cumulative results -->")[1]
-            self.assertLess(cumulative.index("rd20-trajectory.svg"), cumulative.index("<table>"))
-            for value in ("60.80%", "64.91%", "64.83%", "4.26", "4.25476", "original GPr3"):
+            cumulative = page.split("<!-- BEGIN cumulative results -->")[1].split("<!-- END cumulative results -->")[0]
+            self.assertNotIn("<img", cumulative)
+            self.assertEqual(cumulative.count("<table>"), 1)
+            for value in ("60.80%", "64.91%", "64.83%", "695", "265", "190", "4.26", "4.25476",
+                          "original GPr3", "+2.11", "+3.88", "+2.18", "-0.16", "639 of 907", "248 of 1,228"):
                 self.assertIn(value, cumulative)
+            self.assertIn("random-only", cumulative)
             self.assertNotIn("0.45", cumulative)
             self.assertNotIn("68.64%", cumulative)
-            self.assertTrue((folder.parent / "rd20-trajectory.svg").is_file())
             for name in ("brief-ko.pdf", "handout.ko.md"):
                 self.assertFalse((folder / name).exists())
             with (folder / "selection.csv").open("a") as stream:

@@ -5,7 +5,7 @@ import json
 import math
 from statistics import mean
 
-from render_rd20 import render as render_rd20
+from render_rd20 import read_follow_up
 
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap, LogNorm
@@ -363,9 +363,26 @@ def build(site, table, save_svg):
         cumulative_trajectories(folder, stages, budget, save_svg)
         cumulative_trajectories(folder, stages, budget, save_svg, relative=True)
         cumulative_gains(folder, stages, budget, save_svg)
-    figure, score_table, conditions, cross_study, source_links = render_rd20(site / "results", table, save_svg)
-    cumulative = f"<p>{conditions}</p>{figure}{score_table}<p>{cross_study}</p>{source_links}"
-    transfer = {r['round']:r for r in load_rows(folder/'cumulative-parent-quality.csv') if r['method']=='GP'}
+    rd20_rounds, rd20_iou, gp_endpoint = read_follow_up(site / "results")
+    rd20_table = table("Random-only follow-up · 4,096 new frames reviewed each round",
+                       ("Round", "Error share in remaining pool", "Errors found", "Test lane IoU"),
+                       [(row["round"], f"{int(row['pool_errors']) / int(row['available']):.1%}",
+                         f"{int(row['errors_found']):,}", f"{score:.2f}%")
+                        for row, score in zip(rd20_rounds[1:], rd20_iou[1:])])
+    parent_quality = load_rows(folder / "cumulative-parent-quality.csv")
+    transfer = {r["round"]: r for r in parent_quality if r["method"] == "GP"}
+    last_gp = transfer["round3"]
+    last_random = next(r for r in parent_quality if r["round"] == "round3" and r["method"] == "Random")
+    twilight_delta = 100 * mean(float(v["delta_vs_paired_random"]) for v in periods
+                                if v["arm"] == "GP" and v["daypart"] == "transition")
+    displayed_gap = round(gp_endpoint, 2) - round(rd20_iou[-1], 2)
+    cumulative = f"""<p>In three matched experiments, GP selection improved lane IoU over random sampling by <strong>{delta['GP']:+.2f} percentage points overall</strong>. The gain was largest at night ({night_delta:+.2f} points), followed by dawn and dusk ({twilight_delta:+.2f}). In daylight the difference was {day_delta:+.2f} points.</p>
+<p>In a separate random-only run, night and twilight made up 20% of one pool of 20,480 frames. We sampled without replacement and trained for 10,000 steps per round. As errors became rarer, the same review budget found fewer of them, and test IoU leveled off.</p>
+{rd20_table}
+<p>CURVE can still direct reviewers to errors after the lane model improves. In the original cumulative study’s third round, GP found <strong>{int(last_gp['confirmed_errors']):,} of {int(last_gp['all_parent_errors']):,} remaining errors ({float(last_gp['recall']):.1%})</strong>. Random sampling found {int(last_random['confirmed_errors']):,} of {int(last_random['all_parent_errors']):,} ({float(last_random['recall']):.1%}) at the same review budget. Each count is relative to that method’s own updated lane model. Whether GP would also improve retraining more in the 20% pool remains an open question.</p>
+<details class="result-detail"><summary>Final scores across the two training setups</summary>
+<p>On the same 2,160 test frames, the original GPr3 scored {gp_endpoint:.2f}% and RD20-r3 scored {rd20_iou[-1]:.2f}%. The displayed endpoints are {displayed_gap:.2f} points apart ({gp_endpoint - rd20_iou[-1]:.5f} before rounding). GPr3 used a fresh pool each round, about 50% night and twilight, and 18,000 steps per round. Pool composition, reuse and training time all affect this comparison.</p></details>
+<p class="source"><a href="results/rd20-rounds.csv" download>Random-only rounds (CSV)</a> · <a href="{FILES}confirmation_dayparts.csv" download>Matched time-of-day results (CSV)</a> · <a href="{FILES}cumulative-parent-quality.csv" download>Remaining errors by model (CSV)</a> · <a href="results/cumulative-rd-follow-up.csv" download>Training setups (CSV)</a></p>"""
     transfer_rows = [(k[-1], f"{int(v['defined_frames']):,}", f"{float(v['mae']):.4f}",
                       f"{float(v['mean_estimated']):.3f}", f"{float(v['mean_measured']):.3f}")
                      for k,v in sorted(transfer.items())]
@@ -383,7 +400,6 @@ def build(site, table, save_svg):
                            [("무작위" if a == "Random" else a, f"{totals[a]:,}장", f"{precision[a]:.2%}", f"{avg[a]:.2%}", "기준" if a == "Random" else f"+{delta[a]:.2f}%p") for a in ARMS])
     korean_rounds = table("같은 도로·날씨·시간대에 같은 비중을 준 시험 IoU", ("수집 묶음", "후보 장수", "무작위", "OLS", "RF", "GP"),
                           [(str(i), f"{pools[i-1]:,}", *(f"{scores[k,a]:.2%}" for a in ARMS)) for i,k in enumerate(ROUNDS,1)])
-    rd20_rounds = load_rows(site / "results/rd20-rounds.csv")
     rd20_scores = ", ".join(f"{float(row['fixed_lane_iou_pct']):.2f}%" for row in rd20_rounds if row["round"] != "0")
     brief = f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -398,8 +414,8 @@ def build(site, table, save_svg):
 <section><h2>다른 도로에서도 차선을 더 잘 그렸나?</h2>{korean_rounds}
 <p>모든 회차를 같은 m-v6에서 시작했다. 3개 도로 × 6개 날씨 × 24시간 × 5장으로 구성한 같은 시험 2,160장을 썼다. 세 방식은 매 회차 무작위보다 높았다. 1회차에는 RF, 2회차에는 GP, 3회차에는 OLS가 가장 높았다. 1회차는 선별 정책 개발에 썼고 2·3회차는 같은 69개 도로 링크에서 다른 세션으로 촬영했다. 학습 시드는 하나다.</p>
 <p>시간대 효과도 달랐다. GP의 무작위 대비 차이는 야간 평균 +{night_delta:.2f}%p, 주간 평균 {day_delta:+.2f}%p였다.</p></section>
-<section><h2>기존 라벨도 다시 볼 수 있나?</h2><p>교차로 점선의 GP 예상 IoU는 0.503, 기존 라벨로 계산한 값은 0.124였다. 점선 10개의 분류를 고치자 같은 예측의 실측값이 0.655가 됐다. 이처럼 GP 예상 IoU와 기존 라벨로 계산한 IoU가 크게 어긋난 장면을 우선 검수하면 잘못 붙은 라벨을 찾을 수 있다. 비슷한 장면끼리 대조해 같은 종류의 도로 표시가 서로 다른 클래스로 기록됐는지도 확인할 수 있다. <a href="../../index.html#label-audit">원래 라벨과 검수본 비교</a></p></section>
-<section><h2>누적 실험</h2><p>야간·전환 시간대가 20%인 후보 묶음에서 무작위로 매회 4,096장을 선별하고 직전 모델부터 10,000스텝 학습했다. 고정 시험셋 2,160장에서 1~3회차의 차선 IoU는 각각 {rd20_scores}였다. <a href="../../index.html#rd20">RD20 회차별 그래프와 시험 결과</a></p></section>
+<section><h2>기존 라벨의 오류를 찾아 교정했다</h2><p>교차로 점선의 GP 예상 IoU는 0.503, 기존 라벨로 계산한 값은 0.124였다. 점선 10개의 분류를 고치자 같은 예측의 실측값이 0.655가 됐다. 이처럼 GP 예상 IoU와 기존 라벨로 계산한 IoU가 크게 어긋난 장면을 우선 검수하면 잘못 붙은 라벨을 찾을 수 있다. 비슷한 장면끼리 대조해 같은 종류의 도로 표시가 서로 다른 클래스로 기록됐는지도 확인할 수 있다. <a href="../../index.html#label-audit">원래 라벨과 검수본 비교</a></p></section>
+<section><h2>누적 실험</h2><p>야간·전환 시간대가 20%인 후보 묶음에서 무작위로 매회 4,096장을 선별하고 직전 모델부터 10,000스텝 학습했다. 고정 시험셋 2,160장에서 1~3회차의 차선 IoU는 각각 {rd20_scores}였다. <a href="../../index.html#rd20">RD20 회차별 오류 발견 수와 시험 결과</a></p></section>
 <section id="files"><h2>실험 결과 내려받기</h2><p><a href="summary.csv" download>요약 CSV</a> · <a href="selection.csv" download>선별 원장</a> · <a href="perception.csv" download>체크포인트 점수</a> · <a href="review-yield.svg">검수 수율 그림</a> · <a href="retraining-gain.svg">재학습 비교 그림</a> · <a href="../../index.html#weather-hour">날씨·시각별 차이</a></p></section>
 </main></body></html>"""
     (folder / "brief-ko.html").write_text(brief + "\n")
@@ -423,16 +439,16 @@ def build(site, table, save_svg):
     junction = scenes["Relabel the junction"]
     audit = evidence["label_audit"]
     audit_view = f"""<fieldset class="audit-pair" id="junction-reference">
-<legend id="frame-reference">Reference for the same prediction</legend>
-<input type="radio" name="audit-reference" id="audit-original" checked><label for="audit-original">Original GT</label>
-<input type="radio" name="audit-reference" id="audit-corrected"><label for="audit-corrected">Corrected GT</label>
+<legend id="frame-reference">Compare labels for the same prediction</legend>
+<input type="radio" name="audit-reference" id="audit-original" checked><label for="audit-original">Original label</label>
+<input type="radio" name="audit-reference" id="audit-corrected"><label for="audit-corrected">Corrected label</label>
 <div class="audit-figures" id="sunny-junction-frames">
   <figure id="sunny-junction"><a href="assets/sunny-junction/m-v6.png"><img loading="lazy" src="assets/sunny-junction/m-v6.png" width="640" height="360" alt="The baseline prediction traces two rows of guide dashes at a junction."></a><figcaption>Baseline prediction · Pilot GP estimate <strong>{junction['estimated_iou']:.3f} IoU</strong></figcaption></figure>
-  <figure class="original-mask"><a href="assets/sunny-junction/GT_lane_overlay.png"><img loading="lazy" src="assets/sunny-junction/GT_lane_overlay.png" width="640" height="360" alt="The original lane mask omits the guide dashes ahead of the car."></a><figcaption>Original GT · Measured <strong>{junction['original_measured_iou']:.3f} IoU</strong></figcaption></figure>
-  <figure class="corrected-mask"><a href="assets/sunny-junction/reviewed-lanes.png"><img loading="lazy" src="assets/sunny-junction/reviewed-lanes.png" width="640" height="360" alt="The corrected lane mask includes both rows of guide dashes."></a><figcaption>Corrected GT · Measured <strong>{junction['reviewed_measured_iou']:.3f} IoU</strong></figcaption></figure>
+  <figure class="original-mask"><a href="assets/sunny-junction/GT_lane_overlay.png"><img loading="lazy" src="assets/sunny-junction/GT_lane_overlay.png" width="640" height="360" alt="The original lane mask omits the guide dashes ahead of the car."></a><figcaption>Original label · Measured <strong>{junction['original_measured_iou']:.3f} IoU</strong></figcaption></figure>
+  <figure class="corrected-mask"><a href="assets/sunny-junction/reviewed-lanes.png"><img loading="lazy" src="assets/sunny-junction/reviewed-lanes.png" width="640" height="360" alt="The corrected lane mask includes both rows of guide dashes."></a><figcaption>Corrected label · Measured <strong>{junction['reviewed_measured_iou']:.3f} IoU</strong></figcaption></figure>
 </div></fieldset>
 <p class="source"><a href="assets/sunny-junction/RGB.png">Inspect the original camera image</a></p>
-<details class="result-detail"><summary>How many known labeling errors would this check have surfaced?</summary>
+<details class="result-detail"><summary>Using the GP to prioritize a label audit</summary>
 <p>In a retrospective check of the first collection, we ranked frames by how much the pilot GP estimate exceeded the IoU measured against the stored label. At a budget of {audit['budget']:,} frames, this ranking surfaced {audit['by_estimated_minus_original']:,} of {audit['confirmed_junction_dash_corrections']:,} confirmed labeling errors. Ranking by the lowest measured IoU alone surfaced {audit['by_lowest_original_iou']:,}. A reviewer still has to inspect the image to tell a labeling mistake from a prediction error.</p></details>"""
     blocks={"overview":overview,"abstract":abstract,"comparison":comparison,"case":case,"audit":audit_view,"review":review_block,"retraining":retraining,"quality":quality,"cumulative":cumulative,"protocol":protocol}
     index=site/'index.html'
