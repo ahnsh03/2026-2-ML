@@ -9,7 +9,7 @@ CURVE Paper는 제목 아래 영문 Abstract에서 실험을 요약한다. 본�
 | 3 | [Estimating lane quality before labels are available](https://ahnsh03.github.io/2026-2-ML/paper/#method) | 9영역 그림에서 카메라 특징 10개와 모델 출력 특징 18개를 설명한다. 새 주행 40,937장의 예측·실측 IoU 밀도 그림과 OLS·RF·GP 오차 비교로 GP의 MAE 0.0623과 ±0.10 이내 79.0%를 제시한다. 특징 축소 실험, 도로별 편차, 모델 갱신 후 보정 결과는 펼침 자료로 둔다. |
 | 4 | [Online · Saving clips when lane errors look likely](https://ahnsh03.github.io/2026-2-ML/paper/#recorder) | 시연 영상에서 버퍼 대기(0:00), 트리거 녹화 시작(0:08.3), 종료(0:33.4)를 확인한다. 저장된 클립의 원본은 트리거 직전을 포함해 79장이다. |
 | 5 | [Offline · Finding errors and testing the retrained lane model](https://ahnsh03.github.io/2026-2-ML/paper/#results) | 같은 예산의 오류 발견 수와 검수 수율, OLS·RF·GP·무작위 비교, 독립 재학습, 누적 시의 GP 재보정, 동일 조건의 시간대별 개선 폭, RD20의 무작위 누적 결과와 동일 후보에서 m-v6 GP 선별만 재현한 결과, 평가 설계·CSV를 묶는다. 오프라인 검수에서 기존 라벨의 누락을 확인하고 교정한 사례를 보여준다. 독립 후보는 20,480 / 20,468 / 20,469장, 고정 시험은 도로·날씨·시각 432개 조합의 2,160장이다. |
-| 6 | [Lessons and limits](https://ahnsh03.github.io/2026-2-ML/paper/#discussion) | 오류를 잘 찾는 것과 재학습 효과를 각각 평가하고, 새로운 분할 과제의 특징 재검증과 가시거리 제한 GT 평가를 후속안으로 설명한다. 공개 GitHub 샘플과 전체판 Google Drive 링크를 둔다. |
+| 6 | [Lessons and limits](https://ahnsh03.github.io/2026-2-ML/paper/#discussion) | 오류 검수와 재학습용 데이터 선별의 목적을 구분한다. 후속 실험으로 같은 라벨 예산에서 추정 IoU가 낮은 프레임을 고르는 방법과 IoU 구간별로 장면 중복을 줄여 고르는 방법을 비교한다. 새로운 분할 과제의 특징 재검증과 가시거리 제한 GT 평가도 다룬다. 공개 GitHub 샘플과 전체판 Google Drive 링크를 둔다. |
 
 ## 후속 연구 후보 · 오프라인 라벨 검수
 
