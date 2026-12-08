@@ -4,18 +4,18 @@ const studyCases = [
     "title": "Sunny midday",
     "weather": "Sunny",
     "hour": 13,
-    "lane_GT_pixels": 1985,
-    "baseline_iou": 0.7754491017964071,
-    "gpr3_iou": 0.7551020408163265
+    "lane_GT_pixels": 2789,
+    "baseline_iou": 0.56962911126662,
+    "gpr3_iou": 0.6216122307157749
   },
   {
     "case": "rainy-morning",
     "title": "Rainy morning",
     "weather": "Rainy",
-    "hour": 10,
-    "lane_GT_pixels": 4998,
-    "baseline_iou": 0.7172386895475819,
-    "gpr3_iou": 0.6843558887354508
+    "hour": 7,
+    "lane_GT_pixels": 5131,
+    "baseline_iou": 0.5066129959746981,
+    "gpr3_iou": 0.6836481587483305
   },
   {
     "case": "snowy-afternoon",
