@@ -18,7 +18,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory sites/curve/dist
 
 GitHub Pages의 배포 원본은 `gh-pages` 브랜치의 루트다. 게시할 때는 최신 원격 `gh-pages`를 별도 체크아웃하고 `sites/curve/dist/`에서 변경한 정적 파일만 대응 위치에 복사한다. 경로별 차이를 확인한 뒤 일반 fast-forward push로 게시한다. 실험이 실행 중인 연구 체크아웃과 기존 초안 브랜치는 그대로 사용할 수 있다.
 
-첫 그림의 세 선택지는 맑은 도로의 보닛 오검출 검수, 폭풍우 검수 보류, 기존 교차로 라벨 수정다. 교차로에서는 검수 라벨을 전환하고, 맑은 도로에서는 보닛 오검출을 확대한다. 폭풍우 장면은 실제 GP 목록 밖에 있었다. 각 사례의 해시와 수치를 [공개 원장](dist/results/independent/scene-decisions.json)과 [근거 색인](../../docs/project-page/evidence.md#첫-화면의-세-가지-검수-결정)에 기록했다.
+첫 그림의 맑은 도로·폭풍우 사례는 라벨을 열기 전 검수 우선순위를 보여준다. 세 번째 교차로 사례는 기존 라벨과 실측한 IoU를 GP 추정치와 비교해 오프라인에서 라벨을 재검토하는 예다. 교차로에서는 검수 라벨을 전환하고, 맑은 도로에서는 보닛 오검출을 확대한다. 폭풍우 장면은 실제 GP 목록 밖에 있었다. 각 사례의 해시와 수치를 [공개 원장](dist/results/independent/scene-decisions.json)과 [근거 색인](../../docs/project-page/evidence.md#첫-화면의-세-가지-검수-결정)에 기록했다.
 
 ## 실험 수치 갱신
 

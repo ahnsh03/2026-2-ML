@@ -36,7 +36,7 @@
 
     <figure class="teaser" id="scene-comparison" aria-labelledby="teaser-title">
       <h2 id="teaser-title">Which driving scenes are worth labeling?</h2>
-      <p class="figure-intro">Would you review the clear road or the storm first? A Gaussian process (GP) uses the camera image and the predicted lanes to estimate their overlap with a future reference label. An overlap score (IoU) of 1 is a perfect match.</p>
+      <p class="figure-intro"><strong>Before labeling,</strong> a Gaussian process (GP) uses the camera image and predicted lanes to estimate lane overlap (IoU). It selected the clear road for review and deferred the storm frame. <strong>After labeling,</strong> the junction example shows how a reviewer can use the estimate to check an existing label offline.</p>
       <fieldset class="scene-picker">
         <legend class="visually-hidden">Compare three review decisions</legend>
         <input type="radio" name="scene" id="clear-road" aria-controls="hood-reflection" checked>
@@ -44,7 +44,7 @@
         <input type="radio" name="scene" id="storm-approach" aria-controls="storm-approach-frames">
         <label for="storm-approach">Defer the storm frame</label>
         <input type="radio" name="scene" id="sunny-junction" aria-controls="sunny-junction-frames">
-        <label for="sunny-junction">Relabel the junction</label>
+        <label for="sunny-junction">Recheck the junction label</label>
         <label class="zoom-control"><input type="checkbox" id="scene-zoom"> Enlarge the same detail in all views</label>
 
         <div class="scene" id="hood-reflection">
@@ -55,7 +55,7 @@
           <figure><figcaption>m-v6 prediction</figcaption>
             <a href="assets/hood-reflection/prediction.webp"><img width="640" height="360" src="assets/hood-reflection/prediction.webp" alt="Turquoise covers the reflection on the hood and a short piece of the right lane."></a>
           </figure>
-          <figure><figcaption>Reference label</figcaption>
+          <figure><figcaption>Reference checked after selection</figcaption>
             <a href="assets/hood-reflection/reference.webp"><img width="640" height="360" src="assets/hood-reflection/reference.webp" alt="The reference follows both markings around the bend and leaves the hood clear."></a>
           </figure>
           <div class="scene-note">
@@ -75,13 +75,13 @@
             <a href="assets/storm-approach/m-v6.png"><img class="lane-layer" loading="lazy" width="640" height="360" src="assets/storm-approach/prediction.webp" alt="The model picks up the yellow lines near the hood and follows the white line on the right through the curve."></a>
           </figure>
           <figure>
-            <figcaption>Ground truth</figcaption>
+            <figcaption>Reference checked after selection</figcaption>
             <a href="assets/storm-approach/GT_lane_overlay.png"><img class="lane-layer" loading="lazy" width="640" height="360" src="assets/storm-approach/simulator.webp" alt="The simulator labels trace the same curve and lane edges toward the entrance."></a>
           </figure>
           <p class="scene-note">The GP estimated <strong>0.823 IoU</strong>. The frame stayed outside the first collection’s 4,096 review slots. The reference later gave <strong>0.885</strong>.</p>
         </div>
         <div class="scene" id="sunny-junction-frames">
-          <p class="scene-guide"><strong>This label needs correcting.</strong> Follow the two rows of white dashes at the sunny junction. The model traced them. The simulator labeled them as stop lines.</p>
+          <p class="scene-guide"><strong>This junction already has a label.</strong> In an offline check, a reviewer can compare the GP estimate with the IoU measured against that label. Here the model traced the two rows of white dashes, but the simulator labeled them as stop lines.</p>
           <figure>
             <figcaption>Camera image</figcaption>
             <a href="assets/sunny-junction/RGB.png"><img loading="lazy" width="640" height="360" src="assets/sunny-junction/camera.webp" alt="Two rows of white dashes fork ahead of the hood at a sunlit intersection."></a>
@@ -97,7 +97,7 @@
           </figure>
           <div class="scene-note">
             <label class="audit-toggle"><input type="checkbox" aria-controls="junction-reference"> Show reviewed label</label>
-            <p>Before the labels were corrected, the Gaussian process (GP) estimated <strong>0.503 IoU</strong>. Against the original label the prediction scored <strong>0.124</strong>. A reviewer relabeled ten dashes as lanes. The same prediction then scored <strong>0.655</strong>.</p>
+            <p>The GP estimated <strong>0.503 IoU</strong>. The same lane prediction scored <strong>0.124</strong> against the original label and <strong>0.655</strong> after a reviewer corrected ten dashes. Toggle the label to see which pixels changed.</p>
             <details class="result-detail" id="label-audit"><summary>How can this help audit existing labels?</summary>
               <p>For labeled footage, compare the GP estimate with the IoU measured against the stored label. A large gap gives a reviewer a reason to check both the prediction and the annotation.</p>
               <p>We replayed the first collection using the original labels and the saved pilot GP scores. Reviewing the 4,096 frames where the estimate most exceeded the measurement would have surfaced <strong>638 of 1,988</strong> known dash-label errors. Taking the 4,096 lowest measured IoUs would have surfaced 549. This retrospective check covers one simulator labeling issue.</p>
@@ -105,7 +105,7 @@
           </div>
         </div>
       </fieldset>
-      <figcaption class="figure-caption">Colored overlays mark lane pixels. CURVE ranks new frames before a reviewer opens them or draws a label. For footage that already has labels, a large gap between estimated and measured IoU can flag an annotation to recheck. <a href="results/independent/scene-decisions.json">Frame scores and audit counts</a></figcaption>
+      <figcaption class="figure-caption">Colored overlays mark lane pixels. IoU measures overlap between a prediction and a reference label. A score of 1 means a perfect match. <a href="results/independent/scene-decisions.json">Frame scores and audit counts</a></figcaption>
     </figure>
 
     <article class="paper">
