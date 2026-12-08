@@ -52,7 +52,8 @@
 | 자료 | 사용할 수 있는 범위 |
 |---|---|
 | [프레임 색인](../baselines/downstream_validation_20261202/frame_index.json)과 [이미지 원본](../baselines/downstream_validation_20261202/frames/) | 같은 지점에서 6개 날씨 × 2개 시각에 고정한 12장이다. 각 항목의 `files`에서 RGB, 차선 GT 마스크, r3/r4 예측 마스크 및 오버레이 경로를 얻는다. 장면별 IoU와 해시도 있다. 이 파일은 표시용이며 주행 동영상이나 학습 후보에서 실제 선별된 12장의 표본으로 해석할 수 없다. |
-| [통합 28열 모니터 영상](../../sites/curve/dist/assets/monitor/joint28-pid.mp4) · [촬영 기록](../../sites/curve/dist/assets/monitor/joint28-pid.json) | 원본 m-v6 마스크, 분할 0의 통합 GP28, 같은 프레임의 r4 녹화기를 주행 중 함께 실행했다. 39.3초에 검수 후보, 45초에 실제 녹화, 56.2초에 메모리 대기로 돌아온다. [표시 항목 해설](monitor.md) |
+| [현재 온라인 모델](../../models/online/current.json) · [ROS 재생 기록](../../models/review/gp-cumulative-joint28-20261208/ros_replay.json) | 12월 8일 배포본은 누적 3회차 차선 모델과 그 모델용 통합 28열 GP로 화면 표시와 클립 저장을 판단한다. 카메라 프레임 재생에서 클립 1건이 열리고 닫혔다. |
+| [이전 PID 주행 모니터 영상](../../sites/curve/dist/assets/monitor/joint28-pid.mp4) · [촬영 기록](../../sites/curve/dist/assets/monitor/joint28-pid.json) | 원본 m-v6 마스크, 분할 0의 통합 GP28, 같은 프레임의 별도 r4 녹화기를 주행 중 함께 실행했다. 39.3초에 검수 후보, 45초에 실제 녹화, 56.2초에 메모리 대기로 돌아온다. [표시 항목 해설](monitor.md) |
 | [이전 r4 전용 영상](../../sites/curve/dist/assets/monitor/online-pid.mp4) · [촬영 및 검증 기록](../../sites/curve/dist/assets/monitor/online-pid.json) | 새 PID 주행 중 전방 RGB가 도착할 때마다 r4 인지 모델과 품질·검수 GP를 실행하고 같은 프레임 위에 마스크를 그린 실제 HUD다. 33.5초 예상 IoU 0.830, 40초 0.423이고 검수 점수 0.962로 실제 클립 저장을 시작했다. 51.2초에 모니터링으로 복귀한다. 이 IoU는 GT 대조 점수가 아니다. |
 | [PID 주행 영상과 촬영 기록](../../sites/curve/dist/assets/recorder/pid-drive.json) | `A2256W000334`에서 같은 차량이 맑은 13시 → 비 오는 13시 → 비 오는 18시 순으로 달린 60초다. 거리·속도는 차량 텔레메트리, 기상 전환은 제어 요청과 확인 응답 시각, 녹색 차선은 촬영 후 동일한 전방 RGB에 적용한 m-v6 EMA에서 얻었다. 공개 기록에는 체크포인트·원본 프레임·마스크 해시가 있다. |
 | [r4 ROS 시연 자료](../baselines/downstream_validation_20261202/videos/)와 [이전 영상 색인](../baselines/downstream_validation_20261202/existing_media_index.json) | r4 60초 영상은 정차 상태에서 환경을 바꿔 기록 상태 전이를 확인한 자료다. 이전 연속 주행 영상은 별도 r3 기록이다. 두 이전 영상은 같은 경로의 전후 비교 쌍으로 편집할 수 없다. |

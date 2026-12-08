@@ -30,7 +30,7 @@
         <a href="#dataset"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v13c0 4 16 4 16 0V5M4 11c0 4 16 4 16 0"/></svg>Dataset</a>
         <a href="#quality"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v17h17M8 16v-4m5 4V7m5 9V4"/></svg>Results</a>
         <a href="https://github.com/ahnsh03/2026-2-ML/tree/main/docs/experiments/controlled-202612">Model weights</a>
-        <a href="#recorder-video"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Online monitor</a>
+        <a href="#recorder"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Online monitor</a>
       </nav>
     </header>
 
@@ -155,18 +155,19 @@
         <!-- END example results -->
         <figure class="recorder" id="recorder" aria-labelledby="monitor-title">
           <h3 id="monitor-title">Which frames need review, and when does recording start?</h3>
-          <p>The recording below shows the original m-v6 mask, the GP’s estimated IoU and the earlier r4 recorder saving a clip. The current release pairs the third-round lane model with a recalibrated 28-feature GP for both review and recording. <a href="https://github.com/ahnsh03/2026-2-ML/blob/main/models/online/current.json">Current model and policy</a></p>
-          <video id="recorder-video" controls playsinline preload="none" width="1280" height="720" poster="assets/monitor/joint28-pid-poster.jpg" aria-label="One-minute PID drive with a separate m-v6 prediction window, estimated lane IoU, review decisions and actual r4 clip recording">
+          <p><strong>Current online system · 8 December 2026.</strong> The lane model trained through three cumulative GP-selection rounds draws the mask. A 28-feature GP fitted to that model’s predictions estimates lane IoU and scores frames for review. The recorder saves a clip when this GP’s review score reaches 0.6995 on two consecutive fresh predictions. <a href="https://github.com/ahnsh03/2026-2-ML/blob/main/models/online/current.json">Deployed models</a> · <a href="https://github.com/ahnsh03/2026-2-ML/blob/main/models/review/gp-cumulative-joint28-20261208/recording_policy.json">Recording policy</a></p>
+          <p>In a ROS replay of camera frames, the current system triggered and closed one event clip and wrote zero idle frames to disk. <a href="https://github.com/ahnsh03/2026-2-ML/blob/main/models/review/gp-cumulative-joint28-20261208/ros_replay.json">Replay results</a></p>
+          <p id="recorded-drive"><strong>Archived one-minute PID drive.</strong> This video predates the update. The original m-v6 drew the lanes, an earlier 28-feature GP scored them on screen, and a separate r4 system triggered recording.</p>
+          <video id="recorder-video" controls playsinline preload="none" width="1280" height="720" poster="assets/monitor/joint28-pid-poster.jpg" aria-label="Archived PID drive with the original m-v6 prediction and the r4 recorder" aria-describedby="recorded-drive">
             <source src="assets/monitor/joint28-pid.mp4" type="video/mp4">
             <track kind="captions" srclang="en" label="English" src="assets/monitor/joint28-pid.vtt">
           </video>
-          <figcaption><p>At <strong>0:39.3</strong>, estimated IoU falls to 0.596, below the scene’s 0.70 cutoff. The frame becomes a review candidate while the recorder is still buffering. At <strong>0:45</strong>, review priority reaches 99.9 out of 100 and the r4 recorder starts saving. At <strong>0:56.2</strong>, the clip closes.</p>
-          <details class="result-detail" id="monitor-guide"><summary>How to read the monitor</summary>
+          <figcaption><p>In the video, the frame becomes a review candidate at <strong>0:39.3</strong> (estimated IoU 0.596, cutoff 0.70). The r4 recorder starts saving at <strong>0:45</strong> and closes the clip at <strong>0:56.2</strong>.</p>
+          <details class="result-detail" id="monitor-guide"><summary>How to read the archived recording</summary>
             <p><strong>Camera and mask.</strong> The inset shows the model’s white lane, yellow lane and red stop-line predictions on black. An empty prediction is labeled. This recording pairs each mask with its own camera frame.</p>
             <p><strong>Estimated lane IoU.</strong> The joint GP predicts how closely white and yellow lanes would overlap a reference label. The cutoff adapts to camera appearance. It is 0.50 in the two darker groups, 0.70 in the other three and 0.60 outside the reference range. Reference labels are used later for evaluation.</p>
             <p><strong>Review priority.</strong> Near-lane errors, far-lane errors and false markings in the upper image or on the hood carry weights of 1, 0.25 and 0.5. A priority of 90 places the weighted score around the 90th percentile of calibration frames. The labeling budget determines which candidates are selected.</p>
-            <p><strong>Recorder.</strong> The r4 recorder keeps recent frames in memory until its own score meets the 0.767 entry threshold twice in succession. It saves the approach, the event and a short period afterward.</p>
-            <p>The times and thresholds above refer to this recording. The independent study below evaluates the starting m-v6 on held-out sessions.</p>
+            <p><strong>Recorder in this video.</strong> The r4 recorder buffered recent camera frames in memory. At 0:45 its own score reached 0.782, above its 0.767 entry threshold for the second consecutive prediction. It saved the approach, event and a short period afterward.</p>
           </details>
           <p class="source"><a href="assets/monitor/joint28-pid.mp4">Open the 1-minute video</a> · <a href="assets/monitor/joint28-pid.json">Timing and recording data</a> · <a href="assets/recorder/pid-drive.mp4">Earlier exterior driving view</a></p></figcaption>
         </figure>
