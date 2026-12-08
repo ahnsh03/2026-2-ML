@@ -132,9 +132,15 @@ class CorrectedStudyPublicationTests(unittest.TestCase):
             self.assertIsNotNone(score_data)
             scores = json.loads(score_data.group(1))
             decisions = json.loads((folder / "scene-decisions.json").read_text())["cases"]
-            self.assertEqual(set(scores), {"hood-reflection", "storm-approach"})
+            self.assertEqual(set(scores), {row["case"] for row in decisions if "selected_for_review" in row})
+            abstract = page.split("<!-- BEGIN abstract results -->")[1].split("<!-- END abstract results -->")[0]
+            for metric in ("23,803 of 61,417", "38.8%", "12,288 frames (20%)", "96.9%", "11,907", "39.3%"):
+                self.assertIn(metric, abstract)
             intro = page.split('id="scene-comparison"', 1)[1].split('</section>', 1)[0]
             self.assertNotIn("junction", intro)
+            self.assertEqual(set(re.findall(r'data-record="([^"]+)"', intro)), set(scores))
+            self.assertEqual(len(re.findall(r'aria-pressed="(?:true|false)"', intro)), len(scores))
+            self.assertEqual(len(scores), 6)
             offline = page.split('id="results"', 1)[1].split('</section>', 1)[0]
             self.assertIn('id="label-audit"', offline)
             audit = offline.split("<!-- BEGIN audit results -->")[1].split("<!-- END audit results -->")[0]

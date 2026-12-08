@@ -405,17 +405,20 @@ def build(site, table, save_svg):
     (folder / "brief-ko.html").write_text(brief + "\n")
     evidence = json.loads((folder / "scene-decisions.json").read_text())
     scenes = {scene["case"]: scene for scene in evidence["cases"]}
-    scene_scores = {name: {key: scenes[name][key] for key in ("estimated_iou", "measured_iou")}
-                    for name in ("hood-reflection", "storm-approach")}
+    scene_scores = {name: {key: row[key] for key in ("estimated_iou", "measured_iou")}
+                    for name, row in scenes.items() if "selected_for_review" in row}
     case = f'<script type="application/json" id="frame-score-data">{json.dumps(scene_scores)}</script>'
-    abstract = (f"<p>Tracing lane markings by hand takes time, even when consecutive frames look nearly identical. "
-                f"CURVE uses 28 features from the camera image and the lane model’s output to estimate how closely "
-                f"its prediction would overlap a reference mask. A Gaussian process predicted this overlap, measured "
-                f"as intersection over union (IoU), with a mean absolute error of {new_mae:.4f} on {new_count:,} new simulator frames. We used the estimates "
-                f"to trigger recording during simulated drives. In three independent offline experiments, "
-                f"GP selection recovered {totals['GP']/qualify:.1%} of important error frames while sending one fifth "
-                f"of the candidates to review. Retraining with these selections improved lane IoU over equal-budget "
-                f"random sampling in each round on held-out roads.</p>")
+    abstract = (f"<p>Tracing lane markings by hand takes time. CURVE uses 28 features from a front-camera image "
+                f"and the lane model’s prediction on that image to decide which frames to save for review. "
+                f"A Gaussian process (GP) estimated lane-mask overlap, measured as intersection over union (IoU), "
+                f"with a mean absolute error of {new_mae:.4f} on {new_count:,} new simulator frames. "
+                f"Across three offline collections, {qualify:,} of {sum(pools):,} candidates ({qualify/sum(pools):.1%}) "
+                f"contained an important lane error. With candidate labels hidden during selection, the GP sent "
+                f"{total_budget:,} frames ({total_budget/sum(pools):.0%}) for review. "
+                f"Of those, <strong>{precision['GP']:.1%} ({totals['GP']:,} frames) contained a confirmed error</strong>, "
+                f"compared with {precision['Random']:.1%} under random sampling at the same budget. "
+                f"Retraining on GP selections yielded higher lane IoU on held-out roads than retraining on random "
+                f"selections in each independent experiment.</p>")
     junction = scenes["Relabel the junction"]
     audit = evidence["label_audit"]
     audit_view = f"""<fieldset class="audit-pair" id="junction-reference">
