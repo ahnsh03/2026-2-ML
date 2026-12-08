@@ -1,0 +1,128 @@
+{
+  "version": "compact-environment-IoU-policy-1",
+  "kind": "group_reference",
+  "grouping": "cluster",
+  "groups": {
+    "0": {
+      "normal_reference_rows": 285,
+      "roads": 3,
+      "eligible": true,
+      "local_cutoff": 0.6509123753503553,
+      "shrinkage_weight": 0.9047619047619048,
+      "predicted_IoU_cutoff": 0.647897115226058
+    },
+    "1": {
+      "normal_reference_rows": 51,
+      "roads": 3,
+      "eligible": true,
+      "local_cutoff": 0.510507110166359,
+      "shrinkage_weight": 0.6296296296296297,
+      "predicted_IoU_cutoff": 0.5507830486400159
+    },
+    "2": {
+      "normal_reference_rows": 119,
+      "roads": 3,
+      "eligible": true,
+      "local_cutoff": 0.6294081536952014,
+      "shrinkage_weight": 0.7986577181208053,
+      "predicted_IoU_cutoff": 0.6273633195374896
+    },
+    "3": {
+      "normal_reference_rows": 53,
+      "roads": 3,
+      "eligible": true,
+      "local_cutoff": 0.6008735067632487,
+      "shrinkage_weight": 0.6385542168674698,
+      "predicted_IoU_cutoff": 0.6075163877085442
+    },
+    "4": {
+      "normal_reference_rows": 101,
+      "roads": 3,
+      "eligible": true,
+      "local_cutoff": 0.6449328643461706,
+      "shrinkage_weight": 0.7709923664122137,
+      "predicted_IoU_cutoff": 0.639051783361223
+    }
+  },
+  "common_predicted_IoU_cutoff": 0.6192521440452329,
+  "normal_tail_rate": 0.1,
+  "shrinkage": 30,
+  "reference_rows": 611,
+  "minimum_GT_support": 100,
+  "minimum_visible_near_GT_support": 0.0,
+  "minimum_predicted_fraction": 0.0,
+  "guard_cutoff": 0.6119999794683029,
+  "quality_margin_scale": 0.1,
+  "guard_margin_scale": 0.1,
+  "quality_strict_comparison_margin": 1e-09,
+  "interpretation": "Cal-normal predicted-IoU reference; not raw-GT required IoU or a probability",
+  "scope": "Explicit quality-only ablation; GP error heads are diagnostic. Error retention must be measured independently.",
+  "guard_kind": "none",
+  "perception_identity": {
+    "schema_version": "ml-perception-identity-1",
+    "kind": "adaptation",
+    "checkpoint_sha256": "c8eb5ccc5320bdf42dc5a470778b2bca1ad27d42afae49578364082ab6207916",
+    "initial_checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "target_policy_sha256": "21521b2b87962bdfdc8c616221826616f4691431689088a2b33c960bb85f75e7",
+    "adaptation_run_sha256": "91c9888dcfd2e1518e1356248265528e5ae4ab9f12961954a1d4ebb3d303504d"
+  },
+  "model_sha256": {
+    "quality_model.npz": "cb257da457a41ba1780783362a70129028106e55b3fb599f5c5f6cdd89a4bbaa",
+    "error_model.npz": "8390ff0bbb62db120523f9290e7b9d1125682acd26cb4fa86923b4df61c898ae"
+  },
+  "utility_weights": [
+    1.0,
+    0.25,
+    0.5
+  ],
+  "environment_manifest_sha256": "f97229fcaa6da024095f538e5feef396995c952073b9cbbf37f5a55ca967ddc6",
+  "calibration_pack_sha256": "dc3b4c1d7a401ffe3426eff77cb38019e752deb13af82a87cd3feed78527fb1f",
+  "calibration_target_pack_sha256": "e44c8ad8b6949806bca2ba00898f60878562e3fe1a68e0442f4b339f76b3a84b",
+  "calibration_normal_target_definition": {
+    "version": "coherent-visibility-review-target-1",
+    "recipe": "coherent_contrast02_band16_r1",
+    "profile": "roi9-front-v1",
+    "count_grid_hw": [
+      360,
+      640
+    ],
+    "contrast_seed": {
+      "version": "RGB-GT-local-visibility-proxy-1",
+      "count_grid_hw": [
+        360,
+        640
+      ],
+      "gaussian_sigma": 3.0,
+      "background_exclusion_kernel": 3,
+      "contrast": 0.02,
+      "minimum_cnr": 0.0,
+      "background_noise_floor": 0.01,
+      "contrast_space": "max(abs(gray difference), CIELAB DeltaE/100)",
+      "insufficient_local_support": "retain GT, do not excuse errors",
+      "source": "RGB and Semantic GT only; no perception prediction",
+      "scope": "Photometric review proxy, not human visibility truth"
+    },
+    "row_band_pixels": 16,
+    "connectivity": 8,
+    "minimum_seed_pixels": 2,
+    "minimum_seed_fraction": 0.2,
+    "preserve_original_seed": true,
+    "radius": 1,
+    "support_pixels": 50,
+    "correct_fraction": 0.8,
+    "target_mode": "binary_events",
+    "error_target_names": [
+      "near_coherent_visible_error",
+      "far_coherent_visible_error",
+      "offroad_tolerant_fp"
+    ],
+    "near_unknown": "full nearGT>=50 and retained nearGT<50 and no known nearFP; excluded from joint fitting and normal reference",
+    "precision": "all GT and all predictions retained; identical radius1 FP labels",
+    "mask_inputs": "RGB/GT contrast seeds and GT only; no perception output",
+    "whole_frame_target": "unchanged raw white+yellow IoU",
+    "scope": "Photometric-coherence engineering proxy, not physical visibility truth or safety normality"
+  },
+  "calibration_normal_target_definition_sha256": "93baf6ff274d3f4bb7761d36a910cd27136a9038539b42c1ff9a0a677fc72e4d",
+  "comparison_summary_sha256": "20aa2c1951740ec2d355d38cf924e28ad185816c5f34922ccaf8bde695fd9094",
+  "source_sha256": "d97a0db34da579f02da900f1317db2ef4711b3d377fc15e623777d2e3735b9de"
+}

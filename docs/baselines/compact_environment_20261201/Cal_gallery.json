@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "group": 0,
+      "sample_id": "ce01v4031_vis30_junction_calibration_w3_h03_f0002",
+      "capture_weather": 3,
+      "capture_hour": 3,
+      "distance": 0.14050903708057547,
+      "cutoff": 0.647897115226058,
+      "RGB_sha256": "f01f48e92c4c977df41e5c53bffa373776ed29d7406dcf3b7434bf64c32a3c03",
+      "input_pixel_sha256": "5da923ff6eb5918090b787338403c1d1218deb7e0c4e3f7e8635d9b74519e14e",
+      "descriptors": [
+        0.0614655539393425,
+        0.009129901882261038,
+        0.9509750008583069,
+        1.0
+      ]
+    },
+    {
+      "group": 1,
+      "sample_id": "ce01v4025_vis30_junction_calibration_w3_h17_f0001",
+      "capture_weather": 3,
+      "capture_hour": 17,
+      "distance": 0.18143295033107637,
+      "cutoff": 0.5507830486400159,
+      "RGB_sha256": "a1ac44c3ed5a0665c2f8008af97d181120dfaf8bd2d9b4419f9cbb7c33fd3e41",
+      "input_pixel_sha256": "11859d8532be57afeeb937231b231e795a0a5109714a2f0809b9389b1ad64fb6",
+      "descriptors": [
+        0.0632610097527504,
+        0.29760318994522095,
+        0.9272177815437317,
+        0.0
+      ]
+    },
+    {
+      "group": 2,
+      "sample_id": "ce01v4014_vis30_calibration_s10_w0_h17_f0005",
+      "capture_weather": 0,
+      "capture_hour": 17,
+      "distance": 0.0906634872527112,
+      "cutoff": 0.6273633195374896,
+      "RGB_sha256": "4b7d9eddfc8588b2aa8d70eedf9b57c51ad0fbc94d1329dc9ff496457376858f",
+      "input_pixel_sha256": "9e779cbc0ea603fe7dfea10d893a91c60eff6e8dbf79f1f760442cd14bf2a977",
+      "descriptors": [
+        0.22989270091056824,
+        0.46426528692245483,
+        0.26531171798706055,
+        0.0
+      ]
+    },
+    {
+      "group": 3,
+      "sample_id": "ce01v4031_vis30_junction_calibration_w2_h01_f0005",
+      "capture_weather": 2,
+      "capture_hour": 1,
+      "distance": 0.11015135691820861,
+      "cutoff": 0.6075163877085442,
+      "RGB_sha256": "1f0e52a559d66a328e682882b95f0a5326216f8fbdcc54a01a0a9410a0e61a20",
+      "input_pixel_sha256": "80cd7f17cb979d60d0d883f75a5872c8b9752c605cefd9014dbdf690d678f10b",
+      "descriptors": [
+        0.08296632021665573,
+        0.655428022146225,
+        0.9218621253967285,
+        0.0
+      ]
+    },
+    {
+      "group": 4,
+      "sample_id": "ce01v4009_vis30_calibration_s10_w5_h13_f0003",
+      "capture_weather": 5,
+      "capture_hour": 13,
+      "distance": 0.13740432779478004,
+      "cutoff": 0.639051783361223,
+      "RGB_sha256": "207c07f581a5a1411727a26032d0af9634eaa4ffe1204389789fac9235fb0aa4",
+      "input_pixel_sha256": "496c68429c246a5e23c1e052b660dfe532623b0e116d960f96c9f859a4573cbf",
+      "descriptors": [
+        0.42429521679878235,
+        0.6609456539154053,
+        0.2230156511068344,
+        0.0
+      ]
+    }
+  ],
+  "figure_sha256": "16e58df1392fa9436a81f1de22165a1e5aacf887abf606aa6ce2b525f9a2f9e9",
+  "environment_manifest_sha256": "f97229fcaa6da024095f538e5feef396995c952073b9cbbf37f5a55ca967ddc6",
+  "scope": "Selected Cal examples; not semantic weather classification or fresh confirmation",
+  "source_sha256": "fe06779084ee5c474c29ff22892e3c52bbc7533c6af4b80580d5685b070f69a8"
+}
