@@ -45,11 +45,17 @@ def review_chart(report, output):
     save_svg(figure, output)
 
 
-def table(caption, columns, rows):
+def table(caption, columns, rows, *, leaders=None):
     header = "".join(f'<th scope="col">{escape(col)}</th>' for col in columns)
     body = []
     for label, *cells in rows:
-        values = "".join(f"<td>{escape(value)}</td>" for value in cells)
+        values = []
+        for column, value in zip(columns[1:], cells):
+            content = escape(value)
+            if leaders and column == leaders.get(label):
+                content = f"<strong>{content}</strong>"
+            values.append(f"<td>{content}</td>")
+        values = "".join(values)
         body.append(f'<tr><th scope="row">{escape(label)}</th>{values}</tr>')
     return "\n".join([
         '<div class="table-wrap"><table>',

@@ -1,6 +1,7 @@
 """Regression checks for publishing the next CURVE study round."""
 import csv
 import json
+import re
 import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -129,8 +130,12 @@ class CorrectedStudyPublicationTests(unittest.TestCase):
             comparison = page.split("<!-- BEGIN comparison results -->")[1].split("<!-- END comparison results -->")[0]
             for value in ("0.0623", "11,957", "67.07%", "69.09%"):
                 self.assertIn(value, comparison)
+            self.assertEqual(re.findall(r"<td><strong>([^<]+)</strong></td>", comparison),
+                             ["0.0623", "11,957", "67.07%", "69.09%"])
             cumulative = page.split("<!-- BEGIN cumulative results -->")[1]
             self.assertLess(cumulative.index("cumulative-trajectories.svg"), cumulative.index("<table>"))
+            self.assertIn('aria-controls="cumulative-gains"', cumulative)
+            self.assertTrue((folder / "cumulative-relative.svg").is_file())
             for name in ("brief-ko.pdf", "handout.ko.md"):
                 self.assertFalse((folder / name).exists())
             with (folder / "selection.csv").open("a") as stream:
