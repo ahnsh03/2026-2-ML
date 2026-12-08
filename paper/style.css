@@ -65,9 +65,9 @@ a:hover { text-decoration-thickness: 2px; }
 .frame-zoom input { accent-color: var(--link); }
 .inspector .inspector-help, #frame-choice { font-size: .85rem; line-height: 1.5; color: var(--secondary); }
 .inspector-canvas .inspector-help { margin-top: .55rem; }
-.frame-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; min-width: 0; margin: 0; border: 0; padding: 0; }
+.frame-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; min-width: 0; margin: 0; border: 0; padding: 0; }
 .frame-gallery legend { padding: 0; margin-bottom: .55rem; font-weight: 650; }
-.frame-gallery button { background: transparent; border: 0; padding: 0; border-radius: .25rem; text-align: left; font-size: .81rem; line-height: 1.35; }
+.frame-gallery button { align-self: start; background: transparent; border: 0; padding: 0; border-radius: .25rem; text-align: left; font-size: .81rem; line-height: 1.35; }
 .frame-gallery img { display: block; width: 100%; height: auto; border-radius: .25rem; }
 .frame-gallery span { display: block; padding: .35rem .1rem 0; }
 .frame-gallery button[aria-pressed="true"] img { outline: 3px solid var(--link); outline-offset: -3px; }

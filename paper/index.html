@@ -42,7 +42,7 @@
       <div class="paper-abstract" id="paper-abstract" role="region" aria-labelledby="abstract-title">
         <h2 id="abstract-title">Abstract</h2>
         <!-- BEGIN abstract results -->
-        <p>Tracing lane markings by hand takes time, even when consecutive frames look nearly identical. CURVE uses 28 features from the camera image and the lane model’s output to estimate how closely its prediction would overlap a reference mask. A Gaussian process predicted this overlap, measured as intersection over union (IoU), with a mean absolute error of 0.0623 on 40,937 new simulator frames. We used the estimates to trigger recording during simulated drives. In three independent offline experiments, GP selection recovered 50.0% of important error frames while sending one fifth of the candidates to review. Retraining with these selections improved lane IoU over equal-budget random sampling in each round on held-out roads.</p>
+        <p>Tracing lane markings by hand takes time. CURVE uses 28 features from a front-camera image and the lane model’s prediction on that image to decide which frames to save for review. A Gaussian process (GP) estimated lane-mask overlap, measured as intersection over union (IoU), with a mean absolute error of 0.0623 on 40,937 new simulator frames. Across three offline collections, 23,803 of 61,417 candidates (38.8%) contained an important lane error. With candidate labels hidden during selection, the GP sent 12,288 frames (20%) for review. Of those, <strong>96.9% (11,907 frames) contained a confirmed error</strong>, compared with 39.3% under random sampling at the same budget. Retraining on GP selections yielded higher lane IoU on held-out roads than retraining on random selections in each independent experiment.</p>
         <!-- END abstract results -->
       </div>
 
@@ -59,7 +59,7 @@
 
       <section class="teaser" id="scene-comparison" aria-labelledby="teaser-title">
         <h2 id="teaser-title">Which driving scenes are worth labeling?</h2>
-        <p class="figure-intro">Which frame would you review first, the clear road or the road in heavy rain? Make your call from the camera image. Then compare the baseline prediction with the ground truth (GT).</p>
+        <p class="figure-intro">Choose a scene and make your call from the camera image alone. Then compare the lane model’s prediction with ground truth (GT) and see whether the GP sent the frame for review.</p>
         <div class="inspector" id="frame-inspector" hidden>
           <div class="inspector-canvas">
             <div class="inspector-photo" id="frame-photo">
@@ -86,6 +86,10 @@
               <legend>Choose a scene</legend>
               <button id="clear-road" type="button" aria-pressed="true" aria-controls="hood-reflection"><img src="assets/hood-reflection/camera.webp" width="160" height="90" alt=""><span>Clear morning</span></button>
               <button id="storm-approach" type="button" aria-pressed="false" aria-controls="storm-approach-frames"><img src="assets/storm-approach/camera.webp" width="160" height="90" alt=""><span>Heavy rain</span></button>
+              <button type="button" aria-pressed="false" aria-controls="snowy-midday-frames"><img src="assets/snowy-midday/camera.webp" width="160" height="90" alt=""><span>Snowy midday</span></button>
+              <button type="button" aria-pressed="false" aria-controls="cloudy-dawn-frames"><img src="assets/cloudy-dawn/camera.webp" width="160" height="90" alt=""><span>Cloudy dawn</span></button>
+              <button type="button" aria-pressed="false" aria-controls="storm-underpass-frames"><img src="assets/storm-underpass/camera.webp" width="160" height="90" alt=""><span>Rainy overpass</span></button>
+              <button type="button" aria-pressed="false" aria-controls="covered-road-frames"><img src="assets/covered-road/camera.webp" width="160" height="90" alt=""><span>Covered roadway</span></button>
             </fieldset>
 
             <div id="frame-guess" class="frame-decision">
@@ -106,6 +110,22 @@
                 <h3>Pass on this rain scene</h3>
                 <p>The baseline followed the lane markings through heavy rain. The GP gave this frame a high quality estimate and left it outside the review budget.</p>
               </div>
+              <div id="snowy-midday-frames" class="frame-case" data-record="snowy-midday" data-prediction="prediction.webp" data-reference="reference.webp" hidden>
+                <h3>The lanes hold up in snow</h3>
+                <p>The baseline follows both sides of the lane as the road rises. The GP left this frame out of the review set. The reference mask confirms a close match.</p>
+              </div>
+              <div id="cloudy-dawn-frames" class="frame-case" data-record="cloudy-dawn" data-prediction="prediction.webp" data-reference="reference.webp" hidden>
+                <h3>Most of the lane markings disappear</h3>
+                <p>In the headlight beam, you can make out paint just ahead. The baseline marked almost none of the lane pixels in the reference. The GP selected this frame.</p>
+              </div>
+              <div id="storm-underpass-frames" class="frame-case" data-record="storm-underpass" data-prediction="prediction.webp" data-reference="reference.webp" hidden>
+                <h3>Review the lanes beneath the overpass</h3>
+                <p>Both this frame and the Heavy rain example show a storm. Under the overpass, the baseline missed real markings and drew extra lane pixels near the car. The GP sent this frame for review.</p>
+              </div>
+              <div id="covered-road-frames" class="frame-case" data-record="covered-road" data-prediction="prediction.webp" data-reference="reference.webp" hidden>
+                <h3>An error the GP missed</h3>
+                <p>The baseline marked extra lane pixels near the car on the right. The GP estimated much better overlap than the reference mask shows and left this frame out of the review set.</p>
+              </div>
               <dl class="frame-metrics">
                 <div><dt>GP-estimated IoU</dt><dd id="frame-estimate"></dd></div>
                 <div><dt id="frame-measure-label">Measured IoU</dt><dd id="frame-measure"></dd></div>
@@ -117,13 +137,17 @@
           </div>
         </div>
         <!-- BEGIN case results -->
-        <script type="application/json" id="frame-score-data">{"hood-reflection": {"estimated_iou": 0.12231119676877333, "measured_iou": 0.052028491793124805}, "storm-approach": {"estimated_iou": 0.8227922313734981, "measured_iou": 0.8849307322589766}}</script>
+        <script type="application/json" id="frame-score-data">{"hood-reflection": {"estimated_iou": 0.12231119676877333, "measured_iou": 0.052028491793124805}, "storm-approach": {"estimated_iou": 0.8227922313734981, "measured_iou": 0.8849307322589766}, "snowy-midday": {"estimated_iou": 0.8203002001019717, "measured_iou": 0.8953623188405797}, "cloudy-dawn": {"estimated_iou": 0.11443778987302977, "measured_iou": 0.03098106712564544}, "storm-underpass": {"estimated_iou": 0.3179571584333249, "measured_iou": 0.3228858663512714}, "covered-road": {"estimated_iou": 0.6026899607995038, "measured_iou": 0.17196261682242991}}</script>
         <!-- END case results -->
         <noscript>
           <p>Choose a camera image first, then open its baseline prediction and reference mask.</p>
           <ul>
             <li>Clear morning · <a href="assets/hood-reflection/camera.webp">Camera</a> · <a href="assets/hood-reflection/prediction.webp">Baseline</a> · <a href="assets/hood-reflection/reference.webp">GT</a></li>
             <li>Heavy rain · <a href="assets/storm-approach/RGB.png">Camera</a> · <a href="assets/storm-approach/m-v6.png">Baseline</a> · <a href="assets/storm-approach/GT_lane_overlay.png">GT</a></li>
+            <li>Snowy midday · <a href="assets/snowy-midday/camera.webp">Camera</a> · <a href="assets/snowy-midday/prediction.webp">Baseline</a> · <a href="assets/snowy-midday/reference.webp">GT</a></li>
+            <li>Cloudy dawn · <a href="assets/cloudy-dawn/camera.webp">Camera</a> · <a href="assets/cloudy-dawn/prediction.webp">Baseline</a> · <a href="assets/cloudy-dawn/reference.webp">GT</a></li>
+            <li>Rainy overpass · <a href="assets/storm-underpass/camera.webp">Camera</a> · <a href="assets/storm-underpass/prediction.webp">Baseline</a> · <a href="assets/storm-underpass/reference.webp">GT</a></li>
+            <li>Covered roadway · <a href="assets/covered-road/camera.webp">Camera</a> · <a href="assets/covered-road/prediction.webp">Baseline</a> · <a href="assets/covered-road/reference.webp">GT</a></li>
           </ul>
         </noscript>
       </section>
