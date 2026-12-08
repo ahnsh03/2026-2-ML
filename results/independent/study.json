@@ -58,12 +58,21 @@
   "steps": 18000,
   "replay_frames": 26001,
   "example": {
-    "rgb_sha256": "fa8b309c8b987ae39845ad908259325744bf1069921f0108323995027561247f",
-    "estimated_iou": 0.20369357463487175,
-    "measured_iou": 0.13503649635036497,
-    "selection_sha256": "0e894aef87dc9bfd5c82d9eb7c50ebcc2bc2d8378066c8abaa37361fae593795",
-    "scores_sha256": "81bf003e4d2b33f7172c06c58fa931c72ff73a7b2b47947a1bcc1478fa3c5b36",
-    "targets_sha256": "564dcd89b7a11fba5206debf6a30271f6c983fc755673cfd6f371fd6d12edffd"
+    "collection": "round2",
+    "rgb_sha256": "b003c5373d2ad0742778acc430f1d8d5608bc1054125f3e7042417dce33498eb",
+    "semantic_sha256": "8681b1b153585031b8c4775dc427cc9cfcdc6b0dbccee53c88d08961c739ef09",
+    "checkpoint_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+    "road_link": "A2256W000250",
+    "weather": "Sunny",
+    "simulator_hour": 6,
+    "estimated_iou": 0.12231119676877333,
+    "measured_iou": 0.052028491793124805,
+    "true_positive_pixels": 168,
+    "false_positive_pixels": 1292,
+    "false_negative_pixels": 1769,
+    "selection_sha256": "d11f87d04ab06d55a380fd514fa92535b288a0fb9b028d2b6818bbaf998f5346",
+    "scores_sha256": "afcdc9b52b6bde1e8c235d54a5cdb50de0417411025c32850c40802cc507dc9d",
+    "targets_sha256": "782474b1df74e0f3a004a883571b3aeb11a7d41106cde5a797c3f3af22a1700d"
   },
   "weather_hour_source_sha256": "8ffbaac96dabefaf0ed7baf411c153175d30d2a251ed6a95ca02e7a62be92a54",
   "stratum_review_sources": {
