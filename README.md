@@ -6,9 +6,12 @@
 기계학습 팀원은 안승현·장원태·손재호, 캡스톤 팀원은 안승현·장원태다.
 이 저장소는 공통 코드·개발 환경·설계·입출력 규약·베이스라인을 관리한다.
 
-**메인 프로젝트 페이지는 CURVE다.** [연구 질문과 제작 순서](docs/project-page/README.md) · [주장별 실험 근거](docs/project-page/evidence.md) · [웹 작업 디렉터리](sites/curve/README.md)
+**CURVE 프로젝트 페이지** · [연구 질문과 제작 순서](docs/project-page/README.md) · [주장별 실험 근거](docs/project-page/evidence.md)
 
-두 공개 페이지에서 연구 결과와 프레임별 차선 예측을 확인할 수 있다. [CURVE 연구 페이지](https://ahnsh03.github.io/2026-2-ML/) · [CURVE 프레임 비교 사이트](https://ahnsh03.github.io/2026-2-ML/curve/) · [한국어 r4 기록](sites/lanes-in-focus-ko/)
+- **CURVE Paper**는 연구 질문, 방법, 실험 결과를 순서대로 읽는 논문형 버전이다. [페이지 열기](https://ahnsh03.github.io/2026-2-ML/) · [편집 디렉터리](sites/curve/)
+- **CURVE Showcase**는 같은 주행 장면에서 모델별 차선 예측을 겹쳐 보며 비교하는 시각 중심 버전이다. [페이지 열기](https://ahnsh03.github.io/2026-2-ML/curve/) · [편집 디렉터리](sites/lanes-in-focus/)
+
+[이전 한국어 r4 기록](sites/lanes-in-focus-ko/)
 
 ## 12월 9일 발표 · 12월 8일 확정 결과
 
@@ -41,7 +44,7 @@
 
 ```text
 docs/        guides · experiments · archive · baselines · contracts · project-page
-sites/       CURVE 웹 작업 디렉터리와 Lanes in Focus 영어·한국어 초안
+sites/       CURVE Paper · CURVE Showcase · 이전 한국어 r4 기록
 config/      환경변수 예시·데이터 정책·센서·BEV 설정
 docker/      GPU 프로필·ROS 관찰기·수집 및 CPU 실험 이미지
 tests/       데이터·모델 신원·학습/평가 누수·경보·선별의 회귀 검증
