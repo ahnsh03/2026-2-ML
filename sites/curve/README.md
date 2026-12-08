@@ -35,6 +35,9 @@ GitHub Pages에서 논문형은 `/paper/`, 시각 중심형은 `/showcase/`를 �
 내부 인쇄본이 필요하면 결과 렌더러를 실행한 뒤 `python3 sites/curve/print_brief.py /tmp/curve-study.pdf`로 로컬 PDF를 만든다(Playwright와 Chromium 사용). PDF의 자료 링크는 공개 GitHub Pages 주소를 사용한다. 한글 시스템 글꼴이 없는 환경에는 Google Fonts의 Noto Sans KR에서 공개 본문·발표 문서의 글자를 추린 WOFF를 제공한다. [원본 폰트와 라이선스](https://github.com/google/fonts/tree/main/ofl/notosanskr) · [동봉한 라이선스](dist/assets/noto-sans-kr-license.txt)
 
 
+
+누적 결과 영역은 RD20 추가 실험을 보여 준다. 두 사이트의 `results/rd20-rounds.csv`는 RD20의 회차·시간대별 원수치이고, `results/cumulative-rd-follow-up.csv`에는 실험 조건과 GPr3 참조값이 있다. Paper 그래프와 표는 기존 `render_results.py` 명령으로, Showcase의 같은 그림과 표는 저장소 루트에서 `python3 sites/curve/render_rd20.py`로 재생성한다.
+
 ## 최종 발표의 품질 추정 근거
 
 첫 정량 그림은 새 주행 40,937장의 예상·실측 IoU 밀도다. `quality-diagnostics.csv`, `quality-density.csv`, `quality-by-road.csv`는 공개한 점수·라벨·분할별 과거 학습 ID로 재생성할 수 있다. 입력 경로와 명령은 [실험 배포 안내](../../docs/experiments/controlled-202612/README.md)에 있다. 공개 수치가 바뀔 때 이 세 파일과 `study.json`에 기록한 해시를 함께 검토한다. 연구실 발표에는 [8분 영어 대본과 편집용 PowerPoint](../../docs/project-page/final-presentation.md)를 사용한다.

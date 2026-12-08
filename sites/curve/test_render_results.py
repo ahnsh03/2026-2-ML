@@ -109,6 +109,8 @@ class CorrectedStudyPublicationTests(unittest.TestCase):
             folder = site / "results/independent"
             shutil.copytree(original / "results/independent", folder)
             shutil.copyfile(original / "index.html", site / "index.html")
+            for name in ("rd20-rounds.csv", "cumulative-rd-follow-up.csv"):
+                shutil.copyfile(original / "results" / name, folder.parent / name)
             with patch.object(render_results, "SITE", site):
                 render_results.main()
                 first = {p:p.read_bytes() for p in site.rglob("*") if p.is_file()}
@@ -128,14 +130,17 @@ class CorrectedStudyPublicationTests(unittest.TestCase):
             page = (site / "index.html").read_text()
             self.assertNotIn("3,812", page)
             comparison = page.split("<!-- BEGIN comparison results -->")[1].split("<!-- END comparison results -->")[0]
-            for value in ("0.0623", "11,957", "67.07%", "69.09%"):
+            for value in ("0.0623", "11,957", "67.07%"):
                 self.assertIn(value, comparison)
             self.assertEqual(re.findall(r"<td><strong>([^<]+)</strong></td>", comparison),
-                             ["0.0623", "11,957", "67.07%", "69.09%"])
+                             ["0.0623", "11,957", "67.07%"])
             cumulative = page.split("<!-- BEGIN cumulative results -->")[1]
-            self.assertLess(cumulative.index("cumulative-trajectories.svg"), cumulative.index("<table>"))
-            self.assertIn('aria-controls="cumulative-gains"', cumulative)
-            self.assertTrue((folder / "cumulative-relative.svg").is_file())
+            self.assertLess(cumulative.index("rd20-trajectory.svg"), cumulative.index("<table>"))
+            for value in ("60.80%", "64.91%", "64.83%", "4.26", "4.25476", "original GPr3"):
+                self.assertIn(value, cumulative)
+            self.assertNotIn("0.45", cumulative)
+            self.assertNotIn("68.64%", cumulative)
+            self.assertTrue((folder.parent / "rd20-trajectory.svg").is_file())
             for name in ("brief-ko.pdf", "handout.ko.md"):
                 self.assertFalse((folder / name).exists())
             with (folder / "selection.csv").open("a") as stream:

@@ -5,6 +5,8 @@ import json
 import math
 from statistics import mean
 
+from render_rd20 import render as render_rd20
+
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap, LogNorm
 from matplotlib.figure import Figure
@@ -332,7 +334,6 @@ def build(site, table, save_svg):
     estimate_label = "IoU estimation error ↓"
     review_label = "Important errors found ↑"
     independent_label = "Independent test IoU ↑"
-    cumulative_label = "Final cumulative IoU ↑"
     new_errors = {arm: float(diagnostics["new_sessions", arm]["mae"]) for arm in ARMS[1:]}
     leaders = {
         estimate_label: min(new_errors, key=new_errors.get),
@@ -344,9 +345,6 @@ def build(site, table, save_svg):
         (review_label, *(f"{totals[arm]:,}" for arm in ARMS)),
         (independent_label, *(f"{avg[arm]:.2%}" for arm in ARMS)),
     ]
-    if has_final:
-        leaders[cumulative_label] = max(ARMS, key=lambda arm: stages[3, arm][0])
-        comparison_rows.append((cumulative_label, *(f"{stages[3, arm][0]:.2%}" for arm in ARMS)))
     comparison = (f"<p>We use the <strong>Gaussian process (GP)</strong> in the live monitor because it estimated lane IoU "
                   f"most accurately on {new_count:,} new frames. Ordinary least squares (OLS) and random forest (RF) "
                   "used the same 28 inputs. Random sampling chose frames without a quality estimate.</p>"
@@ -355,56 +353,25 @@ def build(site, table, save_svg):
                   + f"<p>Across {total_budget:,} reviews per method, GP found <strong>{totals['GP']:,}</strong> important error frames "
                   f"and random sampling found <strong>{totals['Random']:,}</strong>. RF found the most errors and had the highest "
                   "mean test IoU when all three rounds restarted from the same lane model.</p>")
-    if has_final:
-        gain = 100 * (stages[3, "GP"][0] - stages[3, "Random"][0])
-        comparison += (f"<p>When each method continued training its own model, GP finished {gain:.2f} percentage points "
-                       'above random on the same 2,160 test frames. <a href="#cumulative">Compare the four trajectories</a>.</p>')
-    stage_table = []
+    comparison += '<p><a href="#rd20">Explore the separate RD20 random-sampling follow-up</a>.</p>'
     csv_stages = []
-    for a in ARMS:
-        values = []
-        for n in range(4):
-            value, status = stages.get((n,a), (None, "pending"))
-            values.append(f"{value:.2%}" if value is not None else "Pending")
-            csv_stages.append((n,n*budget,a,status,value))
-        stage_table.append((a,*values))
-    csv_stages.sort(key=lambda row: (row[0], ARMS.index(row[2])))
-    cumulative = table("Held-out lane IoU at each cumulative labeling budget", ("Selector",*(f"{n*budget:,}" for n in range(4))),stage_table)
-    stage_note = ("Stages 2 and 3 await verified cumulative results." if (3,"GP") not in stages
-                  else "Stages 2 and 3 follow the verified checkpoint chain for each selector.")
-    snapshot_path = folder / "cumulative-status.json"
-    if (3,"GP") not in stages and snapshot_path.exists():
-        snapshot = json.loads(snapshot_path.read_text())
-        datestr = snapshot["observed_at_kst"][:16].replace("T"," ")
-        counts = snapshot["evaluated_selectors"]
-        stage_note = (f"At {datestr} KST, stage 2 had {len(counts['stage2'])}/4 final checkpoint evaluations "
-                      f"and stage 3 had {len(counts['stage3'])}/4. Scores will follow the full lineage check.")
-    cumulative += f'<p class="source">{stage_note} <a href="{FILES}cumulative.csv" download>Download the staged results (CSV)</a></p>'
+    for n in range(4):
+        for a in ARMS:
+            value, status = stages.get((n, a), (None, "pending"))
+            csv_stages.append((n, n*budget, a, status, value))
+    # Preserve the original study's published chart downloads alongside its CSV.
     if has_final:
         cumulative_trajectories(folder, stages, budget, save_svg)
-        gp_gain_first = 100 * (stages[1, "GP"][0] - stages[1, "Random"][0])
-        gp_gain_final = 100 * (stages[3, "GP"][0] - stages[3, "Random"][0])
         cumulative_trajectories(folder, stages, budget, save_svg, relative=True)
-        cumulative = f"""<fieldset class="delta-views curve-views"><legend>Choose the vertical axis</legend>
-<input class="visually-hidden" type="radio" name="curve-axis" id="view-iou" aria-controls="cumulative-absolute" checked><label for="view-iou">Test IoU (%)</label>
-<div class="delta-panel" id="cumulative-absolute"><figure class="study-chart"><a href="{FILES}cumulative-trajectories.svg"><img src="{FILES}cumulative-trajectories.svg" width="610" height="355" loading="lazy" alt="Four branches start together. All rise as labels accumulate. Their largest separation is at 4,096 labels."></a>
-<figcaption>All four branches start at {stages[0, "GP"][0]:.2%} lane IoU. Each point averages the same 432 road, weather and hour combinations.</figcaption></figure></div>
-<input class="visually-hidden" type="radio" name="curve-axis" id="view-gaps" aria-controls="cumulative-gains"><label for="view-gaps">Gap vs. random (pp)</label>
-<div class="delta-panel" id="cumulative-gains"><figure class="study-chart"><a href="{FILES}cumulative-relative.svg"><img src="{FILES}cumulative-relative.svg" width="610" height="355" alt="GP leads random by {gp_gain_first:.2f} percentage points after the first stage and {gp_gain_final:.2f} at the final stage. RF finishes slightly below random."></a>
-<figcaption>Zero is random sampling at the same budget. Above zero means higher held-out lane IoU. The GP lead narrows from {gp_gain_first:.2f} to {gp_gain_final:.2f} percentage points.</figcaption></figure></div>
-</fieldset>""" + cumulative
         cumulative_gains(folder, stages, budget, save_svg)
-        gaps = ", ".join(f"{a} {100*(stages[3,a][0]-stages[3,'Random'][0]):+.2f}" for a in ARMS[1:])
-        first_gaps = [100*(stages[1,a][0]-stages[1,'Random'][0]) for a in ARMS[1:]]
-        best = max(ARMS, key=lambda a: stages[3,a][0])
-        cumulative += f"""<p>At {budget:,} labels, learned selectors led the random branch by {min(first_gaps):.2f}–{max(first_gaps):.2f} percentage points. At {3*budget:,} labels, the differences were <strong>{gaps} points</strong>. {best} finished highest at {stages[3,best][0]:.2%} test IoU. These are four trajectories on one lane model and one training seed.</p>
-<p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-cumulative-20261208">Cumulative model weights, selections and lineage</a></p>"""
+    figure, score_table, conditions, cross_study, source_links = render_rd20(site / "results", table, save_svg)
+    cumulative = f"<p>{conditions}</p>{figure}{score_table}<p>{cross_study}</p>{source_links}"
     transfer = {r['round']:r for r in load_rows(folder/'cumulative-parent-quality.csv') if r['method']=='GP'}
     transfer_rows = [(k[-1], f"{int(v['defined_frames']):,}", f"{float(v['mae']):.4f}",
                       f"{float(v['mean_estimated']):.3f}", f"{float(v['mean_measured']):.3f}")
                      for k,v in sorted(transfer.items())]
     transfer_table = table("Recalibrated GP on its own preceding lane model", ("Stage", "Scored frames", "IoU MAE", "Mean estimate", "Mean measured"), transfer_rows)
-    cumulative += f"""<details class="result-detail" id="quality-transfer"><summary>Does the quality estimate transfer when the lane model changes?</summary>
+    quality += f"""<details class="result-detail" id="quality-transfer"><summary>Does the quality estimate transfer when the lane model changes?</summary>
 <p>The GP’s mean absolute error was {float(transfer['round2']['mae']):.4f} after the first retraining and {float(transfer['round3']['mae']):.4f} after the second. We refreshed the mask-dependent features and fitted the GP on that branch’s earlier reviewed labels at each stage. The table compares the score with the overlap of the corresponding parent mask.</p>
 {transfer_table}
 <p>Each branch now sees a different pattern of errors on the same frames. The independent comparison above holds the lane model fixed and directly compares estimators. <a href="{FILES}cumulative-parent-quality.csv" download>All parent-specific measures and checkpoint IDs (CSV)</a></p></details>"""
@@ -417,11 +384,8 @@ def build(site, table, save_svg):
                            [("무작위" if a == "Random" else a, f"{totals[a]:,}장", f"{precision[a]:.2%}", f"{avg[a]:.2%}", "기준" if a == "Random" else f"+{delta[a]:.2f}%p") for a in ARMS])
     korean_rounds = table("같은 도로·날씨·시간대에 같은 비중을 준 시험 IoU", ("수집 묶음", "후보 장수", "무작위", "OLS", "RF", "GP"),
                           [(str(i), f"{pools[i-1]:,}", *(f"{scores[k,a]:.2%}" for a in ARMS)) for i,k in enumerate(ROUNDS,1)])
-    if all((3,a) in stages for a in ARMS):
-        final_scores = ", ".join(f"{name} {stages[3,a][0]:.2%}" for name,a in zip(("무작위","OLS","RF","GP"), ARMS))
-        cumulative_brief = f"각 방식이 자기 모델을 이어받아 12,288장의 신규 라벨을 쓴 뒤 같은 시험에서 {final_scores}를 기록했다. 1단계 가중치 4개는 독립 실험과 공유했다."
-    else:
-        cumulative_brief = "각 방식이 이전 회차 모델을 이어받는다. 0장과 4,096장 단계는 독립 실험과 같은 모델이다. 후속 평가 상태는 공개 단계표에서 확인할 수 있다."
+    rd20_rounds = load_rows(site / "results/rd20-rounds.csv")
+    rd20_scores = ", ".join(f"{float(row['fixed_lane_iou_pct']):.2f}%" for row in rd20_rounds if row["round"] != "0")
     brief = f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CURVE · 독립 실험 결과</title><link rel="stylesheet" href="../../style.css"></head>
@@ -436,7 +400,7 @@ def build(site, table, save_svg):
 <p>모든 회차를 같은 m-v6에서 시작했다. 3개 도로 × 6개 날씨 × 24시간 × 5장으로 구성한 같은 시험 2,160장을 썼다. 세 방식은 매 회차 무작위보다 높았다. 1회차에는 RF, 2회차에는 GP, 3회차에는 OLS가 가장 높았다. 1회차는 선별 정책 개발에 썼고 2·3회차는 같은 69개 도로 링크에서 다른 세션으로 촬영했다. 학습 시드는 하나다.</p>
 <p>시간대 효과도 달랐다. GP의 무작위 대비 차이는 야간 평균 +{night_delta:.2f}%p, 주간 평균 {day_delta:+.2f}%p였다.</p></section>
 <section><h2>기존 라벨도 다시 볼 수 있나?</h2><p>교차로 점선의 GP 예상 IoU는 0.503, 기존 라벨로 계산한 값은 0.124였다. 점선 10개의 분류를 고치자 같은 예측의 실측값이 0.655가 됐다. 이처럼 GP 예상 IoU와 기존 라벨로 계산한 IoU가 크게 어긋난 장면을 우선 검수하면 잘못 붙은 라벨을 찾을 수 있다. 비슷한 장면끼리 대조해 같은 종류의 도로 표시가 서로 다른 클래스로 기록됐는지도 확인할 수 있다. <a href="../../index.html#label-audit">원래 라벨과 검수본 비교</a></p></section>
-<section><h2>누적 실험</h2><p>{cumulative_brief} <a href="../../index.html#cumulative">누적 검수 예산과 결과</a></p></section>
+<section><h2>누적 실험</h2><p>야간·전환 시간대가 20%인 후보 묶음에서 무작위로 매회 4,096장을 선별하고 직전 모델부터 10,000스텝 학습했다. 고정 시험셋 2,160장에서 1~3회차의 차선 IoU는 각각 {rd20_scores}였다. <a href="../../index.html#rd20">RD20 회차별 그래프와 시험 결과</a></p></section>
 <section id="files"><h2>실험 결과 내려받기</h2><p><a href="summary.csv" download>요약 CSV</a> · <a href="selection.csv" download>선별 원장</a> · <a href="perception.csv" download>체크포인트 점수</a> · <a href="review-yield.svg">검수 수율 그림</a> · <a href="retraining-gain.svg">재학습 비교 그림</a> · <a href="../../index.html#weather-hour">날씨·시각별 차이</a></p></section>
 </main></body></html>"""
     (folder / "brief-ko.html").write_text(brief + "\n")
