@@ -56,7 +56,7 @@
             <!-- BEGIN case results -->
         <p>GP estimate <strong>0.122 IoU</strong> · Measured after selection <strong>0.052</strong></p>
         <!-- END case results -->
-            <a class="region-link" href="#feature-regions">See the nine regions on this frame</a>
+            <a class="region-link" href="#feature-regions">See how the camera view is divided</a>
           </div>
           <figure><figcaption>Camera image</figcaption>
             <a href="assets/hood-reflection/camera.webp"><img width="640" height="360" src="assets/hood-reflection/camera.webp" alt="A bright streak runs across the front left of the hood as the road bends left."></a>
@@ -177,17 +177,13 @@
           <li><strong>Review and measure.</strong> Open the references after fixing the review list. Count how many selected frames contain important errors, then test whether retraining improves lane recognition on separate roads.</li>
         </ol>
         <figure class="feature-map" id="feature-regions">
-          <a class="roi-photo" href="assets/hood-reflection/regions.webp" aria-label="Open the full nine-region image">
-            <img src="assets/hood-reflection/regions.webp" width="640" height="360" loading="lazy" alt="The camera view is split left and right in four bands above the hood. A turquoise lane prediction crosses the hood at the lower left.">
-          <span class="roi-label upper left" aria-hidden="true">Upper band · left</span>
-          <span class="roi-label upper right" aria-hidden="true">Upper band · right</span>
-          <span class="roi-label horizon left" aria-hidden="true">Horizon band · left</span>
-          <span class="roi-label horizon right" aria-hidden="true">Horizon band · right</span>
-          <span class="roi-label far left" aria-hidden="true">Far road · left</span>
-          <span class="roi-label far right" aria-hidden="true">Far road · right</span>
-          <span class="roi-label near left" aria-hidden="true">Near road · left</span>
-          <span class="roi-label near right" aria-hidden="true">Near road · right</span>
-          <span class="roi-label hood center" aria-hidden="true">Hood</span>
+          <a class="roi-photo" href="assets/frames/sunny-midday-regions.webp" aria-label="Open the full nine-region image">
+            <img src="assets/frames/sunny-midday-regions.webp" width="640" height="360" loading="lazy" alt="A sunny straight road divided into nine regions. The upper band, horizon band, far road and near road each split at the center. The hood forms one region.">
+            <span class="roi-label upper" aria-hidden="true">Upper band</span>
+            <span class="roi-label horizon" aria-hidden="true">Horizon band</span>
+            <span class="roi-label far" aria-hidden="true">Far road</span>
+            <span class="roi-label near" aria-hidden="true">Near road</span>
+            <span class="roi-label hood" aria-hidden="true">Hood</span>
           </a>
           <figcaption><strong>Where the 28 features come from</strong>
             Four bands each have a left and a right half. The hood is the ninth region.

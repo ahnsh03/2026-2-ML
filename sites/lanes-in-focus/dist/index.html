@@ -44,16 +44,12 @@
 </div>
 </div></section>
 <section class="section wrap" id="method"><div class="section-head"><div><p class="eyebrow"><span class="rule"></span> Method</p><h2>From a frame to a training decision.</h2></div><p>While driving, CURVE sees the front-camera image and the predicted lane mask. Reference labels are used offline to check the ranking and train the next model.</p></div>
-<div class="method-layout"><figure class="roi" id="feature-regions"><div class="roi-photo"><img src="assets/frames/sunny-midday-regions.webp" width="640" height="360" loading="lazy" alt="Upper band, horizon band, far road and near road are each split left and right. The hood is the ninth region.">
-          <span class="roi-label upper left" aria-hidden="true">Upper band · left</span>
-          <span class="roi-label upper right" aria-hidden="true">Upper band · right</span>
-          <span class="roi-label horizon left" aria-hidden="true">Horizon band · left</span>
-          <span class="roi-label horizon right" aria-hidden="true">Horizon band · right</span>
-          <span class="roi-label far left" aria-hidden="true">Far road · left</span>
-          <span class="roi-label far right" aria-hidden="true">Far road · right</span>
-          <span class="roi-label near left" aria-hidden="true">Near road · left</span>
-          <span class="roi-label near right" aria-hidden="true">Near road · right</span>
-          <span class="roi-label hood center" aria-hidden="true">Hood</span>
+<div class="method-layout"><figure class="roi" id="feature-regions"><div class="roi-photo"><img src="assets/frames/sunny-midday-regions.webp" width="640" height="360" loading="lazy" alt="A sunny straight road divided into nine regions. The upper band, horizon band, far road and near road each split at the center. The hood forms one region.">
+          <span class="roi-label upper" aria-hidden="true">Upper band</span>
+          <span class="roi-label horizon" aria-hidden="true">Horizon band</span>
+          <span class="roi-label far" aria-hidden="true">Far road</span>
+          <span class="roi-label near" aria-hidden="true">Near road</span>
+          <span class="roi-label hood" aria-hidden="true">Hood</span>
         </div><figcaption>Nine fixed image regions <span>Front camera · model coordinates</span></figcaption></figure>
 <ol class="steps"><li><h3>Read the scene</h3><p>TwinLiteNet+ Medium predicts lane pixels. The system measures color, contrast and model-output statistics across the hood and four left/right image bands.</p></li><li><h3>Estimate quality and prioritize review</h3><p>A Gaussian process uses 28 features from the camera image and lane predictions to estimate lane IoU and likely spatial errors. The recording policy screens frames using an appearance-specific IoU cutoff and triggers on sustained high review scores.</p></li><li><h3>Attach labels and test an update</h3><p>After fixing each review list, we reveal its labels, count confirmed errors and retrain the lane model. We compare all four selection methods on the same held-out roads.</p></li></ol></div></section>
 <section id="frames" class="frame-section"><div class="wrap section">
