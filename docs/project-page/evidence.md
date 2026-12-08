@@ -17,6 +17,16 @@
 
 첫 화면의 보닛 반사 사례와 발표 첫 두 장의 사진은 교정된 독립 2회차 GP 검수 목록의 맑은 06시 프레임이다. 도로는 `A2256W000250`, RGB ID는 `b003c5373d2ad0742778acc430f1d8d5608bc1054125f3e7042417dce33498eb`이다. m-v6는 보닛의 반사를 차선으로 표시했다. 공개 EMA 가중치로 CPU 추론을 재생해 전체 640×360 격자의 교집합 168픽셀, 오검출 1,292픽셀, 누락 1,769픽셀이 저장 원장과 같은지 확인했다. 당시 GP 추정값은 0.122311, 실측은 168 / (168 + 1,292 + 1,769) = 0.052028이었다. 화면 확대는 세 이미지에 같은 범위로 적용된다. 이 사례는 오류의 모양을 설명하기 위해 골랐다. [RGB·표적·선별 목록 해시](../../sites/curve/dist/results/independent/study.json) · [추론 마스크](../../sites/curve/dist/assets/hood-reflection/prediction-mask.png) · [참조 마스크](../../sites/curve/dist/assets/hood-reflection/reference-mask.png)
 
+## RD20 첫 회차의 희소 오류 선별 재현 · 12월 9일
+
+주간 16,384장·박명 2,048장·야간 2,048장으로 만든 RD20의 원래 후보와 1회차 무작위 목록을 해시로 확인했다. 후보는 앞선 개발 묶음 6,811장과 다음 두 묶음 6,845장·6,824장으로 구성된다. 같은 m-v6가 낸 예측에 당시 GP의 28열 특징, 환경별 IoU 기준, 검수 점수와 순위 규칙을 그대로 적용했다. GP와 무작위가 각각 4,096장을 확정한 뒤 교정 GT를 연결했다. 전체 중요 오류 3,547장 중 GP가 2,856장, 무작위가 695장을 회수했다. 이에 따른 검수 정밀도는 69.7%와 17.0%, 후보 오류의 회수율은 80.5%와 19.6%다. 이 결과는 초기 인지모델의 첫 선별에 해당한다. RD20의 누적 시험 IoU는 기존 무작위 학습에서 측정한 값이다. [선별 결과와 목록 해시](../../sites/curve/dist/results/rd20-selection-replay.json) · [기존 후보 구성](../experiments/controlled-202612/rd20-pool-lock.json)
+
+재현하려면 독립 실험 릴리스의 `independent-protocol.zip`과 `independent-evidence.zip`을 같은 디렉터리에 놓고 팀 저장소 루트에서 아래 명령을 실행한다. 결과 디렉터리에 두 선별 목록과 집계가 생성된다. [공개 실험 자료](https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208) · [재현 코드](../../scripts/experiments/curve_release/replay_rd20_selection.py)
+
+```bash
+PYTHONPATH=src python scripts/experiments/curve_release/replay_rd20_selection.py RELEASE_DIR OUTPUT_DIR
+```
+
 ## 무엇을 보면 정답 없이 차선 IoU를 추정할 수 있나?
 
 보닛에 밝은 줄이 있다는 단서는 카메라에서 얻고, 차선으로 예측한 면적과 그 예측의 불확실성은 인지모델 출력에서 얻는다. 두 종류의 단서를 구분해 시험한 11월 24일 실험은 동일한 m-v6 예측을 사용했다. 6개 지리 구역의 1,728장으로 입력 구성별 GP를 학습하고, 같은 4가지 GP 설정을 공간 교차검증으로 비교한 뒤 별도 2개 구역 576장에서 흰색·노란색 차선 합집합 IoU의 평균 절대 추정 오차를 측정했다.

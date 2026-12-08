@@ -260,7 +260,7 @@ def build(site, table, save_svg):
         subgroup_rows.append(("All candidates" if cohort == "Pool" else cohort, *values))
     subgroup_table = table("Confirmed error frames / frames in each time band, collections 2 and 3",
                            ("Frames examined", "Dawn / dusk", "Night"), subgroup_rows)
-    review_block += f"""<details class="result-detail" id="within-time"><summary>Would choosing night scenes alone explain the review yield?</summary>
+    review_block += f"""<details class="result-detail" id="within-time"><summary>Error rates within the same time of day</summary>
 <p>On the two new drives, nearly every night frame already contained an error. Dawn and dusk gave a more informative comparison. About 56% of all twilight candidates contained an error, compared with 98–99% of the twilight frames each learned selector chose.</p>
 {subgroup_table}
 <p>These counts compare frames within the same broad time band. The selectors used image and model features. Time labels were joined afterward for this breakdown.</p>
@@ -277,7 +277,7 @@ def build(site, table, save_svg):
     retraining = f"""<p>We retrained one copy of m-v6 per selector and collection. All nine learned selections beat their matched random baseline. RF led in collection 1, GP in collection 2 and OLS in collection 3.</p>
 <figure class="study-chart"><a href="{FILES}retraining-gain.svg"><img src="{FILES}retraining-gain.svg" width="580" height="265" loading="lazy" alt="Lane IoU gains over random selection, in percentage points. {'; '.join(k.replace('round','Collection ')+' '+', '.join(a+' '+format(100*(scores[k,a]-scores[k,'Random']),'.2f') for a in ARMS[1:]) for k in ROUNDS)}."></a><figcaption>Each row shows the smallest to largest gain among OLS, RF and GP. The three dots are the observed results. Nearby scores can overlap. Zero is that collection’s random baseline.</figcaption></figure>
 {metric_table}
-<details class="result-detail" id="round-1-retraining"><summary>Where did the gains occur?</summary>
+<details class="result-detail" id="round-1-retraining"><summary>Gains by time of day</summary>
 <p>Night and twilight made up at least {min(night_day_fractions)*100:.1f}% of every learned selection. In the held-out night scenes, the GP-trained model gained {night_delta:.2f} points over random on average. Its daytime difference was {day_delta:+.2f} points.</p>
 {time_table}</details>"""
     retraining += f'<p>Across the three independent collections, RF had the highest mean held-out IoU ({avg["RF"]:.2%}). This application used one lane model and one training seed. A different perception model produces different features and needs its own calibration and evaluation.</p>'
@@ -287,7 +287,7 @@ def build(site, table, save_svg):
     for dim in ("site", "weather", "hour"):
         matches = [value > groups[k,"Random",dim,label] for (k,a,g,label),value in groups.items() if a != "Random" and g == dim]
         counts[dim] = (sum(matches), len(matches))
-    retraining += f"""<details class="result-detail"><summary>Did one test road account for the gain?</summary>
+    retraining += f"""<details class="result-detail"><summary>Results on each held-out road</summary>
 <p>Grouping by test road, learned selection beat matched random selection in {counts['site'][0]} of {counts['site'][1]} comparisons (three roads × three selectors × three collections). Grouping by weather, it did so in {counts['weather'][0]} of {counts['weather'][1]}. Grouping by hour gave a more mixed picture ({counts['hour'][0]} of {counts['hour'][1]}). Each grouping reuses the same 2,160 test frames.</p>
 <p class="source"><a href="{FILES}subgroups.csv" download>Scores by road, weather and hour (CSV)</a> · <a href="{FILES}confirmation_dayparts.csv" download>Day, twilight and night scores (CSV)</a></p></details>"""
     heatmaps = weather_hour_figure(folder, save_svg)
@@ -317,7 +317,7 @@ def build(site, table, save_svg):
         bins.append((f"{band/5:.1f}–{(band+1)/5:.1f}", f"{count:,}", *(f"{v:.3f}" for v in means)))
     calibration = table("Frame-level GP estimates on the two new collections",
                         ("Estimated range", "Frames", "Mean estimate", "Mean measured", "Mean absolute error"), bins)
-    quality += f"""<details class="result-detail" id="quality-bands"><summary>How far off was an individual quality estimate?</summary>
+    quality += f"""<details class="result-detail" id="quality-bands"><summary>Prediction error by estimated quality</summary>
 <p>We grouped all {sum(pools[1:]):,} frames in collections 2 and 3 by their estimated IoU, then opened the reference labels. The average individual error was {bins[2][-1]} in the middle band and {bins[-1][-1]} in the highest band. The display estimates mask overlap for one frame.</p>
 {calibration}<p class="source"><a href="{FILES}quality-bins.csv" download>Counts and sums for OLS, RF and GP (CSV)</a></p></details>"""
     roads = [v for v in load_rows(folder / 'quality-by-road.csv') if v['collection'] == 'new_sessions']
@@ -325,7 +325,7 @@ def build(site, table, save_svg):
         raise ValueError("Incomplete road-level quality audit")
     gp_beats_rf = sum(float(v['GP_mae']) < float(v['RF_mae']) for v in roads)
     gp_beats_ols = sum(float(v['GP_mae']) < float(v['OLS_mae']) for v in roads)
-    quality += f"""<details class="result-detail" id="quality-roads"><summary>How consistent was the advantage across roads?</summary>
+    quality += f"""<details class="result-detail" id="quality-roads"><summary>GP accuracy by road</summary>
 <p>Pooling the two new drives within each of their {len(roads)} road links, GP had lower mean absolute error than RF on {gp_beats_rf} links and lower error than OLS on {gp_beats_ols}. Giving each road equal weight yielded MAE {mean(float(v["GP_mae"]) for v in roads):.4f} for GP, {mean(float(v["RF_mae"]) for v in roads):.4f} for RF and {mean(float(v["OLS_mae"]) for v in roads):.4f} for OLS.</p>
 <p class="source"><a href="{FILES}quality-by-road.csv" download>Paired road-level errors and frame counts (CSV)</a></p></details>"""
     stages = cumulative_endpoints(folder, {a:model["round1",a] for a in ARMS}, parent, budget)
@@ -376,18 +376,31 @@ def build(site, table, save_svg):
     twilight_delta = 100 * mean(float(v["delta_vs_paired_random"]) for v in periods
                                 if v["arm"] == "GP" and v["daypart"] == "transition")
     displayed_gap = round(gp_endpoint, 2) - round(rd20_iou[-1], 2)
-    cumulative = f"""<p>In three matched experiments, GP selection improved lane IoU over random sampling by <strong>{delta['GP']:+.2f} percentage points overall</strong>. The gain was largest at night ({night_delta:+.2f} points), followed by dawn and dusk ({twilight_delta:+.2f}). In daylight the difference was {day_delta:+.2f} points.</p>
-<p>In a separate random-only run, night and twilight made up 20% of one pool of 20,480 frames. We sampled without replacement and trained for 10,000 steps per round. As errors became rarer, the same review budget found fewer of them, and test IoU leveled off.</p>
+    replay = json.loads((site / "results/rd20-selection-replay.json").read_text())
+    replay_gp = replay["methods"]["GP"]
+    replay_rd = replay["methods"]["Random"]
+    first_rd = rd20_rounds[1]
+    if (replay["parent_sha256"] != spec["starting_checkpoint_sha256"]
+            or replay["candidates"] != int(first_rd["available"])
+            or replay["important_error_frames"] != int(first_rd["pool_errors"])
+            or replay_rd["errors_found"] != int(first_rd["errors_found"])
+            or replay_rd["reviewed"] != replay_gp["reviewed"] or replay_gp["reviewed"] != budget):
+        raise ValueError("RD20 replay does not match the original first-round control")
+    replay_ratio = replay_gp["errors_found"] / replay_rd["errors_found"]
+    cumulative = f"""<p>In a separate random-only run, night and twilight made up 20% of one pool of 20,480 frames. We sampled without replacement and trained for 10,000 steps per round. As errors became rarer, the same review budget found fewer of them, and test IoU leveled off.</p>
 {rd20_table}
-<p>CURVE can still direct reviewers to errors after the lane model improves. In the original cumulative study’s third round, GP found <strong>{int(last_gp['confirmed_errors']):,} of {int(last_gp['all_parent_errors']):,} remaining errors ({float(last_gp['recall']):.1%})</strong>. Random sampling found {int(last_random['confirmed_errors']):,} of {int(last_random['all_parent_errors']):,} ({float(last_random['recall']):.1%}) at the same review budget. Each count is relative to that method’s own updated lane model. Whether GP would also improve retraining more in the 20% pool remains an open question.</p>
+<p><strong>On the same first-round pool, GP found {replay_ratio:.2f}× as many important errors as random sampling.</strong> RD20 draws from the three original collections. We replayed their frozen GP scores using the same starting lane model and {budget:,} review slots before retraining. Of {replay['important_error_frames']:,} error frames, GP recovered {replay_gp['errors_found']:,} ({replay_gp['recall']:.1%}) and the original random draw recovered {replay_rd['errors_found']:,} ({replay_rd['recall']:.1%}). This comparison measures which frames reach review. The training results in the table are from the random runs.</p>
+<details class="result-detail"><summary>Retraining gains and remaining errors in the original study</summary>
+<p>In three matched experiments, GP selection improved lane IoU over random sampling by <strong>{delta['GP']:+.2f} percentage points overall</strong>. The gain was largest at night ({night_delta:+.2f} points), followed by dawn and dusk ({twilight_delta:+.2f}). In daylight the difference was {day_delta:+.2f} points.</p>
+<p>CURVE can still direct reviewers to errors after the lane model improves. In the original cumulative study’s third round, GP found <strong>{int(last_gp['confirmed_errors']):,} of {int(last_gp['all_parent_errors']):,} remaining errors ({float(last_gp['recall']):.1%})</strong>. Random sampling found {int(last_random['confirmed_errors']):,} of {int(last_random['all_parent_errors']):,} ({float(last_random['recall']):.1%}) at the same review budget. Each count is relative to that method’s own updated lane model.</p></details>
 <details class="result-detail"><summary>Final scores across the two training setups</summary>
 <p>On the same 2,160 test frames, the original GPr3 scored {gp_endpoint:.2f}% and RD20-r3 scored {rd20_iou[-1]:.2f}%. The displayed endpoints are {displayed_gap:.2f} points apart ({gp_endpoint - rd20_iou[-1]:.5f} before rounding). GPr3 used a fresh pool each round, about 50% night and twilight, and 18,000 steps per round. Pool composition, reuse and training time all affect this comparison.</p></details>
-<p class="source"><a href="results/rd20-rounds.csv" download>Random-only rounds (CSV)</a> · <a href="{FILES}confirmation_dayparts.csv" download>Matched time-of-day results (CSV)</a> · <a href="{FILES}cumulative-parent-quality.csv" download>Remaining errors by model (CSV)</a> · <a href="results/cumulative-rd-follow-up.csv" download>Training setups (CSV)</a></p>"""
+<p class="source"><a href="results/rd20-rounds.csv" download>Random-only rounds (CSV)</a> · <a href="results/rd20-selection-replay.json" download>First-round selection replay (JSON)</a> · <a href="{FILES}confirmation_dayparts.csv" download>Matched time-of-day results (CSV)</a> · <a href="{FILES}cumulative-parent-quality.csv" download>Remaining errors by model (CSV)</a> · <a href="results/cumulative-rd-follow-up.csv" download>Training setups (CSV)</a></p>"""
     transfer_rows = [(k[-1], f"{int(v['defined_frames']):,}", f"{float(v['mae']):.4f}",
                       f"{float(v['mean_estimated']):.3f}", f"{float(v['mean_measured']):.3f}")
                      for k,v in sorted(transfer.items())]
     transfer_table = table("Recalibrated GP on its own preceding lane model", ("Stage", "Scored frames", "IoU MAE", "Mean estimate", "Mean measured"), transfer_rows)
-    quality += f"""<details class="result-detail" id="quality-transfer"><summary>Does the quality estimate transfer when the lane model changes?</summary>
+    quality += f"""<details class="result-detail" id="quality-transfer"><summary>GP accuracy after each lane-model update</summary>
 <p>The GP’s mean absolute error was {float(transfer['round2']['mae']):.4f} after the first retraining and {float(transfer['round3']['mae']):.4f} after the second. We refreshed the mask-dependent features and fitted the GP on that branch’s earlier reviewed labels at each stage. The table compares the score with the overlap of the corresponding parent mask.</p>
 {transfer_table}
 <p>Each branch now sees a different pattern of errors on the same frames. The independent comparison above holds the lane model fixed and directly compares estimators. <a href="{FILES}cumulative-parent-quality.csv" download>All parent-specific measures and checkpoint IDs (CSV)</a></p></details>"""
@@ -415,7 +428,8 @@ def build(site, table, save_svg):
 <p>모든 회차를 같은 m-v6에서 시작했다. 3개 도로 × 6개 날씨 × 24시간 × 5장으로 구성한 같은 시험 2,160장을 썼다. 세 방식은 매 회차 무작위보다 높았다. 1회차에는 RF, 2회차에는 GP, 3회차에는 OLS가 가장 높았다. 1회차는 선별 정책 개발에 썼고 2·3회차는 같은 69개 도로 링크에서 다른 세션으로 촬영했다. 학습 시드는 하나다.</p>
 <p>시간대 효과도 달랐다. GP의 무작위 대비 차이는 야간 평균 +{night_delta:.2f}%p, 주간 평균 {day_delta:+.2f}%p였다.</p></section>
 <section><h2>기존 라벨의 오류를 찾아 교정했다</h2><p>교차로 점선의 GP 예상 IoU는 0.503, 기존 라벨로 계산한 값은 0.124였다. 점선 10개의 분류를 고치자 같은 예측의 실측값이 0.655가 됐다. 이처럼 GP 예상 IoU와 기존 라벨로 계산한 IoU가 크게 어긋난 장면을 우선 검수하면 잘못 붙은 라벨을 찾을 수 있다. 비슷한 장면끼리 대조해 같은 종류의 도로 표시가 서로 다른 클래스로 기록됐는지도 확인할 수 있다. <a href="../../index.html#label-audit">원래 라벨과 검수본 비교</a></p></section>
-<section><h2>누적 실험</h2><p>야간·전환 시간대가 20%인 후보 묶음에서 무작위로 매회 4,096장을 선별하고 직전 모델부터 10,000스텝 학습했다. 고정 시험셋 2,160장에서 1~3회차의 차선 IoU는 각각 {rd20_scores}였다. <a href="../../index.html#rd20">RD20 회차별 오류 발견 수와 시험 결과</a></p></section>
+<section><h2>누적 실험</h2><p>야간·전환 시간대가 20%인 후보 묶음에서 무작위로 매회 4,096장을 선별하고 직전 모델부터 10,000스텝 학습했다. 고정 시험셋 2,160장에서 1~3회차의 차선 IoU는 각각 {rd20_scores}였다. <a href="../../index.html#rd20">RD20 회차별 오류 발견 수와 시험 결과</a></p>
+<p>같은 m-v6와 첫 회차 후보 {replay['candidates']:,}장으로 선별만 재현했다. 후보의 중요 오류 {replay['important_error_frames']:,}장 중 GP는 {replay_gp['errors_found']:,}장({replay_gp['recall']:.1%}), 원래 무작위 추출은 {replay_rd['errors_found']:,}장({replay_rd['recall']:.1%})을 회수했다. 두 방식 모두 검수량은 {budget:,}장이다.</p></section>
 <section id="files"><h2>실험 결과 내려받기</h2><p><a href="summary.csv" download>요약 CSV</a> · <a href="selection.csv" download>선별 원장</a> · <a href="perception.csv" download>체크포인트 점수</a> · <a href="review-yield.svg">검수 수율 그림</a> · <a href="retraining-gain.svg">재학습 비교 그림</a> · <a href="../../index.html#weather-hour">날씨·시각별 차이</a></p></section>
 </main></body></html>"""
     (folder / "brief-ko.html").write_text(brief + "\n")

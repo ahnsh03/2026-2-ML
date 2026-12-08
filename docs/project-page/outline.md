@@ -6,14 +6,14 @@ CURVE Paper는 제목 아래 영문 Abstract에서 실험을 요약한다. 본�
 |---|---|---|
 | 1 | [Which driving scenes would you review first?](https://ahnsh03.github.io/2026-2-ML/paper/#scene-comparison) | 여섯 장면의 RGB를 보고 검수 여부를 먼저 선택한다. 결과를 열면 같은 프레임의 baseline·GT를 슬라이더로 대조하고 GP 추정 IoU, GT 실측 IoU, 검수 이유를 확인한다. |
 | 2 | [How does CURVE work?](https://ahnsh03.github.io/2026-2-ML/paper/#abstract) | 장면 읽기(영상·차선 예측에서 특징 28개 추출) → 품질 추정과 검수 우선순위 결정 → 정답 대조와 모델 갱신 검증 순으로 설명한다. 온라인은 위험 신호가 지속되면 클립을 저장하고, 오프라인 시험은 회차당 약 2만 장에서 정답을 가리고 4,096장을 고른다. 같은 평가 도로에서 재학습 결과를 비교하고 누적 회차에서는 갱신된 차선 예측으로 GP를 재보정한다. |
-| 3 | [How well can we estimate lane quality without labels?](https://ahnsh03.github.io/2026-2-ML/paper/#method) | 9영역 그림에서 카메라 특징 10개와 모델 출력 특징 18개를 설명한다. 새 주행 40,937장의 예측·실측 IoU 밀도 그림과 OLS·RF·GP 오차 비교로 GP의 MAE 0.0623과 ±0.10 이내 79.0%를 제시한다. 특징 축소 실험, 도로별 편차, 모델 갱신 후 보정 결과는 펼침 자료로 둔다. |
-| 4 | [Online · When should the system record?](https://ahnsh03.github.io/2026-2-ML/paper/#recorder) | 시연 영상에서 버퍼 대기(0:00), 트리거 녹화 시작(0:08.3), 종료(0:33.4)를 확인한다. 저장된 클립의 원본은 트리거 직전을 포함해 79장이다. |
-| 5 | [Offline · What do the selected scenes teach us?](https://ahnsh03.github.io/2026-2-ML/paper/#results) | 같은 예산의 오류 발견 수와 검수 수율, OLS·RF·GP·무작위 비교, 독립 재학습, 누적 시의 GP 재보정, 동일 조건의 시간대별 개선 폭, 별도 RD20의 회차별 오류 발견 수와 시험 IoU 표, 평가 설계·CSV를 묶는다. 오프라인 검수에서 기존 라벨의 누락을 확인하고 교정한 사례를 보여준다. 독립 후보는 20,480 / 20,468 / 20,469장, 고정 시험은 도로·날씨·시각 432개 조합의 2,160장이다. |
-| 6 | [What did we learn?](https://ahnsh03.github.io/2026-2-ML/paper/#discussion) | 오류를 잘 찾는 것과 재학습 효과를 각각 평가하고, 새로운 분할 과제의 특징 재검증과 가시거리 제한 GT 평가를 후속안으로 설명한다. 공개 GitHub 샘플과 전체판 Google Drive 링크를 둔다. |
+| 3 | [Estimating lane quality before labels are available](https://ahnsh03.github.io/2026-2-ML/paper/#method) | 9영역 그림에서 카메라 특징 10개와 모델 출력 특징 18개를 설명한다. 새 주행 40,937장의 예측·실측 IoU 밀도 그림과 OLS·RF·GP 오차 비교로 GP의 MAE 0.0623과 ±0.10 이내 79.0%를 제시한다. 특징 축소 실험, 도로별 편차, 모델 갱신 후 보정 결과는 펼침 자료로 둔다. |
+| 4 | [Online · Saving clips when lane errors look likely](https://ahnsh03.github.io/2026-2-ML/paper/#recorder) | 시연 영상에서 버퍼 대기(0:00), 트리거 녹화 시작(0:08.3), 종료(0:33.4)를 확인한다. 저장된 클립의 원본은 트리거 직전을 포함해 79장이다. |
+| 5 | [Offline · Finding errors and testing the retrained lane model](https://ahnsh03.github.io/2026-2-ML/paper/#results) | 같은 예산의 오류 발견 수와 검수 수율, OLS·RF·GP·무작위 비교, 독립 재학습, 누적 시의 GP 재보정, 동일 조건의 시간대별 개선 폭, RD20의 무작위 누적 결과와 동일 후보에서 m-v6 GP 선별만 재현한 결과, 평가 설계·CSV를 묶는다. 오프라인 검수에서 기존 라벨의 누락을 확인하고 교정한 사례를 보여준다. 독립 후보는 20,480 / 20,468 / 20,469장, 고정 시험은 도로·날씨·시각 432개 조합의 2,160장이다. |
+| 6 | [Lessons and limits](https://ahnsh03.github.io/2026-2-ML/paper/#discussion) | 오류를 잘 찾는 것과 재학습 효과를 각각 평가하고, 새로운 분할 과제의 특징 재검증과 가시거리 제한 GT 평가를 후속안으로 설명한다. 공개 GitHub 샘플과 전체판 Google Drive 링크를 둔다. |
 
 ## 후속 연구 후보 · 오프라인 라벨 검수
 
-Sunny junction에서는 m-v6가 실제 교차로 유도 점선을 따라갔고, 시뮬레이터의 Semantic GT가 그 점선을 정지선에 해당하는 빨간색으로 기록했다. 이 사례에서 예측과 GT의 불일치는 라벨 오류를 발견하는 단서였다. 이를 사람이 라벨링한 영상에도 확장해, 같은 종류의 도로 표시를 장면마다 다르게 분류했거나 잘못 표기한 사례를 오프라인에서 우선 검수하는 용도를 검토한다. 사람 라벨에서의 탐지 성능은 후속 검증 과제다. [해당 프레임의 원본과 검수 근거](evidence.md#첫-화면의-세-가지-검수-결정)
+Sunny junction에서는 m-v6가 실제 교차로 유도 점선을 따라갔고, 시뮬레이터의 Semantic GT가 그 점선을 정지선에 해당하는 빨간색으로 기록했다. 이 사례에서 예측과 GT의 불일치는 라벨 오류를 발견하는 단서였다. 이를 사람이 라벨링한 영상에도 확장해, 같은 종류의 도로 표시를 장면마다 다르게 분류했거나 잘못 표기한 사례를 오프라인에서 우선 검수하는 용도를 검토한다. 사람 라벨에서의 탐지 성능은 후속 검증 과제다. [해당 프레임의 원본과 검수 근거](evidence.md#신규-장면-선별과-기존-라벨-검수)
 
 12월 7일 검수에서 1회차 후보 1,988장에 있는 점선 오표기를 교정했다. 동일한 4,096장 검수 예산으로 기존 GP 재학습 편입 목록은 그중 380장, 원 GT 실측 IoU가 낮은 순은 549장, GP 예측 IoU가 원 GT 실측을 가장 크게 웃돈 순은 638장을 회수했다. 일반도로 최종 시험에서는 이 유형의 확정 교정이 0건이어서 검출 회수율을 산출할 수 없다. 발표에서는 시뮬레이터 라벨의 후향적 검수 결과로 소개하고, 독립 교차로에서의 재현과 사람이 부여한 라벨에서의 검증을 확장 과제로 구분한다. [비교 조건과 전체 집계](../experiments/비교차로_환경임계_회차평가_20261205.md#12월-7일-교차로-점선-gt-교정과-오프라인-라벨-검수)
 

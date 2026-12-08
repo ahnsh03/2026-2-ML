@@ -1,0 +1,74 @@
+{
+  "method": "Random only; fixed single-reservoir cumulative sensitivity analysis",
+  "pool_seed": 20261208,
+  "pool": {
+    "day": 16384,
+    "transition": 2048,
+    "night": 2048
+  },
+  "pool_sha256": "bc2bc81cc5efb03237e02f545d000a79a5c4ce1d50a65f2658cf79f1e6379acf",
+  "roads": 136,
+  "weather_hour_pairs": 144,
+  "sampling": "uniform without replacement from remaining reservoir, GT and scores never consulted to rank or select",
+  "rounds": [
+    {
+      "round": 1,
+      "available": 20480,
+      "selected": 4096,
+      "seed": 8140,
+      "selected_sha256": "508d5213262126fe278466bc6d6e3a2e6f0abf109558afa417ec60fe24c34dbe",
+      "selected_dayparts": {
+        "night": 373,
+        "day": 3324,
+        "transition": 399
+      }
+    },
+    {
+      "round": 2,
+      "available": 16384,
+      "selected": 4096,
+      "seed": 8141,
+      "selected_sha256": "b76cb00348d68c446c72c9de56031def48e57eb4d2b228b49d30cc364d0d619f",
+      "selected_dayparts": {
+        "day": 3279,
+        "night": 407,
+        "transition": 410
+      }
+    },
+    {
+      "round": 3,
+      "available": 12288,
+      "selected": 4096,
+      "seed": 8142,
+      "selected_sha256": "d5793172da5d4c7627371c4b36d3ec8aa5cde5c59d10de11c81073bc46433210",
+      "selected_dayparts": {
+        "transition": 416,
+        "day": 3274,
+        "night": 406
+      }
+    }
+  ],
+  "new_per_round": 4096,
+  "train_steps_per_round": 10000,
+  "cosine_horizon": 18000,
+  "parent": "original m-v6 then own previous 10000-step model",
+  "parent_sha256": "a26311b3af4e92880f632509eff3c81defc1b95135f5b463c7a08e5b6e23d24b",
+  "batch": "4 new + 4 replay with original training membership and all previous admissions",
+  "evaluation": "original frozen confirmation, mv6_val, general_validation; per-round selected errors on parent",
+  "source_sha256": {
+    "round1": "0b8257b9e07da5cc9e6313d49d4f765a8df071a0f20dc52bb8d44f182f733e41",
+    "round2": "e6d73ee0f2449635020b0f3cebd6762d71bfbee58fefb53055d60fed4090a800",
+    "round3": "e13421bd7540f4d1378810571e98d805fad1ffa8a69ef45a8733fa8db33cc25a",
+    "mv6_train": "1173c9305b4be7cf29c4eee392b2ef09523a3705d9dee80ba6f0ba586df0e48c",
+    "mv6_val": "8e390ede8d062c1227911f6de05cb0b7a21742fa7ff066c1319510672b02e2d4",
+    "confirmation": "b879e571f3d9c1513ef8eee25b056d38b3e43f7d69ada418105fb470015a4c60",
+    "general_validation": "6a72af52d6e55b9d0c335e1ed4f65bf9adee00eace2bc4908f37cd2e80f5caa8"
+  },
+  "original_protocol_sha256": "a6d2a68b3d37faaffb7fd3807996478e25fcccb793a23325947d6758c8edfd28",
+  "pool_by_source": {
+    "round1": 6811,
+    "round2": 6845,
+    "round3": 6824
+  },
+  "selection_locked_before_training": true
+}

@@ -109,7 +109,7 @@ class CorrectedStudyPublicationTests(unittest.TestCase):
             folder = site / "results/independent"
             shutil.copytree(original / "results/independent", folder)
             shutil.copyfile(original / "index.html", site / "index.html")
-            for name in ("rd20-rounds.csv", "cumulative-rd-follow-up.csv"):
+            for name in ("rd20-rounds.csv", "cumulative-rd-follow-up.csv", "rd20-selection-replay.json"):
                 shutil.copyfile(original / "results" / name, folder.parent / name)
             with patch.object(render_results, "SITE", site):
                 render_results.main()
@@ -167,6 +167,11 @@ class CorrectedStudyPublicationTests(unittest.TestCase):
             for value in ("60.80%", "64.91%", "64.83%", "695", "265", "190", "4.26", "4.25476",
                           "original GPr3", "+2.11", "+3.88", "+2.18", "-0.16", "639 of 907", "248 of 1,228"):
                 self.assertIn(value, cumulative)
+            for value in ("4.11×", "2,856 (80.5%)", "695 (19.6%)"):
+                self.assertIn(value, cumulative)
+            self.assertIn("Which driving scenes would you review first?", intro)
+            self.assertIn("How does CURVE work?", page)
+            self.assertIn("Random sampling finds fewer errors as failures become rare", page)
             self.assertIn("random-only", cumulative)
             self.assertNotIn("0.45", cumulative)
             self.assertNotIn("68.64%", cumulative)
