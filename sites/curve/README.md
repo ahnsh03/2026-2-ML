@@ -8,7 +8,7 @@
 | [sites/curve/dist](dist/) | 빌드 없이 게시하는 영어 초안. [본문](dist/index.html), [스타일](dist/style.css), 공개 이미지와 글꼴을 포함한다. |
 | [sites/curve/demo](demo/) | 본문 확정 후 보조자료를 검토할 때 사용하는 조사 메모. |
 
-[CURVE Showcase](https://ahnsh03.github.io/2026-2-ML/showcase/)는 [별도 영어 사이트 소스](../lanes-in-focus/)에서 관리한다. [한국어판](../lanes-in-focus-ko/README.md)은 이전 실험을 정리한 스냅샷이다.
+[한국어판](../lanes-in-focus-ko/README.md)은 이전 실험을 정리한 스냅샷이다.
 
 저장소 루트에서 다음 명령으로 로컬 미리보기를 연다. 주소는 `http://127.0.0.1:8000/`이다.
 
