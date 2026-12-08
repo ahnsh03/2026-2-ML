@@ -432,8 +432,9 @@
 
       <section id="discussion" aria-labelledby="discussion-title">
         <h2 id="discussion-title">Lessons and limits</h2>
-        <h3>Finding errors is easier to verify than improving the model</h3>
-        <p>Finding a lane error makes a frame worth reviewing. Whether training on it improves the model is a separate question. We tested retrained models on 2,160 held-out frames balanced across roads, weather and time of day. A next experiment could vary the mix of difficult and typical frames at the same label budget. <a href="#retraining">Retraining results</a></p>
+        <h3 id="training-data-selection">Finding errors and choosing training examples are different tasks</h3>
+        <p>A low estimated IoU flags a frame where the lane model may have made a mistake. If the model misses the same marking in ten consecutive frames, a reviewer can confirm ten errors. The tenth frame, however, may add little new information for training.</p>
+        <p>With the same footage and labeling budget, we would compare two ways to choose training examples. One would take the frames with the lowest estimated IoU. The other would sample across IoU ranges and limit repeated scenes. We would then test both retrained models on the same 2,160 held-out frames and compare gains and losses by weather and time of day. <a href="#retraining">Retraining results</a></p>
         <h3>A new perception model changes what the estimator sees</h3>
         <p>Even a new checkpoint of the same lane model changes the mask probabilities that feed the GP. We recomputed these features and refitted the GP after each cumulative update. For a different segmentation task, lane coverage near the hood may say little about the target. We would choose regions and output features for the new classes, define the errors worth reviewing, then validate the estimator and recording thresholds on separate drives.</p>
         <h3>How far ahead should a lane label count?</h3>
