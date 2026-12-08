@@ -7,7 +7,7 @@
 <meta property="og:title" content="CURVE: Curating Unlabeled Road Video for Evaluation"><meta property="og:description" content="Explore lane masks, review yield and retraining results from the CURVE study at Inha University.">
 <link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/curve/"><meta property="og:url" content="https://ahnsh03.github.io/2026-2-ML/curve/">
 <meta property="og:type" content="website"><meta property="og:image" content="https://raw.githubusercontent.com/ahnsh03/2026-2-ML/main/sites/lanes-in-focus/dist/assets/frames/sunny-midday-rgb.webp">
-<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=2"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=2"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=53366f4214">
 <script defer src="cases.js"></script><script defer src="app.js"></script>
 </head>
 <body id="top"><a class="skip" href="#main">Skip to research</a>
@@ -36,8 +36,23 @@
   </nav>
 </header>
 <div class="review-highlight">
-  <p>GP found <strong>2.47×</strong> as many frames with important lane errors as random sampling.</p>
-  <p>Each method selected 12,288 frames for review. GP found 11,907 error frames and random sampling found 4,827.</p>
+  <div class="review-highlight-inner">
+    <p class="review-claim">
+      <span class="review-multiple">GP found <strong>2.47<span>×</span></strong></span>
+      <span class="review-description">as many frames with important lane errors as random sampling.</span>
+    </p>
+    <figure class="review-counts">
+      <figcaption>12,288 frames reviewed per method</figcaption>
+      <div class="review-count">
+        <span>Gaussian process</span><b>11,907</b>
+        <meter min="0" max="12288" value="11907" aria-hidden="true"></meter>
+      </div>
+      <div class="review-count">
+        <span>Random sampling</span><b>4,827</b>
+        <meter min="0" max="12288" value="4827" aria-hidden="true"></meter>
+      </div>
+    </figure>
+  </div>
 </div>
 </div></section>
 <section class="section wrap" id="method"><div class="section-head"><div><p class="eyebrow"><span class="rule"></span> Method</p><h2>From a frame to a training decision.</h2></div><p>While driving, CURVE sees the front-camera image and the predicted lane mask. Reference labels are used offline to check the ranking and train the next model.</p></div>
