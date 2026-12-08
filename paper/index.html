@@ -154,13 +154,23 @@
 
       <section id="abstract" aria-labelledby="flywheel-title">
         <h2 id="flywheel-title">How does CURVE work?</h2>
-        <p>One hour of driving at 30 frames per second produces 108,000 images. Which ones are worth tracing lane pixels on? CURVE makes that first decision while the camera is running. Reviewers and reference masks come in later.</p>
-        <h3>On the drive, save a clip for review</h3>
-        <p>TwinLiteNet+ Medium predicts lane pixels. A Gaussian process estimates how well that mask fits the scene and where errors are likely. If the review score stays high, the recorder saves a clip, including frames buffered just before the trigger.</p>
-        <h3>In the study, choose what would reach review</h3>
-        <p>We scored about 20,000 previously collected frames per round while their labels were hidden. Each method could send 4,096 frames to review. These frames stand in for the material a live recorder would send downstream. The experiment ranked individual frames across a collection. The live recorder decides as frames arrive and saves consecutive frames around each event.</p>
-        <h3>After selection, check the labels and update both models</h3>
-        <p>We fixed each review list before opening its reference masks, then counted errors and retrained the lane model using the selected and original training data. In the cumulative study, each branch carried its lane model forward. For the GP branch we recomputed features from the updated predictions and refitted the estimator using labels already reviewed.</p>
+        <p>One hour of driving at 30 frames per second produces 108,000 images. CURVE chooses which moments to save, then uses the reviewed examples to test whether the lane model improves.</p>
+        <ol class="flywheel-steps">
+          <li>
+            <h3>Read the scene</h3>
+            <p>TwinLiteNet+ Medium marks the pixels it thinks belong to a lane. CURVE takes 28 measurements from the camera image and that prediction, including the brightness of the hood and how the predicted markings differ between the near and far road.</p>
+          </li>
+          <li>
+            <h3>Estimate quality and prioritize review</h3>
+            <p>A Gaussian process (GP) uses those measurements to estimate how well the predicted lanes match the road markings and where mistakes are likely. During a drive, if the review score stays high, the recorder saves a clip that includes the moments leading up to the trigger.</p>
+            <p>To test that choice offline, we hid the labels on about 20,000 previously recorded frames per round. Each method could send 4,096 individual frames for review. Those frames stood in for the footage a live recorder would send.</p>
+          </li>
+          <li>
+            <h3>Attach labels and test an update</h3>
+            <p>Once each review list was fixed, we revealed the reference markings and counted the errors. We retrained the lane model on the selected frames alongside its original training data, then compared all four methods on the same held-out roads.</p>
+            <p>In the cumulative rounds, each method continued from its own previous lane model. For the GP, we recomputed features from the updated lane predictions and refitted the estimator using labels already reviewed.</p>
+          </li>
+        </ol>
       </section>
 
       <section id="method" aria-labelledby="estimator-title">

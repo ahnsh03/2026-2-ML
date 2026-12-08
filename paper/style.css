@@ -153,6 +153,11 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .review-figure img { display: block; width: 100%; height: auto; }
 .review-figure figcaption { color: var(--secondary); font-size: .94rem; line-height: 1.5; }
+.flywheel-steps { margin: 1.2rem 0 0; padding-left: 1.7rem; }
+.flywheel-steps li { padding-left: .3rem; }
+.flywheel-steps li + li { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.flywheel-steps li::marker { color: var(--link); font-weight: 650; }
+.flywheel-steps h3 { margin: 0 0 .4rem; }
 .method-steps { padding-left: 1.65rem; margin: 1.2rem 0; }
 .method-steps li { margin-top: .6rem; padding-left: .25rem; }
 .method-steps li::marker { color: var(--secondary); }
