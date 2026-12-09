@@ -7,16 +7,13 @@
 <meta property="og:title" content="CURVE — Curating Unlabeled Road Video for Evaluation"><meta property="og:description" content="Explore lane masks, review yield and retraining results from the CURVE study at Inha University.">
 <link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/showcase/"><meta property="og:url" content="https://ahnsh03.github.io/2026-2-ML/showcase/">
 <meta property="og:type" content="website"><meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/showcase/assets/frames/sunny-midday-gpr3.webp">
-<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=e978e7fa80">
+<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=f8f610c7c5">
 <script defer src="cases.js"></script><script defer src="app.js?v=4918053448"></script>
 </head>
 <body id="top"><a class="skip" href="#main">Skip to research</a>
 <header class="mast">
   <div class="wrap nav">
     <a class="brand" href="#top"><img src="assets/icon.png?v=8e77ba6a85" width="30" height="30" alt="">CURVE</a>
-    <nav aria-label="Page sections">
-      <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a>
-    </nav>
   </div>
 </header>
 <main id="main">
@@ -54,14 +51,22 @@
   </div>
 </div>
 </div></section>
-<section class="wrap section abstract-section" id="abstract" aria-labelledby="abstract-title">
+<article class="wrap showcase-study" aria-label="CURVE study">
+  <nav class="study-contents" aria-label="Page sections">
+    <a href="#abstract">Abstract</a>
+    <a href="#method">Method</a>
+    <a href="#results">Results</a>
+  </nav>
+<section class="study-chapter" id="abstract" aria-labelledby="abstract-title">
       <h2 id="abstract-title">Abstract</h2>
-      <p class="abstract-copy"><strong>CURVE (Curating Unlabeled Road Video for Evaluation)</strong> uses 28 camera and model-output features to estimate lane segmentation quality and prioritize frames for review. On 40,937 frames from two new MORAI drives, its Gaussian process (GP) estimated lane intersection over union (IoU) with a mean absolute error of 0.0623. Across three offline collections, GP found 11,907 important errors in 12,288 reviews (96.9%), compared with 4,827 (39.3%) for random sampling at the same budget. All three learned selectors beat their matched random controls on held-out roads in every independent retraining round. Random forest led the independent comparison with a mean IoU of 67.07%, and GP led the cumulative comparison at 69.09%, 0.45 percentage points above random at the final budget.</p>
+      <div class="study-chapter-body">
+        <p class="abstract-copy"><strong>CURVE (Curating Unlabeled Road Video for Evaluation)</strong> uses 28 camera and model-output features to estimate lane segmentation quality and prioritize frames for review. On 40,937 frames from two new MORAI drives, its Gaussian process (GP) estimated lane intersection over union (IoU) with a mean absolute error of 0.0623. Across three offline collections, GP found 11,907 important errors in 12,288 reviews (96.9%), compared with 4,827 (39.3%) for random sampling at the same budget. All three learned selectors beat their matched random controls on held-out roads in every independent retraining round. Random forest led the independent comparison with a mean IoU of 67.07%, and GP led the cumulative comparison at 69.09%, 0.45 percentage points above random at the final budget.</p>
+      </div>
     </section>
-<section class="section wrap" id="method" aria-labelledby="method-title"><div class="section-head">
-  <div><h2 id="method-title">Method</h2></div>
-  <p>During a drive, CURVE estimates lane-mask quality and saves clips for review. In the offline study, each selector froze its frame list before we opened the labels.</p>
-</div>
+<section class="study-chapter" id="method" aria-labelledby="method-title">
+  <h2 id="method-title">Method</h2>
+  <div class="study-chapter-body">
+    <p class="chapter-lead">During a drive, CURVE estimates lane-mask quality and saves clips for review. In the offline study, each selector froze its frame list before we opened the labels.</p>
 <div class="method-layout"><figure class="roi" id="feature-regions"><div class="roi-photo"><img src="assets/frames/sunny-midday-regions.webp" width="640" height="360" loading="lazy" alt="A sunny straight road divided into nine regions. The upper band, horizon band, far road and near road each split at the center. The hood forms one region.">
           <span class="roi-label upper" aria-hidden="true">Upper band</span>
           <span class="roi-label horizon" aria-hidden="true">Horizon band</span>
@@ -75,13 +80,13 @@
           <li><h3>Attach labels and test an update</h3><p>Each method selected 4,096 frames per collection. We attached pixel labels, retrained the lane model, and evaluated every method on the same 2,160 held-out test frames.</p></li>
         </ol></div>
   <p class="note">The offline study used 61,417 eligible candidates across three collections and a separate 2,160-frame test set. <a href="../paper/#dataset">Dataset and study design</a></p>
+  </div>
 </section>
-<section id="results" aria-labelledby="results-title">
-  <div class="wrap section" id="quantitative">
-    <div class="section-head">
-      <div><h2 id="results-title">Results</h2></div>
-      <p>Each selector received the same review budget. Independent runs restarted from the same lane model. Cumulative runs carried each method’s checkpoint into the next round.</p>
-    </div>
+<section class="study-chapter" id="results" aria-labelledby="results-title">
+  <h2 id="results-title">Results</h2>
+  <div class="study-chapter-body">
+  <div id="quantitative">
+    <p class="chapter-lead">Each selector received the same review budget. Independent runs restarted from the same lane model. Cumulative runs carried each method’s checkpoint into the next round.</p>
     <div class="result-switch" role="group" aria-label="Quantitative result">
       <button type="button" data-result="quality" aria-pressed="true">Quality estimation</button>
       <button type="button" data-result="review" aria-pressed="false">Error retrieval</button>
@@ -141,7 +146,7 @@
 </details>
 <details class="aside-detail"><summary>Which checkpoint does each name identify?</summary><p><b>baseline</b> is the original m-v6. The prefix names the data selector (RD, OLS, RF or GP) and r1, r2 or r3 counts cumulative rounds. GPr3 is the lane model trained on three successive GP selections, with 12,288 new labels in total. <a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/experiments/controlled-202612/cumulative-weights.csv">Checkpoint and parent hashes</a></p></details>
 </div>
-<section id="frames" class="frame-section" aria-labelledby="frames-title"><div class="wrap section">
+<section id="frames" class="frame-section" aria-labelledby="frames-title"><div class="result-section-body">
 <div class="section-head">
   <div><h3 id="frames-title" class="result-subheading">Lane predictions before and after retraining</h3></div>
   <p>Drag the divider to compare Baseline and GPr3 on the same frame. Select Ground truth to check either prediction against the corrected mask.</p>
@@ -158,7 +163,7 @@
 <p class="case-caption" id="case-caption" aria-live="polite">GPr3 gained 5.20 percentage points on this frame.</p><a href="assets/frame-evidence.json">Frame measurements and checkpoint IDs</a></div></div>
 <p class="note">These six frames illustrate individual gains on different road links. Both models use the same corrected reference mask. Summary scores above use the full 2,160-frame test set.</p>
 </div></section>
-<section class="demo-section" id="demo" aria-labelledby="demo-title"><div class="wrap section"><div class="section-head">
+<section class="demo-section" id="demo" aria-labelledby="demo-title"><div class="result-section-body"><div class="section-head">
   <div><h3 id="demo-title" class="result-subheading">The recorder on a live drive</h3></div>
   <p>When the simulator switches from clear daylight to snow before dawn, CURVE flags the scene for review and saves a clip.</p>
 </div>
@@ -169,7 +174,9 @@
 <button type="button" data-seek="33.4"><time>00:33.4</time><span>The clip closes as daylight returns</span></button>
 <p>At the trigger, estimated IoU was 0.505 against a 0.70 cutoff. The recorder saved 79 original camera frames for this event and wrote zero idle frames to disk.</p><a href="assets/monitor/straight-drive.json">Recording log</a>
 </div></div></div></section>
+  </div>
 </section>
+</article>
 </main>
 <aside aria-label="Study resources">
 <section class="wrap section" id="resources">
