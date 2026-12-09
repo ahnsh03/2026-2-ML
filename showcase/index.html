@@ -7,18 +7,18 @@
 <meta property="og:title" content="CURVE — Curating Unlabeled Road Video for Evaluation"><meta property="og:description" content="Explore lane masks, review yield and retraining results from the CURVE study at Inha University.">
 <link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/showcase/"><meta property="og:url" content="https://ahnsh03.github.io/2026-2-ML/showcase/">
 <meta property="og:type" content="website"><meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/showcase/assets/frames/sunny-midday-gpr3.webp">
-<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=c62652e073">
+<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=724a563de7">
 <script defer src="cases.js"></script><script defer src="app.js?v=4918053448"></script>
 </head>
 <body id="top"><a class="skip" href="#main">Skip to research</a>
+<div class="showcase-cover">
 <header class="mast">
   <div class="wrap nav">
     <a class="brand" href="#top"><img src="assets/icon.png?v=8e77ba6a85" width="30" height="30" alt="">CURVE</a>
   </div>
 </header>
-<main id="main">
-<section class="opening" aria-labelledby="title"><div class="wrap">
-<header class="paper-intro">
+<section class="opening" aria-labelledby="title">
+<header class="wrap paper-intro">
   <h1 id="title"><span class="paper-mark">CURVE:</span> <span class="paper-title">Curating Unlabeled Road Video for Evaluation</span></h1>
   <ul class="authors" aria-label="Authors in credit order">
     <li>Seunghyun Ahn</li><li>Wontae Jang</li><li>Jaeho Son</li>
@@ -50,7 +50,9 @@
     </figure>
   </div>
 </div>
-</div></section>
+</section>
+</div>
+<main id="main">
 <article class="wrap showcase-study" aria-label="CURVE study">
 <section class="study-chapter" id="abstract" aria-labelledby="abstract-title">
       <h2 id="abstract-title">Abstract</h2>
@@ -74,7 +76,7 @@
           <li><h3>Estimate quality and rank frames</h3><p>The shared 28 features support estimates of whole-frame lane IoU and near, far, and upper-image or hood errors. In the offline comparison, ordinary least squares (OLS), random forest (RF), and GP used the same inputs.</p></li>
           <li><h3>Attach labels and test an update</h3><p>Each method selected 4,096 frames per collection. We attached pixel labels, retrained the lane model, and evaluated every method on the same 2,160 held-out test frames.</p></li>
         </ol></div>
-  <p class="note">The offline study used 61,417 eligible candidates across three collections and a separate 2,160-frame test set. <a href="../paper/#dataset">Dataset and study design</a></p>
+  <p class="note">The offline study used 61,417 eligible candidates across three collections and a separate 2,160-frame test set.</p>
   </div>
 </section>
 <section class="study-chapter" id="results" aria-labelledby="results-title">
@@ -93,7 +95,7 @@
         <div class="result-text"><h3>GP gave the closest quality estimates.</h3><p>On two new collection drives, GP had a mean absolute error of <strong>0.0623</strong>, compared with 0.0707 for RF and 0.0875 for OLS. Estimates were within 0.10 IoU of the reference on 32,351 of 40,937 frames (79.0%).</p>
         <p>We trained the estimators on earlier labeled frames from different road splits. The two new drives revisited the same 69 road links.</p>
         <a href="results/quality-diagnostics.csv">Quality estimation metrics (CSV)</a></div>
-        <figure class="chart result-figure"><img loading="lazy" src="../paper/results/independent/estimated-vs-measured.svg" alt="Density of GP estimated lane IoU against measured IoU for the two new drives"><figcaption>Predicted versus measured lane IoU on 40,937 frames.</figcaption></figure>
+        <figure class="chart result-figure"><img loading="lazy" src="results/estimated-vs-measured.svg" alt="Density of GP estimated lane IoU against measured IoU for the two new drives"><figcaption>Predicted versus measured lane IoU on 40,937 frames.</figcaption></figure>
       </article>
 <article class="result" id="result-review">
         <div class="result-text"><h3>Learned selectors found more errors in the same 12,288 reviews.</h3><p>GP found <strong>11,907</strong> important error frames, versus <strong>4,827</strong> for random sampling. RF found the most at 11,957. An important error is a missed or falsely detected near lane, or a false lane detection in the upper image or on the hood.</p><p>GP recovered 50.02% of all 23,803 confirmed important error frames. Random sampling recovered 20.28%.</p><a href="results/selection.csv">Review counts by collection (CSV)</a></div>
@@ -137,7 +139,7 @@
 <details class="aside-detail">
   <summary>How did GP and random sampling compare on the same RD20 pool?</summary>
   <p>In a replay of round one, both methods selected 4,096 frames from the same pool using the same starting lane model. GP found 2,856 important errors and random sampling found 695. The replay compares which frames were reviewed. The RD20 retraining scores are from the random-only run.</p>
-  <a href="../paper/results/rd20-selection-replay.json">Same-pool selection replay (JSON)</a>
+  <a href="results/rd20-selection-replay.json">Same-pool selection replay (JSON)</a>
 </details>
 <details class="aside-detail"><summary>Which checkpoint does each name identify?</summary><p><b>baseline</b> is the original m-v6. The prefix names the data selector (RD, OLS, RF or GP) and r1, r2 or r3 counts cumulative rounds. GPr3 is the lane model trained on three successive GP selections, with 12,288 new labels in total. <a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/experiments/controlled-202612/cumulative-weights.csv">Checkpoint and parent hashes</a></p></details>
 </div>
