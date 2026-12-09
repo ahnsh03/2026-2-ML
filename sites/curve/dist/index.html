@@ -61,26 +61,26 @@
         <div class="chapter-body">
           <section id="scene-comparison" aria-labelledby="teaser-title">
             <h3 id="teaser-title">Which driving scenes would you review first?</h3>
-            <p class="figure-intro">One hour of driving at 30 frames per second produces 108,000 images. For each scene, decide whether to send it for review. Then compare the baseline lane prediction with the simulator’s label and see whether CURVE selected it.</p>
+            <p class="figure-intro">One hour of driving at 30 frames per second produces 108,000 images. Compare the camera image on the left with the baseline lane prediction on the right. Would you send this scene for review? Make a choice to see whether CURVE selected it.</p>
             <div class="inspector" id="frame-inspector" hidden>
               <div class="inspector-canvas">
                 <div class="inspector-photo" id="frame-photo">
                   <img id="frame-left" src="assets/hood-reflection/camera.webp" width="640" height="360" alt="A clear road bending away from the car at dawn.">
-                  <div class="inspector-overlay" hidden><img id="frame-right" width="640" height="360" alt=""></div>
+                  <div class="inspector-overlay"><img id="frame-right" src="assets/hood-reflection/prediction.webp" width="640" height="360" alt="Baseline lane prediction on the same road."></div>
                   <span class="frame-tag" id="left-tag">Camera RGB</span>
-                  <span class="frame-tag" id="right-tag" hidden></span>
-                  <span class="frame-divider" aria-hidden="true" hidden><span>↔</span></span>
-                  <input id="frame-split" type="range" min="0" max="100" value="50" aria-label="Comparison divider" hidden>
+                  <span class="frame-tag" id="right-tag">Baseline</span>
+                  <span class="frame-divider" aria-hidden="true"><span>↔</span></span>
+                  <input id="frame-split" type="range" min="0" max="100" value="50" aria-label="Comparison divider">
                 </div>
-                <div class="frame-controls" id="frame-controls" hidden>
+                <div class="frame-controls" id="frame-controls">
                   <label>Compare <select id="frame-pair">
-                    <option value="prediction-reference">Baseline / Ground truth</option>
                     <option value="camera-prediction">Camera RGB / Baseline</option>
+                    <option value="prediction-reference">Baseline / Ground truth</option>
                     <option value="camera-reference">Camera RGB / Ground truth</option>
                   </select></label>
                   <label class="frame-zoom"><input id="scene-zoom" type="checkbox"> Enlarge detail</label>
                 </div>
-                <p id="frame-help" class="inspector-help" hidden>Drag the divider or use the arrow keys to compare the same road markings.</p>
+                <p id="frame-help" class="inspector-help">Drag the divider or use the arrow keys to compare the same road markings.</p>
               </div>
 
               <div class="inspector-side">
@@ -133,7 +133,7 @@
                     <div><dt id="frame-measure-label">Measured IoU</dt><dd id="frame-measure"></dd></div>
                   </dl>
                   <p class="inspector-help">The GP estimates quality before labeling. Measured IoU is the overlap between the baseline lane mask and the selected reference, on a scale from 0 to 1.</p>
-                  <button id="frame-reset" class="frame-text-button" type="button">Back to camera RGB</button>
+                  <button id="frame-reset" class="frame-text-button" type="button">Try this scene again</button>
                 </div>
                 <span class="visually-hidden" role="status" id="frame-announcement"></span>
               </div>
@@ -475,7 +475,7 @@
       </section>
     </article>
   </main>
-  <script src="scene-inspector.js"></script>
+  <script src="scene-inspector.js?v=299e99ea22da"></script>
   <script>
     const player = document.getElementById("recorder-video");
     document.querySelector(".chapters").addEventListener("click", event => {

@@ -20,7 +20,7 @@ GitHub Pages에서 논문형은 `/paper/`, 시각 중심형은 `/showcase/`를 �
 
 게시할 때는 소스 저장소 루트에서 `python3 sites/stage_pages.py /path/to/gh-pages-checkout`을 실행한다. 최신 `gh-pages` 체크아웃에 두 사이트와 이전 주소의 연결 파일을 배치한다. 이전에 공유한 이미지·영상·CSV는 기존 주소에서도 열 수 있도록 배포 브랜치에 보존한다. 같은 명령에 빈 미리보기 디렉터리를 주고 그 폴더에서 `python3 -m http.server`를 실행하면 두 버전의 경로를 함께 확인할 수 있다.
 
-Motivation에서는 여섯 장면의 RGB를 보고 검수 여부를 고른 뒤, m-v6 예측과 정답을 대조할 수 있다. 폭우 속에서도 차선을 잘 찾은 경우와 차선 오검출을 GP가 놓친 경우를 함께 담았다. Results의 오프라인 검수 사례에서는 같은 교차로 예측에 원본·교정 라벨을 번갈아 적용한다. [프레임별 근거](dist/results/independent/scene-decisions.json) · [선별과 라벨 검수 근거](../../docs/project-page/evidence.md#신규-장면-선별과-기존-라벨-검수)
+Motivation에서는 여섯 장면 각각에서 원본 RGB와 m-v6 예측을 먼저 비교한다. 정답 마스크로 전환하거나, 검수 여부를 고른 뒤 GP의 실제 선택을 확인할 수 있다. 폭우 속에서도 차선을 잘 찾은 경우와 차선 오검출을 GP가 놓친 경우를 함께 담았다. Results의 오프라인 검수 사례에서는 같은 교차로 예측에 원본·교정 라벨을 번갈아 적용한다. [프레임별 근거](dist/results/independent/scene-decisions.json) · [선별과 라벨 검수 근거](../../docs/project-page/evidence.md#신규-장면-선별과-기존-라벨-검수)
 
 ## 실험 수치 갱신
 
