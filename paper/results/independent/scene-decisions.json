@@ -141,29 +141,6 @@
       "near_fn": true,
       "near_fp": true,
       "off_fp": false
-    },
-    {
-      "case": "covered-road",
-      "frame_id": "fc13d8e91e98f4c8b5eca54e5d2a87b50a866aba56763b9be8c9a3bfca917fde",
-      "collection": "round1",
-      "link": "A2256W000392",
-      "weather": "Sunny",
-      "hour": 13,
-      "semantic_sha256": "bdd6e65922e421f47ed11bc5b41d09bebc4c48210b6c4ec67c992b7a1d047efe",
-      "estimated_iou": 0.6026899607995038,
-      "pixel_counts": [
-        368,
-        1487,
-        285
-      ],
-      "measured_iou": 0.17196261682242991,
-      "selected_for_review": false,
-      "review_budget": 4096,
-      "important_error": true,
-      "near_fn": false,
-      "near_fp": true,
-      "off_fp": false,
-      "section": "discussion"
     }
   ],
   "label_audit": {

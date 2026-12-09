@@ -456,17 +456,6 @@
         <div class="chapter-body">
           <section aria-labelledby="discussion-title">
             <h3 id="discussion-title">Lessons and limits</h3>
-            <h4 id="covered-road-frames">A lane error that CURVE missed</h4>
-            <!-- BEGIN missed-case results -->
-            <p>On this covered roadway, the baseline marked part of the crosswalk on the right as a lane. The GP estimated an IoU of 0.603. The ground truth gave 0.172. This error fell outside the 4,096 frames selected for review in the first collection.</p>
-            <!-- END missed-case results -->
-            <details class="result-detail"><summary>Compare the covered roadway masks</summary>
-              <div class="audit-figures">
-                <figure><a href="assets/covered-road/prediction.webp"><img loading="lazy" src="assets/covered-road/prediction.webp" width="640" height="360" alt="The baseline marks extra lane pixels on the right near the car."></a><figcaption>Baseline prediction</figcaption></figure>
-                <figure><a href="assets/covered-road/reference.webp"><img loading="lazy" src="assets/covered-road/reference.webp" width="640" height="360" alt="The reference shows a narrower lane marking on the right."></a><figcaption>Ground truth</figcaption></figure>
-              </div>
-              <p class="source"><a href="assets/covered-road/camera.webp">View the camera image</a></p>
-            </details>
             <h4 id="training-data-selection">Finding errors and choosing training examples are different tasks</h4>
             <p>A low estimated IoU flags a frame where the lane model may have made a mistake. If the model misses the same marking in ten frames in a row, a reviewer can confirm ten errors. The tenth frame, however, may add little new information for training.</p>
             <p>With the same footage and labeling budget, we would compare two ways to choose training examples. One would take the frames with the lowest estimated IoU. The other would sample across IoU ranges and limit repeated scenes. We would then test both retrained models on the same 2,160 held-out frames and compare gains and losses by weather and time of day. <a href="#retraining">Retraining results</a></p>
