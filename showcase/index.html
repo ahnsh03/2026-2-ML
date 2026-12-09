@@ -7,8 +7,8 @@
 <meta property="og:title" content="CURVE — Curating Unlabeled Road Video for Evaluation"><meta property="og:description" content="Explore lane masks, review yield and retraining results from the CURVE study at Inha University.">
 <link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/showcase/"><meta property="og:url" content="https://ahnsh03.github.io/2026-2-ML/showcase/">
 <meta property="og:type" content="website"><meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/showcase/assets/frames/sunny-midday-gpr3.webp">
-<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=724a563de7">
-<script defer src="cases.js"></script><script defer src="app.js?v=4918053448"></script>
+<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=dba6dd705a">
+<script defer src="cases.js?v=8aa326ac02"></script><script defer src="app.js?v=4918053448"></script>
 </head>
 <body id="top"><a class="skip" href="#main">Skip to research</a>
 <div class="showcase-cover">
@@ -149,16 +149,16 @@
   <p>Drag the divider to compare Baseline and GPr3 on the same frame. Select Ground truth to check either prediction against the corrected mask.</p>
 </div>
 <div class="inspector">
-<div class="viewer"><div class="frame-bar"><span class="mono">Driving example</span><span class="mono" id="frame-time">13:00 · Sunny</span></div>
-<div class="compare" id="compare"><img id="compare-base" src="assets/frames/sunny-midday-baseline.webp" width="640" height="360" loading="lazy" alt="Baseline lane prediction on the front-camera frame"><img id="compare-overlay" class="comparison-overlay" src="assets/frames/sunny-midday-gpr3.webp" width="640" height="360" loading="lazy" alt="GPr3 lane prediction on the same camera frame"><span class="left-label" id="base-name">Baseline</span><span class="right-label" id="layer-name">GPr3</span><div class="divider"><span aria-hidden="true">‹ ›</span></div><input id="divider-control" type="range" min="0" max="100" value="50" aria-label="Position of image comparison divider" aria-valuetext="50 percent left view"></div>
+<div class="viewer"><div class="frame-bar"><span class="mono">Driving example</span><span class="mono" id="frame-time">07:00 · Rainy</span></div>
+<div class="compare" id="compare"><img id="compare-base" src="assets/frames/rainy-morning-baseline.webp" width="640" height="360" loading="lazy" alt="Baseline lane prediction on the front-camera frame"><img id="compare-overlay" class="comparison-overlay" src="assets/frames/rainy-morning-gpr3.webp" width="640" height="360" loading="lazy" alt="GPr3 lane prediction on the same camera frame"><span class="left-label" id="base-name">Baseline</span><span class="right-label" id="layer-name">GPr3</span><div class="divider"><span aria-hidden="true">‹ ›</span></div><input id="divider-control" type="range" min="0" max="100" value="50" aria-label="Position of image comparison divider" aria-valuetext="50 percent left view"></div>
 <div class="frame-controls">
 <label for="base-layer">Left</label><select id="base-layer"><option value="rgb">Camera RGB</option><option value="baseline" selected>Baseline</option><option value="gt">Ground truth</option></select>
 <label for="layer">Right</label><select id="layer"><option value="baseline">Baseline</option><option value="gpr3" selected>GPr3</option><option value="gt">Ground truth</option></select>
 </div><div id="legend" class="legend"><span><i class="teal"></i> White and yellow lane pixels</span></div></div>
-<div class="case-info"><p class="eyebrow">Scene selection</p><label class="sr" for="scene">Select a recorded scene</label><select id="scene"><option value="0">Sunny midday</option><option value="1">Rainy morning</option><option value="2">Snowy afternoon</option><option value="3">Foggy morning</option><option value="4">Cloudy dusk</option><option value="5">Stormy morning</option></select>
-<div class="thumbs" aria-label="Scene thumbnails"></div><div class="case-stats" id="frame-scores"><div><small>Baseline IoU</small><b id="baseline-iou">56.96%</b></div><div id="gpr3-score"><small>GPr3 IoU</small><b id="gpr3-iou">62.16%</b></div></div>
-<p class="case-caption" id="case-caption" aria-live="polite">GPr3 gained 5.20 percentage points on this frame.</p><a href="assets/frame-evidence.json">Frame measurements and checkpoint IDs</a></div></div>
-<p class="note">These six frames illustrate individual gains on different road links. Both models use the same corrected reference mask. Summary scores above use the full 2,160-frame test set.</p>
+<div class="case-info"><p class="eyebrow">Scene selection</p><label class="sr" for="scene">Select a recorded scene</label><select id="scene"><option value="0">Rainy morning</option><option value="1">Stormy morning</option><option value="2">Sunny midday</option></select>
+<div class="thumbs" aria-label="Scene thumbnails"></div><div class="case-stats" id="frame-scores"><div><small>Baseline IoU</small><b id="baseline-iou">50.66%</b></div><div id="gpr3-score"><small>GPr3 IoU</small><b id="gpr3-iou">68.36%</b></div></div>
+<p class="case-caption" id="case-caption" aria-live="polite">GPr3 gained 17.70 percentage points on this frame.</p><a href="assets/frame-evidence.json">Frame measurements and checkpoint IDs</a></div></div>
+<p class="note">These three frames show gains of at least 5 percentage points on different road links. Both models use the same corrected reference mask. Summary scores above use the full 2,160-frame test set.</p>
 </div></section>
 <section class="demo-section" id="demo" aria-labelledby="demo-title"><div class="result-section-body"><div class="section-head">
   <div><h3 id="demo-title" class="result-subheading">The recorder on a live drive</h3></div>
