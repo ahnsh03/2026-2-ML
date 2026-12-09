@@ -306,7 +306,7 @@
   ],
   "split": "Six illustrative candidate-collection frames from the controlled study, across six distinct road links. None is in the original baseline training or cumulative GPr3 training membership. Quantitative final-test results are measured separately on 2,160 held-out frames.",
   "selection": "Purposive examples of improvement with visible lane markings on six distinct straight roads. Four previously chosen cases are retained. For sunny and rainy views, two earlier examples were replaced after screening 79 sunny and 48 rainy frames and comparing their actual baseline and GPr3 IoUs. This gallery is conditioned on gains and does not estimate how often GPr3 improves. Use the separate fixed final test for aggregate performance.",
-  "iou_definition": "Frame-level intersection / union of predicted and corrected reference white/yellow lane pixels at 640 \u00d7 360.",
+  "iou_definition": "Frame-level intersection / union of predicted and corrected reference white/yellow lane pixels at 640 × 360.",
   "mask_rules": "Semantic color white or yellow after nearest-neighbor resize; take road-marking argmax classes 1 and 2; exclude 12 top and bottom padding rows.",
   "preprocessing": "Original Camera-1 RGB encoded and decoded once with OpenCV JPEG quality 90, then project letterbox preprocessing. Mask overlay and camera view share the same original RGB resized with area interpolation.",
   "original_camera_wh": [
@@ -353,6 +353,14 @@
       "near_left",
       "near_right",
       "hood"
+    ]
+  },
+  "showcase_gallery": {
+    "selection": "Verified frames with a gain of at least 5 percentage points in lane IoU, listed in descending order of gain.",
+    "cases": [
+      "rainy-morning",
+      "stormy-morning",
+      "sunny-midday"
     ]
   }
 }
