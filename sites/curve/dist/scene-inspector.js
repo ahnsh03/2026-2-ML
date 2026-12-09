@@ -7,6 +7,7 @@
   const pair = get('frame-pair');
   const split = get('frame-split');
   const zoom = get('scene-zoom');
+  const verdict = get('frame-verdict');
   let activeButton = gallery[0];
   let scene;
 
@@ -48,7 +49,6 @@
     pair.selectedIndex = 0;
     zoom.checked = false;
     split.value = split.defaultValue;
-    get('frame-announcement').textContent = '';
     get('frame-guess').hidden = false;
     get('frame-result').hidden = true;
     paint();
@@ -58,19 +58,18 @@
     const row = scores[scene.dataset.record];
     get('frame-estimate').textContent = row.estimated_iou.toFixed(3);
     get('frame-measure').textContent = row.measured_iou.toFixed(3);
-    const choice = get('frame-choice');
-    choice.hidden = !guess;
-    choice.textContent = guess ? 'Your choice · ' + guess : '';
+    const answer = row.important_error ? 'Review this frame.' : 'Skip for now.';
+    const correct = guess === (row.important_error ? 'Review' : 'Pass');
+    verdict.dataset.outcome = guess ? (correct ? 'correct' : 'incorrect') : 'revealed';
+    verdict.textContent = guess ? (correct ? 'Correct! ' : 'Not quite. ') + answer : answer;
     get('frame-guess').hidden = true;
     get('frame-result').hidden = false;
-    get('frame-announcement').textContent = scene.textContent.trim() + ' GP estimate ' +
-      get('frame-estimate').textContent + '. Measured IoU ' + get('frame-measure').textContent + '.';
   }
 
   gallery.forEach(button => button.addEventListener('click', () => selectScene(button)));
   root.querySelectorAll('[data-guess]').forEach(button => button.addEventListener('click', () => {
-    reveal(button.dataset.guess ? button.textContent.trim() : '');
-    split.focus({preventScroll: true});
+    reveal(button.dataset.guess);
+    verdict.focus({preventScroll: true});
   }));
   get('frame-reset').addEventListener('click', () => {
     selectScene(activeButton);
@@ -86,8 +85,12 @@
     const button = gallery.find(item => item === target || get(item.getAttribute('aria-controls')).contains(target));
     if (!button) return;
     selectScene(button);
-    if (target !== button) reveal('');
-    target.scrollIntoView();
+    if (target === button) {
+      button.scrollIntoView();
+    } else {
+      reveal('');
+      verdict.scrollIntoView();
+    }
   }
 
   selectScene(activeButton);

@@ -38,7 +38,11 @@
       ],
       "measured_iou": 0.052028491793124805,
       "selected_for_review": true,
-      "review_budget": 4096
+      "review_budget": 4096,
+      "important_error": true,
+      "near_fn": true,
+      "near_fp": false,
+      "off_fp": true
     },
     {
       "case": "storm-approach",
@@ -52,7 +56,11 @@
       ],
       "measured_iou": 0.8849307322589766,
       "selected_for_review": false,
-      "review_budget": 4096
+      "review_budget": 4096,
+      "important_error": false,
+      "near_fn": false,
+      "near_fp": false,
+      "off_fp": false
     },
     {
       "case": "snowy-midday",

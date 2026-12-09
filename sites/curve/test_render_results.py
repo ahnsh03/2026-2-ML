@@ -171,6 +171,8 @@ class CorrectedStudyPublicationTests(unittest.TestCase):
             for case in decisions:
                 if case["case"] in scores:
                     rendered = scores[case["case"]]
+                    self.assertIs(type(rendered["important_error"]), bool)
+                    self.assertEqual(rendered["important_error"], any(case[key] for key in ("near_fn", "near_fp", "off_fp")))
                     self.assertEqual(rendered["estimated_iou"], case["estimated_iou"])
                     counts = case["pixel_counts"]
                     self.assertAlmostEqual(rendered["measured_iou"], counts[0] / sum(counts))

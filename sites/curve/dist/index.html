@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/paper/assets/hood-reflection/prediction.webp">
   <title>CURVE: Curating Unlabeled Road Video for Evaluation</title>
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4be8f792c33d">
+  <link rel="stylesheet" href="style.css?v=fc168c75e2bb">
 </head>
 <body>
   <a class="skip" href="#scene-comparison">Skip to the driving examples</a>
@@ -63,7 +63,7 @@
         <div class="chapter-body">
           <section id="scene-comparison" aria-labelledby="teaser-title">
             <h3 id="teaser-title">Which driving scenes would you review first?</h3>
-            <p class="figure-intro">One hour of driving at 30 frames per second produces 108,000 images. Compare the camera image on the left with the baseline lane prediction on the right. Would you send this scene for review? Make a choice to see whether CURVE selected it.</p>
+            <p class="figure-intro">One hour of driving at 30 frames per second produces 108,000 images. Compare the camera image on the left with the predicted lanes on the right. Would you review this frame for a missed or falsely marked lane? Make your choice, then see what the reference mask shows.</p>
             <div class="inspector" id="frame-inspector" hidden>
               <div class="inspector-canvas">
                 <div class="inspector-photo" id="frame-photo">
@@ -105,29 +105,23 @@
                   <button class="frame-text-button" type="button" data-guess="">Reveal without guessing</button>
                 </div>
                 <div id="frame-result" class="frame-decision" hidden>
-                  <p id="frame-choice" hidden></p>
+                  <h4 id="frame-verdict" tabindex="-1"></h4>
                   <div id="hood-reflection" class="frame-case" data-record="hood-reflection" data-prediction="prediction.webp" data-reference="reference.webp" hidden>
-                    <h4>Review the clear road</h4>
                     <p>The baseline drew a lane on a hood reflection and missed much of the bend. The GP flagged this frame for review. <a href="#feature-regions">See the regions used to estimate quality</a>.</p>
                   </div>
                   <div id="storm-approach-frames" class="frame-case" data-record="storm-approach" data-prediction="m-v6.png" data-reference="GT_lane_overlay.png" hidden>
-                    <h4>The model follows the lanes in heavy rain</h4>
-                    <p>The baseline followed the lane markings through heavy rain. The GP estimated high lane IoU and skipped this frame.</p>
+                    <p>Even in heavy rain, the predicted lines follow the markings in the reference mask. The GP skipped this frame.</p>
                   </div>
                   <div id="snowy-midday-frames" class="frame-case" data-record="snowy-midday" data-prediction="prediction.webp" data-reference="reference.webp" hidden>
-                    <h4>The model follows the lanes in snow</h4>
-                    <p>The baseline follows both sides of the lane as the road rises. The GP left this frame out of the review set. The reference mask confirms a close match.</p>
+                    <p>The baseline follows both sides of the lane as the snowy road rises. The reference mask confirms a close match, and the GP skipped this frame.</p>
                   </div>
                   <div id="cloudy-dawn-frames" class="frame-case" data-record="cloudy-dawn" data-prediction="prediction.webp" data-reference="reference.webp" hidden>
-                    <h4>The model misses most of the markings</h4>
-                    <p>The headlights show lane markings just ahead. The baseline marked almost none of the lane pixels in the reference. The GP selected this frame.</p>
+                    <p>The headlights reveal lane markings just ahead, but the baseline missed almost all of them. The reference mask shows the missing lines. The GP selected this frame.</p>
                   </div>
                   <div id="cloudy-dusk-frames" class="frame-case" data-record="cloudy-dusk" data-prediction="prediction.webp" data-reference="reference.webp" hidden>
-                    <h4>The model follows the right edge at dusk</h4>
-                    <p>Cloudy dawn and Cloudy dusk share a weather label. On this road at dusk, the baseline traces the solid line on the right and picks up the nearest lane dash. The GP skipped this frame. The reference confirms that the model found most of the lane pixels.</p>
+                    <p>The baseline traces the solid line on the right and picks up the nearest lane dash. The reference confirms that it found most of the marked pixels. The GP skipped this frame.</p>
                   </div>
                   <div id="storm-underpass-frames" class="frame-case" data-record="storm-underpass" data-prediction="prediction.webp" data-reference="reference.webp" hidden>
-                    <h4>Review the lanes beneath the overpass</h4>
                     <p>Both this frame and the Heavy rain example show a storm. Under the overpass, the baseline missed real markings and drew extra lane pixels near the car. The GP sent this frame for review.</p>
                   </div>
                   <dl class="frame-metrics">
@@ -137,11 +131,10 @@
                   <p class="inspector-help">The GP estimates quality before labeling. Measured IoU is the overlap between the baseline lane mask and the selected reference, on a scale from 0 to 1.</p>
                   <button id="frame-reset" class="frame-text-button" type="button">Try this scene again</button>
                 </div>
-                <span class="visually-hidden" role="status" id="frame-announcement"></span>
               </div>
             </div>
             <!-- BEGIN case results -->
-            <script type="application/json" id="frame-score-data">{"hood-reflection": {"estimated_iou": 0.12231119676877333, "measured_iou": 0.052028491793124805}, "storm-approach": {"estimated_iou": 0.8227922313734981, "measured_iou": 0.8849307322589766}, "snowy-midday": {"estimated_iou": 0.8203002001019717, "measured_iou": 0.8953623188405797}, "cloudy-dawn": {"estimated_iou": 0.11443778987302977, "measured_iou": 0.03098106712564544}, "cloudy-dusk": {"estimated_iou": 0.7173405972644584, "measured_iou": 0.7059193954659949}, "storm-underpass": {"estimated_iou": 0.3179571584333249, "measured_iou": 0.3228858663512714}}</script>
+            <script type="application/json" id="frame-score-data">{"hood-reflection": {"estimated_iou": 0.12231119676877333, "measured_iou": 0.052028491793124805, "important_error": true}, "storm-approach": {"estimated_iou": 0.8227922313734981, "measured_iou": 0.8849307322589766, "important_error": false}, "snowy-midday": {"estimated_iou": 0.8203002001019717, "measured_iou": 0.8953623188405797, "important_error": false}, "cloudy-dawn": {"estimated_iou": 0.11443778987302977, "measured_iou": 0.03098106712564544, "important_error": true}, "cloudy-dusk": {"estimated_iou": 0.7173405972644584, "measured_iou": 0.7059193954659949, "important_error": false}, "storm-underpass": {"estimated_iou": 0.3179571584333249, "measured_iou": 0.3228858663512714, "important_error": true}}</script>
             <!-- END case results -->
             <noscript>
               <p>Choose a camera image first, then open its baseline prediction and reference mask.</p>
@@ -546,7 +539,7 @@
       </section>
     </article>
   </main>
-  <script src="scene-inspector.js?v=3041a8acbc13"></script>
+  <script src="scene-inspector.js?v=30172f46e095"></script>
   <script>
     const player = document.getElementById("recorder-video");
     document.querySelector(".chapters").addEventListener("click", event => {

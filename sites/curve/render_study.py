@@ -434,7 +434,7 @@ def build(site, table, save_svg):
     (folder / "brief-ko.html").write_text(brief + "\n")
     evidence = json.loads((folder / "scene-decisions.json").read_text())
     scenes = {scene["case"]: scene for scene in evidence["cases"]}
-    scene_scores = {name: {key: row[key] for key in ("estimated_iou", "measured_iou")}
+    scene_scores = {name: {key: row[key] for key in ("estimated_iou", "measured_iou", "important_error")}
                     for name, row in scenes.items() if "selected_for_review" in row}
     case = f'<script type="application/json" id="frame-score-data">{json.dumps(scene_scores)}</script>'
     junction = scenes["Relabel the junction"]
