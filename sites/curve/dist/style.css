@@ -415,3 +415,49 @@ html:lang(ko), a[lang="ko"] {
 }
 
 .study-dateline { color: var(--secondary); font-size: .92rem; }
+
+.range-figure { margin: 1.2rem 0; padding: clamp(.9rem, 2.5vw, 1.5rem); border: 1px solid #d7e2dd; border-radius: .55rem; }
+.range-figure > figcaption:first-child, .paper .weather-matrix caption {
+  margin: 0 0 .9rem; color: #233b33; font-size: 1.02rem; font-weight: 650; line-height: 1.4;
+}
+.range-figure .figure-note, .weather-figure figcaption {
+  color: var(--secondary); font-size: .86rem; line-height: 1.5; margin-top: 1rem;
+}
+.yield-row { display: grid; grid-template-columns: 5.5rem minmax(2rem,1fr) 4.4rem; align-items: center; gap: .8rem; margin-top: .6rem; font-size: .93rem; font-variant-numeric: tabular-nums; }
+.yield-row strong { text-align: right; }
+.yield-track { display: block; height: .85rem; background: #edf1ee; border-radius: 3px; overflow: hidden; }
+.yield-track i { display: block; height: 100%; }
+.yield-track .gp { background: #126453; }
+.yield-track .rd { background: #586872; }
+.trajectory-key { display: flex; gap: 1.25rem; margin-bottom: .85rem; font-size: .82rem; font-weight: 600; color: #586872; }
+.trajectory-key span:first-child { color: #126453; }
+.trajectory-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.trajectory-panel { min-width: 0; padding-top: .65rem; border-top: 1px solid var(--rule); }
+.trajectory-panel .trajectory-label { margin: 0; font-size: .94rem; line-height: 1.4; font-weight: 550; }
+.trajectory-gain { color: #126453; font-size: clamp(1.35rem, 2vw, 1.7rem); font-weight: 650; font-variant-numeric: tabular-nums; }
+.trajectory-panel small { color: var(--secondary); font-size: .8rem; white-space: nowrap; }
+.trajectory-panel a, .trajectory-panel img { display: block; width: 100%; height: auto; }
+.paper .weather-matrix { table-layout: fixed; border-collapse: separate; border-spacing: .25rem; }
+.paper .weather-matrix caption span { display: block; margin-top: .2rem; color: var(--secondary); font-weight: 400; font-size: .86rem; }
+.paper .weather-matrix thead { border: none; }
+.paper .weather-matrix th, .paper .weather-matrix td { padding: .42rem .22rem; border: none; text-align: center; }
+.paper .weather-matrix th:first-child { width: 22%; text-align: left; }
+.paper .weather-matrix td { font-weight: 600; border-radius: .22rem; }
+.heat-loss { background: #f0e1d9; color: #643d31; }
+.heat-neutral { background: #f2f3ef; color: #414642; }
+.heat-low { background: #dceee5; color: #20483a; }
+.heat-mid { background: #91c9b3; color: #143c30; }
+.heat-high { background: #216950; color: #fff; }
+.heat-average { background: #f4f6f4; }
+.paper .weather-matrix tfoot > tr > * { border-top: 1px solid #aabbb2; border-radius: 0; }
+@container (max-width: 36rem) {
+  .trajectory-grid { grid-template-columns: minmax(0,1fr); }
+  .trajectory-panel img { max-width: 24rem; }
+  .yield-row { grid-template-columns: 5rem minmax(1.2rem,1fr) 3.8rem; gap: .4rem; }
+  .weather-figure { padding-inline: .45rem; }
+  .paper .weather-matrix { font-size: .82rem; border-spacing: .13rem; }
+}
+@media print {
+  .range-figure { break-inside: avoid; }
+  .weather-matrix, .yield-track { print-color-adjust: exact; }
+}

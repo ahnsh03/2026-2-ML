@@ -6,6 +6,7 @@ import math
 from statistics import mean
 
 from render_rd20 import read_follow_up
+from render_range30 import build_blocks
 
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap, LogNorm
@@ -239,7 +240,6 @@ def build(site, table, save_svg):
     new_mae = float(fresh["mae"])
     within = int(fresh["within_0_10"]) / new_count
     quality_figure(folder, new_count, save_svg)
-    overview = f"""<p class="hero-result">The Gaussian process found <strong>{totals['GP']/totals['Random']:.2f}×</strong> as many important lane errors as random sampling.<small>{total_budget:,} frames reviewed per method across three collections.</small></p>"""
     yield_table = table("Counts after revealing the corrected labels", ("Collection", "Eligible frames", "All error frames", *ARMS),
                        [(f"{i} · {'development' if i==1 else 'new drive'}", f"{spec['counts'][k]:,}", f"{int(review[k,'GP']['critical_total']):,}", *(f"{int(review[k,a]['critical_found']):,}" for a in ARMS)) for i,k in enumerate(ROUNDS,1)])
     review_block = f"""<p>Each method selected {budget:,} frames from each of three collections. Across {total_budget:,} review slots per method, about <strong>97 of every 100</strong> frames chosen by a learned selector contained a confirmed lane error. Random sampling found about <strong>39 in 100</strong>.</p>
@@ -352,7 +352,6 @@ def build(site, table, save_svg):
                   + f"<p>Across {total_budget:,} reviews per method, GP found <strong>{totals['GP']:,}</strong> important error frames "
                   f"and random sampling found <strong>{totals['Random']:,}</strong>. RF found the most errors and had the highest "
                   "mean test IoU when all three rounds restarted from the same lane model.</p>")
-    comparison += '<p><a href="#rd20">Explore the separate RD20 random-sampling follow-up</a>.</p>'
     csv_stages = []
     for n in range(4):
         for a in ARMS:
@@ -438,18 +437,6 @@ def build(site, table, save_svg):
     scene_scores = {name: {key: row[key] for key in ("estimated_iou", "measured_iou")}
                     for name, row in scenes.items() if "selected_for_review" in row}
     case = f'<script type="application/json" id="frame-score-data">{json.dumps(scene_scores)}</script>'
-    abstract = (f"<p>On a long drive, checking every video frame by hand for model errors takes too much time. "
-                f"We tested CURVE on a model that marks lane pixels. CURVE uses 28 features from each camera image "
-                f"and its predicted lane mask to choose which frames to review. "
-                f"A Gaussian process (GP) estimates how closely the predicted mask matches the simulator’s label. We measure this overlap using intersection over union (IoU).</p>\n"
-                f"<p>On {new_count:,} new simulator frames, the estimates differed from the measured IoU by {new_mae:.4f} on average (mean absolute error). "
-                f"Across three offline collections, {qualify:,} of {sum(pools):,} candidates ({qualify/sum(pools):.1%}) "
-                f"contained an important lane error. With the labels hidden, the GP selected "
-                f"{total_budget:,} frames ({total_budget/sum(pools):.0%}) for review. "
-                f"Of those, <strong>{precision['GP']:.1%} ({totals['GP']:,} frames) contained a confirmed error</strong>, "
-                f"compared with {precision['Random']:.1%} for random sampling with the same number of frames reviewed. "
-                f"In each independent experiment, training on GP-selected frames gave higher lane IoU on roads kept for testing "
-                f"than training on randomly selected frames.</p>")
     junction = scenes["Relabel the junction"]
     audit = evidence["label_audit"]
     audit_view = f"""<fieldset class="audit-pair" id="junction-reference">
@@ -464,7 +451,8 @@ def build(site, table, save_svg):
 <p class="source"><a href="assets/sunny-junction/RGB.png">Inspect the original camera image</a></p>
 <details class="result-detail"><summary>How we chose labels to check</summary>
 <p>We later checked the first collection again. We ranked frames by how far the pilot GP’s estimate was above the IoU measured with the original label. The first {audit['budget']:,} frames included {audit['by_estimated_minus_original']:,} of {audit['confirmed_junction_dash_corrections']:,} confirmed labeling errors. Choosing the frames with the lowest measured IoU found {audit['by_lowest_original_iou']:,}. A reviewer still has to inspect the image to tell a labeling mistake from a prediction error.</p></details>"""
-    blocks={"overview":overview,"abstract":abstract,"comparison":comparison,"case":case,"audit":audit_view,"review":review_block,"retraining":retraining,"quality":quality,"cumulative":cumulative,"protocol":protocol}
+    blocks={"comparison":comparison,"case":case,"audit":audit_view,"review":review_block,"retraining":retraining,"quality":quality,"cumulative":cumulative,"protocol":protocol}
+    blocks.update(build_blocks(site, table, save_svg))
     index=site/'index.html'
     page=index.read_text()
     for name, content in blocks.items():

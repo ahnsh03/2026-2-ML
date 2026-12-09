@@ -108,6 +108,7 @@ class CorrectedStudyPublicationTests(unittest.TestCase):
             site = Path(directory)
             folder = site / "results/independent"
             shutil.copytree(original / "results/independent", folder)
+            shutil.copytree(original / "results/range30", site / "results/range30")
             shutil.copyfile(original / "index.html", site / "index.html")
             for name in ("rd20-rounds.csv", "cumulative-rd-follow-up.csv", "rd20-selection-replay.json"):
                 shutil.copyfile(original / "results" / name, folder.parent / name)
@@ -135,8 +136,28 @@ class CorrectedStudyPublicationTests(unittest.TestCase):
             self.assertEqual(set(scores), {row["case"] for row in decisions
                                            if "selected_for_review" in row})
             abstract = page.split("<!-- BEGIN abstract results -->")[1].split("<!-- END abstract results -->")[0]
-            for metric in ("23,803 of 61,417", "38.8%", "12,288 frames (20%)", "96.9%", "11,907", "39.3%"):
+            for metric in ("20%", "55.25%", "20.08%", "2.49 percentage points"):
                 self.assertIn(metric, abstract)
+            primary = page.split('id="study-results"', 1)[1].split('id="findings"', 1)[0]
+            for value in ("5,348", "1,944", "59.42%", "21.60%", "9,680", "+5.12 pp", "65.26%", "62.77%"):
+                self.assertIn(value, primary)
+            for legacy_value in ("0.0623", "96.9%", "20,480", "11,907"):
+                self.assertNotIn(legacy_value, primary)
+            grid = re.search(r'<table class="weather-matrix">.*?</table>', primary, re.S).group()
+            self.assertEqual(grid.count('class="heat-loss"'), 6)
+            with (folder.parent / "range30/fixed_test_18_environments.csv").open() as stream:
+                env = {(r["model"], r["weather_daypart"]):float(r["iou"]) for r in csv.DictReader(stream)}
+            for key in (k for model, k in env if model == "GP3"):
+                w, part = key.split("_")
+                row = re.search(rf'<th scope="row">{w}</th>(.*?)</tr>', grid).group(1)
+                cells = re.findall(r'<td[^>]*>(.*?)</td>', row)
+                delta = 100 * (env["GP3",key] - env["RD3",key])
+                self.assertEqual(cells[("day","transition","night").index(part)],
+                                 f"{delta:+.2f}".replace("-", "−"))
+            for metric in ("primary_mean18", "secondary_mean_worst4"):
+                image = folder.parent / "range30" / (metric + ".svg")
+                self.assertTrue(image.is_file())
+                self.assertIn(f'href="results/range30/{image.name}"', primary)
             intro = page.split('id="scene-comparison"', 1)[1].split('</section>', 1)[0]
             self.assertNotIn("junction", intro)
             self.assertNotIn("covered-road", page)
@@ -144,7 +165,7 @@ class CorrectedStudyPublicationTests(unittest.TestCase):
             self.assertEqual(set(re.findall(r'data-record="([^"]+)"', intro)), set(scores))
             self.assertEqual(len(re.findall(r'aria-pressed="(?:true|false)"', intro)), len(scores))
             self.assertEqual(len(scores), 6)
-            offline = page.split('id="results"', 1)[1].split('</section>', 1)[0]
+            offline = page.split('id="findings"', 1)[1].split('</section>', 1)[0]
             self.assertIn('id="label-audit"', offline)
             audit = offline.split("<!-- BEGIN audit results -->")[1].split("<!-- END audit results -->")[0]
             for case in decisions:

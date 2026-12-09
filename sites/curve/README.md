@@ -20,11 +20,15 @@ GitHub Pages에서 논문형은 `/paper/`, 시각 중심형은 `/showcase/`를 �
 
 게시할 때는 소스 저장소 루트에서 `python3 sites/stage_pages.py /path/to/gh-pages-checkout`을 실행한다. 최신 `gh-pages` 체크아웃에 두 사이트와 이전 주소의 연결 파일을 배치한다. 이전에 공유한 이미지·영상·CSV는 기존 주소에서도 열 수 있도록 배포 브랜치에 보존한다. 같은 명령에 빈 미리보기 디렉터리를 주고 그 폴더에서 `python3 -m http.server`를 실행하면 두 버전의 경로를 함께 확인할 수 있다.
 
-Motivation에서는 여섯 장면의 원본 RGB와 m-v6 예측을 먼저 비교한다. 검수 여부를 고른 뒤 GP가 어떤 프레임을 골랐는지 확인하고 정답 마스크와 대조할 수 있다. Cloudy dawn과 Cloudy dusk에서는 날씨가 똑같이 흐려도 한 장면은 검수가 필요하고 다른 장면은 보류할 수 있었던 이유를 볼 수 있다. Results에서는 같은 교차로 예측에 원본·교정 라벨을 번갈아 적용한다. [프레임별 근거](dist/results/independent/scene-decisions.json) · [선별과 라벨 검수 근거](../../docs/project-page/evidence.md#신규-장면-선별과-기존-라벨-검수)
+Motivation에서는 여섯 장면의 원본 RGB와 m-v6 예측을 먼저 비교한다. 검수 여부를 고른 뒤 GP가 어떤 프레임을 골랐는지 확인하고 정답 마스크와 대조할 수 있다. Cloudy dawn과 Cloudy dusk에서는 날씨가 똑같이 흐려도 한 장면은 검수가 필요하고 다른 장면은 보류할 수 있었던 이유를 볼 수 있다. Results의 이전 실험 상세에서는 같은 교차로 예측에 원본·교정 라벨을 번갈아 적용한다. [프레임별 근거](dist/results/independent/scene-decisions.json) · [선별과 라벨 검수 근거](../../docs/project-page/evidence.md#신규-장면-선별과-기존-라벨-검수)
 
 ## 실험 수치 갱신
 
-현재 페이지의 대표 근거는 [교정 GT 독립 12건](../../docs/project-page/independent-study.md)이다. [공개 자료 디렉터리](dist/results/independent/)에 선별·학습·시간대·선택 구성 CSV가 있다. [study.json](dist/results/independent/study.json)에는 공개 파일 및 원 실험 릴리스의 SHA-256, 분할과 사례 출처가 있다. 12월 5일 `results/round-1.*`은 기존 공유 링크의 기록이다.
+Paper의 첫 화면과 본 결과는 30 m 평가를 사용한다. [검수 원장](dist/results/range30/independent_selection.csv)은 B0를 고정한 15,000장 × 3묶음의 독립 선별이고, [재학습 점수](dist/results/range30/fixed_test_models.csv)는 각 방식이 자기 모델을 이어 학습한 R3까지의 고정 시험이다. [환경별 원수치](dist/results/range30/fixed_test_18_environments.csv)에서 GP3와 RD3 차이를 구해 히트맵을 그린다. 세 시간대에 같은 가중치를 준다. [30m 렌더러](render_range30.py)는 아래의 기존 렌더링 명령에서 함께 실행된다.
+
+공개 CSV는 워크스페이스의 `outputs/curve_30m_independent_r4_20261209/results/`에 있는 동명 파일에서 독립 세 묶음과 B0~R3을 가져왔다. 누적 선별·추정 오차는 `outputs/b0_40m_rd_gp_30m_15k_20261209/results/`의 `selection_audit.csv`, `quality_prediction.csv`다. R4 및 전체 후보 재선별 후속 실험은 본표 범위 밖이다.
+
+이전 네 기법의 비교 근거는 [교정 GT 독립 12건](../../docs/project-page/independent-study.md)이다. [공개 자료 디렉터리](dist/results/independent/)에 선별·학습·시간대·선택 구성 CSV가 있다. [study.json](dist/results/independent/study.json)에는 공개 파일 및 원 실험 릴리스의 SHA-256, 분할과 사례 출처가 있다. 12월 5일 `results/round-1.*`은 기존 공유 링크의 기록이다.
 
 1. 팀 작업 디렉터리에서 `outputs/three_round_corrected_20261207/results/_SUCCESS`와 `release.json` 해시를 대조한다. 공개한 `perception.csv`에는 10,000스텝 중간본도 있으므로, 결과 비교에는 18,000스텝 행만 쓴다. 렌더러는 파일 해시, 회차·방식 12개, 예산을 확인하고 요약표와 SVG를 다시 만든다.
 2. 저장소 루트에서 `python3 sites/curve/render_results.py`, 이어서 `python3 -m unittest discover -s sites/curve -p 'test_render_results.py'`를 실행한다(Matplotlib 필요). 결과는 HTML에 미리 렌더링돼 자바스크립트 없이도 읽고 내려받을 수 있다. 팀 문서와 한국어 웹 요약은 같은 결과 원장을 인용한다.
@@ -40,6 +44,6 @@ Motivation에서는 여섯 장면의 원본 RGB와 m-v6 예측을 먼저 비교�
 
 ## 최종 발표의 품질 추정 근거
 
-첫 정량 그림은 새 주행 40,937장의 예상·실측 IoU 밀도다. `quality-diagnostics.csv`, `quality-density.csv`, `quality-by-road.csv`는 공개한 점수·라벨·분할별 과거 학습 ID로 재생성할 수 있다. 입력 경로와 명령은 [실험 배포 안내](../../docs/experiments/controlled-202612/README.md)에 있다. 공개 수치가 바뀔 때 이 세 파일과 `study.json`에 기록한 해시를 함께 검토한다. 연구실 발표에는 [8분 영어 대본과 편집용 PowerPoint](../../docs/project-page/final-presentation.md)를 사용한다.
+이전 네 기법의 비교에서 품질 추정 그림은 새 주행 40,937장의 예상·실측 IoU 밀도다. `quality-diagnostics.csv`, `quality-density.csv`, `quality-by-road.csv`는 공개한 점수·라벨·분할별 과거 학습 ID로 재생성할 수 있다. 입력 경로와 명령은 [실험 배포 안내](../../docs/experiments/controlled-202612/README.md)에 있다. 공개 수치가 바뀔 때 이 세 파일과 `study.json`에 기록한 해시를 함께 검토한다. 연구실 발표에는 [8분 영어 대본과 편집용 PowerPoint](../../docs/project-page/final-presentation.md)를 사용한다.
 
 [누적 12개 평가 지점](dist/results/independent/cumulative-endpoints.csv)과 [부모·가중치 검증](dist/results/independent/cumulative-final-audit.json)을 공개했다. 학습 입력을 다시 만드는 과정과 원래 검증기의 사본 실행 범위는 [배포 검증본](../../scripts/experiments/cumulative_corrected_20261208/results/README.md)에 있다.
