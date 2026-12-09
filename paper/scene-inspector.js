@@ -9,7 +9,6 @@
   const zoom = get('scene-zoom');
   let activeButton = gallery[0];
   let scene;
-  let revealed = false;
 
   function positionDivider() {
     photo.style.setProperty('--cut', split.value + '%');
@@ -24,7 +23,7 @@
       prediction: ['Baseline', new URL(scene.dataset.prediction, folder).href],
       reference: ['Ground truth', new URL(scene.dataset.reference, folder).href],
     };
-    const [left, right] = revealed ? pair.value.split('-') : ['camera'];
+    const [left, right] = pair.value.split('-');
     function setLayer(side, key) {
       const img = get('frame-' + side);
       const [label, src] = layers[key];
@@ -33,19 +32,8 @@
       get(side + '-tag').textContent = label;
     }
     setLayer('left', left);
-    if (revealed) {
-      setLayer('right', right);
-      const row = scores[scene.dataset.record];
-      get('frame-estimate').textContent = row.estimated_iou.toFixed(3);
-      get('frame-measure').textContent = row.measured_iou.toFixed(3);
-    }
-    photo.querySelector('.inspector-overlay').hidden = !revealed;
-    photo.querySelector('.frame-divider').hidden = !revealed;
-    get('right-tag').hidden = split.hidden = !revealed;
-    get('frame-controls').hidden = get('frame-help').hidden = !revealed;
-    get('frame-guess').hidden = revealed;
-    get('frame-result').hidden = !revealed;
-    photo.classList.toggle('enlarged', zoom.checked && revealed);
+    setLayer('right', right);
+    photo.classList.toggle('enlarged', zoom.checked);
     positionDivider();
   }
 
@@ -57,20 +45,24 @@
       item.setAttribute('aria-pressed', String(active));
       get(item.getAttribute('aria-controls')).hidden = !active;
     });
-    revealed = false;
     pair.selectedIndex = 0;
     zoom.checked = false;
     split.value = '50';
     get('frame-announcement').textContent = '';
+    get('frame-guess').hidden = false;
+    get('frame-result').hidden = true;
     paint();
   }
 
   function reveal(guess) {
-    revealed = true;
+    const row = scores[scene.dataset.record];
+    get('frame-estimate').textContent = row.estimated_iou.toFixed(3);
+    get('frame-measure').textContent = row.measured_iou.toFixed(3);
     const choice = get('frame-choice');
     choice.hidden = !guess;
     choice.textContent = guess ? 'Your choice · ' + guess : '';
-    paint();
+    get('frame-guess').hidden = true;
+    get('frame-result').hidden = false;
     get('frame-announcement').textContent = scene.textContent.trim() + ' GP estimate ' +
       get('frame-estimate').textContent + '. Measured IoU ' + get('frame-measure').textContent + '.';
   }
