@@ -55,7 +55,7 @@ a:hover { text-decoration-thickness: 2px; }
 .inspector { display: grid; grid-template-columns: minmax(0, 1.68fr) minmax(16rem, 1fr); gap: clamp(1rem, 3vw, 2rem); align-items: start; }
 .inspector[hidden], .inspector [hidden] { display: none; }
 .inspector button, .inspector select { font: inherit; color: inherit; cursor: pointer; }
-.inspector-photo { --cut: 50%; position: relative; aspect-ratio: 16 / 9; overflow: hidden; isolation: isolate; background: #172320; border-radius: .55rem; }
+.inspector-photo { position: relative; aspect-ratio: 16 / 9; overflow: hidden; isolation: isolate; background: #172320; border-radius: .55rem; }
 .inspector-photo img { display: block; width: 100%; height: 100%; }
 .inspector-photo.enlarged img { transform: scale(1.8); transform-origin: var(--detail-origin, 50% 70%); }
 .inspector:has(#clear-road[aria-pressed="true"]) .inspector-photo { --detail-origin: 12% 95%; }
