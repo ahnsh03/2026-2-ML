@@ -441,8 +441,8 @@ def build(site, table, save_svg):
     abstract = (f"<p>On a long drive, checking every video frame by hand for model errors takes too much time. "
                 f"We tested CURVE on a model that marks lane pixels. CURVE uses 28 features from each camera image "
                 f"and its predicted lane mask to choose which frames to review. "
-                f"A Gaussian process (GP) estimates how closely the predicted mask matches the simulator’s label. We measure this overlap using intersection over union (IoU). "
-                f"On {new_count:,} new simulator frames, the estimates differed from the measured IoU by {new_mae:.4f} on average (mean absolute error). "
+                f"A Gaussian process (GP) estimates how closely the predicted mask matches the simulator’s label. We measure this overlap using intersection over union (IoU).</p>\n"
+                f"<p>On {new_count:,} new simulator frames, the estimates differed from the measured IoU by {new_mae:.4f} on average (mean absolute error). "
                 f"Across three offline collections, {qualify:,} of {sum(pools):,} candidates ({qualify/sum(pools):.1%}) "
                 f"contained an important lane error. With the labels hidden, the GP selected "
                 f"{total_budget:,} frames ({total_budget/sum(pools):.0%}) for review. "
@@ -471,5 +471,7 @@ def build(site, table, save_svg):
         start,end=[f"<!-- {edge} {name} results -->" for edge in ("BEGIN","END")]
         before, rest = page.split(start)
         _, after = rest.split(end)
-        page=before+start+"\n        "+content.replace("\n","\n        ")+"\n        "+end+after
+        indentation = before.rsplit("\n", 1)[-1]
+        separator = "\n" + indentation
+        page = before + start + separator + content.replace("\n", separator) + separator + end + after
     index.write_text(page)
