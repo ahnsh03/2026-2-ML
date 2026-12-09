@@ -239,7 +239,7 @@ def build(site, table, save_svg):
     new_mae = float(fresh["mae"])
     within = int(fresh["within_0_10"]) / new_count
     quality_figure(folder, new_count, save_svg)
-    overview = f"""<p class="hero-result"><a href="#findings">The Gaussian process found <strong>{totals['GP']/totals['Random']:.2f}×</strong> as many important lane errors as random sampling.</a><span>{total_budget:,} frames reviewed per method across three collections.</span></p>"""
+    overview = f"""<p class="hero-result">The Gaussian process found <strong>{totals['GP']/totals['Random']:.2f}×</strong> as many important lane errors as random sampling.<small>{total_budget:,} frames reviewed per method across three collections.</small></p>"""
     yield_table = table("Counts after revealing the corrected labels", ("Collection", "Eligible frames", "All error frames", *ARMS),
                        [(f"{i} · {'development' if i==1 else 'new drive'}", f"{spec['counts'][k]:,}", f"{int(review[k,'GP']['critical_total']):,}", *(f"{int(review[k,a]['critical_found']):,}" for a in ARMS)) for i,k in enumerate(ROUNDS,1)])
     review_block = f"""<p>Each method selected {budget:,} frames from each of three collections. Across {total_budget:,} review slots per method, about <strong>97 of every 100</strong> frames chosen by a learned selector contained a confirmed lane error. Random sampling found about <strong>39 in 100</strong>.</p>
