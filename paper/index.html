@@ -92,8 +92,8 @@
                   <button id="storm-approach" type="button" aria-pressed="false" aria-controls="storm-approach-frames"><img src="assets/storm-approach/camera.webp" width="160" height="90" alt=""><span>Heavy rain</span></button>
                   <button type="button" aria-pressed="false" aria-controls="snowy-midday-frames"><img src="assets/snowy-midday/camera.webp" width="160" height="90" alt=""><span>Snowy midday</span></button>
                   <button type="button" aria-pressed="false" aria-controls="cloudy-dawn-frames"><img src="assets/cloudy-dawn/camera.webp" width="160" height="90" alt=""><span>Cloudy dawn</span></button>
+                  <button type="button" aria-pressed="false" aria-controls="cloudy-dusk-frames"><img src="assets/cloudy-dusk/camera.webp" width="160" height="90" alt=""><span>Cloudy dusk</span></button>
                   <button type="button" aria-pressed="false" aria-controls="storm-underpass-frames"><img src="assets/storm-underpass/camera.webp" width="160" height="90" alt=""><span>Rainy overpass</span></button>
-                  <button type="button" aria-pressed="false" aria-controls="covered-road-frames"><img src="assets/covered-road/camera.webp" width="160" height="90" alt=""><span>Covered roadway</span></button>
                 </fieldset>
 
                 <div id="frame-guess" class="frame-decision">
@@ -122,13 +122,13 @@
                     <h4>The model misses most of the markings</h4>
                     <p>The headlights show lane markings just ahead. The baseline marked almost none of the lane pixels in the reference. The GP selected this frame.</p>
                   </div>
+                  <div id="cloudy-dusk-frames" class="frame-case" data-record="cloudy-dusk" data-prediction="prediction.webp" data-reference="reference.webp" hidden>
+                    <h4>The model follows the right edge at dusk</h4>
+                    <p>Cloudy dawn and Cloudy dusk share a weather label. On this road at dusk, the baseline traces the solid line on the right and picks up the nearest lane dash. The GP skipped this frame. The reference confirms that the model found most of the lane pixels.</p>
+                  </div>
                   <div id="storm-underpass-frames" class="frame-case" data-record="storm-underpass" data-prediction="prediction.webp" data-reference="reference.webp" hidden>
                     <h4>Review the lanes beneath the overpass</h4>
                     <p>Both this frame and the Heavy rain example show a storm. Under the overpass, the baseline missed real markings and drew extra lane pixels near the car. The GP sent this frame for review.</p>
-                  </div>
-                  <div id="covered-road-frames" class="frame-case" data-record="covered-road" data-prediction="prediction.webp" data-reference="reference.webp" hidden>
-                    <h4>An error the GP missed</h4>
-                    <p>The baseline marked extra lane pixels near the car on the right. The GP overestimated the lane IoU and skipped this frame.</p>
                   </div>
                   <dl class="frame-metrics">
                     <div><dt>GP-estimated IoU</dt><dd id="frame-estimate"></dd></div>
@@ -141,7 +141,7 @@
               </div>
             </div>
             <!-- BEGIN case results -->
-            <script type="application/json" id="frame-score-data">{"hood-reflection": {"estimated_iou": 0.12231119676877333, "measured_iou": 0.052028491793124805}, "storm-approach": {"estimated_iou": 0.8227922313734981, "measured_iou": 0.8849307322589766}, "snowy-midday": {"estimated_iou": 0.8203002001019717, "measured_iou": 0.8953623188405797}, "cloudy-dawn": {"estimated_iou": 0.11443778987302977, "measured_iou": 0.03098106712564544}, "storm-underpass": {"estimated_iou": 0.3179571584333249, "measured_iou": 0.3228858663512714}, "covered-road": {"estimated_iou": 0.6026899607995038, "measured_iou": 0.17196261682242991}}</script>
+            <script type="application/json" id="frame-score-data">{"hood-reflection": {"estimated_iou": 0.12231119676877333, "measured_iou": 0.052028491793124805}, "storm-approach": {"estimated_iou": 0.8227922313734981, "measured_iou": 0.8849307322589766}, "snowy-midday": {"estimated_iou": 0.8203002001019717, "measured_iou": 0.8953623188405797}, "cloudy-dawn": {"estimated_iou": 0.11443778987302977, "measured_iou": 0.03098106712564544}, "cloudy-dusk": {"estimated_iou": 0.7173405972644584, "measured_iou": 0.7059193954659949}, "storm-underpass": {"estimated_iou": 0.3179571584333249, "measured_iou": 0.3228858663512714}}</script>
             <!-- END case results -->
             <noscript>
               <p>Choose a camera image first, then open its baseline prediction and reference mask.</p>
@@ -150,8 +150,8 @@
                 <li>Heavy rain · <a href="assets/storm-approach/RGB.png">Camera</a> · <a href="assets/storm-approach/m-v6.png">Baseline</a> · <a href="assets/storm-approach/GT_lane_overlay.png">GT</a></li>
                 <li>Snowy midday · <a href="assets/snowy-midday/camera.webp">Camera</a> · <a href="assets/snowy-midday/prediction.webp">Baseline</a> · <a href="assets/snowy-midday/reference.webp">GT</a></li>
                 <li>Cloudy dawn · <a href="assets/cloudy-dawn/camera.webp">Camera</a> · <a href="assets/cloudy-dawn/prediction.webp">Baseline</a> · <a href="assets/cloudy-dawn/reference.webp">GT</a></li>
+                <li>Cloudy dusk · <a href="assets/cloudy-dusk/camera.webp">Camera</a> · <a href="assets/cloudy-dusk/prediction.webp">Baseline</a> · <a href="assets/cloudy-dusk/reference.webp">GT</a></li>
                 <li>Rainy overpass · <a href="assets/storm-underpass/camera.webp">Camera</a> · <a href="assets/storm-underpass/prediction.webp">Baseline</a> · <a href="assets/storm-underpass/reference.webp">GT</a></li>
-                <li>Covered roadway · <a href="assets/covered-road/camera.webp">Camera</a> · <a href="assets/covered-road/prediction.webp">Baseline</a> · <a href="assets/covered-road/reference.webp">GT</a></li>
               </ul>
             </noscript>
           </section>
@@ -456,6 +456,17 @@
         <div class="chapter-body">
           <section aria-labelledby="discussion-title">
             <h3 id="discussion-title">Lessons and limits</h3>
+            <h4 id="covered-road-frames">A lane error that CURVE missed</h4>
+            <!-- BEGIN missed-case results -->
+            <p>On this covered roadway, the baseline marked part of the crosswalk on the right as a lane. The GP estimated an IoU of 0.603. The ground truth gave 0.172. This error fell outside the 4,096 frames selected for review in the first collection.</p>
+            <!-- END missed-case results -->
+            <details class="result-detail"><summary>Compare the covered roadway masks</summary>
+              <div class="audit-figures">
+                <figure><a href="assets/covered-road/prediction.webp"><img loading="lazy" src="assets/covered-road/prediction.webp" width="640" height="360" alt="The baseline marks extra lane pixels on the right near the car."></a><figcaption>Baseline prediction</figcaption></figure>
+                <figure><a href="assets/covered-road/reference.webp"><img loading="lazy" src="assets/covered-road/reference.webp" width="640" height="360" alt="The reference shows a narrower lane marking on the right."></a><figcaption>Ground truth</figcaption></figure>
+              </div>
+              <p class="source"><a href="assets/covered-road/camera.webp">View the camera image</a></p>
+            </details>
             <h4 id="training-data-selection">Finding errors and choosing training examples are different tasks</h4>
             <p>A low estimated IoU flags a frame where the lane model may have made a mistake. If the model misses the same marking in ten frames in a row, a reviewer can confirm ten errors. The tenth frame, however, may add little new information for training.</p>
             <p>With the same footage and labeling budget, we would compare two ways to choose training examples. One would take the frames with the lowest estimated IoU. The other would sample across IoU ranges and limit repeated scenes. We would then test both retrained models on the same 2,160 held-out frames and compare gains and losses by weather and time of day. <a href="#retraining">Retraining results</a></p>

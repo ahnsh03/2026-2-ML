@@ -99,6 +99,28 @@
       "off_fp": false
     },
     {
+      "case": "cloudy-dusk",
+      "frame_id": "e20b5c7311d416371b12261b05c2cdb579eb37893914fe0f29c2558d4d2a373e",
+      "collection": "round1",
+      "link": "A2256W000320",
+      "weather": "Cloudy",
+      "hour": 17,
+      "semantic_sha256": "c186d2eb5df7c7988ea8139901f7333af1720c034a2168b6a63f86376cb45a20",
+      "estimated_iou": 0.7173405972644584,
+      "pixel_counts": [
+        1121,
+        64,
+        403
+      ],
+      "measured_iou": 0.7059193954659949,
+      "selected_for_review": false,
+      "review_budget": 4096,
+      "important_error": false,
+      "near_fn": false,
+      "near_fp": false,
+      "off_fp": false
+    },
+    {
       "case": "storm-underpass",
       "frame_id": "545f48eebf528d9e8e490bd5d78a83593a70bdc63b8434547bc4cc91fdee6e4d",
       "collection": "round2",
@@ -140,7 +162,8 @@
       "important_error": true,
       "near_fn": false,
       "near_fp": true,
-      "off_fp": false
+      "off_fp": false,
+      "section": "discussion"
     }
   ],
   "label_audit": {
