@@ -8,8 +8,21 @@ h1,h2,h3,h4,p,figure,ol{margin:0}img,video{display:block;max-width:100%}img{heig
 .skip{position:fixed;top:-100px;left:1rem;z-index:20;background:white;padding:1rem}.skip:focus{top:.5rem}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .mast,.opening,.demo-section,footer{background:var(--deep);color:#f7f8f4}.mast{border-bottom:1px solid #354046}.nav{min-height:4.5rem;display:flex;align-items:center;gap:2.4rem}.brand{font-weight:760;letter-spacing:-.045em;font-size:1.37rem;display:inline-flex;align-items:center;gap:.72rem;white-space:nowrap;text-decoration:none}.brand > img{display:block;width:30px;height:30px;flex:none}
 .nav nav{margin-left:auto;display:flex;gap:1.9rem}.nav nav a,.footer>a:last-child{font-size:.9rem;text-decoration:none;font-weight:550}.nav a:hover,.footer a:hover{color:var(--accent)}
-.opening { background: radial-gradient(ellipse at 50% 28%, #273338, var(--deep) 77%); }
-.paper-intro { text-align: center; padding: clamp(2.5rem, 5.5vw, 5rem) 0 clamp(2rem, 4vw, 3.7rem); }
+.showcase-cover, .opening, .paper-intro { display: flex; flex-direction: column; }
+.showcase-cover .mast .nav { width: auto; margin-inline: clamp(1rem, 2vw, 2.5rem); }
+@media screen {
+  .showcase-cover { min-height: 100vh; min-height: 100svh; }
+}
+.opening {
+  flex: 1 0 auto;
+  background: radial-gradient(ellipse at 50% 28%, #273338, var(--deep) 77%);
+}
+.paper-intro {
+  flex: 1 0 auto;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(2rem, min(5.5vw, 8vh), 5rem) 0 clamp(1.75rem, min(4vw, 6vh), 3.7rem);
+}
 .paper-intro h1 { margin: 0 auto; font-family: "DM Sans", sans-serif; }
 .paper-mark { display: block; font-size: clamp(4.2rem, 8.8vw, 7.4rem); font-weight: 700; letter-spacing: -.05em; line-height: 1; }
 .paper-title { display: block; max-width: 76rem; margin: .65rem auto 0; text-wrap: balance; font-size: clamp(1.65rem, 3.65vw, 3.2rem); font-weight: 650; line-height: 1.12; letter-spacing: -.045em; }
@@ -55,7 +68,7 @@ h1,h2,h3,h4,p,figure,ol{margin:0}img,video{display:block;max-width:100%}img{heig
   padding: clamp(1.6rem, 3.4vw, 3rem) 0;
 }
 .review-highlight-inner {
-  max-width: 62rem;
+  width: min(90%, 68rem);
   margin-inline: auto;
   display: grid;
   grid-template-columns: 1.25fr 1fr;
