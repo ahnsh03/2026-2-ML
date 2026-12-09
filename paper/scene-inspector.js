@@ -47,7 +47,7 @@
     });
     pair.selectedIndex = 0;
     zoom.checked = false;
-    split.value = '50';
+    split.value = split.defaultValue;
     get('frame-announcement').textContent = '';
     get('frame-guess').hidden = false;
     get('frame-result').hidden = true;
