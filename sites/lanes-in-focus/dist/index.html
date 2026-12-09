@@ -7,7 +7,7 @@
 <meta property="og:title" content="CURVE — Curating Unlabeled Road Video for Evaluation"><meta property="og:description" content="Explore lane masks, review yield and retraining results from the CURVE study at Inha University.">
 <link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/showcase/"><meta property="og:url" content="https://ahnsh03.github.io/2026-2-ML/showcase/">
 <meta property="og:type" content="website"><meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/showcase/assets/frames/sunny-midday-gpr3.webp">
-<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=f8f610c7c5">
+<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=f2d2935dd7">
 <script defer src="cases.js"></script><script defer src="app.js?v=4918053448"></script>
 </head>
 <body id="top"><a class="skip" href="#main">Skip to research</a>
@@ -176,26 +176,30 @@
 </div></div></div></section>
   </div>
 </section>
-</article>
-</main>
-<aside aria-label="Study resources">
-<section class="wrap section" id="resources">
-      <div class="section-head"><div><p class="eyebrow"><span class="rule"></span> Research resources</p><h2>Dataset and model weights</h2></div><p>Rerun the frame comparisons or explore the candidates, labels, and checkpoints from the study.</p></div>
+<section class="study-chapter" id="appendix" aria-labelledby="appendix-title">
+  <h2 id="appendix-title">Appendix</h2>
+  <div class="study-chapter-body appendix-body">
+    <section id="resources" aria-labelledby="appendix-resources-title">
+      <h3 id="appendix-resources-title" class="result-subheading">Dataset and model weights</h3>
       <div class="resource-grid">
-        <div class="resources" id="dataset"><h3>Dataset</h3><p>The full MORAI archive is 1.29 TB. It includes sensor recordings, simulator labels, and file lists. The controlled study used 61,417 candidate frames and 2,160 held-out test frames. Begin with <code>START_HERE.txt</code> in the archive.</p>
+        <div class="resources" id="dataset"><h4>Dataset</h4><p>The full MORAI archive is 1.29 TB. It includes sensor recordings, simulator labels, and file lists. The controlled study used 61,417 candidate frames and 2,160 held-out test frames. Begin with <code>START_HERE.txt</code> in the archive.</p>
           <a href="assets/curve-six-frame-sample.zip" download>Download six example frames and masks (ZIP)</a>
           <a href="https://drive.google.com/drive/folders/1XQLaabY1dqrUProImYvyRLaRusKkHM_3?usp=drive_link">Open the full dataset on Google Drive</a>
         </div>
-        <div class="resources" id="weights"><h3>Model weights</h3><p>GPr3 is the final cumulative GP-selected lane model. The project also releases the independent and cumulative comparison checkpoints.</p>
+        <div class="resources" id="weights"><h4>Model weights</h4><p>GPr3 is the final cumulative GP-selected lane model. The project also releases the independent and cumulative comparison checkpoints.</p>
           <a href="https://raw.githubusercontent.com/ahnsh03/2026-2-ML/main/models/perception/m-v6-cumulative-gp3-20261208/checkpoint.pt">Download the GPr3 lane model (.pt)</a>
           <a href="https://github.com/ahnsh03/2026-2-ML/releases/download/curve-independent-20261208/independent-perception.zip">Baseline and independent weights (ZIP)</a>
           <a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-cumulative-20261208">Cumulative checkpoints and lineage</a>
         </div>
       </div>
     </section>
-<section class="wrap section ending" id="evidence">
-      <div><p class="eyebrow"><span class="rule"></span> Research record</p><h2>What the study measured.</h2><p>The comparison measures review yield and lane segmentation accuracy in MORAI. The location coverage is limited to one simulator map. The training runs use one seed, and the experiment does not measure actual annotation time or on-road safety.</p></div>
-      <div class="resources"><h3>Study and implementation</h3><a href="../paper/">CURVE research page</a><a href="https://github.com/ahnsh03/2026-2-ML/tree/main/docs/experiments/controlled-202612">Protocols and reproducibility</a><a href="https://github.com/ahnsh03/2026-2-ML">Source code on GitHub</a><a href="https://lanes-in-focus-r4-en.onete2580.chatgpt.site/r4-study.html">Previous r4 study</a></div>
+    <section id="evidence" aria-labelledby="appendix-evidence-title">
+      <h3 id="appendix-evidence-title" class="result-subheading">Study scope and reproducibility</h3>
+      <p>The comparison measures review yield and lane segmentation accuracy in MORAI. The location coverage is limited to one simulator map. The training runs use one seed, and the experiment does not measure actual annotation time or on-road safety.</p>
+      <div class="resources"><a href="../paper/">CURVE research page</a><a href="https://github.com/ahnsh03/2026-2-ML/tree/main/docs/experiments/controlled-202612">Protocols and reproducibility</a><a href="https://github.com/ahnsh03/2026-2-ML">Source code on GitHub</a><a href="https://lanes-in-focus-r4-en.onete2580.chatgpt.site/r4-study.html">Previous r4 study</a></div>
     </section>
-</aside>
+  </div>
+</section>
+</article>
+</main>
 <footer><div class="wrap footer"><a class="brand" href="#top"><img src="assets/icon.png?v=8e77ba6a85" width="30" height="30" alt="">CURVE</a><p>Smart Mobility Engineering · Inha University</p><a href="#top">Back to top</a></div></footer></body></html>
