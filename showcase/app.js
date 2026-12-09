@@ -54,7 +54,7 @@ function updateFrame() {
     get('case-caption').textContent = 'The reference mask contains ' +
       record.lane_GT_pixels.toLocaleString('en-US') + ' labeled lane pixels. Choose GPr3 to compare both scores.';
   } else {
-    get('case-caption').textContent = 'Choose GT to check the baseline against the label, or GPr3 to see how much it improved.';
+    get('case-caption').textContent = 'Choose Ground truth to inspect the reference mask, or GPr3 to compare the predictions.';
   }
   press(sceneButtons, sceneButtons[index]);
 }
@@ -80,7 +80,7 @@ resultButtons.forEach(button => {
 showResult(resultButtons.find(b => '#result-' + b.dataset.result === location.hash) || resultButtons[0]);
 
 const video = get('video');
-const originalVideo = video.querySelector('source').src;
+const originalVideo = [...video.querySelectorAll('source')].find(source => video.canPlayType(source.type))?.src;
 let playableClip;
 let latestRequest = 0;
 
@@ -122,7 +122,7 @@ function prepareClip() {
   }
   return playableClip;
 }
-if ('IntersectionObserver' in window && location.protocol !== 'file:') {
+if (originalVideo && 'IntersectionObserver' in window && location.protocol !== 'file:') {
   const nearDemo = new IntersectionObserver(entries => {
     if (entries.some(entry => entry.isIntersecting)) {
       nearDemo.disconnect();
@@ -133,7 +133,7 @@ if ('IntersectionObserver' in window && location.protocol !== 'file:') {
 }
 all('[data-seek]').forEach(button => button.addEventListener('click', async () => {
   const request = ++latestRequest;
-  if (location.protocol !== 'file:') {
+  if (originalVideo && location.protocol !== 'file:') {
     try { await prepareClip(); } catch { video.focus(); }
   }
   if (request !== latestRequest) return;
