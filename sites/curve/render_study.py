@@ -436,8 +436,12 @@ def build(site, table, save_svg):
     evidence = json.loads((folder / "scene-decisions.json").read_text())
     scenes = {scene["case"]: scene for scene in evidence["cases"]}
     scene_scores = {name: {key: row[key] for key in ("estimated_iou", "measured_iou")}
-                    for name, row in scenes.items() if "selected_for_review" in row}
+                    for name, row in scenes.items() if "selected_for_review" in row and row.get("section") != "discussion"}
     case = f'<script type="application/json" id="frame-score-data">{json.dumps(scene_scores)}</script>'
+    missed = scenes["covered-road"]
+    missed_case = (f"<p>On this covered roadway, the baseline marked part of the crosswalk on the right as a lane. "
+                   f"The GP estimated an IoU of {missed['estimated_iou']:.3f}. The ground truth gave {missed['measured_iou']:.3f}. "
+                   f"This error fell outside the {missed['review_budget']:,} frames selected for review in the first collection.</p>")
     abstract = (f"<p>On a long drive, checking every video frame by hand for model errors takes too much time. "
                 f"We tested CURVE on a model that marks lane pixels. CURVE uses 28 features from each camera image "
                 f"and its predicted lane mask to choose which frames to review. "
@@ -464,7 +468,7 @@ def build(site, table, save_svg):
 <p class="source"><a href="assets/sunny-junction/RGB.png">Inspect the original camera image</a></p>
 <details class="result-detail"><summary>How we chose labels to check</summary>
 <p>We later checked the first collection again. We ranked frames by how far the pilot GP’s estimate was above the IoU measured with the original label. The first {audit['budget']:,} frames included {audit['by_estimated_minus_original']:,} of {audit['confirmed_junction_dash_corrections']:,} confirmed labeling errors. Choosing the frames with the lowest measured IoU found {audit['by_lowest_original_iou']:,}. A reviewer still has to inspect the image to tell a labeling mistake from a prediction error.</p></details>"""
-    blocks={"overview":overview,"abstract":abstract,"comparison":comparison,"case":case,"audit":audit_view,"review":review_block,"retraining":retraining,"quality":quality,"cumulative":cumulative,"protocol":protocol}
+    blocks={"overview":overview,"abstract":abstract,"comparison":comparison,"case":case,"missed-case":missed_case,"audit":audit_view,"review":review_block,"retraining":retraining,"quality":quality,"cumulative":cumulative,"protocol":protocol}
     index=site/'index.html'
     page=index.read_text()
     for name, content in blocks.items():
