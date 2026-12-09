@@ -1,0 +1,36 @@
+{
+  "scene": "Cloudy dawn",
+  "collection": "round2",
+  "site": "A2256W000444",
+  "weather": "Cloudy",
+  "hour": 6,
+  "view": "front",
+  "rgb_sha256": "4c3911db62f01fdf90b895c18a1172a4f44560a6d9de9870802ec977d6e068c7",
+  "semantic_sha256": "11a9a46ac47f8e9cf3d91dcb621c757df684fb7b82d57341397831b80ac69fca",
+  "depth_sha256": "355abff744d5fbeb9e5dddb2231ef118867834cbbbc2e8ef6b3891bc12348c46",
+  "perception_model": "m-v6 baseline EMA",
+  "depth_encoding": "uint8, 100 m full scale",
+  "valid_depth_codes_inclusive": [
+    1,
+    76
+  ],
+  "forward_range_m": 30,
+  "evaluation_grid_wh": [
+    640,
+    360
+  ],
+  "valid_pixels": 112076,
+  "reference_lane_pixels": 1682,
+  "predicted_lane_pixels": 55,
+  "true_positive": 54,
+  "false_positive": 1,
+  "false_negative": 1628,
+  "measured_lane_iou": 0.03208556149732621,
+  "missed_reference_lane_fraction": 0.9678953626634959,
+  "historical_selection": {
+    "target": "full-frame lane IoU",
+    "estimated_iou": 0.11443778987302977,
+    "selected_for_review": true,
+    "review_budget": 4096
+  }
+}
