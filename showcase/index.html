@@ -7,7 +7,7 @@
 <meta property="og:title" content="CURVE — Curating Unlabeled Road Video for Evaluation"><meta property="og:description" content="Which scenes are worth labeling? Compare real model predictions and see what changed after three rounds of retraining.">
 <link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/showcase/"><meta property="og:url" content="https://ahnsh03.github.io/2026-2-ML/showcase/">
 <meta property="og:type" content="website"><meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/showcase/assets/retraining/foggy-road-split/retrained.webp">
-<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=6896f4b5b7">
+<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=1baa587a5a">
 <script defer src="cases.js?v=648c32c8fb"></script><script defer src="app.js?v=2a1c54c387"></script>
 </head>
 <body id="top"><a class="skip" href="#main">Skip to research</a>
@@ -176,12 +176,31 @@
       </section>
       <section class="experiment-panel" id="retraining" aria-labelledby="retraining-title">
         <h3 class="result-subheading" id="retraining-title">Did those labels improve the lane model?</h3>
-        <p class="chapter-lead">In the 30 m study, each method added 9,000 labels over three training rounds. We measured overlap within 30 m on the same 2,160 held-out frames. Higher lane IoU is better.</p>
-        <div class="outcomes">
-        <figure class="trajectory"><div class="plot-key"><strong>Mean lane IoU (%)</strong><span>CURVE</span><span>Random</span></div><img src="results/range30/primary_mean18.svg" loading="lazy" width="370" height="215" alt="Both models started at 49.61% mean lane IoU. After three rounds CURVE reached 65.26% and random selection reached 62.77%."><figcaption>The horizontal axis counts new labels. The average gives all 18 environments equal weight.</figcaption></figure>
-          <div class="result-reading"><h4>Where the labels made a difference</h4><dl class="key-gains"><div><dt>Mean across 18 environments</dt><dd>+2.49 pp</dd></div><div><dt>Mean of each model’s four weakest environments</dt><dd>+5.12 pp</dd></div></dl><p>Differences are in percentage points versus random selection after round three.</p></div>
+        <p class="chapter-lead">Each method added 3,000 labels per round. On the same 2,160 test frames, the model trained on CURVE’s selections led after every round. Its lead was larger in the weakest environments.</p>
+        <div class="plot-key"><strong>Lane IoU within 30 m (%)</strong><span>CURVE</span><span>Random</span></div>
+        <div class="outcomes round-plots">
+          <figure class="trajectory round-plot">
+            <figcaption><h4>Mean across all 18 environments</h4><p><strong>+2.49 pp</strong> over random at 9,000 labels</p></figcaption>
+            <img src="results/range30/primary_mean18.svg" loading="lazy" width="370" height="215" alt="Starting IoU 49.61%. After three rounds, CURVE reached 65.26% and random selection reached 62.77%.">
+          </figure>
+          <figure class="trajectory round-plot">
+            <figcaption><h4>Mean of the four weakest environments</h4><p><strong>+5.12 pp</strong> over random at 9,000 labels</p></figcaption>
+            <img src="results/range30/secondary_mean_worst4.svg" loading="lazy" width="370" height="215" alt="Starting IoU 28.64%. After three rounds, CURVE reached 51.57% and random selection reached 46.44%.">
+          </figure>
         </div>
-        <p class="study-context">Both models started at <strong>49.61%</strong> lane IoU. After three rounds, the GP-selected model reached <strong>65.26%</strong> and the random-selection model reached <strong>62.77%</strong>.</p>
+        <p class="plot-note">Both charts use the same scale. The horizontal axis counts new labels. The first chart weights all 18 weather and time bands equally. The second averages each model’s four lowest-scoring bands at each round. Gaps are percentage points (pp), calculated before rounding.</p>
+        <div class="budget-comparison">
+          <h4>How far did 6,000 labels go?</h4>
+          <p>With 6,000 new labels, CURVE had already passed the score random selection reached with 9,000 on rainy, snowy, stormy and foggy nights. These were the four weakest environments for both models at those checkpoints.</p>
+          <table class="checkpoint-scores">
+            <caption class="sr">Labeling budgets and mean lane IoU after two rounds of CURVE selection and three rounds of random selection</caption>
+            <thead><tr><th scope="col">Selection</th><th scope="col">New labels</th><th scope="col">Four nights</th><th scope="col">All 18</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">CURVE</th><td>6,000<span class="label-budget" aria-hidden="true"><i style="width:66.6667%"></i></span></td><td>47.09%</td><td>62.20%</td></tr>
+              <tr><th scope="row">Random</th><td>9,000<span class="label-budget" aria-hidden="true"><i style="width:100.0000%"></i></span></td><td>46.44%</td><td>62.77%</td></tr>
+            </tbody>
+          </table>
+        </div>
         <p class="result-source"><a href="results/range30/fixed_test_models.csv" download>Test IoU by round (CSV)</a></p>
       </section>
       <section class="experiment-panel" id="weather" aria-labelledby="weather-title">
