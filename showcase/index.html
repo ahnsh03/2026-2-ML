@@ -6,9 +6,9 @@
 <meta name="description" content="Choose a driving scene for review and see how CURVE found 2.75 times as many lane-error frames as random sampling on the same labeling budget.">
 <meta property="og:title" content="CURVE — Curating Unlabeled Road Video for Evaluation"><meta property="og:description" content="Which scenes are worth labeling? Compare real model predictions and see what changed after three rounds of retraining.">
 <link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/showcase/"><meta property="og:url" content="https://ahnsh03.github.io/2026-2-ML/showcase/">
-<meta property="og:type" content="website"><meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/showcase/assets/range30/foggy-fork/retrained.webp">
+<meta property="og:type" content="website"><meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/showcase/assets/retraining/foggy-road-split/retrained.webp">
 <meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=b44286ed23">
-<script defer src="cases.js?v=d9bbfe718b"></script><script defer src="app.js?v=6e2fae968e"></script>
+<script defer src="cases.js?v=648c32c8fb"></script><script defer src="app.js?v=9c93350308"></script>
 </head>
 <body id="top"><a class="skip" href="#main">Skip to research</a>
 <div class="showcase-cover">
@@ -211,29 +211,39 @@
     <section id="frames" class="frame-section" aria-labelledby="frames-title">
       <div class="result-section-body">
         <h3 class="result-subheading" id="frames-title">See which markings came back</h3>
-        <p class="chapter-lead">Slide across the same test frame to compare the baseline with the retrained model. The turquoise overlay shows the lane pixels each model predicted within 30 m.</p>
+        <p class="chapter-lead">Drag the divider to compare Baseline (left) and CURVE retrained (right) on the same frame. Turquoise marks predicted lane pixels within 30 m. Select Ground truth to check either prediction.</p>
         <div class="inspector">
           <div class="viewer">
-            <div class="frame-bar"><span>Lane predictions</span><span id="frame-time">05:00 · Foggy</span></div>
+            <div class="frame-bar"><span>Lane predictions</span><span id="frame-time">08:00 · Foggy</span></div>
             <div class="compare" id="compare">
-              <img id="compare-base" src="assets/range30/foggy-fork/baseline.webp" width="640" height="360" loading="lazy" alt="Baseline lane prediction at a foggy fork">
-              <img id="compare-overlay" class="comparison-overlay" src="assets/range30/foggy-fork/retrained.webp" width="640" height="360" loading="lazy" alt="Retrained model’s lane prediction at the same fork">
+              <img id="compare-base" src="assets/retraining/foggy-road-split/baseline.webp" width="640" height="360" loading="lazy" alt="Baseline lane prediction on a road splitting in fog">
+              <img id="compare-overlay" class="comparison-overlay" src="assets/retraining/foggy-road-split/retrained.webp" width="640" height="360" loading="lazy" alt="Retrained model’s lane prediction on the same road">
               <span class="left-label" id="base-name">Baseline</span><span class="right-label" id="layer-name">CURVE retrained</span>
               <div class="divider" aria-hidden="true"><span>‹ ›</span></div>
               <input id="divider-control" type="range" min="0" max="100" value="50" aria-label="Lane prediction comparison divider" aria-valuetext="50% baseline, 50% retrained">
             </div>
             <div class="frame-controls"><label for="layers">Compare</label>
-              <select id="layers"><option value="baseline/retrained">Baseline / CURVE retrained</option><option value="baseline/gt">Baseline / Ground truth</option><option value="retrained/gt">CURVE retrained / Ground truth</option><option value="rgb/gt">Camera / Ground truth</option></select>
+              <select id="layers"><option value="baseline/retrained">Baseline / CURVE retrained</option><option value="baseline/reference">Baseline / Ground truth</option><option value="retrained/reference">CURVE retrained / Ground truth</option><option value="rgb/reference">Camera / Ground truth</option></select>
             </div>
           </div>
           <div class="case-info"><h4>Choose a scene</h4><div class="thumbs" aria-label="Test scenes"></div>
-            <h4 id="scene-title">Foggy fork</h4>
-            <p class="case-caption" id="case-caption">The baseline picks up the inner line. Follow the outer boundary from the lower left toward the fork to see what retraining recovered.</p>
-            <dl class="case-stats" id="frame-scores" aria-live="polite"><div><dt>Baseline IoU</dt><dd id="baseline-iou">24.84%</dd></div><div><dt>Retrained IoU</dt><dd id="retrained-iou">72.67%</dd></div></dl>
+            <h4 id="scene-title">Foggy road split</h4>
+            <p class="case-caption" id="case-caption">Look left of the yellow line. The baseline misses the outer boundary and the nearest white dash. The retrained model traces both as the road splits.</p>
+            <dl class="case-stats" id="frame-scores" aria-live="polite"><div><dt>Baseline IoU</dt><dd id="baseline-iou">76.55%</dd></div><div><dt>Retrained IoU</dt><dd id="retrained-iou">91.04%</dd></div></dl>
+            <p class="case-caption" id="frame-gain">+14.48 percentage points on this frame.</p>
           </div>
         </div>
-        <p class="note">Three examples chosen for visible gains on three different test roads. The chart above includes all 2,160 test frames.</p>
-        <noscript><p><a href="assets/range30/foggy-fork/retrained.webp">View the retrained prediction</a> · <a href="assets/range30/foggy-fork/gt.webp">View the reference mask</a></p></noscript>
+        <p class="note">These six examples highlight visible gains from a separate three-round GP retraining run. Both predictions are scored against the same 30 m reference mask. The retraining chart reports the main study’s results across all 2,160 test frames.</p>
+        <noscript>
+          <ul>
+            <li>Foggy road split · <a href="assets/retraining/foggy-road-split/baseline.webp">Baseline</a> · <a href="assets/retraining/foggy-road-split/retrained.webp">CURVE retrained</a> · <a href="assets/retraining/foggy-road-split/reference.webp">Ground truth</a></li>
+            <li>Snowy morning · <a href="assets/retraining/snowy-arrows/baseline.webp">Baseline</a> · <a href="assets/retraining/snowy-arrows/retrained.webp">CURVE retrained</a> · <a href="assets/retraining/snowy-arrows/reference.webp">Ground truth</a></li>
+            <li>Before dawn in fog · <a href="assets/retraining/foggy-bend/baseline.webp">Baseline</a> · <a href="assets/retraining/foggy-bend/retrained.webp">CURVE retrained</a> · <a href="assets/retraining/foggy-bend/reference.webp">Ground truth</a></li>
+            <li>Clear sunset · <a href="assets/retraining/clear-sunset/baseline.webp">Baseline</a> · <a href="assets/retraining/clear-sunset/retrained.webp">CURVE retrained</a> · <a href="assets/retraining/clear-sunset/reference.webp">Ground truth</a></li>
+            <li>Stormy morning · <a href="assets/retraining/stormy-overpass/baseline.webp">Baseline</a> · <a href="assets/retraining/stormy-overpass/retrained.webp">CURVE retrained</a> · <a href="assets/retraining/stormy-overpass/reference.webp">Ground truth</a></li>
+            <li>Rainy night · <a href="assets/retraining/rainy-night/baseline.webp">Baseline</a> · <a href="assets/retraining/rainy-night/retrained.webp">CURVE retrained</a> · <a href="assets/retraining/rainy-night/reference.webp">Ground truth</a></li>
+          </ul>
+        </noscript>
       </div>
     </section>
   </div>

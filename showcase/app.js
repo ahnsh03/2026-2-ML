@@ -95,7 +95,7 @@ function setupResultTabs() {
 }
 setupResultTabs();
 
-const layerNames = {baseline: 'Baseline', retrained: 'CURVE retrained', gt: 'Ground truth', rgb: 'Camera'};
+const layerNames = {baseline: 'Baseline', retrained: 'CURVE retrained', reference: 'Ground truth', rgb: 'Camera'};
 const layerSelect = get('layers');
 const divider = get('divider-control');
 const sceneButtons = [];
@@ -111,11 +111,15 @@ function showLayers() {
   const [left, right] = layerSelect.value.split('/');
   for (const [layer, imageId, labelId] of [[left, 'compare-base', 'base-name'], [right, 'compare-overlay', 'layer-name']]) {
     const img = get(imageId);
-    img.src = 'assets/range30/' + currentScene.slug + '/' + layer + '.webp';
+    img.src = 'assets/retraining/' + currentScene.slug + '/' + layer + '.webp';
     img.alt = currentScene.title + ' · ' + layerNames[layer];
     get(labelId).textContent = layerNames[layer];
   }
   positionDivider();
+}
+
+function laneIoU({tp, fp, fn}) {
+  return tp / (tp + fp + fn);
 }
 
 function selectScene(example, button) {
@@ -123,10 +127,11 @@ function selectScene(example, button) {
   get('frame-time').textContent = String(example.hour).padStart(2, '0') + ':00 · ' + example.weather;
   get('scene-title').textContent = example.title;
   get('case-caption').textContent = example.note;
-  for (const model of ['baseline', 'retrained']) {
-    const {tp, fp, fn} = example[model];
-    get(model + '-iou').textContent = (100 * tp / (tp + fp + fn)).toFixed(2) + '%';
-  }
+  const baseline = laneIoU(example.baseline_counts);
+  const retrained = laneIoU(example.retrained_counts);
+  get('baseline-iou').textContent = (100 * baseline).toFixed(2) + '%';
+  get('retrained-iou').textContent = (100 * retrained).toFixed(2) + '%';
+  get('frame-gain').textContent = '+' + (100 * (retrained - baseline)).toFixed(2) + ' percentage points on this frame.';
   markPressed(sceneButtons, button);
   layerSelect.selectedIndex = 0;
   divider.value = divider.defaultValue;
@@ -136,8 +141,8 @@ function selectScene(example, button) {
 for (const example of studyCases) {
   const button = document.createElement('button');
   button.type = 'button';
-  const img = new Image(160, 90);
-  img.src = 'assets/range30/' + example.slug + '/rgb.webp';
+  const img = new Image(192, 108);
+  img.src = 'assets/retraining/' + example.slug + '/thumb.webp';
   img.loading = 'lazy';
   img.alt = '';
   button.append(img, document.createTextNode(example.title));
