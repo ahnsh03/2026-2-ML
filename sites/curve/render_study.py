@@ -5,6 +5,7 @@ import json
 import math
 from statistics import mean
 
+from render_prediction_gallery import gallery_blocks
 from render_rd20 import read_follow_up
 from render_range30 import build_blocks
 
@@ -453,6 +454,7 @@ def build(site, table, save_svg):
 <p>We later checked the first collection again. We ranked frames by how far the pilot GP’s estimate was above the IoU measured with the original label. The first {audit['budget']:,} frames included {audit['by_estimated_minus_original']:,} of {audit['confirmed_junction_dash_corrections']:,} confirmed labeling errors. Choosing the frames with the lowest measured IoU found {audit['by_lowest_original_iou']:,}. A reviewer still has to inspect the image to tell a labeling mistake from a prediction error.</p></details>"""
     blocks={"comparison":comparison,"case":case,"audit":audit_view,"review":review_block,"retraining":retraining,"quality":quality,"cumulative":cumulative,"protocol":protocol}
     blocks.update(build_blocks(site, table, save_svg))
+    blocks.update(gallery_blocks())
     index=site/'index.html'
     page=index.read_text()
     for name, content in blocks.items():
