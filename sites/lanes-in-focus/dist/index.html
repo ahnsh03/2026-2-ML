@@ -7,8 +7,8 @@
 <meta property="og:title" content="CURVE — Curating Unlabeled Road Video for Evaluation"><meta property="og:description" content="Which scenes are worth labeling? Compare real model predictions and see what changed after three rounds of retraining.">
 <link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/showcase/"><meta property="og:url" content="https://ahnsh03.github.io/2026-2-ML/showcase/">
 <meta property="og:type" content="website"><meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/showcase/assets/range30/foggy-fork/retrained.webp">
-<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=2446fc5bec">
-<script defer src="cases.js?v=d9bbfe718b"></script><script defer src="app.js?v=39c159dada"></script>
+<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=b44286ed23">
+<script defer src="cases.js?v=d9bbfe718b"></script><script defer src="app.js?v=6e2fae968e"></script>
 </head>
 <body id="top"><a class="skip" href="#main">Skip to research</a>
 <div class="showcase-cover">
@@ -146,27 +146,68 @@
 <section class="study-chapter" id="results" aria-labelledby="results-title">
   <h2 id="results-title">Results</h2>
   <div class="study-chapter-body">
-    <section class="budget" id="quantitative" aria-labelledby="budget-title">
-      <h3 class="result-subheading" id="budget-title">What did 100 reviews buy?</h3>
-      <p class="chapter-lead">Both methods reviewed 3,000 of 15,000 frames in each of three collections. We checked their choices against the labels after selection.</p>
-      <div class="yield-pair">
-        <div><p>CURVE <strong>59 <small>of 100</small></strong></p><span class="yield-track"><i style="width:59.42%"></i></span></div>
-        <div><p>Random sampling <strong>22 <small>of 100</small></strong></p><span class="yield-track"><i style="width:21.60%"></i></span></div>
-      </div>
-      <p class="note">Rounded errors found per 100 reviews. With 20% of the footage reviewed, CURVE found 55.25% of all 9,680 important error frames. These included missing a nearby marking or mistaking a hood reflection for a lane.</p>
-    </section>
-    <section id="retraining" class="performance" aria-labelledby="retraining-title">
-      <h3 class="result-subheading" id="retraining-title">Did those labels improve the lane model?</h3>
-      <p class="chapter-lead">Each method added 9,000 labels over three training rounds. We measured how well the predicted lanes overlapped the reference markings within 30 m on the same 2,160 held-out frames. Higher overlap (IoU) is better.</p>
-      <div class="outcomes">
-        <figure class="trajectory"><div class="plot-key"><strong>Mean lane IoU (%)</strong><span>CURVE</span><span>Random</span></div><img src="results/range30/primary_mean18.svg" loading="lazy" width="370" height="215" alt="Both models started at 49.61% mean lane IoU. After three rounds CURVE reached 65.26% and random selection reached 62.77%."><figcaption>The horizontal axis counts new labels. The average gives all 18 environments equal weight.</figcaption></figure>
-        <div class="time-gains"><h4>Where did CURVE gain the most?</h4><p>Final lane IoU difference from random selection, in percentage points.</p>
-          <dl><div><dt>Daylight</dt><dd>−0.23</dd></div><div><dt>Twilight</dt><dd>+2.39</dd></div><div><dt>Night</dt><dd>+5.32</dd></div></dl>
-          <p>Daylight scores stayed close. CURVE led at twilight and at night in all six weather conditions.</p>
+    <div class="experiment-results">
+      <nav class="result-picker" aria-label="Experiment results">
+        <a href="#quantitative" id="pick-review">Review yield</a>
+        <a href="#estimation" id="pick-estimation">IoU estimation (MAE)</a>
+        <a href="#retraining" id="pick-retraining">Retraining</a>
+        <a href="#weather" id="pick-weather">Weather &amp; time</a>
+      </nav>
+      <section class="experiment-panel" id="quantitative" aria-labelledby="budget-title">
+        <h3 class="result-subheading" id="budget-title">What did 100 reviews buy?</h3>
+        <p class="chapter-lead">For every 100 frames reviewed, about <strong>39</strong> contained an important lane error with random sampling and <strong>97</strong> with CURVE’s Gaussian process (GP).</p>
+        <div class="outcomes">
+          <figure class="trajectory"><img src="results/review-yield.svg" loading="lazy" width="560" height="265" alt="Two grids of 100 frames with 39 colored squares for random sampling and 97 for the GP."><figcaption>Each colored square represents one review that uncovered a lane error. Counts are rounded to the nearest whole frame.</figcaption></figure>
+          <div class="result-reading"><h4>Same budget, different frames</h4><p>In the earlier 61,417-frame study, each method reviewed 12,288 frames. Random sampling found <strong>4,827</strong> error frames and the GP found <strong>11,907</strong>. Errors included a missed marking near the car or a false lane drawn on the hood.</p><a href="results/selection.csv" download>Review counts by collection (CSV)</a></div>
         </div>
-      </div>
-      <p class="test-result">Across all 18 environments, CURVE reached <strong>65.26% lane IoU</strong>, compared with <strong>62.77%</strong> for random selection (+2.49 percentage points).</p>
-    </section>
+        <p class="study-context"><strong>How this relates to the headline.</strong> The separate 30 m study used 45,000 candidates and 9,000 reviews per method. CURVE found 5,348 error frames and random sampling found 1,944, giving the 2.75× result at the top of the page.</p>
+      </section>
+      <section class="experiment-panel" id="estimation" aria-labelledby="estimation-title">
+        <h3 class="result-subheading" id="estimation-title">How close was the estimated lane quality?</h3>
+        <p class="chapter-lead">Before opening the labels, three estimators predicted how closely the lane mask would overlap the reference on a 0–1 scale (IoU). We checked their estimates on 40,937 frames from two new drives in the earlier study.</p>
+        <div class="outcomes">
+          <figure class="error-chart"><figcaption>Mean absolute error in IoU</figcaption><p>Bars run from 0 to 0.10 IoU. A shorter bar means a closer estimate.</p>
+            <ul>
+            <li><span>Gaussian process</span><span class="error-track" aria-hidden="true"><i style="width:62.33%"></i></span><b>0.0623</b></li>
+            <li><span>Random forest</span><span class="error-track" aria-hidden="true"><i style="width:70.75%"></i></span><b>0.0707</b></li>
+            <li><span>Linear regression</span><span class="error-track" aria-hidden="true"><i style="width:87.54%"></i></span><b>0.0875</b></li>
+            </ul>
+            <p>The GP came within 0.10 IoU of the measured overlap on <strong>79.0%</strong> of frames.</p>
+          </figure>
+          <figure class="trajectory"><img src="results/estimated-vs-measured.svg" loading="lazy" width="560" height="365" alt="Density plot of GP estimates versus measured lane IoU. Darker clusters follow the diagonal where estimates match measurements."><figcaption>Each bin groups frames with similar scores. The dashed diagonal marks an exact match.</figcaption></figure>
+        </div>
+        <p class="result-source"><a href="results/quality-diagnostics.csv" download>Estimation errors by model and drive (CSV)</a></p>
+      </section>
+      <section class="experiment-panel" id="retraining" aria-labelledby="retraining-title">
+        <h3 class="result-subheading" id="retraining-title">Did those labels improve the lane model?</h3>
+        <p class="chapter-lead">In the 30 m study, each method added 9,000 labels over three training rounds. We measured overlap within 30 m on the same 2,160 held-out frames. Higher lane IoU is better.</p>
+        <div class="outcomes">
+        <figure class="trajectory"><div class="plot-key"><strong>Mean lane IoU (%)</strong><span>CURVE</span><span>Random</span></div><img src="results/range30/primary_mean18.svg" loading="lazy" width="370" height="215" alt="Both models started at 49.61% mean lane IoU. After three rounds CURVE reached 65.26% and random selection reached 62.77%."><figcaption>The horizontal axis counts new labels. The average gives all 18 environments equal weight.</figcaption></figure>
+          <div class="result-reading"><h4>Where the labels made a difference</h4><dl class="key-gains"><div><dt>Mean across 18 environments</dt><dd>+2.49 pp</dd></div><div><dt>Mean of each model’s four weakest environments</dt><dd>+5.12 pp</dd></div></dl><p>Differences are in percentage points versus random selection after round three.</p></div>
+        </div>
+        <p class="study-context">Both models started at <strong>49.61%</strong> lane IoU. After three rounds, the GP-selected model reached <strong>65.26%</strong> and the random-selection model reached <strong>62.77%</strong>.</p>
+        <p class="result-source"><a href="results/range30/fixed_test_models.csv" download>Test IoU by round (CSV)</a></p>
+      </section>
+      <section class="experiment-panel" id="weather" aria-labelledby="weather-title">
+        <h3 class="result-subheading" id="weather-title">When did the retrained model gain the most?</h3>
+        <p class="chapter-lead">On the 2,160-frame test from the 30 m study, daylight scores stayed close. After three rounds, CURVE led random selection in all six weather conditions at twilight and again at night.</p>
+        <div class="outcomes">
+          <table class="weather-scores"><caption>Lane IoU difference in percentage points<br><small>CURVE minus random selection</small></caption>
+            <thead><tr><th scope="col">Weather</th><th scope="col">Day</th><th scope="col">Twilight</th><th scope="col">Night</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Sunny</th><td class="negative">−0.26</td><td class="gain">+1.74</td><td class="high">+5.44</td></tr>
+              <tr><th scope="row">Cloudy</th><td class="negative">−0.01</td><td class="gain">+2.19</td><td class="high">+5.91</td></tr>
+              <tr><th scope="row">Foggy</th><td class="negative">−0.02</td><td class="gain">+2.79</td><td class="high">+5.67</td></tr>
+              <tr><th scope="row">Rainy</th><td class="negative">−0.44</td><td class="gain">+2.71</td><td class="high">+6.95</td></tr>
+              <tr><th scope="row">Storm</th><td class="negative">−0.57</td><td class="gain">+2.33</td><td class="high">+5.28</td></tr>
+              <tr><th scope="row">Snowy</th><td class="negative">−0.06</td><td class="gain">+2.57</td><td class="gain">+2.67</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Mean</th><td>−0.23</td><td>+2.39</td><td>+5.32</td></tr></tfoot>
+          </table>
+          <div class="result-reading"><h4>The largest gap was on rainy nights</h4><p>Lane overlap reached <strong>55.03%</strong> with CURVE and <strong>48.08%</strong> with random selection, a gain of <strong>6.95 percentage points</strong>. Across all weather conditions the mean gap at night was +5.32 points.</p><a href="results/range30/fixed_test_18_environments.csv" download>Absolute scores by weather and time (CSV)</a></div>
+        </div>
+      </section>
+    </div>
     <section id="frames" class="frame-section" aria-labelledby="frames-title">
       <div class="result-section-body">
         <h3 class="result-subheading" id="frames-title">See which markings came back</h3>
