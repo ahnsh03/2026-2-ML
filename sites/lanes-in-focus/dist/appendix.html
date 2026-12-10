@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technical appendix · CURVE</title>
+  <meta name="description" content="Explore the feature experiments, datasets, model pipelines and equations behind CURVE’s lane-quality estimates.">
+  <link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/showcase/appendix.html">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css?v=7caf0dd755">
+  <link rel="stylesheet" href="appendix.css?v=c9d2180144">
+  <script src="tabs.js?v=bbf7cde4e5" defer></script>
+</head>
+<body class="supplement">
+  <a class="skip" href="#technical">Skip to appendix</a>
+  <header class="mast"><div class="wrap nav">
+    <a class="brand" href="./"><img src="assets/icon.png" width="30" height="30" alt="">CURVE</a>
+    <a class="back-link" href="./#appendix">← Project overview</a>
+  </div></header>
+
+  <main class="supp-wrap" id="technical">
+    <h1>Technical appendix</h1>
+    <p class="intro">How CURVE measures lane quality, which inputs we tested, and what happened when we changed the review pool.</p>
+    <nav class="result-picker topic-picker" data-tabs="technical" data-reveal-panel aria-label="Appendix topics">
+      <a id="tab-features" href="#features">Feature experiments</a>
+      <a id="tab-studies" href="#studies">Datasets &amp; studies</a>
+      <a id="tab-perception" href="#perception">Lane model</a>
+      <a id="tab-estimator" href="#estimator">Quality estimator</a>
+      <a id="tab-system" href="#system">System I/O</a>
+      <a id="tab-equations" href="#equations">Equations</a>
+    </nav>
+
+    <section class="topic" id="features" aria-labelledby="features-heading">
+      <h2 id="features-heading">Which features helped predict lane quality?</h2>
+      <p class="topic-lead">The lane model’s own predictions were a stronger clue than the camera image alone. Camera features added a smaller gain when both were available.</p>
+      <div class="two-up">
+        <section class="evidence-card">
+          <h3>Camera or model output?</h3>
+          <p>We fit each Gaussian process (GP) on 1,728 frames from six areas and evaluated all three on the same 576 frames from two other areas.</p>
+          <table><caption>Development IoU error · lower is better</caption>
+            <thead><tr><th scope="col">Input</th><th scope="col">Features</th><th scope="col">MAE</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Camera alone</th><td>180</td><td>0.0892</td></tr>
+              <tr><th scope="row">Model outputs alone</th><td>80</td><td>0.0649</td></tr>
+              <tr class="highlight"><th scope="row">Both sources</th><td>260</td><td>0.0629</td></tr>
+            </tbody>
+          </table>
+          <a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/baselines/roi9_features_20261124/development_comparisons.json">Input comparison results</a>
+        </section>
+        <section class="evidence-card">
+          <h3>How many features?</h3>
+          <p>In a separate comparison on 20,480 development frames with earlier labels, we kept the folds, training IDs and review budget fixed and varied the inputs to the GP.</p>
+          <table><caption>Development IoU error · lower is better</caption>
+            <thead><tr><th scope="col">Joint GP inputs</th><th scope="col">MAE</th></tr></thead>
+            <tbody>
+              <tr class="highlight"><th scope="row">28 features</th><td>0.0837</td></tr>
+              <tr><th scope="row">49 features</th><td>0.0864</td></tr>
+              <tr><th scope="row">57 features</th><td>0.0899</td></tr>
+              <tr><th scope="row">69 features</th><td>0.0852</td></tr>
+            </tbody>
+          </table>
+          <a href="https://github.com/ahnsh03/2026-2-ML/blob/main/scripts/experiments/curve_feature_width_20261207/comparison.json">Feature-count comparison</a>
+        </section>
+      </div>
+      <p class="finding">We kept 28 features. On two new driving collections totaling 40,937 frames, the frozen GP estimated lane IoU with a mean absolute error of <strong>0.0623</strong>. With the same inputs, random forest reached 0.0707 and linear regression reached 0.0875. <a href="results/quality-diagnostics.csv">Estimation results by collection (CSV)</a></p>
+    </section>
+
+    <section class="topic" id="studies" aria-labelledby="studies-heading">
+      <h2 id="studies-heading">How did the review pool affect the result?</h2>
+      <p class="topic-lead">The main 30 m study introduced 15,000 candidates each round and reviewed 3,000. The studies below changed the selector, the pool of eligible frames, or the mix of driving conditions.</p>
+      <div class="study-list">
+        <section><h3>Four ways to spend the same review budget</h3>
+          <p>Three collections contained 61,417 candidates. In the independent trials, random sampling, linear regression, random forest and GP each started from the same lane model and reviewed 4,096 frames per collection. The forest found the most important error frames (11,957), followed closely by GP (11,907). Random sampling found 4,827.</p>
+          <p>In the cumulative trials, each selector continued from its own last checkpoint. After three rounds, the GP-selected model scored 69.09% and random selection 68.64% on the earlier full-mask test averaged across 432 road, weather and hour combinations.</p>
+          <p class="source-links"><a href="results/selection.csv">Independent review counts</a><a href="results/cumulative.csv">Cumulative test scores</a></p>
+        </section>
+        <section><h3>Giving unreviewed frames another chance</h3>
+          <p>Each round added 15,000 frames and kept earlier unreviewed frames eligible. By round three each method could choose its next 3,000 from 39,000 candidates. On the 30 m test, GP led random selection by <strong>2.02 percentage points</strong> across 18 environments and <strong>4.68 points</strong> across each model’s weakest four. This follow-up also used more original training images and more steps per round, so the change from the main study cannot be attributed to pool reuse alone.</p>
+          <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/experiments/study-index/pooled20k-rounds.csv">Scores by round</a><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/experiments/study-index/pooled20k-review.csv">Review counts</a></p>
+        </section>
+        <section><h3>What if every candidate is from twilight or night?</h3>
+          <p>We used 5,000 transition-time frames and 5,000 night frames. All were new to the pool, though 9,995 came from previously sampled driving sessions. Starting from the same round-three model, each method chose 2,000 frames. GP found <strong>1,052</strong> important errors and random sampling found <strong>559</strong>.</p>
+          <p>Finding more errors did not yield the best retrained model in this follow-up. On the 12 transition and night environments, mean lane IoU rose from 60.60% to <strong>63.14%</strong> with GP selection and to <strong>64.52%</strong> with random selection.</p>
+          <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/experiments/study-index/extra-tn10k-review.csv">Error counts by time band</a><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/experiments/study-index/extra-tn10k-fixed_test.csv">Same-parent retraining scores</a></p>
+        </section>
+      </div>
+      <details class="inventory"><summary>Which images make up the project dataset?</summary>
+        <table><caption>Distinct RGB images used across the project</caption>
+          <thead><tr><th scope="col">Role</th><th scope="col">Images</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Original training · front, left and right cameras</th><td>26,001</td></tr>
+            <tr><th scope="row">Front-camera candidates in the four-selector study</th><td>61,417</td></tr>
+            <tr><th scope="row">Additional front-camera images with evaluation records</th><td>75,952</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Distinct images</th><td>163,370</td></tr></tfoot>
+        </table>
+        <p>The 45,000 main-study candidates reuse footage in this inventory. The 2,160 fixed test frames are part of the additional front-camera set.</p>
+        <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-ML/tree/main/docs/experiments/study-index">Dataset inventory and study records</a><a href="./#dataset">Dataset download and sample</a></p>
+      </details>
+    </section>
+
+    <section class="topic" id="perception" aria-labelledby="perception-heading">
+      <h2 id="perception-heading">From a camera frame to a lane prediction</h2>
+      <p class="topic-lead">TwinLiteNet+ Medium reads a front-camera image once. Its shared encoder feeds two segmentation heads, so the same road markings can be interpreted alongside the predicted drivable area.</p>
+      <figure class="frame-pair">
+        <div><img src="assets/review/cloudy-dawn/camera.webp" width="640" height="360" loading="lazy" alt="Headlights illuminate the dashed marking on a bend at dawn."><span>Camera input</span></div>
+        <div><img src="assets/review/cloudy-dawn/prediction.webp" width="640" height="360" loading="lazy" alt="The baseline lane overlay covers almost none of the visible markings."><span>Baseline lane overlay</span></div>
+        <figcaption>Cloudy dawn. The paint is visible in the headlights, yet the model predicts very few lane pixels. CURVE can score this discrepancy from the image and model outputs before review.</figcaption>
+      </figure>
+      <div class="network-flow" aria-label="Segmentation pipeline">
+        <div class="flow-node"><strong>Front-camera RGB</strong><small>One frame</small></div>
+        <div class="flow-node"><strong>Shared encoder</strong><small>TwinLiteNet+ Medium</small></div>
+        <div class="head-pair">
+          <div class="flow-node"><strong>Drivable-area head</strong><small>Background or drivable road</small></div>
+          <div class="flow-node"><strong>Road-marking head</strong><small>Background, white lane, yellow lane or stop line</small></div>
+        </div>
+      </div>
+      <p>The lane mask combines pixels classified as white or yellow lane. Per-pixel probabilities preserve how strongly the network favored each class; the estimator uses these as well as the hard masks. During retraining, the selected simulator labels supervise the lane model.</p>
+      <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/src/twinlite_morai/tasks.py">Segmentation heads and class definitions</a><a href="https://github.com/ahnsh03/2026-2-ML/tree/main/models/perception/twinlite-medium-gp-r3-30m-20261209">Retrained 30 m model</a></p>
+    </section>
+
+    <section class="topic" id="estimator" aria-labelledby="estimator-heading">
+      <h2 id="estimator-heading">From 28 measurements to a review decision</h2>
+      <p class="topic-lead">The camera describes the scene. The segmentation outputs describe what the lane model saw. Combining them lets a Gaussian process estimate mask quality and suggest where a reviewer should look for errors.</p>
+      <figure class="signal-figure">
+        <div class="signal-flow">
+          <div class="signal-inputs">
+            <div><span class="number">10</span><div><strong>Image features</strong><small>Near-road color, edges and texture, plus hood appearance</small></div></div>
+            <div><span class="number">14</span><div><strong>Prediction statistics</strong><small>Drivable area, lane coverage, confidence and weighted entropy</small></div></div>
+            <div><span class="number">1</span><div><strong>Pixel uncertainty</strong><small>Mean entropy of the most uncertain 10% of pixels</small></div></div>
+            <div><span class="number">3</span><div><strong>Near–far differences</strong><small>Lane coverage, lane probability and disagreement with the drivable area</small></div></div>
+          </div>
+          <div class="flow-node gp-node"><strong>Gaussian process</strong><small>One ordered vector of 28 features per frame</small></div>
+          <div class="gp-outputs"><div class="flow-node"><strong>Estimated lane IoU</strong><small>Expected mask overlap on a 0–1 scale</small></div>
+            <div class="flow-node"><strong>Three error scores</strong><small>Near-road errors, far-road errors and false markings in the upper image or on the hood</small></div></div>
+        </div>
+        <figcaption>The first 10 values come directly from RGB. The other 18 are derived from the segmentation outputs. Reference masks provide training targets for the GP.</figcaption>
+      </figure>
+      <div class="region-inset">
+        <img src="assets/frames/sunny-midday-regions.webp" width="640" height="360" loading="lazy" alt="Nine regions over the same road image, splitting the upper image, horizon, far and near road into left and right, with a separate hood region.">
+        <div><h3>Why retain location?</h3><p>A short white stripe can be a lane near the car or a false marking on the hood. The nine-region layout preserves where evidence occurs before selected summaries are combined into the feature vector.</p></div>
+      </div>
+      <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/scripts/experiments/curve_feature_width_20261207/feature_columns.csv">Feature definitions and column order</a><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/src/quality_estimation/joint_review.py">GP outputs and review policy</a></p>
+    </section>
+
+    <section class="topic" id="system" aria-labelledby="system-heading">
+      <h2 id="system-heading">What goes in, and what comes out?</h2>
+      <p class="topic-lead">A drive produces a review queue. Labels enter after selection, when a reviewer can check a prediction and the training loop can learn from it.</p>
+      <table class="io-table"><caption>System inputs and outputs by stage</caption>
+        <thead><tr><th scope="col">Stage</th><th scope="col">Input</th><th scope="col">Output</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Fit the estimator</th><td>Earlier RGB frames, the matching lane model’s predictions and reference masks</td><td>A fitted GP and calibrated selection policy for that lane model</td></tr>
+          <tr><th scope="row">Monitor a drive</th><td>Front-camera RGB, lane-model outputs and image appearance</td><td>Estimated IoU and regional error scores. A sustained alert saves a clip, including buffered frames before the trigger.</td></tr>
+          <tr><th scope="row">Select offline</th><td>Unlabeled candidate frames, their scores and a review budget</td><td>A fixed list of frames to review. In the main study, 3,000 of each 15,000 candidates were selected.</td></tr>
+          <tr><th scope="row">Review and retrain</th><td>Selected frames, their released simulator labels and retained training data</td><td>An updated segmentation model. In a cumulative run its predictions feed the next round.</td></tr>
+          <tr><th scope="row">Evaluate</th><td>Predictions and reference markings within 30 m on the same 2,160 held-out frames</td><td>Mean lane IoU across 18 weather/time environments and each model’s four lowest-scoring environments</td></tr>
+        </tbody>
+      </table>
+      <p class="finding"><strong>Already have labels?</strong> A large gap between estimated and measured IoU can also point a reviewer toward an inconsistent label. In one sunny junction frame, the GP estimated 0.503. Correcting the reference markings changed measured IoU from 0.124 to 0.655 for the same prediction.</p>
+      <p class="source-links"><a href="./#demo-title">Watch the recorder in use</a><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/project-page/evidence.md">Label-audit example and measurements</a></p>
+    </section>
+
+    <section class="topic" id="equations" aria-labelledby="equations-heading">
+      <h2 id="equations-heading">How are the scores calculated?</h2>
+      <p class="topic-lead">A prediction supplies probabilities, a GP estimates quality, and a reference mask lets us measure the eventual error. Each quantity answers a different question.</p>
+      <dl class="equation-list">
+        <dt>Which pixels look like lanes?</dt>
+        <dd><div class="formula">p<sub>lane</sub> = p<sub>white</sub> + p<sub>yellow</sub></div>
+          <p>Each probability comes from the four-class softmax at one pixel. For the hard mask, we keep the pixel when white or yellow has the highest class probability.</p></dd>
+        <dt>Where is the marking head uncertain?</dt>
+        <dd><div class="formula">H = −Σ<sub>c</sub> p<sub>c</sub> log(p<sub>c</sub>) / log(4)</div>
+          <p>Here <var>c</var> runs over the four road-marking classes. Entropy ranges from 0 for a certain prediction to 1 for four equally likely classes. The whole-frame uncertainty feature averages the highest 10% of pixel entropies.</p></dd>
+        <dt>How does the GP estimate IoU?</dt>
+        <dd><div class="formula">q̂ = clip(μ + s Σ<sub>i</sub> α<sub>i</sub> k(z, z<sub>i</sub>), 0, 1)</div>
+          <p>The GP compares the scaled feature vector <var>z</var> with training vectors <var>zᵢ</var> through its Matérn 3/2 kernel <var>k</var>. The fitted IoU coefficients <var>αᵢ</var> combine those similarities. The training-target mean <var>μ</var> and standard deviation <var>s</var> restore the IoU scale. The displayed estimate is clipped to [0, 1].</p></dd>
+        <dt>Which errors get review priority?</dt>
+        <dd><div class="formula">u = e<sub>near</sub> + 0.25 e<sub>far</sub> + 0.5 e<sub>upper/hood</sub></div>
+          <p>In the demonstrated recorder, the three <var>e</var> values are the GP’s raw regional error estimates. The policy ranks this weighted sum against calibration examples and checks whether estimated IoU is below the cutoff for the scene’s appearance.</p></dd>
+        <dt>How accurate are the mask and its estimated quality?</dt>
+        <dd><div class="formula">IoU = TP / (TP + FP + FN)</div>
+          <div class="formula">MAE = (1/N) Σ<sub>i</sub> |q̂<sub>i</sub> − IoU<sub>i</sub>|</div>
+          <p>TP counts correctly predicted lane pixels, FP extra lane pixels and FN missed ones. The main test scores white and yellow lanes within 30 m. MAE averages the absolute gap between estimated and measured IoU over the <var>N</var> frames with a defined score.</p></dd>
+        <dt>What does the same review budget buy?</dt>
+        <dd><div class="formula">Precision = found / reviewed<br>Recall = found / all important error frames</div>
+          <p>Here “found” counts reviewed frames with an important error. In the main study, GP found 5,348 among 9,000 reviews. That is <strong>59.42% precision</strong> and, out of 9,680 important error frames in the pools, <strong>55.25% recall</strong>.</p></dd>
+        <dt>How is the headline test score averaged?</dt>
+        <dd><div class="formula">Mean<sub>18</sub> = (1/18) Σ<sub>g</sub> IoU<sub>g</sub></div>
+          <p>We pool lane pixel counts within each road, weather and hour combination, then average the resulting IoUs within each weather/time band <var>g</var>. All 18 bands carry equal weight. For the weakest-four metric, we take the mean of each model’s four lowest band scores.</p></dd>
+      </dl>
+      <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/src/quality_estimation/spatial_features.py">Uncertainty calculation</a><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/src/quality_estimation/spatial_gp.py">GP calculation</a><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/models/review/gp-cumulative-joint28-20261208/primary/policy.json">Recorder weights</a><a href="results/range30/independent_selection.csv">Review denominators</a></p>
+    </section>
+  </main>
+</body>
+</html>
