@@ -7,9 +7,9 @@
   <meta name="description" content="Explore the feature experiments, datasets, model pipelines and equations behind CURVE’s lane-quality estimates.">
   <link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/showcase/appendix.html">
   <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="style.css?v=ac925137f6">
-  <link rel="stylesheet" href="appendix.css?v=8f2e7e713e">
-  <script src="tabs.js?v=bbf7cde4e5" defer></script>
+  <link rel="stylesheet" href="style.css?v=3d8edeea5a">
+  <link rel="stylesheet" href="appendix.css?v=ac62aaf812">
+  <script src="tabs.js?v=658d09dbdb" defer></script>
 </head>
 <body class="supplement">
   <a class="skip" href="#technical">Skip to appendix</a>
@@ -28,6 +28,7 @@
       <a id="tab-perception" href="#perception">TwinLiteNet+</a>
       <a id="tab-estimator" href="#estimator">GP estimator</a>
       <a id="tab-system" href="#system">System I/O</a>
+      <a id="tab-label-audit" href="#label-audit">Audits &amp; extensions</a>
       <a id="tab-equations" href="#equations">Equations</a>
     </nav>
 
@@ -212,7 +213,11 @@
 
     <section class="topic" id="system" aria-labelledby="system-heading">
       <h2 id="system-heading">What goes in, and what comes out?</h2>
-      <p class="topic-lead">A drive produces a review queue. Labels enter after selection, when a reviewer can check a prediction and the training loop can learn from it. <a href="./#system-figure">See the CURVE system figure</a>.</p>
+      <p class="topic-lead">A drive produces a review queue. Labels enter after selection, when a reviewer can check a prediction and the training loop can learn from it.</p>
+      <figure class="research-figure" id="system-figure">
+        <a href="assets/figures/curve-system-io.svg" aria-label="Open the full-size CURVE system figure"><img src="assets/figures/curve-system-io.svg" width="1220" height="733" loading="lazy" alt="Front-camera RGB and lane-model outputs supply 28 features to a GP. Its estimated IoU and regional error scores trigger clip recording or rank frames for review and retraining."></a>
+        <figcaption><strong>CURVE system inputs and outputs.</strong> In this overpass example from the earlier full-frame study, the GP estimated a lane IoU of 0.318. The simulator mask later gave 0.323 for the same prediction. <a href="assets/figures/curve-system-io.svg">Enlarge figure</a></figcaption>
+      </figure>
       <table class="io-table"><caption>System inputs and outputs by stage</caption>
         <thead><tr><th scope="col">Stage</th><th scope="col">Input</th><th scope="col">Output</th></tr></thead>
         <tbody>
@@ -223,8 +228,70 @@
           <tr><th scope="row">Evaluate</th><td>Predictions and reference markings within 30 m on the same 2,160 held-out frames</td><td>Mean lane IoU across 18 weather/time environments and each model’s four lowest-scoring environments</td></tr>
         </tbody>
       </table>
-      <p class="finding"><strong>Already have labels?</strong> A large gap between estimated and measured IoU can also point a reviewer toward an inconsistent label. In one sunny junction frame, the GP estimated 0.503. Correcting the reference markings changed measured IoU from 0.124 to 0.655 for the same prediction.</p>
-      <p class="source-links"><a href="./#demo-title">Watch the recorder in use</a><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/project-page/evidence.md">Label-audit example and measurements</a></p>
+      <p class="finding"><strong>Already have labels?</strong> If the GP expects better overlap than the reference mask gives, a reviewer can check whether the marking itself was mislabeled. <a href="#label-audit">Inspect the junction audit</a>.</p>
+      <p class="source-links"><a href="./#demo-title">Watch the recorder in use</a></p>
+    </section>
+
+    <section class="topic" id="label-audit" aria-labelledby="audit-heading">
+      <h2 id="audit-heading">When the reference label is wrong</h2>
+      <p class="topic-lead">Look at the two rows of white dashes through this junction. The lane model traced them, yet its prediction scored just 0.124 against the simulator mask. Checking the camera image revealed why.</p>
+      <nav class="source-links audit-jumps" aria-label="More in label audits"><a href="#corrected-training">Training with corrected labels</a><a href="#other-models">Extensions to other models</a></nav>
+      <div class="audit-frames">
+        <figure>
+          <a href="assets/label-audit/camera.webp"><img src="assets/label-audit/camera.webp" width="640" height="360" loading="lazy" alt="Two rows of white guide dashes cross the sunny junction in front of the car."></a>
+          <figcaption><strong>Camera image</strong> Follow the white dashes just beyond the hood.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/label-audit/prediction.webp"><img src="assets/label-audit/prediction.webp" width="640" height="360" loading="lazy" alt="The baseline highlights the two rows of dashes in teal."></a>
+          <figcaption><strong>Baseline prediction</strong> Teal marks the pixels the model called lanes.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/label-audit/original.webp"><img src="assets/label-audit/original.webp" width="640" height="360" loading="lazy" alt="The original lane mask highlights the road edges but leaves the junction dashes unmarked."></a>
+          <figcaption><strong>Original reference · IoU 0.124</strong> The simulator assigned these dashes to the stop-line class, so they disappear from the lane mask.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/label-audit/corrected.webp"><img src="assets/label-audit/corrected.webp" width="640" height="360" loading="lazy" alt="The corrected lane mask now highlights the same white guide dashes visible in the camera image."></a>
+          <figcaption><strong>Corrected reference · IoU 0.655</strong> Reviewers reclassified 10 visible dashes as white lane markings. Both scores use the same baseline prediction.</figcaption>
+        </figure>
+      </div>
+      <section class="protocol-block">
+        <h3>Which existing labels deserve a second look?</h3>
+        <p>The GP estimated an IoU of <strong>0.503</strong> for this frame. We ranked frames by estimated IoU minus the IoU measured against the original label. A large positive gap flags a disagreement for inspection. Reviewers used camera images and the markings’ geometry to decide which labels to change.</p>
+        <p>In the first collection of the full-frame study, the audit corrected <strong>21,372 guide dashes in 1,988 of 20,480 frames</strong> across 37 road links. We then compared three ways to find these confirmed corrections using scores recorded before the audit.</p>
+        <table class="audit-table"><caption>Confirmed correction frames recovered in a retrospective review of 4,096 frames per method</caption>
+          <thead><tr><th scope="col">Review order</th><th scope="col">Found</th><th scope="col">Share of 1,988</th></tr></thead>
+          <tbody>
+            <tr class="highlight"><th scope="row">Largest positive IoU gap</th><td>638</td><td>32.1%</td></tr>
+            <tr><th scope="row">Lowest original measured IoU</th><td>549</td><td>27.6%</td></tr>
+            <tr><th scope="row">Random sample (one draw)</th><td>446</td><td>22.4%</td></tr>
+          </tbody>
+        </table>
+        <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/project-page/evidence.md">Frame measurements and ranking</a><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/experiments/controlled-202612/gt-audit.json">Dataset correction counts</a></p>
+      </section>
+      <section class="protocol-block" id="corrected-training">
+        <h3>What happened when we trained with the corrected labels?</h3>
+        <p>Both training runs started from the same baseline and added 4,096 frames per round. In round one, <strong>372 of the GP-selected frames</strong> and <strong>446 of the randomly selected frames</strong> used corrected masks. Here the GP selected likely lane-model errors for retraining. The audit above ranked suspected label errors.</p>
+        <table class="audit-table"><caption>Mean full-frame lane IoU on the same 2,160 held-out frames · 432 equally weighted road, weather and hour combinations</caption>
+          <thead><tr><th scope="col">New labels per method to date</th><th scope="col">GP selection</th><th scope="col">Random</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Baseline · 0</th><td>41.74%</td><td>41.74%</td></tr>
+            <tr><th scope="row">Round 1 · 4,096</th><td>65.13%</td><td>62.39%</td></tr>
+            <tr><th scope="row">Round 2 · 8,192</th><td>67.75%</td><td>67.34%</td></tr>
+            <tr class="highlight"><th scope="row">Round 3 · 12,288</th><td>69.09%</td><td>68.64%</td></tr>
+          </tbody>
+        </table>
+        <p>This comparison measures two selection methods using the corrected dataset. Isolating the gain from relabeling alone would require training on identical frames twice, once with each label version.</p>
+        <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/scripts/experiments/three_round_corrected_20261207/results/admission_provenance.json">Corrected masks used in training</a><a href="results/cumulative.csv" download>Full-frame test scores by round (CSV)</a></p>
+      </section>
+      <section class="protocol-block" id="other-models">
+        <h3>Where else could this review loop work?</h3>
+        <p>We tested CURVE on lane segmentation. The same idea could help audit human annotations or choose examples for another model. Each new task needs a quality measure and an estimator calibrated on reviewed examples.</p>
+        <dl class="protocol-facts">
+          <dt>Human-labeled data</dt><dd>Rank disagreements with the existing annotations. A reviewer checks the source image against a shared labeling rule, then corrects confirmed errors or flags ambiguous cases. Measure how many confirmed inconsistencies reviewers find at a fixed budget.</dd>
+          <dt>Other segmentation models</dt><dd>For a drivable-area model, use its predicted mask and pixel confidence to estimate drivable-area IoU. Fit the estimator on labeled roads, then check on unseen roads whether the ranking finds boundary errors.</dd>
+          <dt>End-to-end driving</dt><dd>For a policy that predicts waypoints, one candidate target is the mean distance to a recorded expert trajectory over the next three seconds. More than one path can be valid. Review flagged clips, then test route completion and interventions in closed-loop simulation.</dd>
+        </dl>
+      </section>
     </section>
 
     <section class="topic" id="equations" aria-labelledby="equations-heading">

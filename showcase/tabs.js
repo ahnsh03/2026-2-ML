@@ -16,8 +16,11 @@ function setupTabs(picker) {
   function selectFromHash() {
     const target = document.getElementById(location.hash.slice(1));
     const index = panels.findIndex(panel => panel.contains(target));
-    if (index >= 0) select(tabs[index]);
-    else if (!target || target.id === picker.dataset.tabs) select(tabs[0]);
+    if (index >= 0) {
+      const revealTarget = panels[index].hidden && picker.hasAttribute('data-reveal-panel');
+      select(tabs[index]);
+      if (revealTarget) target.scrollIntoView({behavior: 'instant', block: 'start'});
+    } else if (!target || target.id === picker.dataset.tabs) select(tabs[0]);
   }
 
   picker.setAttribute('role', 'tablist');
