@@ -369,4 +369,6 @@ h1,h2,h3,h4,p,figure,ol{margin:0}img,video{display:block;max-width:100%}img{heig
 .research-figure img { width: 100%; height: auto; }
 .research-figure figcaption { margin-top: .65rem; color: var(--slate); font-size: .95rem; }
 .research-figure figcaption a { color: #126553; font-weight: 650; }
-.method-figure { margin-bottom: 2rem; }
+.method-audit { margin-block: 1.5rem 2rem; padding-left: 1rem; border-left: 3px solid #126553; }
+.method-audit p { max-width: 75ch; margin: .35rem 0; color: var(--slate); }
+.method-audit a { color: #126553; font-weight: 650; }

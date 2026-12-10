@@ -19,6 +19,8 @@
 .topic { scroll-margin-top: 4.7rem; }
 .topic + .topic { margin-top: 3rem; }
 .topic[role=tabpanel] { margin-top: 0; }
+.topic[role=tabpanel]:focus-visible { outline: none; }
+.topic[role=tabpanel]:focus-visible > h2 { box-shadow: -.28rem 0 var(--teal); padding-left: .55rem; }
 .topic h2 { font-size: clamp(2.05rem, 4vw, 3rem); }
 .topic .topic-lead { margin-block: .75rem 1.35rem; font-size: 1.05rem; }
 .topic h3 { font-size: 1.65rem; }
@@ -133,6 +135,20 @@
 .architecture-notes { margin-block: 1.2rem; }
 .topic .research-figure { max-width: 60rem; }
 #round-scores { scroll-margin-top: inherit; }
+.audit-frames {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 1rem;
+}
+.audit-jumps { margin: 0 0 1.1rem; }
+.audit-frames a { display: block; }
+.audit-frames img { width: 100%; height: auto; border-radius: .23rem; }
+.audit-frames figcaption { margin-top: .4rem; }
+.audit-frames strong { display: block; color: var(--ink); }
+.audit-table { max-width: 46rem; }
+#label-audit .protocol-block > p + p { margin-top: .75rem; }
+#corrected-training, #other-models, #system-figure { scroll-margin-top: inherit; }
+@media (max-width: 36rem) {
+  .audit-frames { grid-template-columns: 1fr; }
+}
 @media (max-width: 43rem) {
   .pool-mix { grid-template-columns: 1fr; gap: .6rem; }
   .pool-mix > div { display: grid; grid-template-columns: 4.5rem 1fr; gap: .7rem; }
