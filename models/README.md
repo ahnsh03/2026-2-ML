@@ -1,5 +1,7 @@
 # 검증한 추론 모델과 실행 버전
 
+프로젝트 페이지에서 배포하는 30 m 실험의 차선 인지모델은 **15K-NEW / CUM / GP-R3**이다. 매 회차 새 후보 15,000장에서 GP로 3,000장씩 골라 세 회차에 걸쳐 재학습했다. [가중치 받기](perception/twinlite-medium-gp-r3-30m-20261209/checkpoint.pt) · [체크포인트 해시와 학습 조건](perception/twinlite-medium-gp-r3-30m-20261209/release.json)
+
 12월 8일 통제 실험의 m-v6, 독립 재학습 12건과 중간본, 도로 분할별 OLS·RF·GP는 [실험 가중치 안내](../docs/experiments/controlled-202612/README.md)에서 받는다. 아래 카탈로그는 온라인 서비스와 배포 이력이다.
 
 현재 온라인 기본은 **누적 GP 3회차 인지 + 통합 28열 GP**다. 인지 체크포인트와 GP를 한 쌍으로 검증하고 수동 주행 시 같은 추론값을 HUD와 녹화기에 전달한다. 최근 3회차에서 후보를 골랐던 선별기는 2회차 인지모델 기준이었다. 온라인에 사용한 GP는 3회차 출력으로 다시 적합했다. [실행 버전](online/current.json) · [보정과 검증](review/gp-cumulative-joint28-20261208/adoption.json) · [ROS 녹화 검증](review/gp-cumulative-joint28-20261208/ros_replay.json) · [실행 방법](../docs/guides/온라인_녹화_실행.md)

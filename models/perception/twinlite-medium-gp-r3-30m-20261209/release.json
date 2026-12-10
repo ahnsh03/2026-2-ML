@@ -1,0 +1,16 @@
+{
+  "study_checkpoint_id": "15000-30M-CUM-GP-R3-s10000",
+  "architecture": "TwinLiteNet+ Medium",
+  "checkpoint": "checkpoint.pt",
+  "perception_weights": "model_state_dict",
+  "checkpoint_sha256": "831636e6de9861cc694ee611f37cf35b49f4bdca9d909f45a12a98de13e0ce26",
+  "parent_checkpoint_sha256": "0afc64d8299d03c2cee4cbe963845b2d5789b213e30dca7ccd943d32ffc11cdf",
+  "training_selection_arm": "GP",
+  "cumulative_round": 3,
+  "new_candidates_per_round": 15000,
+  "new_labels_per_round": 3000,
+  "cumulative_new_labels": 9000,
+  "selected_checkpoint_step": 10000,
+  "evaluation_range_m": 30,
+  "source_weights_index": "docs/experiments/study-index/weights.csv"
+}
