@@ -7,8 +7,8 @@
 <meta property="og:title" content="CURVE — Curating Unlabeled Road Video for Evaluation"><meta property="og:description" content="Which scenes are worth labeling? Compare real model predictions and see what changed after three rounds of retraining.">
 <link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/showcase/"><meta property="og:url" content="https://ahnsh03.github.io/2026-2-ML/showcase/">
 <meta property="og:type" content="website"><meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/showcase/assets/retraining/foggy-road-split/retrained.webp">
-<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=b44286ed23">
-<script defer src="cases.js?v=648c32c8fb"></script><script defer src="app.js?v=9c93350308"></script>
+<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=6896f4b5b7">
+<script defer src="cases.js?v=648c32c8fb"></script><script defer src="app.js?v=2a1c54c387"></script>
 </head>
 <body id="top"><a class="skip" href="#main">Skip to research</a>
 <div class="showcase-cover">
@@ -78,13 +78,11 @@
           <p class="scene-verdict" role="status"></p>
           <div class="scene-answer" hidden>
             <p>The headlights reveal the lane markings, but the baseline missed almost all of them. CURVE flagged this frame.</p>
-            <label>View<span class="sr"> for Cloudy dawn</span>
-              <select>
-                <option value="camera">Camera</option>
-                <option value="prediction" selected>Baseline prediction</option>
-                <option value="reference">Ground truth</option>
-              </select>
-            </label>
+            <div class="scene-views" role="group" aria-label="Image view for Cloudy dawn">
+              <button type="button" data-view="camera" aria-pressed="false">Camera</button>
+              <button type="button" data-view="prediction" aria-pressed="true">Baseline prediction</button>
+              <button type="button" data-view="reference" aria-pressed="false">Ground truth</button>
+            </div>
           </div>
         </figcaption>
       </figure>
@@ -99,13 +97,11 @@
           <p class="scene-verdict" role="status"></p>
           <div class="scene-answer" hidden>
             <p>Even in the snow, the baseline traced both sides of the lane. The reference confirms the match, and CURVE skipped this frame.</p>
-            <label>View<span class="sr"> for Snowy midday</span>
-              <select>
-                <option value="camera">Camera</option>
-                <option value="prediction" selected>Baseline prediction</option>
-                <option value="reference">Ground truth</option>
-              </select>
-            </label>
+            <div class="scene-views" role="group" aria-label="Image view for Snowy midday">
+              <button type="button" data-view="camera" aria-pressed="false">Camera</button>
+              <button type="button" data-view="prediction" aria-pressed="true">Baseline prediction</button>
+              <button type="button" data-view="reference" aria-pressed="false">Ground truth</button>
+            </div>
           </div>
         </figcaption>
       </figure>

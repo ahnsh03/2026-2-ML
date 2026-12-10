@@ -13,14 +13,16 @@ const viewNames = {camera: 'Camera image', prediction: 'Baseline prediction', re
 for (const figure of all('[data-scene]')) {
   const buttons = [...figure.querySelectorAll('[data-decision]')];
   const answer = figure.querySelector('.scene-answer');
-  const select = answer.querySelector('select');
+  const views = [...answer.querySelectorAll('[data-view]')];
   const expected = figure.dataset.answer;
   const name = figure.querySelector('h4').textContent;
 
-  function showLayer() {
+  function showLayer(button) {
+    const layer = button.dataset.view;
     const image = figure.querySelector('img');
-    image.src = 'assets/review/' + figure.dataset.scene + '/' + select.value + '.webp';
-    image.alt = name + ' · ' + viewNames[select.value];
+    image.src = 'assets/review/' + figure.dataset.scene + '/' + layer + '.webp';
+    image.alt = name + ' · ' + viewNames[layer];
+    markPressed(views, button);
   }
 
   figure.querySelector('.scene-decisions').hidden = false;
@@ -32,11 +34,13 @@ for (const figure of all('[data-scene]')) {
       markPressed(buttons, button);
       if (answer.hidden) {
         answer.hidden = false;
-        showLayer();
+        showLayer(answer.querySelector('[aria-pressed="true"]'));
       }
     });
   }
-  select.addEventListener('change', showLayer);
+  for (const button of views) {
+    button.addEventListener('click', () => showLayer(button));
+  }
 }
 
 function setupResultTabs() {
