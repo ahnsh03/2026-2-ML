@@ -204,3 +204,69 @@ h1,h2,h3,h4,p,figure,ol{margin:0}img,video{display:block;max-width:100%}img{heig
   .study-chapter { display: block; padding-block: 1rem; }
   .study-chapter > h2 { position: static; margin-bottom: .6rem; }
 }
+
+.scene-pair, .yield-pair, .outcomes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.85rem, 2vw, 1.8rem);
+}
+.scene-pair figure { overflow: hidden; border: 1px solid var(--line); border-radius: 5px; background: white; }
+.scene-pair img { width: 100%; }
+.scene-pair figcaption { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; padding: .8rem; }
+.scene-pair button, .layer-tools button {
+  border: 1px solid #889893; border-radius: .25rem; padding: .48rem .72rem;
+  background: transparent; color: var(--ink); font-weight: 600; font-size: .9rem;
+}
+.scene-pair button:hover, .layer-tools button:hover { border-color: var(--ink); }
+.scene-pair button[aria-pressed=true], .layer-tools button[aria-pressed=true] { background: #233936; border-color: #233936; color: white; }
+.reveal { border-left: 3px solid #267361; margin-top: 1rem; padding: .2rem 1rem; max-width: 65ch; }
+#verdict { font-weight: 750; }
+.layer-tools { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .8rem; }
+.study-chapter-body > .result-subheading, .result-section-body > h3, .performance > h3, .budget > h3 { margin-bottom: .65rem; }
+.method-layout { margin-block: 1.2rem 2rem; }
+.demo-section { border-radius: .5rem; }
+#results .study-chapter-body > .budget, #results .study-chapter-body > .performance {
+  border: 0; border-radius: 0; margin-top: 0;
+}
+#results .study-chapter-body > .performance { border-top: 1px solid var(--line); padding-top: 2rem; margin-top: 2rem; }
+.yield-pair { padding: 1.15rem 0; border-block: 1px solid var(--line); margin-bottom: .75rem; }
+.yield-pair p { font-weight: 650; }
+.yield-pair strong, .time-gains dd, .case-stats dd { display: block; font: 600 clamp(2rem, 4vw, 3rem)/1.15 var(--display); font-variant-numeric: tabular-nums; }
+.yield-pair small { font: 500 .9rem "DM Sans", sans-serif; color: var(--slate); }
+.yield-track { display: block; background: #e0e5df; height: .48rem; margin-top: .55rem; border-radius: 2px; overflow: hidden; }
+.yield-track i { display: block; background: #257768; height: 100%; }
+.yield-pair > div + div .yield-track i { background: #73847e; }
+.outcomes { align-items: center; }
+.trajectory { padding: .5rem; background: white; border: 1px solid var(--line); border-radius: .4rem; }
+.trajectory img { width: 100%; }
+.trajectory figcaption, .time-gains p { font-size: .9rem; color: var(--slate); }
+.trajectory figcaption { padding: .3rem .6rem; }
+.time-gains h4 { margin-bottom: .4rem; }
+.time-gains dl { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin: .8rem 0; }
+.time-gains dt, .case-stats dt { color: var(--slate); font-size: .85rem; }
+.time-gains dd, .case-stats dd { margin: 0; font-size: clamp(1.8rem, 3vw, 2.55rem); }
+.time-gains div + div dd { color: #186b59; }
+.test-result { margin-top: 1rem; }
+.frame-bar { font: 600 .8rem var(--mono); }
+.viewer .frame-controls { padding: .8rem; grid-template-columns: auto minmax(0, 1fr); }
+.case-info { padding-top: .2rem; }
+.case-info .thumbs button { font-size: .82rem; line-height: 1.3; padding: .2rem; }
+.case-info .thumbs img { margin-bottom: .35rem; }
+.case-caption { margin-block: .5rem; }
+.case-stats { margin-block: .75rem; }
+@container (max-width: 40rem) {
+  .outcomes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .scene-pair { gap: .5rem; }
+  .scene-pair figcaption { padding: .55rem; }
+  .scene-pair button { padding-inline: .45rem; }
+  .paper-intro .dek { font-size: .95rem; }
+}
+
+.plot-key { display: flex; flex-wrap: wrap; gap: .25rem .8rem; align-items: center; padding: .35rem .6rem; font-size: .85rem; }
+.plot-key strong { margin-right: auto; }
+.plot-key span { display: inline-flex; align-items: center; gap: .3rem; }
+.plot-key span::before { content: ""; width: 1.1rem; border-top: 3px solid #12665f; }
+.plot-key span:last-child::before { border-top: 3px dashed #586b76; }
+.skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }

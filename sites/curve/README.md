@@ -44,7 +44,7 @@ Paper의 첫 화면과 본 결과는 30 m 평가를 사용한다. [검수 원장
 
 
 
-누적 결과 영역은 RD20 추가 실험을 보여 준다. 두 사이트의 `results/rd20-rounds.csv`는 RD20의 회차·시간대별 원수치이고, `results/cumulative-rd-follow-up.csv`에는 실험 조건과 GPr3 참조값이 있다. Paper 그래프와 표는 기존 `render_results.py` 명령으로, Showcase의 같은 그림과 표는 저장소 루트에서 `python3 sites/curve/render_rd20.py`로 재생성한다.
+누적 결과 영역은 RD20 추가 실험을 보여 준다. 두 사이트의 `results/rd20-rounds.csv`는 RD20의 회차·시간대별 원수치이고, `results/cumulative-rd-follow-up.csv`에는 실험 조건과 GPr3 참조값이 있다. Paper 그래프와 표는 기존 `render_results.py` 명령으로, Showcase에 보관된 이전 RD20 그래프 파일은 저장소 루트에서 `python3 sites/curve/render_rd20.py`로 재생성한다.
 
 ## 최종 발표의 품질 추정 근거
 

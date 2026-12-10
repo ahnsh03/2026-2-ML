@@ -2,82 +2,95 @@
 
 const get = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
-const framePath = (index, layer) => 'assets/frames/' + studyCases[index].case + '-' + layer + '.webp';
-const hour = index => String(studyCases[index].hour).padStart(2, '0') + ':00';
-const press = (buttons, active) => buttons.forEach(button => button.setAttribute('aria-pressed', String(button === active)));
 
-const scene = get('scene');
-const layer = get('layer');
-const baseLayer = get('base-layer');
-const thumbs = document.querySelector('.thumbs');
-const sceneButtons = studyCases.map((example, index) => {
+function markPressed(buttons, active) {
+  for (const button of buttons) {
+    button.setAttribute('aria-pressed', String(button === active));
+  }
+}
+
+const viewNames = {camera: 'Camera image', prediction: 'Baseline prediction', reference: 'Reference markings'};
+const viewButtons = all('[data-view]');
+function showReviewLayer(button) {
+  const layer = button.dataset.view;
+  for (const figure of all('[data-scene]')) {
+    const img = figure.querySelector('img');
+    img.src = 'assets/review/' + figure.dataset.scene + '/' + layer + '.webp';
+    img.alt = viewNames[layer] + ' on the ' + figure.querySelector('h4').textContent.toLowerCase() + ' road';
+  }
+  markPressed(viewButtons, button);
+}
+for (const button of viewButtons) {
+  button.addEventListener('click', () => showReviewLayer(button));
+}
+
+const pickButtons = all('[data-pick]');
+for (const button of pickButtons) {
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    get('answer').hidden = false;
+    get('verdict').textContent = button.dataset.pick === 'cloudy-dawn'
+      ? 'Good call. Cloudy dawn needed review.'
+      : 'Look again at Cloudy dawn. That was the frame to review.';
+    markPressed(pickButtons, button);
+    showReviewLayer(viewButtons.find(view => view.dataset.view === 'prediction'));
+    get('verdict').focus({preventScroll: true});
+  });
+}
+
+const layerNames = {baseline: 'Baseline', retrained: 'CURVE retrained', gt: 'Ground truth', rgb: 'Camera'};
+const layerSelect = get('layers');
+const divider = get('divider-control');
+const sceneButtons = [];
+let currentScene = studyCases[0];
+
+function positionDivider() {
+  const [left, right] = layerSelect.value.split('/');
+  get('compare').style.setProperty('--cut', divider.value + '%');
+  divider.setAttribute('aria-valuetext', divider.value + '% ' + layerNames[left] + ', ' + (100 - divider.value) + '% ' + layerNames[right]);
+}
+
+function showLayers() {
+  const [left, right] = layerSelect.value.split('/');
+  for (const [layer, imageId, labelId] of [[left, 'compare-base', 'base-name'], [right, 'compare-overlay', 'layer-name']]) {
+    const img = get(imageId);
+    img.src = 'assets/range30/' + currentScene.slug + '/' + layer + '.webp';
+    img.alt = currentScene.title + ' · ' + layerNames[layer];
+    get(labelId).textContent = layerNames[layer];
+  }
+  positionDivider();
+}
+
+function selectScene(example, button) {
+  currentScene = example;
+  get('frame-time').textContent = String(example.hour).padStart(2, '0') + ':00 · ' + example.weather;
+  get('scene-title').textContent = example.title;
+  get('case-caption').textContent = example.note;
+  for (const model of ['baseline', 'retrained']) {
+    const {tp, fp, fn} = example[model];
+    get(model + '-iou').textContent = (100 * tp / (tp + fp + fn)).toFixed(2) + '%';
+  }
+  markPressed(sceneButtons, button);
+  layerSelect.selectedIndex = 0;
+  divider.value = divider.defaultValue;
+  showLayers();
+}
+
+for (const example of studyCases) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.title = example.title;
-  button.setAttribute('aria-label', 'Inspect ' + example.title.toLowerCase());
-  const thumb = new Image(640, 360);
-  thumb.loading = 'lazy';
-  thumb.src = framePath(index, 'rgb');
-  thumb.alt = '';
-  button.append(thumb);
-  button.addEventListener('click', () => {
-    scene.value = index;
-    updateFrame();
-  });
-  thumbs.append(button);
-  return button;
-});
-function updateFrame() {
-  const index = Number(scene.value);
-  const record = studyCases[index];
-  const name = record.title;
-  const mode = layer.value;
-  const label = layer.selectedOptions[0].textContent;
-  const baseLabel = baseLayer.selectedOptions[0].textContent;
-  get('base-name').textContent = baseLabel;
-  get('compare-base').src = framePath(index, baseLayer.value);
-  get('compare-base').alt = name + ' with ' + baseLabel.toLowerCase();
-  get('compare-overlay').src = framePath(index, mode);
-  get('compare-overlay').alt = name + ' with ' + label.toLowerCase() + ' on the same frame';
-  get('layer-name').textContent = label;
-  get('frame-time').textContent = hour(index) + ' · ' + record.weather;
-  get('baseline-iou').textContent = (record.baseline_iou * 100).toFixed(2) + '%';
-  get('gpr3-iou').textContent = (record.gpr3_iou * 100).toFixed(2) + '%';
-  const showGain = mode === 'gpr3';
-  const showGT = mode === 'gt' || baseLayer.value === 'gt';
-  get('frame-scores').hidden = !(showGain || showGT);
-  get('gpr3-score').hidden = !showGain;
-  if (showGain) {
-    const gain = (100 * (record.gpr3_iou - record.baseline_iou)).toFixed(2);
-    get('case-caption').textContent = 'GPr3 gained ' + gain + ' percentage points on this frame.';
-  } else if (showGT) {
-    get('case-caption').textContent = 'The reference mask contains ' +
-      record.lane_GT_pixels.toLocaleString('en-US') + ' labeled lane pixels. Choose GPr3 to compare both scores.';
-  } else {
-    get('case-caption').textContent = 'Choose Ground truth to inspect the reference mask, or GPr3 to compare the predictions.';
-  }
-  press(sceneButtons, sceneButtons[index]);
+  const img = new Image(160, 90);
+  img.src = 'assets/range30/' + example.slug + '/rgb.webp';
+  img.loading = 'lazy';
+  img.alt = '';
+  button.append(img, document.createTextNode(example.title));
+  button.addEventListener('click', () => selectScene(example, button));
+  document.querySelector('.thumbs').append(button);
+  sceneButtons.push(button);
 }
-scene.addEventListener('change', updateFrame);
-layer.addEventListener('change', updateFrame);
-baseLayer.addEventListener('change', updateFrame);
-updateFrame();
-const divider = get('divider-control');
-divider.addEventListener('input', () => {
-  get('compare').style.setProperty('--cut', divider.value + '%');
-  divider.setAttribute('aria-valuetext', divider.value + ' percent left view');
-});
-
-const resultButtons = all('[data-result]');
-function showResult(button) {
-  press(resultButtons, button);
-  for (const control of resultButtons) get('result-' + control.dataset.result).hidden = control !== button;
-}
-resultButtons.forEach(button => {
-  button.setAttribute('aria-controls','result-' + button.dataset.result);
-  button.addEventListener('click', () => showResult(button));
-});
-showResult(resultButtons.find(b => '#result-' + b.dataset.result === location.hash) || resultButtons[0]);
+selectScene(studyCases[0], sceneButtons[0]);
+layerSelect.addEventListener('change', showLayers);
+divider.addEventListener('input', positionDivider);
 
 const video = get('video');
 const originalVideo = [...video.querySelectorAll('source')].find(source => video.canPlayType(source.type))?.src;

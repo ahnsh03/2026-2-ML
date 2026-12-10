@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CURVE — Curating Unlabeled Road Video for Evaluation</title>
-<meta name="description" content="A camera-only lane perception study from Inha University. Explore real simulator frames, compare model predictions, and see what a fixed review budget buys.">
-<meta property="og:title" content="CURVE — Curating Unlabeled Road Video for Evaluation"><meta property="og:description" content="Explore lane masks, review yield and retraining results from the CURVE study at Inha University.">
+<meta name="description" content="Choose a driving scene for review and see how CURVE found 2.75 times as many lane-error frames as random sampling on the same labeling budget.">
+<meta property="og:title" content="CURVE — Curating Unlabeled Road Video for Evaluation"><meta property="og:description" content="Which scenes are worth labeling? Compare real model predictions and see what changed after three rounds of retraining.">
 <link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/showcase/"><meta property="og:url" content="https://ahnsh03.github.io/2026-2-ML/showcase/">
-<meta property="og:type" content="website"><meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/showcase/assets/frames/sunny-midday-gpr3.webp">
-<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=dba6dd705a">
-<script defer src="cases.js?v=8aa326ac02"></script><script defer src="app.js?v=4918053448"></script>
+<meta property="og:type" content="website"><meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/showcase/assets/range30/foggy-fork/retrained.webp">
+<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=9f1592370e">
+<script defer src="cases.js?v=d9bbfe718b"></script><script defer src="app.js?v=0de55e0f48"></script>
 </head>
 <body id="top"><a class="skip" href="#main">Skip to research</a>
 <div class="showcase-cover">
 <header class="mast">
   <div class="wrap nav">
     <a class="brand" href="#top"><img src="assets/icon.png?v=8e77ba6a85" width="30" height="30" alt="">CURVE</a>
+    <nav aria-label="Explore the study"><a href="#abstract">Try a scene</a><a href="#demo">Live demo</a><a href="#results">Results</a></nav>
   </div>
 </header>
 <section class="opening" aria-labelledby="title">
@@ -24,7 +25,7 @@
     <li>Seunghyun Ahn</li><li>Wontae Jang</li><li>Jaeho Son</li>
   </ul>
   <p class="affiliation">Smart Mobility Engineering, Inha University</p>
-  <p class="dek">We estimate lane quality during a drive and use it to choose which frames to label for retraining.</p>
+  <p class="dek">An hour of driving at 30 frames per second produces 108,000 images. CURVE uses the camera view and the lane model’s own predictions to choose which frames deserve a closer look.</p>
   <nav class="paper-links" aria-label="Project resources">
     <a class="primary" href="https://github.com/ahnsh03/2026-2-ML">GitHub</a>
     <a class="secondary" href="#dataset">Dataset</a>
@@ -34,18 +35,18 @@
 <div class="review-highlight">
   <div class="review-highlight-inner">
     <p class="review-claim">
-      <span class="review-multiple">GP found <strong>2.47<span>×</span></strong></span>
-      <span class="review-description">as many frames with important lane errors as random sampling.</span>
+      <span class="review-multiple">CURVE found <strong>2.75<span>×</span></strong></span>
+      <span class="review-description">as many lane-error frames as random sampling.</span>
     </p>
     <figure class="review-counts">
-      <figcaption>12,288 frames reviewed per method</figcaption>
+      <figcaption>9,000 of 45,000 frames reviewed per method</figcaption>
       <div class="review-count">
-        <span>Gaussian process</span><b>11,907</b>
-        <meter min="0" max="12288" value="11907" aria-hidden="true"></meter>
+        <span>CURVE selection</span><b>5,348</b>
+        <meter min="0" max="9000" value="5348" aria-hidden="true"></meter>
       </div>
       <div class="review-count">
-        <span>Random sampling</span><b>4,827</b>
-        <meter min="0" max="12288" value="4827" aria-hidden="true"></meter>
+        <span>Random sampling</span><b>1,944</b>
+        <meter min="0" max="9000" value="1944" aria-hidden="true"></meter>
       </div>
     </figure>
   </div>
@@ -54,143 +55,127 @@
 </div>
 <main id="main">
 <article class="wrap showcase-study" aria-label="CURVE study">
-<section class="study-chapter" id="abstract" aria-labelledby="abstract-title">
-      <h2 id="abstract-title">Abstract</h2>
-      <div class="study-chapter-body">
-        <p class="abstract-copy"><strong>CURVE (Curating Unlabeled Road Video for Evaluation)</strong> uses 28 camera and model-output features to estimate lane segmentation quality and prioritize frames for review. On 40,937 frames from two new MORAI drives, its Gaussian process (GP) estimated lane intersection over union (IoU) with a mean absolute error of 0.0623. Across three offline collections, GP found 11,907 important errors in 12,288 reviews (96.9%), compared with 4,827 (39.3%) for random sampling at the same budget. All three learned selectors beat their matched random controls on held-out roads in every independent retraining round. Random forest led the independent comparison with a mean IoU of 67.07%, and GP led the cumulative comparison at 69.09%, 0.45 percentage points above random at the final budget.</p>
-      </div>
-    </section>
+<section class="study-chapter" id="abstract" aria-labelledby="challenge-title">
+  <h2 id="challenge-title">Try it</h2>
+  <div class="study-chapter-body">
+    <h3 class="result-subheading">Which scene would you send for review?</h3>
+    <p class="chapter-lead">You have time to check one frame. Pick the scene where you think the lane model missed the road markings.</p>
+    <div class="scene-pair">
+      <figure data-scene="cloudy-dawn">
+        <img src="assets/review/cloudy-dawn/camera.webp" width="640" height="360" loading="lazy" alt="Headlights light up the lane markings on a bend at dawn.">
+        <figcaption><h4>Cloudy dawn</h4><button type="button" data-pick="cloudy-dawn" hidden>Review this scene<span class="sr">, Cloudy dawn</span></button></figcaption>
+      </figure>
+      <figure data-scene="snowy-midday">
+        <img src="assets/review/snowy-midday/camera.webp" width="640" height="360" loading="lazy" alt="Snow falls across a bright road rising toward an overpass.">
+        <figcaption><h4>Snowy midday</h4><button type="button" data-pick="snowy-midday" hidden>Review this scene<span class="sr">, Snowy midday</span></button></figcaption>
+      </figure>
+    </div>
+    <div class="reveal" id="answer" hidden>
+      <p id="verdict" tabindex="-1" role="status"></p>
+      <p>At dawn the headlights reveal the stripes, yet the model missed almost all of them. In the snow its prediction followed both sides of the lane. CURVE flagged the dawn frame and passed over the snowy one.</p>
+      <div class="layer-tools" role="group" aria-label="View both scenes"><button type="button" data-view="camera">Camera</button><button type="button" data-view="prediction">Baseline prediction</button><button type="button" data-view="reference">Ground truth</button></div>
+    </div>
+    <noscript><p>The baseline missed almost all of the markings at dawn. In the snow it traced both sides of the lane. CURVE selected Cloudy dawn for review.</p></noscript>
+  </div>
+</section>
 <section class="study-chapter" id="method" aria-labelledby="method-title">
   <h2 id="method-title">Method</h2>
   <div class="study-chapter-body">
-    <p class="chapter-lead">During a drive, CURVE estimates lane-mask quality and saves clips for review. In the offline study, each selector froze its frame list before we opened the labels.</p>
-<div class="method-layout"><figure class="roi" id="feature-regions"><div class="roi-photo"><img src="assets/frames/sunny-midday-regions.webp" width="640" height="360" loading="lazy" alt="A sunny straight road divided into nine regions. The upper band, horizon band, far road and near road each split at the center. The hood forms one region.">
+    <h3 class="result-subheading">How does CURVE spot a likely mistake?</h3>
+    <div class="method-layout"><figure class="roi" id="feature-regions"><div class="roi-photo"><img src="assets/frames/sunny-midday-regions.webp" width="640" height="360" loading="lazy" alt="A sunny straight road divided into nine regions. The upper band, horizon band, far road and near road each split at the center. The hood forms one region.">
           <span class="roi-label upper" aria-hidden="true">Upper band</span>
           <span class="roi-label horizon" aria-hidden="true">Horizon band</span>
           <span class="roi-label far" aria-hidden="true">Far road</span>
           <span class="roi-label near" aria-hidden="true">Near road</span>
           <span class="roi-label hood" aria-hidden="true">Hood</span>
         </div><figcaption>Nine fixed image regions <span>Front camera · model coordinates</span></figcaption></figure>
-<ol class="steps">
-          <li><h3>Read the scene</h3><p>TwinLiteNet+ Medium predicts lane pixels. Across nine fixed regions and the whole frame, CURVE summarizes image appearance, lane coverage, probabilities, and prediction uncertainty.</p></li>
-          <li><h3>Estimate quality and rank frames</h3><p>The shared 28 features support estimates of whole-frame lane IoU and near, far, and upper-image or hood errors. In the offline comparison, ordinary least squares (OLS), random forest (RF), and GP used the same inputs.</p></li>
-          <li><h3>Attach labels and test an update</h3><p>Each method selected 4,096 frames per collection. We attached pixel labels, retrained the lane model, and evaluated every method on the same 2,160 held-out test frames.</p></li>
-        </ol></div>
-  <p class="note">The offline study used 61,417 eligible candidates across three collections and a separate 2,160-frame test set.</p>
+      <ol class="steps">
+        <li><h3>Read the markings</h3><p>A lane model marks white and yellow lines. CURVE measures 28 features from the image and prediction, including where lane pixels appear and how confident the model is.</p></li>
+        <li><h3>Decide what to review</h3><p>A Gaussian process (GP) learns from earlier labeled examples to estimate lane overlap and locate likely errors. During a drive it can flag a clip before anyone draws a new label.</p></li>
+        <li><h3>Learn from the selected frames</h3><p>We freeze the review list, open the simulator labels, and retrain the lane model. On the next round, CURVE scores new frames using the updated model’s predictions.</p></li>
+      </ol>
+    </div>
+    <section class="demo-section" id="demo" aria-labelledby="demo-title"><div class="result-section-body"><div class="section-head">
+  <div><h3 id="demo-title" class="result-subheading">Watch CURVE decide when to record</h3></div>
+  <p>Watch the estimated lane overlap on the right and the recording status at the bottom as the drive changes from daylight to snow.</p>
+</div>
+<div class="demo-grid"><figure><video id="video" controls playsinline preload="none" poster="assets/monitor/straight-drive-poster.jpg" width="1280" height="784" aria-label="Online monitor buffering, recording and saving a clip"><source src="assets/monitor/straight-drive.webm" type="video/webm"><source src="assets/monitor/straight-drive.mp4" type="video/mp4"><track kind="captions" src="assets/monitor/straight-drive.vtt" srclang="en" label="English">Your browser can <a href="assets/monitor/straight-drive.mp4">download the demonstration</a>.</video><figcaption>MORAI simulator drive <span>00:38.3 · 1× playback · English captions</span></figcaption></figure>
+<div class="chapters"><h3>Inside the clip</h3>
+<button type="button" data-seek="0"><time>00:00</time><span>Buffering on a clear road</span></button>
+<button type="button" data-seek="8.3"><time>00:08.3</time><span>Two high review scores start recording</span></button>
+<button type="button" data-seek="33.4"><time>00:33.4</time><span>The clip closes as daylight returns</span></button>
+<p>Two high review scores triggered the recorder. It kept the moments leading up to the alert and saved 79 camera frames for this event.</p>
+</div></div></div></section>
   </div>
 </section>
 <section class="study-chapter" id="results" aria-labelledby="results-title">
   <h2 id="results-title">Results</h2>
   <div class="study-chapter-body">
-  <div id="quantitative">
-    <p class="chapter-lead">Each selector received the same review budget. Independent runs restarted from the same lane model. Cumulative runs carried each method’s checkpoint into the next round.</p>
-    <div class="result-switch" role="group" aria-label="Quantitative result">
-      <button type="button" data-result="quality" aria-pressed="true">Quality estimation</button>
-      <button type="button" data-result="review" aria-pressed="false">Error retrieval</button>
-      <button type="button" data-result="independent" aria-pressed="false">Independent training</button>
-      <button type="button" data-result="cumulative" aria-pressed="false">Cumulative training</button>
-      <button type="button" data-result="training" aria-pressed="false">RD20 follow-up</button>
-    </div>
-<article class="result" id="result-quality">
-        <div class="result-text"><h3>GP gave the closest quality estimates.</h3><p>On two new collection drives, GP had a mean absolute error of <strong>0.0623</strong>, compared with 0.0707 for RF and 0.0875 for OLS. Estimates were within 0.10 IoU of the reference on 32,351 of 40,937 frames (79.0%).</p>
-        <p>We trained the estimators on earlier labeled frames from different road splits. The two new drives revisited the same 69 road links.</p>
-        <a href="results/quality-diagnostics.csv" download>Quality estimation metrics (CSV)</a></div>
-        <figure class="chart result-figure"><img loading="lazy" src="results/estimated-vs-measured.svg" alt="Density of GP estimated lane IoU against measured IoU for the two new drives"><figcaption>Predicted versus measured lane IoU on 40,937 frames.</figcaption></figure>
-      </article>
-<article class="result" id="result-review">
-        <div class="result-text"><h3>Learned selectors found more errors in the same 12,288 reviews.</h3><p>GP found <strong>11,907</strong> important error frames, versus <strong>4,827</strong> for random sampling. RF found the most at 11,957. An important error is a missed or falsely detected near lane, or a false lane detection in the upper image or on the hood.</p><p>GP recovered 50.02% of all 23,803 confirmed important error frames. Random sampling recovered 20.28%.</p><a href="results/selection.csv" download>Review counts by collection (CSV)</a></div>
-        <div class="chart"><h4>Confirmed errors per review</h4><p>Share of 12,288 reviewed frames per method</p><div class="bars">
-          <div class="barrow"><div>Random <b>39.28%</b></div><span><i style="--w:39.28%"></i></span></div>
-          <div class="barrow"><div>OLS <b>96.87%</b></div><span><i style="--w:96.87%"></i></span></div>
-          <div class="barrow"><div>RF <b>97.31%</b></div><span><i style="--w:97.31%"></i></span></div>
-          <div class="barrow active"><div>GP <b>96.90%</b></div><span><i style="--w:96.90%"></i></span></div>
-        </div><div class="axis"><span>0%</span><span>100%</span></div></div>
-      </article>
-<article class="result" id="result-independent"><div class="result-text"><h3>What if each round starts over?</h3><p>In each independent round all four methods restarted from <b>baseline</b> and added only that collection’s 4,096 labels. RF had the highest three-round mean (67.07%). Every learned selector beat the matched random run in each collection.</p><p>All runs used the same training seed and 18,000 updates. Each collection was evaluated on the same 2,160 test frames.</p><a href="results/perception.csv" download>Independent checkpoint results (CSV)</a></div>
-<div class="chart"><h4>Lane IoU by independent collection</h4><p>4,096 new labels per run</p><table><thead><tr><th>Method</th><th>Collection 1</th><th>Collection 2</th><th>Collection 3</th></tr></thead><tbody><tr><th scope="row">RD</th><td>62.39%</td><td>65.60%</td><td>66.47%</td></tr>
-<tr><th scope="row">OLS</th><td>65.45%</td><td>67.37%</td><td>67.98%</td></tr>
-<tr><th scope="row">RF</th><td>65.90%</td><td>67.67%</td><td>67.65%</td></tr>
-<tr class="chosen"><th scope="row">GP</th><td>65.13%</td><td>67.77%</td><td>67.89%</td></tr></tbody></table><small>Scores average the 432 road, weather and hour combinations equally. Each contains five test frames.</small></div></article>
-<article class="result" id="result-cumulative">
-        <div class="result-text"><h3>Independent gains repeated. The cumulative gap narrowed.</h3><p>All three learned selectors improved held-out lane IoU over random in every independent round. RF had the highest three-round mean at <strong>67.07%</strong>. GP averaged 66.93%, compared with 64.82% for random.</p><p>When each method continued from its own checkpoint, GP’s lead over random went from <strong>2.74</strong> percentage points at 4,096 new labels to <strong>0.45</strong> at 12,288. The final GP checkpoint reached 69.09% test IoU.</p><a href="results/perception.csv" download>Independent checkpoint scores (CSV)</a><br><a href="results/cumulative.csv" download>Cumulative results (CSV)</a></div>
-        <div class="chart"><h4>Cumulative lane IoU</h4><p>Same 2,160 held-out test frames</p>
-          <table><thead><tr><th scope="col">New labels</th><th scope="col">Random</th><th scope="col">OLS</th><th scope="col">RF</th><th scope="col">GP</th></tr></thead><tbody>
-            <tr><th scope="row">0</th><td>41.74%</td><td>41.74%</td><td>41.74%</td><td>41.74%</td></tr>
-            <tr><th scope="row">4,096</th><td>62.39%</td><td>65.45%</td><td>65.90%</td><td>65.13%</td></tr>
-            <tr><th scope="row">8,192</th><td>67.34%</td><td>67.67%</td><td>67.72%</td><td>67.75%</td></tr>
-            <tr class="chosen"><th scope="row">12,288</th><td>68.64%</td><td>68.66%</td><td>68.36%</td><td><strong>69.09%</strong></td></tr>
-          </tbody></table>
-          <small>IoU gives equal weight to each road, weather, and hour combination.</small>
+    <section class="budget" id="quantitative" aria-labelledby="budget-title">
+      <h3 class="result-subheading" id="budget-title">What did 100 reviews buy?</h3>
+      <p class="chapter-lead">Both methods reviewed 3,000 of 15,000 frames in each of three collections. We checked their choices against the labels after selection.</p>
+      <div class="yield-pair">
+        <div><p>CURVE <strong>59 <small>of 100</small></strong></p><span class="yield-track"><i style="width:59.42%"></i></span></div>
+        <div><p>Random sampling <strong>22 <small>of 100</small></strong></p><span class="yield-track"><i style="width:21.60%"></i></span></div>
+      </div>
+      <p class="note">Rounded errors found per 100 reviews. With 20% of the footage reviewed, CURVE found 55.25% of all 9,680 important error frames. These included missing a nearby marking or mistaking a hood reflection for a lane.</p>
+    </section>
+    <section id="retraining" class="performance" aria-labelledby="retraining-title">
+      <h3 class="result-subheading" id="retraining-title">Did those labels improve the lane model?</h3>
+      <p class="chapter-lead">Each method added 9,000 labels over three training rounds. We measured how well the predicted lanes overlapped the reference markings within 30 m on the same 2,160 held-out frames. Higher overlap (IoU) is better.</p>
+      <div class="outcomes">
+        <figure class="trajectory"><div class="plot-key"><strong>Mean lane IoU (%)</strong><span>CURVE</span><span>Random</span></div><img src="results/range30/primary_mean18.svg" loading="lazy" width="370" height="215" alt="Both models started at 49.61% mean lane IoU. After three rounds CURVE reached 65.26% and random selection reached 62.77%."><figcaption>The horizontal axis counts new labels. The average gives all 18 environments equal weight.</figcaption></figure>
+        <div class="time-gains"><h4>Where did CURVE gain the most?</h4><p>Final lane IoU difference from random selection, in percentage points.</p>
+          <dl><div><dt>Daylight</dt><dd>−0.23</dd></div><div><dt>Twilight</dt><dd>+2.39</dd></div><div><dt>Night</dt><dd>+5.32</dd></div></dl>
+          <p>Daylight scores stayed close. CURVE led at twilight and at night in all six weather conditions.</p>
         </div>
-      </article>
-<article class="result" id="result-training"><!-- BEGIN RD20 results -->
-<div class="result-text"><h3>How did random sampling perform with fewer dark scenes?</h3><p>RD20 sampled 4,096 unused frames per round from one pool of 20,480 frames. Night and twilight together made up 20% of the pool. Each round trained for 10,000 steps.</p><p>At 12,288 labels, RD20-r3 scored <strong>64.83%</strong>. The original GPr3 scored <strong>69.09%</strong> using fresh candidate pools with about 50% night and twilight and 18,000 steps per round. The displayed scores differ by <strong>4.26 percentage points across experiments</strong> (4.25476 before rounding). The selector, candidate pools and training schedule all changed.</p><p class="source"><a href="results/rd20-rounds.csv" download>RD20 results by round (CSV)</a> · <a href="results/cumulative-rd-follow-up.csv" download>Study conditions and checkpoints (CSV)</a></p></div>
-<div class="chart"><figure class="study-chart"><a href="results/rd20-trajectory.svg"><img src="results/rd20-trajectory.svg" width="580" height="305" loading="lazy" alt="RD20 rises from baseline to round two and levels off in round three. The diamond marks the original study’s final GP score."></a><figcaption>Same 2,160 test frames. The line follows RD20. The diamond marks GPr3 from a separate experiment.</figcaption></figure><div class="table-wrap"><table>
-  <caption>RD20 lane IoU by round and time of day</caption>
-  <thead><tr><th scope="col">Model</th><th scope="col">Overall</th><th scope="col">Day</th><th scope="col">Twilight</th><th scope="col">Night</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">Baseline</th><td>41.74%</td><td>77.14%</td><td>39.94%</td><td>14.50%</td></tr>
-    <tr><th scope="row">RD20-r1</th><td>60.80%</td><td>77.67%</td><td>59.52%</td><td>48.06%</td></tr>
-    <tr><th scope="row">RD20-r2</th><td>64.91%</td><td>78.86%</td><td>62.96%</td><td>54.93%</td></tr>
-    <tr><th scope="row">RD20-r3</th><td>64.83%</td><td>78.36%</td><td>63.03%</td><td>55.09%</td></tr>
-  </tbody>
-</table></div></div>
-<!-- END RD20 results --></article>
-<details class="aside-detail">
-  <summary>How did GP and random sampling compare on the same RD20 pool?</summary>
-  <p>In a replay of round one, both methods selected 4,096 frames from the same pool using the same starting lane model. GP found 2,856 important errors and random sampling found 695. The replay compares which frames were reviewed. The RD20 retraining scores are from the random-only run.</p>
-</details>
-<details class="aside-detail"><summary>Which checkpoint does each name identify?</summary><p><b>baseline</b> is the original m-v6. The prefix names the data selector (RD, OLS, RF or GP) and r1, r2 or r3 counts cumulative rounds. GPr3 is the lane model trained on three successive GP selections, with 12,288 new labels in total.</p></details>
-</div>
-<section id="frames" class="frame-section" aria-labelledby="frames-title"><div class="result-section-body">
-<div class="section-head">
-  <div><h3 id="frames-title" class="result-subheading">Lane predictions before and after retraining</h3></div>
-  <p>Drag the divider to compare Baseline and GPr3 on the same frame. Select Ground truth to check either prediction against the corrected mask.</p>
-</div>
-<div class="inspector">
-<div class="viewer"><div class="frame-bar"><span class="mono">Driving example</span><span class="mono" id="frame-time">07:00 · Rainy</span></div>
-<div class="compare" id="compare"><img id="compare-base" src="assets/frames/rainy-morning-baseline.webp" width="640" height="360" loading="lazy" alt="Baseline lane prediction on the front-camera frame"><img id="compare-overlay" class="comparison-overlay" src="assets/frames/rainy-morning-gpr3.webp" width="640" height="360" loading="lazy" alt="GPr3 lane prediction on the same camera frame"><span class="left-label" id="base-name">Baseline</span><span class="right-label" id="layer-name">GPr3</span><div class="divider"><span aria-hidden="true">‹ ›</span></div><input id="divider-control" type="range" min="0" max="100" value="50" aria-label="Position of image comparison divider" aria-valuetext="50 percent left view"></div>
-<div class="frame-controls">
-<label for="base-layer">Left</label><select id="base-layer"><option value="rgb">Camera RGB</option><option value="baseline" selected>Baseline</option><option value="gt">Ground truth</option></select>
-<label for="layer">Right</label><select id="layer"><option value="baseline">Baseline</option><option value="gpr3" selected>GPr3</option><option value="gt">Ground truth</option></select>
-</div><div id="legend" class="legend"><span><i class="teal"></i> White and yellow lane pixels</span></div></div>
-<div class="case-info"><p class="eyebrow">Scene selection</p><label class="sr" for="scene">Select a recorded scene</label><select id="scene"><option value="0">Rainy morning</option><option value="1">Stormy morning</option><option value="2">Sunny midday</option></select>
-<div class="thumbs" aria-label="Scene thumbnails"></div><div class="case-stats" id="frame-scores"><div><small>Baseline IoU</small><b id="baseline-iou">50.66%</b></div><div id="gpr3-score"><small>GPr3 IoU</small><b id="gpr3-iou">68.36%</b></div></div>
-<p class="case-caption" id="case-caption" aria-live="polite">GPr3 gained 17.70 percentage points on this frame.</p></div></div>
-<p class="note">These three frames show gains of at least 5 percentage points on different road links. Both models use the same corrected reference mask. Summary scores above use the full 2,160-frame test set.</p>
-</div></section>
-<section class="demo-section" id="demo" aria-labelledby="demo-title"><div class="result-section-body"><div class="section-head">
-  <div><h3 id="demo-title" class="result-subheading">The recorder on a live drive</h3></div>
-  <p>When the simulator switches from clear daylight to snow before dawn, CURVE flags the scene for review and saves a clip.</p>
-</div>
-<div class="demo-grid"><figure><video id="video" controls playsinline preload="none" poster="assets/monitor/straight-drive-poster.jpg" width="1280" height="784" aria-label="GPr3 driving monitor buffering, recording and saving a clip"><source src="assets/monitor/straight-drive.webm" type="video/webm"><source src="assets/monitor/straight-drive.mp4" type="video/mp4"><track kind="captions" src="assets/monitor/straight-drive.vtt" srclang="en" label="English">Your browser can <a href="assets/monitor/straight-drive.mp4">download the demonstration</a>.</video><figcaption>Native MORAI 26R1 capture <span>00:38.3 · 1× playback · English captions</span></figcaption></figure>
-<div class="chapters"><h3>Inside the clip</h3>
-<button type="button" data-seek="0"><time>00:00</time><span>Buffering on a clear road</span></button>
-<button type="button" data-seek="8.3"><time>00:08.3</time><span>Two high review scores start recording</span></button>
-<button type="button" data-seek="33.4"><time>00:33.4</time><span>The clip closes as daylight returns</span></button>
-<p>At the trigger, estimated IoU was 0.505 against a 0.70 cutoff. The recorder saved 79 original camera frames for this event and wrote zero idle frames to disk.</p>
-</div></div></div></section>
-  </div>
-</section>
-<section class="study-chapter" id="appendix" aria-labelledby="appendix-title">
-  <h2 id="appendix-title">Appendix</h2>
-  <div class="study-chapter-body appendix-body">
-    <section id="resources" aria-labelledby="appendix-resources-title">
-      <h3 id="appendix-resources-title" class="result-subheading">Dataset and model weights</h3>
-      <div class="resource-grid">
-        <div class="resources" id="dataset"><h4>Dataset</h4><p>The full MORAI archive is 1.29 TB. It includes sensor recordings, simulator labels, and file lists. The controlled study used 61,417 candidate frames and 2,160 held-out test frames. Begin with <code>START_HERE.txt</code> in the archive.</p>
-          <a href="assets/curve-six-frame-sample.zip" download>Download six example frames and masks (ZIP)</a>
-          <a href="https://drive.google.com/drive/folders/1XQLaabY1dqrUProImYvyRLaRusKkHM_3?usp=drive_link">Open the full dataset on Google Drive</a>
+      </div>
+      <p class="test-result">Across all 18 environments, CURVE reached <strong>65.26% lane IoU</strong>, compared with <strong>62.77%</strong> for random selection (+2.49 percentage points).</p>
+    </section>
+    <section id="frames" class="frame-section" aria-labelledby="frames-title">
+      <div class="result-section-body">
+        <h3 class="result-subheading" id="frames-title">See which markings came back</h3>
+        <p class="chapter-lead">Slide across the same test frame to compare the baseline with the retrained model. The turquoise overlay shows the lane pixels each model predicted within 30 m.</p>
+        <div class="inspector">
+          <div class="viewer">
+            <div class="frame-bar"><span>Lane predictions</span><span id="frame-time">05:00 · Foggy</span></div>
+            <div class="compare" id="compare">
+              <img id="compare-base" src="assets/range30/foggy-fork/baseline.webp" width="640" height="360" loading="lazy" alt="Baseline lane prediction at a foggy fork">
+              <img id="compare-overlay" class="comparison-overlay" src="assets/range30/foggy-fork/retrained.webp" width="640" height="360" loading="lazy" alt="Retrained model’s lane prediction at the same fork">
+              <span class="left-label" id="base-name">Baseline</span><span class="right-label" id="layer-name">CURVE retrained</span>
+              <div class="divider" aria-hidden="true"><span>‹ ›</span></div>
+              <input id="divider-control" type="range" min="0" max="100" value="50" aria-label="Lane prediction comparison divider" aria-valuetext="50% baseline, 50% retrained">
+            </div>
+            <div class="frame-controls"><label for="layers">Compare</label>
+              <select id="layers"><option value="baseline/retrained">Baseline / CURVE retrained</option><option value="baseline/gt">Baseline / Ground truth</option><option value="retrained/gt">CURVE retrained / Ground truth</option><option value="rgb/gt">Camera / Ground truth</option></select>
+            </div>
+          </div>
+          <div class="case-info"><h4>Choose a scene</h4><div class="thumbs" aria-label="Test scenes"></div>
+            <h4 id="scene-title">Foggy fork</h4>
+            <p class="case-caption" id="case-caption">The baseline picks up the inner line. Follow the outer boundary from the lower left toward the fork to see what retraining recovered.</p>
+            <dl class="case-stats" id="frame-scores" aria-live="polite"><div><dt>Baseline IoU</dt><dd id="baseline-iou">24.84%</dd></div><div><dt>Retrained IoU</dt><dd id="retrained-iou">72.67%</dd></div></dl>
+          </div>
         </div>
-        <div class="resources" id="weights"><h4>Model weights</h4><p>GPr3 is the final cumulative GP-selected lane model. The project also releases the independent and cumulative comparison checkpoints.</p>
-          <a href="https://raw.githubusercontent.com/ahnsh03/2026-2-ML/main/models/perception/m-v6-cumulative-gp3-20261208/checkpoint.pt">Download the GPr3 lane model (.pt)</a>
-          <a href="https://github.com/ahnsh03/2026-2-ML/releases/download/curve-independent-20261208/independent-perception.zip">Baseline and independent weights (ZIP)</a>
-          <a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-cumulative-20261208">Cumulative checkpoints and lineage</a>
-        </div>
+        <p class="note">Three examples chosen for visible gains on three different test roads. The chart above includes all 2,160 test frames.</p>
+        <noscript><p><a href="assets/range30/foggy-fork/retrained.webp">View the retrained prediction</a> · <a href="assets/range30/foggy-fork/gt.webp">View the reference mask</a></p></noscript>
       </div>
     </section>
   </div>
 </section>
-</article>
-</main>
+<section class="study-chapter" id="appendix" aria-labelledby="resources-title">
+  <h2 id="resources-title">Resources</h2>
+  <div class="study-chapter-body appendix-body" id="resources">
+    <div class="resource-grid">
+      <div class="resources" id="dataset"><h3>Dataset</h3><p>The project used 163,370 unique MORAI camera images across training, selection and evaluation. The main study drew its candidates from 45,000 front-camera frames.</p>
+        <a href="https://drive.google.com/drive/folders/1XQLaabY1dqrUProImYvyRLaRusKkHM_3?usp=drive_link">Full dataset on Google Drive · 1.29 TB</a>
+        <a href="assets/curve-six-frame-sample.zip" download>Six sample frames and masks (ZIP)</a></div>
+      <div class="resources" id="weights"><h3>Model and results</h3><p>Use the final lane model trained on three rounds of GP-selected frames. The tables give the counts and held-out scores behind the figures.</p>
+        <a href="https://raw.githubusercontent.com/ahnsh03/2026-2-ML/main/models/perception/twinlite-medium-gp-r3-30m-20261209/checkpoint.pt">Download retrained lane model (.pt)</a>
+        <a href="results/range30/independent_selection.csv" download>Review counts by collection (CSV)</a>
+        <a href="results/range30/fixed_test_models.csv" download>Test IoU by round (CSV)</a>
+        <a href="results/range30/fixed_test_18_environments.csv" download>Results by weather and time (CSV)</a></div>
+    </div>
+  </div>
+</section>
+</article></main>
 <footer><div class="wrap footer"><a class="brand" href="#top"><img src="assets/icon.png?v=8e77ba6a85" width="30" height="30" alt="">CURVE</a><p>Smart Mobility Engineering · Inha University</p><a href="#top">Back to top</a></div></footer></body></html>
