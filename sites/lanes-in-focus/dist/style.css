@@ -282,10 +282,8 @@ h1,h2,h3,h4,p,figure,ol{margin:0}img,video{display:block;max-width:100%}img{heig
 .error-track { height: .65rem; background: #e4e9e6; }
 .error-track i { display: block; height: 100%; background: #778783; }
 .error-chart li:first-child .error-track i { background: #19675c; }
-.key-gains { display: grid; gap: .85rem; margin: .75rem 0; }
-.key-gains dt, .case-stats dt { color: var(--slate); font-size: .9rem; }
-.key-gains dd, .case-stats dd { margin: 0; font: 600 clamp(1.8rem, 3vw, 2.55rem)/1.15 var(--display); font-variant-numeric: tabular-nums; }
-.key-gains dd { color: #186b59; }
+.case-stats dt { color: var(--slate); font-size: .9rem; }
+.case-stats dd { margin: 0; font: 600 clamp(1.8rem, 3vw, 2.55rem)/1.15 var(--display); font-variant-numeric: tabular-nums; }
 .weather-scores { width: 100%; border-collapse: collapse; text-align: right; font-variant-numeric: tabular-nums; }
 .weather-scores caption { padding-bottom: .6rem; text-align: left; }
 .weather-scores caption small { font-weight: 400; color: var(--slate); }
@@ -320,9 +318,25 @@ h1,h2,h3,h4,p,figure,ol{margin:0}img,video{display:block;max-width:100%}img{heig
   .paper-intro .dek { font-size: .95rem; }
 }
 
-.plot-key { display: flex; flex-wrap: wrap; gap: .25rem .8rem; align-items: center; padding: .35rem .6rem; font-size: .85rem; }
+.plot-key { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; margin-bottom: .6rem; font-size: .9rem; }
 .plot-key strong { margin-right: auto; }
 .plot-key span { display: inline-flex; align-items: center; gap: .3rem; }
-.plot-key span::before { content: ""; width: 1.1rem; border-top: 3px solid #12665f; }
-.plot-key span:last-child::before { border-top: 3px dashed #586b76; }
+.plot-key span::before { content: ""; width: 1.25rem; border-top: 3px solid #126453; }
+.plot-key span:last-child::before { border-top: 3px dashed #586872; }
+.round-plots { align-items: stretch; }
+.round-plot { display: flex; flex-direction: column; padding: clamp(.6rem, 1.5vw, 1rem); }
+.round-plot figcaption { color: var(--ink); padding: .25rem .25rem .4rem; }
+.round-plot figcaption p { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .5rem; color: var(--slate); font-size: .88rem; }
+.round-plot figcaption strong { color: #126453; font: 600 clamp(1.85rem, 3.4vw, 2.6rem)/1.3 var(--display); }
+.round-plot img { margin-top: auto; }
+.plot-note { margin-top: .65rem; color: var(--slate); font-size: .9rem; }
+.budget-comparison { margin-top: 1.35rem; border-top: 1px solid var(--line); padding-top: 1.05rem; }
+.budget-comparison p { margin: .4rem 0 .7rem; max-width: 82ch; }
+.checkpoint-scores { width: 100%; max-width: 40rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.checkpoint-scores th, .checkpoint-scores td { text-align: right; padding: .45rem .4rem; border-bottom: 1px solid var(--line); }
+.checkpoint-scores :is(th,td):first-child, .checkpoint-scores :is(th,td):nth-child(2) { text-align: left; }
+.checkpoint-scores thead { font-size: .86rem; color: var(--slate); }
+.label-budget { display: block; width: min(100%, 8rem); height: .35rem; margin-top: .2rem; background: #e4e9e6; }
+.label-budget i { display: block; height: 100%; background: #126453; }
+.checkpoint-scores tr:last-child .label-budget i { background: #586872; }
 .skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
