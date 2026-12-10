@@ -4,9 +4,14 @@
 
 [페이지 준비 시작점](README.md) · [팀 실험 목차](../experiments/README.md)
 
+## 품질 추정과 검수 정밀도 그림
+
+- 차선 IoU 추정 MAE는 새 주행 두 묶음 40,937프레임에서 **GP 0.0623**, RF 0.0707, OLS 0.0875였다. [새 주행 합산 원표](../../sites/curve/dist/results/independent/quality-diagnostics.csv)
+- 정밀도 그림에는 **m-v6 후보 61,417장, 방식별 검수 12,288장**을 표기한다. 검수 100장당 실제 오류는 반올림해 무작위 39장, GP 97장이다. [포스터용 원본 그림](../../sites/curve/dist/results/independent/review-yield.svg) · [원수치와 데이터셋별 요약](../experiments/study-index/README.md)
+
 ## Paper 대표 결과 · 15,000장 × 3묶음, 30 m 평가
 
-- **검수.** B0와 GP를 고정해 후보 45,000장 중 방식별 9,000장을 검수했다. 실제 오류 9,680장 중 GP는 5,348장, 무작위는 1,944장을 찾았다. 정밀도는 59.42%와 21.60%, 회수율은 55.25%와 20.08%다. [독립 선별 원장](../../sites/curve/dist/results/range30/independent_selection.csv)
+- **검수.** B0와 GP를 고정해 후보 45,000장 중 방식별 9,000장을 검수했다. 실제 오류 9,680장 중 GP는 5,348장, 무작위는 1,944장을 찾아 같은 검수량에서 **2.75배**였다. 정밀도는 59.42%와 21.60%, 회수율은 55.25%와 20.08%다. [독립 선별 원장](../../sites/curve/dist/results/range30/independent_selection.csv)
 - **누적 재학습.** 각 방식이 직전 모델을 이어 받은 R3에서 고정 시험 2,160장의 18환경 평균 IoU는 GP 65.26%, 무작위 62.77%다. 모델별 하위 4환경 평균의 차이는 반올림 전 값으로 +5.12%p다. 날씨별 히트맵의 한 칸은 같은 날씨·시간대에서 GP3와 RD3의 차이다. [모델별 점수](../../sites/curve/dist/results/range30/fixed_test_models.csv) · [18개 환경별 점수](../../sites/curve/dist/results/range30/fixed_test_18_environments.csv)
 
 ## 이전 네 방식 비교 · 12월 8일 교정 GT 독립·누적 실험

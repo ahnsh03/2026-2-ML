@@ -1,6 +1,6 @@
 # 검증한 실험 결과
 
-[교정 GT 독립·누적 실험, 원장과 가중치](controlled-202612/README.md) · [최종 발표 대본과 슬라이드](../project-page/final-presentation.md)
+[20,480장·15,000장 실험 식별자, 가중치 색인과 포스터 수치](study-index/README.md) · [20,480장 실험 배포 원장](controlled-202612/README.md) · [최종 발표 대본과 슬라이드](../project-page/final-presentation.md)
 
 현행 작업과 일정은 [팀 문서 시작점](../README.md)을 따른다. 아래 문서는 해당 시점의 입력·모델·정책에서 얻은 결과다. 같은 프레임 수나 IoU 기준도 자료 역할·선별 창·모델 버전과 함께 해석한다.
 
