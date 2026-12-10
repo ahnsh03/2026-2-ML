@@ -340,3 +340,26 @@ h1,h2,h3,h4,p,figure,ol{margin:0}img,video{display:block;max-width:100%}img{heig
 .label-budget i { display: block; height: 100%; background: #126453; }
 .checkpoint-scores tr:last-child .label-budget i { background: #586872; }
 .skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+
+.appendix-directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2rem;
+  margin: .4rem 0 2rem;
+}
+.appendix-directory a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  gap: .2rem .6rem;
+  border-top: 1px solid var(--line);
+  padding: .85rem .15rem;
+  text-decoration: none;
+}
+.appendix-directory a::after { content: "→"; grid-area: 1 / 2; color: var(--rust); }
+.appendix-directory strong { font-size: 1.05rem; }
+.appendix-directory span { grid-column: 1 / -1; color: var(--slate); font-size: .93rem; }
+.appendix-directory a:hover strong { color: var(--rust); text-decoration: underline; }
+@container (max-width: 34rem) {
+  .appendix-directory { grid-template-columns: minmax(0, 1fr); }
+}
