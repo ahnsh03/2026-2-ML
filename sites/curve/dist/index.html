@@ -244,6 +244,7 @@
             <dl class="study-design">
               <dt>Can it find errors?</dt><dd>We held the baseline lane model and its GP fixed across all three collections. Both GP and random selection could send 3,000 frames per collection for review. Each pool was 80% day, 10% twilight and 10% night. Twilight covers 05:00–07:59 and 16:00–18:59.</dd>
               <dt>Do the labels help?</dt><dd>In a separate cumulative run, both methods started from the same baseline and each kept its own updated model. Per round, each added 3,000 new labels and trained for 10,000 steps with new and previously labeled frames.</dd>
+              <dt>Training setup</dt><dd>We fine-tuned TwinLiteNet+ Medium on one NVIDIA GeForce RTX 5070 Ti (16 GB) with PyTorch 2.7.1 and CUDA 12.8. Each batch paired four newly selected frames with four previously labeled frames.</dd>
               <dt>How is IoU scored?</dt><dd id="iou-definition">Lane intersection over union (IoU) measures the overlap of predicted and labeled white or yellow lane pixels. We score predictions and labels only within 30 m. The baseline was originally trained with 40 m labels.</dd>
               <dt>Fixed test</dt><dd>Three roads × six weather conditions × 24 hours × five frames give 2,160 test frames. We pool lane pixels within each road, weather and hour combination, then average within each of 18 weather and time bands. Each band has equal weight.</dd>
             </dl>
@@ -278,7 +279,8 @@
           <section id="retraining" aria-labelledby="training-title">
             <h3 id="training-title">What changed after retraining?</h3>
             <!-- BEGIN gp-training results -->
-            <p>Each selector received 3,000 new labels per round and continued training its own lane model. Both started from the same baseline. After 9,000 labels, mean lane IoU reached <strong>65.26% with GP selection</strong> and 62.77% with random selection.</p>
+            <p>Across three rounds, each method added 9,000 labels and fine-tuned its lane model for 30,000 steps. Mean lane IoU across 18 environments rose from 49.61% at baseline to <strong>65.26% with GP selection</strong> and 62.77% with random selection.</p>
+            <p>Lane-model fine-tuning took <strong>31.7 minutes</strong> across all three GP-selected rounds and 32.1 minutes with random selection. These times cover the training loops after the frames were selected.</p>
             <figure class="range-figure trajectory-figure"><figcaption>30 m lane IoU by cumulative labeling budget</figcaption>
             <div class="trajectory-key"><span>● CURVE (GP)</span><span>■ Random</span></div>
             <div class="trajectory-grid"><div class="trajectory-panel"><p class="trajectory-label">18-environment mean</p><span class="trajectory-gain">+2.49 pp</span> <small>at round 3</small><a href="results/range30/primary_mean18.svg"><img loading="lazy" width="370" height="215" src="results/range30/primary_mean18.svg" alt="18-environment mean lane IoU after three rounds: CURVE 65.26%, random 62.77%."></a></div><div class="trajectory-panel"><p class="trajectory-label">Lowest four environments</p><span class="trajectory-gain">+5.12 pp</span> <small>at round 3</small><a href="results/range30/secondary_mean_worst4.svg"><img loading="lazy" width="370" height="215" src="results/range30/secondary_mean_worst4.svg" alt="Lowest four environments lane IoU after three rounds: CURVE 51.57%, random 46.44%."></a></div></div>

@@ -149,7 +149,15 @@ def build_blocks(site, table, save_svg):
     calibration = table("GP predictions before each update · lower mean absolute error (MAE) is better",
                         ["Lane model", "Collection", "Frames with defined IoU", "IoU MAE"],
                         [("Baseline" if r["parent"] == "B0" else r["parent"], r["candidate"],f'{int(r["defined"]):,}', f'{float(r["MAE"]):.4f}') for r in estimates])
-    retraining = f"""<p>Each selector received 3,000 new labels per round and continued training its own lane model. Both started from the same baseline. After {budget:,} labels, mean lane IoU reached <strong>{float(gp3['primary_mean18']):.2%} with GP selection</strong> and {float(rd3['primary_mean18']):.2%} with random selection.</p>
+    timing = read_csv(folder, "retraining_time.csv")
+    seconds = {r["model"]: float(r["training_loop_seconds"]) for r in timing}
+    if set(seconds) != set(models) - {"B0"} or len(timing) != len(seconds):
+        raise ValueError("Expected a training time for each retrained checkpoint")
+    if {(r["optimizer_steps"], r["batch_size"]) for r in timing} != {("10000", "8")}:
+        raise ValueError("Both selection methods must use the reported 10,000 steps and batch size of eight")
+    minutes = {arm: sum(seconds[f"{arm}{n}"] for n in range(1, 4)) / 60 for arm in ("GP", "RD")}
+    retraining = f"""<p>Across three rounds, each method added {budget:,} labels and fine-tuned its lane model for 30,000 steps. Mean lane IoU across 18 environments rose from {float(models['B0']['primary_mean18']):.2%} at baseline to <strong>{float(gp3['primary_mean18']):.2%} with GP selection</strong> and {float(rd3['primary_mean18']):.2%} with random selection.</p>
+<p>Lane-model fine-tuning took <strong>{minutes['GP']:.1f} minutes</strong> across all three GP-selected rounds and {minutes['RD']:.1f} minutes with random selection. These times cover the training loops after the frames were selected.</p>
 <figure class="range-figure trajectory-figure"><figcaption>30 m lane IoU by cumulative labeling budget</figcaption>
 <div class="trajectory-key"><span>● CURVE (GP)</span><span>■ Random</span></div>
 <div class="trajectory-grid">{''.join(panels)}</div>

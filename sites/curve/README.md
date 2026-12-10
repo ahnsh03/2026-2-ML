@@ -30,6 +30,8 @@ Paper의 첫 화면과 본 결과는 30 m 평가를 사용한다. [검수 원장
 
 공개 CSV는 워크스페이스의 `outputs/curve_30m_independent_r4_20261209/results/`에 있는 동명 파일에서 독립 세 묶음과 B0~R3을 가져왔다. 누적 선별·추정 오차는 `outputs/b0_40m_rd_gp_30m_15k_20261209/results/`의 `selection_audit.csv`, `quality_prediction.csv`다. R4 및 전체 후보 재선별 후속 실험은 본표 범위 밖이다.
 
+[재학습 시간](dist/results/range30/retraining_time.csv)은 30 m 실험의 각 모델 `steps.jsonl`에 기록된 마지막 10,000스텝을 시작부터의 평균 `steps_per_second`로 나눈 값이다. RD·GP 6개 로그가 모두 1스텝부터 10,000스텝까지 이어지는지, 각 체크포인트가 같은 실험의 `complete.json` 해시와 일치하는지 확인했다. GPU와 PyTorch 버전은 같은 실행의 `checks/execution.json`에 기록돼 있다. 시간 집계는 기존 B0 이후의 인지모델 재학습 루프에 한정한다.
+
 이전 네 기법의 비교 근거는 [교정 GT 독립 12건](../../docs/project-page/independent-study.md)이다. [공개 자료 디렉터리](dist/results/independent/)에 선별·학습·시간대·선택 구성 CSV가 있다. [study.json](dist/results/independent/study.json)에는 공개 파일 및 원 실험 릴리스의 SHA-256, 분할과 사례 출처가 있다. 12월 5일 `results/round-1.*`은 기존 공유 링크의 기록이다.
 
 1. 팀 작업 디렉터리에서 `outputs/three_round_corrected_20261207/results/_SUCCESS`와 `release.json` 해시를 대조한다. 공개한 `perception.csv`에는 10,000스텝 중간본도 있으므로, 결과 비교에는 18,000스텝 행만 쓴다. 렌더러는 파일 해시, 회차·방식 12개, 예산을 확인하고 요약표와 SVG를 다시 만든다.
