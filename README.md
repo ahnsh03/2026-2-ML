@@ -8,8 +8,8 @@
 
 **CURVE 프로젝트 페이지** · [연구 질문과 제작 순서](docs/project-page/README.md) · [주장별 실험 근거](docs/project-page/evidence.md)
 
+- **CURVE Showcase**는 같은 주행 장면에서 모델별 차선 예측을 겹쳐 보며 비교하는 프로젝트의 기본 페이지다. [페이지 열기](https://ahnsh03.github.io/2026-2-ML/) · [편집 디렉터리](sites/lanes-in-focus/)
 - **CURVE Paper**는 연구 질문, 방법, 실험 결과를 순서대로 읽는 논문형 버전이다. [페이지 열기](https://ahnsh03.github.io/2026-2-ML/paper/) · [편집 디렉터리](sites/curve/)
-- **CURVE Showcase**는 같은 주행 장면에서 모델별 차선 예측을 겹쳐 보며 비교하는 시각 중심 버전이다. [페이지 열기](https://ahnsh03.github.io/2026-2-ML/showcase/) · [편집 디렉터리](sites/lanes-in-focus/)
 
 [이전 한국어 r4 기록](sites/lanes-in-focus-ko/)
 

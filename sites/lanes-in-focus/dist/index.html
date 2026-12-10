@@ -7,7 +7,7 @@
 <meta property="og:title" content="CURVE — Curating Unlabeled Road Video to Enhance Lane Detection"><meta property="og:description" content="Which scenes are worth labeling? Compare real model predictions and see what changed after three rounds of retraining.">
 <link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/showcase/"><meta property="og:url" content="https://ahnsh03.github.io/2026-2-ML/showcase/">
 <meta property="og:type" content="website"><meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/showcase/assets/retraining/foggy-road-split/retrained.webp">
-<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=7caf0dd755">
+<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=ac925137f6">
 <script defer src="tabs.js?v=bbf7cde4e5"></script><script defer src="cases.js?v=648c32c8fb"></script><script defer src="app.js?v=34a463d839"></script>
 </head>
 <body id="top"><a class="skip" href="#main">Skip to research</a>
@@ -126,6 +126,10 @@
         <li><h3>Attach labels and test an update</h3><p>We freeze the review list, open the simulator labels, and retrain the lane model. On the next round, CURVE scores new frames using the updated model’s predictions.</p></li>
       </ol>
     </div>
+    <figure class="research-figure method-figure" id="system-figure">
+      <a href="assets/figures/curve-system-io.svg" aria-label="Open the full-size CURVE system figure"><img src="assets/figures/curve-system-io.svg" width="1220" height="733" loading="lazy" alt="Camera and segmentation features feed a GP that estimates lane IoU and regional errors. Scores trigger buffered recording or rank frames for review and retraining."></a>
+      <figcaption><strong>CURVE system inputs and outputs.</strong> In this overpass example from the earlier full-frame study, the GP estimated 0.318 IoU before review. The simulator mask later gave 0.323 for the same prediction. <a href="assets/figures/curve-system-io.svg">Enlarge figure</a> · <a href="appendix.html#system">System I/O by stage</a></figcaption>
+    </figure>
     <section class="demo-section" id="demo" aria-labelledby="demo-title"><div class="result-section-body"><div class="section-head">
   <div><h3 id="demo-title" class="result-subheading">Watch CURVE decide when to record</h3></div>
   <p>Watch the estimated lane overlap on the right and the recording status at the bottom as the drive changes from daylight to snow.</p>
@@ -201,7 +205,7 @@
             </tbody>
           </table>
         </div>
-        <p class="result-source"><a href="results/range30/fixed_test_models.csv" download>Test IoU by round (CSV)</a></p>
+        <p class="result-source"><a href="results/range30/fixed_test_models.csv" download>Test IoU by round (CSV)</a> · <a href="appendix.html#round-scores">Baseline and all three rounds</a></p>
       </section>
       <section class="experiment-panel" id="weather" aria-labelledby="weather-title">
         <h3 class="result-subheading" id="weather-title">When did the retrained model gain the most?</h3>
@@ -268,9 +272,10 @@
   <div class="study-chapter-body appendix-body" id="resources">
     <h3>Explore the technical appendix</h3>
     <nav class="appendix-directory" aria-label="Technical appendix topics">
+      <a href="appendix.html#protocol"><strong>Study design &amp; round results</strong><span>Follow the review budget from baseline through three updates.</span></a>
       <a href="appendix.html#features"><strong>Feature experiments</strong><span>Which signals helped estimate lane quality?</span></a>
       <a href="appendix.html#studies"><strong>Datasets &amp; other studies</strong><span>Compare selection budgets and follow-up results.</span></a>
-      <a href="appendix.html#perception"><strong>Lane model</strong><span>Follow one camera frame through segmentation.</span></a>
+      <a href="appendix.html#perception"><strong>TwinLiteNet+ architecture</strong><span>See how one encoder produces two pixel maps.</span></a>
       <a href="appendix.html#estimator"><strong>Quality estimator</strong><span>Trace 28 inputs to four GP outputs.</span></a>
       <a href="appendix.html#system"><strong>System inputs &amp; outputs</strong><span>See when clips, labels and weights enter the workflow.</span></a>
       <a href="appendix.html#equations"><strong>Equations</strong><span>Inspect the review score and evaluation metrics.</span></a>

@@ -363,3 +363,10 @@ h1,h2,h3,h4,p,figure,ol{margin:0}img,video{display:block;max-width:100%}img{heig
 @container (max-width: 34rem) {
   .appendix-directory { grid-template-columns: minmax(0, 1fr); }
 }
+
+.research-figure { margin: 1.25rem 0; }
+.research-figure > a { display: block; border: 1px solid var(--line); background: white; }
+.research-figure img { width: 100%; height: auto; }
+.research-figure figcaption { margin-top: .65rem; color: var(--slate); font-size: .95rem; }
+.research-figure figcaption a { color: #126553; font-weight: 650; }
+.method-figure { margin-bottom: 2rem; }

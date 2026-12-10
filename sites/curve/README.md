@@ -16,7 +16,7 @@
 python3 -m http.server 8000 --bind 127.0.0.1 --directory sites/curve/dist
 ```
 
-GitHub Pages에서 논문형은 `/paper/`, 시각 중심형은 `/showcase/`를 사용한다. 기존 기본 주소는 Paper로, `/curve/`와 `/team/`은 Showcase로 연결된다. 이전 주소의 섹션 링크와 쿼리도 전달한다.
+GitHub Pages에서 논문형은 `/paper/`, 시각 중심형은 `/showcase/`를 사용한다. 기본 주소와 `/curve/`, `/team/`은 Showcase로 연결된다. 기존 기본 주소에서 Paper에만 있는 섹션을 가리키는 링크는 Paper로 연결하며 쿼리도 전달한다.
 
 게시할 때는 소스 저장소 루트에서 `python3 sites/stage_pages.py /path/to/gh-pages-checkout`을 실행한다. 최신 `gh-pages` 체크아웃에 두 사이트와 이전 주소의 연결 파일을 배치한다. 이전에 공유한 이미지·영상·CSV는 기존 주소에서도 열 수 있도록 배포 브랜치에 보존한다. 같은 명령에 빈 미리보기 디렉터리를 주고 그 폴더에서 `python3 -m http.server`를 실행하면 두 버전의 경로를 함께 확인할 수 있다.
 

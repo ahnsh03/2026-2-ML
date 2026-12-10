@@ -6,7 +6,7 @@
   <title>$title</title>
   <link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/$canonical_path">
   <script>
-    const target = new URL("$relative_path", location.href);
+    const target = new URL($target_path, location.href);
     target.search = location.search;
     target.hash = location.hash;
     location.replace(target.href);
