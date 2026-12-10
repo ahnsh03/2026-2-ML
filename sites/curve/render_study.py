@@ -308,7 +308,7 @@ def build(site, table, save_svg):
 <details class="result-detail"><summary>Scores by collection, including a simple median estimate</summary>
 {quality_table}
 <p>We split the data by road. For each split, all three models trained on the same 1,400 earlier labeled frames and used the same 28 features. For a simple comparison after the experiment, we also used the median training IoU as the estimate for every frame in that split. We tested the trained models on collections 2 and 3, two new drives on the same 69 road links.</p></details>
-<p class="source"><a href="{FILES}quality-diagnostics.csv" download>Estimation metrics (CSV)</a> · <a href="{FILES}quality-density.csv" download>Figure counts (CSV)</a> · <a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208">Fitted models and frame-level evidence</a></p>"""
+<p class="source"><a href="{FILES}quality-diagnostics.csv" download>Estimation metrics (CSV)</a> · <a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208">Fitted models and frame-level evidence</a></p>"""
     bin_source = [r for r in load_rows(folder / "quality-bins.csv") if r["selector"] == "GP"]
     bins = []
     for band in range(5):
@@ -395,7 +395,7 @@ def build(site, table, save_svg):
 <p>CURVE can still direct reviewers to errors after the lane model improves. In the original cumulative study’s third round, GP found <strong>{int(last_gp['confirmed_errors']):,} of {int(last_gp['all_parent_errors']):,} remaining errors ({float(last_gp['recall']):.1%})</strong>. Random sampling found {int(last_random['confirmed_errors']):,} of {int(last_random['all_parent_errors']):,} ({float(last_random['recall']):.1%}) at the same review budget. Each count is relative to that method’s own updated lane model.</p></details>
 <details class="result-detail"><summary>Final scores across the two training setups</summary>
 <p>On the same 2,160 test frames, the original GPr3 scored {gp_endpoint:.2f}% and RD20-r3 scored {rd20_iou[-1]:.2f}%. The two reported scores differ by {displayed_gap:.2f} percentage points ({gp_endpoint - rd20_iou[-1]:.5f} before rounding). GPr3 used a fresh pool each round, about 50% night and twilight, and 18,000 steps per round. Pool composition, reuse and training time all affect this comparison.</p></details>
-<p class="source"><a href="results/rd20-rounds.csv" download>Random-only rounds (CSV)</a> · <a href="results/rd20-selection-replay.json" download>First-round selection replay (JSON)</a> · <a href="{FILES}confirmation_dayparts.csv" download>Matched time-of-day results (CSV)</a> · <a href="{FILES}cumulative-parent-quality.csv" download>Remaining errors by model (CSV)</a> · <a href="results/cumulative-rd-follow-up.csv" download>Training setups (CSV)</a></p>"""
+<p class="source"><a href="results/rd20-rounds.csv" download>Random-only rounds (CSV)</a></p>"""
     transfer_rows = [(k[-1], f"{int(v['defined_frames']):,}", f"{float(v['mae']):.4f}",
                       f"{float(v['mean_estimated']):.3f}", f"{float(v['mean_measured']):.3f}")
                      for k,v in sorted(transfer.items())]

@@ -94,11 +94,11 @@
 <article class="result" id="result-quality">
         <div class="result-text"><h3>GP gave the closest quality estimates.</h3><p>On two new collection drives, GP had a mean absolute error of <strong>0.0623</strong>, compared with 0.0707 for RF and 0.0875 for OLS. Estimates were within 0.10 IoU of the reference on 32,351 of 40,937 frames (79.0%).</p>
         <p>We trained the estimators on earlier labeled frames from different road splits. The two new drives revisited the same 69 road links.</p>
-        <a href="results/quality-diagnostics.csv">Quality estimation metrics (CSV)</a></div>
+        <a href="results/quality-diagnostics.csv" download>Quality estimation metrics (CSV)</a></div>
         <figure class="chart result-figure"><img loading="lazy" src="results/estimated-vs-measured.svg" alt="Density of GP estimated lane IoU against measured IoU for the two new drives"><figcaption>Predicted versus measured lane IoU on 40,937 frames.</figcaption></figure>
       </article>
 <article class="result" id="result-review">
-        <div class="result-text"><h3>Learned selectors found more errors in the same 12,288 reviews.</h3><p>GP found <strong>11,907</strong> important error frames, versus <strong>4,827</strong> for random sampling. RF found the most at 11,957. An important error is a missed or falsely detected near lane, or a false lane detection in the upper image or on the hood.</p><p>GP recovered 50.02% of all 23,803 confirmed important error frames. Random sampling recovered 20.28%.</p><a href="results/selection.csv">Review counts by collection (CSV)</a></div>
+        <div class="result-text"><h3>Learned selectors found more errors in the same 12,288 reviews.</h3><p>GP found <strong>11,907</strong> important error frames, versus <strong>4,827</strong> for random sampling. RF found the most at 11,957. An important error is a missed or falsely detected near lane, or a false lane detection in the upper image or on the hood.</p><p>GP recovered 50.02% of all 23,803 confirmed important error frames. Random sampling recovered 20.28%.</p><a href="results/selection.csv" download>Review counts by collection (CSV)</a></div>
         <div class="chart"><h4>Confirmed errors per review</h4><p>Share of 12,288 reviewed frames per method</p><div class="bars">
           <div class="barrow"><div>Random <b>39.28%</b></div><span><i style="--w:39.28%"></i></span></div>
           <div class="barrow"><div>OLS <b>96.87%</b></div><span><i style="--w:96.87%"></i></span></div>
@@ -112,7 +112,7 @@
 <tr><th scope="row">RF</th><td>65.90%</td><td>67.67%</td><td>67.65%</td></tr>
 <tr class="chosen"><th scope="row">GP</th><td>65.13%</td><td>67.77%</td><td>67.89%</td></tr></tbody></table><small>Scores average the 432 road, weather and hour combinations equally. Each contains five test frames.</small></div></article>
 <article class="result" id="result-cumulative">
-        <div class="result-text"><h3>Independent gains repeated. The cumulative gap narrowed.</h3><p>All three learned selectors improved held-out lane IoU over random in every independent round. RF had the highest three-round mean at <strong>67.07%</strong>. GP averaged 66.93%, compared with 64.82% for random.</p><p>When each method continued from its own checkpoint, GP’s lead over random went from <strong>2.74</strong> percentage points at 4,096 new labels to <strong>0.45</strong> at 12,288. The final GP checkpoint reached 69.09% test IoU.</p><a href="results/perception.csv">Independent checkpoint scores (CSV)</a><br><a href="results/cumulative.csv">Cumulative results (CSV)</a></div>
+        <div class="result-text"><h3>Independent gains repeated. The cumulative gap narrowed.</h3><p>All three learned selectors improved held-out lane IoU over random in every independent round. RF had the highest three-round mean at <strong>67.07%</strong>. GP averaged 66.93%, compared with 64.82% for random.</p><p>When each method continued from its own checkpoint, GP’s lead over random went from <strong>2.74</strong> percentage points at 4,096 new labels to <strong>0.45</strong> at 12,288. The final GP checkpoint reached 69.09% test IoU.</p><a href="results/perception.csv" download>Independent checkpoint scores (CSV)</a><br><a href="results/cumulative.csv" download>Cumulative results (CSV)</a></div>
         <div class="chart"><h4>Cumulative lane IoU</h4><p>Same 2,160 held-out test frames</p>
           <table><thead><tr><th scope="col">New labels</th><th scope="col">Random</th><th scope="col">OLS</th><th scope="col">RF</th><th scope="col">GP</th></tr></thead><tbody>
             <tr><th scope="row">0</th><td>41.74%</td><td>41.74%</td><td>41.74%</td><td>41.74%</td></tr>
@@ -139,9 +139,8 @@
 <details class="aside-detail">
   <summary>How did GP and random sampling compare on the same RD20 pool?</summary>
   <p>In a replay of round one, both methods selected 4,096 frames from the same pool using the same starting lane model. GP found 2,856 important errors and random sampling found 695. The replay compares which frames were reviewed. The RD20 retraining scores are from the random-only run.</p>
-  <a href="results/rd20-selection-replay.json">Same-pool selection replay (JSON)</a>
 </details>
-<details class="aside-detail"><summary>Which checkpoint does each name identify?</summary><p><b>baseline</b> is the original m-v6. The prefix names the data selector (RD, OLS, RF or GP) and r1, r2 or r3 counts cumulative rounds. GPr3 is the lane model trained on three successive GP selections, with 12,288 new labels in total. <a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/experiments/controlled-202612/cumulative-weights.csv">Checkpoint and parent hashes</a></p></details>
+<details class="aside-detail"><summary>Which checkpoint does each name identify?</summary><p><b>baseline</b> is the original m-v6. The prefix names the data selector (RD, OLS, RF or GP) and r1, r2 or r3 counts cumulative rounds. GPr3 is the lane model trained on three successive GP selections, with 12,288 new labels in total.</p></details>
 </div>
 <section id="frames" class="frame-section" aria-labelledby="frames-title"><div class="result-section-body">
 <div class="section-head">
@@ -157,7 +156,7 @@
 </div><div id="legend" class="legend"><span><i class="teal"></i> White and yellow lane pixels</span></div></div>
 <div class="case-info"><p class="eyebrow">Scene selection</p><label class="sr" for="scene">Select a recorded scene</label><select id="scene"><option value="0">Rainy morning</option><option value="1">Stormy morning</option><option value="2">Sunny midday</option></select>
 <div class="thumbs" aria-label="Scene thumbnails"></div><div class="case-stats" id="frame-scores"><div><small>Baseline IoU</small><b id="baseline-iou">50.66%</b></div><div id="gpr3-score"><small>GPr3 IoU</small><b id="gpr3-iou">68.36%</b></div></div>
-<p class="case-caption" id="case-caption" aria-live="polite">GPr3 gained 17.70 percentage points on this frame.</p><a href="assets/frame-evidence.json">Frame measurements and checkpoint IDs</a></div></div>
+<p class="case-caption" id="case-caption" aria-live="polite">GPr3 gained 17.70 percentage points on this frame.</p></div></div>
 <p class="note">These three frames show gains of at least 5 percentage points on different road links. Both models use the same corrected reference mask. Summary scores above use the full 2,160-frame test set.</p>
 </div></section>
 <section class="demo-section" id="demo" aria-labelledby="demo-title"><div class="result-section-body"><div class="section-head">
@@ -169,7 +168,7 @@
 <button type="button" data-seek="0"><time>00:00</time><span>Buffering on a clear road</span></button>
 <button type="button" data-seek="8.3"><time>00:08.3</time><span>Two high review scores start recording</span></button>
 <button type="button" data-seek="33.4"><time>00:33.4</time><span>The clip closes as daylight returns</span></button>
-<p>At the trigger, estimated IoU was 0.505 against a 0.70 cutoff. The recorder saved 79 original camera frames for this event and wrote zero idle frames to disk.</p><a href="assets/monitor/straight-drive.json">Recording log</a>
+<p>At the trigger, estimated IoU was 0.505 against a 0.70 cutoff. The recorder saved 79 original camera frames for this event and wrote zero idle frames to disk.</p>
 </div></div></div></section>
   </div>
 </section>

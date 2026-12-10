@@ -209,8 +209,8 @@
                   <tr><th scope="row">Image and model outputs together</th><td>260</td><td>0.0629</td></tr>
                 </tbody>
               </table></div>
-              <p>The model outputs accounted for most of the gain over using the camera alone. Adding the camera features to the outputs gave a smaller gain. <a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/baselines/roi9_features_20261124/development_comparisons.json">Feature experiment results</a></p>
-              <p><strong>Why keep 28?</strong> In a separate development comparison on 20,480 frames with earlier labels, the 28-feature GP had mean absolute error 0.0837, compared with 0.0864 for 49 features, 0.0899 for 57, and 0.0852 for 69. We then used the same 28 inputs for all three estimators in the corrected-label study below. <a href="https://github.com/ahnsh03/2026-2-ML/tree/main/scripts/experiments/curve_feature_width_20261207">Feature definitions and width comparison</a></p>
+              <p>The model outputs accounted for most of the gain over using the camera alone. Adding the camera features to the outputs gave a smaller gain.</p>
+              <p><strong>Why keep 28?</strong> In a separate development comparison on 20,480 frames with earlier labels, the 28-feature GP had mean absolute error 0.0837, compared with 0.0864 for 49 features, 0.0899 for 57, and 0.0852 for 69. We then used the same 28 inputs for all three estimators in the corrected-label study below.</p>
             </details>
             <!-- END example results -->
           </section>
@@ -232,7 +232,7 @@
               <p>After daylight returns, recording stops. CURVE saved <strong>79 original camera frames</strong> in this clip. It saved no camera frames to disk outside the clip. The video ends with three frames from that clip.</p>
               <details class="result-detail" id="monitor-guide"><summary>What triggers recording?</summary>
                 <p>CURVE first compares the GP’s estimated IoU with a cutoff based on how the scene looks. If the estimate is below the cutoff, CURVE uses the GP’s estimates of errors near the car, far ahead and outside the road to score the frame for review. In this clip, two scores in a row (0.771 and 0.875) were above the recording threshold of 0.6995.</p>
-                <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/guides/온라인_녹화_실행.md">Run the monitor</a> · <a href="https://github.com/ahnsh03/2026-2-ML/blob/main/models/online/current.json">Model and policy</a></p>
+                <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/guides/온라인_녹화_실행.md">Monitor setup guide (Korean)</a></p>
               </details>
               </figcaption>
             </figure>
@@ -465,7 +465,7 @@
               </tbody>
             </table></div>
             <p>We split the data by road. For each split, all three models trained on the same 1,400 earlier labeled frames and used the same 28 features. For a simple comparison after the experiment, we also used the median training IoU as the estimate for every frame in that split. We tested the trained models on collections 2 and 3, two new drives on the same 69 road links.</p></details>
-            <p class="source"><a href="results/independent/quality-diagnostics.csv" download>Estimation metrics (CSV)</a> · <a href="results/independent/quality-density.csv" download>Figure counts (CSV)</a> · <a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208">Fitted models and frame-level evidence</a></p><details class="result-detail" id="quality-bands"><summary>Prediction error by estimated quality</summary>
+            <p class="source"><a href="results/independent/quality-diagnostics.csv" download>Estimation metrics (CSV)</a> · <a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208">Fitted models and frame-level evidence</a></p><details class="result-detail" id="quality-bands"><summary>Prediction error by estimated quality</summary>
             <p>We grouped all 40,937 frames in collections 2 and 3 by their estimated IoU, then opened the reference labels. The average individual error was 0.110 in the middle band and 0.025 in the highest band. The display estimates mask overlap for one frame.</p>
             <div class="table-wrap"><table>
               <caption>Frame-level GP estimates on the two new collections</caption>
@@ -584,7 +584,7 @@
             <p>CURVE can still direct reviewers to errors after the lane model improves. In the original cumulative study’s third round, GP found <strong>639 of 907 remaining errors (70.5%)</strong>. Random sampling found 248 of 1,228 (20.2%) at the same review budget. Each count is relative to that method’s own updated lane model.</p></details>
             <details class="result-detail"><summary>Final scores across the two training setups</summary>
             <p>On the same 2,160 test frames, the original GPr3 scored 69.09% and RD20-r3 scored 64.83%. The two reported scores differ by 4.26 percentage points (4.25476 before rounding). GPr3 used a fresh pool each round, about 50% night and twilight, and 18,000 steps per round. Pool composition, reuse and training time all affect this comparison.</p></details>
-            <p class="source"><a href="results/rd20-rounds.csv" download>Random-only rounds (CSV)</a> · <a href="results/rd20-selection-replay.json" download>First-round selection replay (JSON)</a> · <a href="results/independent/confirmation_dayparts.csv" download>Matched time-of-day results (CSV)</a> · <a href="results/independent/cumulative-parent-quality.csv" download>Remaining errors by model (CSV)</a> · <a href="results/cumulative-rd-follow-up.csv" download>Training setups (CSV)</a></p>
+            <p class="source"><a href="results/rd20-rounds.csv" download>Random-only rounds (CSV)</a></p>
             <!-- END cumulative results -->
             </details>
             <details class="result-detail"><summary>Using GP estimates to audit existing labels</summary>
@@ -626,7 +626,7 @@
           <section id="scope" aria-labelledby="dataset">
             <h3 id="dataset">CURVE Dataset</h3>
             <p><strong>Public sample.</strong> Explore 12 fixed MORAI camera frames from one site with simulator masks and predictions from the earlier r3 and r4 models. The experiments focus on white and yellow lane markings.</p>
-            <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/tree/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/frames">Browse the 12 frames</a></p>
+            <p class="source"><a href="https://raw.githubusercontent.com/ahnsh03/2026-2-ML/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/cases/SiteA_cloudy_h13_wide.png">View a sample with its markings and predictions</a> · <a href="https://github.com/ahnsh03/2026-2-ML/tree/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/frames">Browse all 12 sample folders on GitHub</a></p>
             <p><strong>Full MORAI dataset · 1.29 TB.</strong> The archive includes sensor recordings, simulator labels and lists of the files used for training. The main 30 m comparison used three 15,000-frame candidate pools and a fixed test of 2,160 frames. Start with <code>START_HERE.txt</code> to find the files for each experiment.</p>
             <p class="source"><a href="https://drive.google.com/drive/folders/1XQLaabY1dqrUProImYvyRLaRusKkHM_3?usp=drive_link">Open the dataset folder on Google Drive</a></p>
             <h4 id="study-files">Study data and code</h4>
