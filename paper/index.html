@@ -242,9 +242,9 @@
             <h3 id="protocol">How we tested CURVE</h3>
             <p>The main experiment used three separate collections of 15,000 front-camera frames. We tested two questions on the same footage.</p>
             <dl class="study-design">
-              <dt>Can it find errors?</dt><dd>We held the starting lane model (B0) and its GP fixed across all three collections. Both GP and random selection could send 3,000 frames per collection for review. Each pool was 80% day, 10% twilight and 10% night. Twilight covers 05:00–07:59 and 16:00–18:59.</dd>
-              <dt>Do the labels help?</dt><dd>In a separate cumulative run, both methods started at B0 and each kept its own updated model. Per round, each added 3,000 new labels and trained for 10,000 steps with new and previously labeled frames.</dd>
-              <dt>How is IoU scored?</dt><dd id="iou-definition">Lane intersection over union (IoU) measures the overlap of predicted and labeled white or yellow lane pixels. We score predictions and labels only within 30 m. B0 was originally trained with 40 m labels.</dd>
+              <dt>Can it find errors?</dt><dd>We held the baseline lane model and its GP fixed across all three collections. Both GP and random selection could send 3,000 frames per collection for review. Each pool was 80% day, 10% twilight and 10% night. Twilight covers 05:00–07:59 and 16:00–18:59.</dd>
+              <dt>Do the labels help?</dt><dd>In a separate cumulative run, both methods started from the same baseline and each kept its own updated model. Per round, each added 3,000 new labels and trained for 10,000 steps with new and previously labeled frames.</dd>
+              <dt>How is IoU scored?</dt><dd id="iou-definition">Lane intersection over union (IoU) measures the overlap of predicted and labeled white or yellow lane pixels. We score predictions and labels only within 30 m. The baseline was originally trained with 40 m labels.</dd>
               <dt>Fixed test</dt><dd>Three roads × six weather conditions × 24 hours × five frames give 2,160 test frames. We pool lane pixels within each road, weather and hour combination, then average within each of 18 weather and time bands. Each band has equal weight.</dd>
             </dl>
             <p class="source">The scene gallery and recording above illustrate the review procedure using an earlier model. The results below use the 30 m evaluation.</p>
@@ -278,7 +278,7 @@
           <section id="retraining" aria-labelledby="training-title">
             <h3 id="training-title">What changed after retraining?</h3>
             <!-- BEGIN gp-training results -->
-            <p>Each selector received 3,000 new labels per round and continued training its own lane model. Both started from B0. After 9,000 labels, mean lane IoU reached <strong>65.26% with GP selection</strong> and 62.77% with random selection.</p>
+            <p>Each selector received 3,000 new labels per round and continued training its own lane model. Both started from the same baseline. After 9,000 labels, mean lane IoU reached <strong>65.26% with GP selection</strong> and 62.77% with random selection.</p>
             <figure class="range-figure trajectory-figure"><figcaption>30 m lane IoU by cumulative labeling budget</figcaption>
             <div class="trajectory-key"><span>● CURVE (GP)</span><span>■ Random</span></div>
             <div class="trajectory-grid"><div class="trajectory-panel"><p class="trajectory-label">18-environment mean</p><span class="trajectory-gain">+2.49 pp</span> <small>at round 3</small><a href="results/range30/primary_mean18.svg"><img loading="lazy" width="370" height="215" src="results/range30/primary_mean18.svg" alt="18-environment mean lane IoU after three rounds: CURVE 65.26%, random 62.77%."></a></div><div class="trajectory-panel"><p class="trajectory-label">Lowest four environments</p><span class="trajectory-gain">+5.12 pp</span> <small>at round 3</small><a href="results/range30/secondary_mean_worst4.svg"><img loading="lazy" width="370" height="215" src="results/range30/secondary_mean_worst4.svg" alt="Lowest four environments lane IoU after three rounds: CURVE 51.57%, random 46.44%."></a></div></div>
@@ -287,7 +287,7 @@
               <caption>Lane IoU after each update</caption>
               <thead><tr><th scope="col">Round · new labels to date</th><th scope="col">GP mean</th><th scope="col">Random mean</th><th scope="col">GP lowest four</th><th scope="col">Random lowest four</th></tr></thead>
               <tbody>
-                <tr><th scope="row">B0 · 0</th><td>49.61%</td><td>49.61%</td><td>28.64%</td><td>28.64%</td></tr>
+                <tr><th scope="row">Baseline · 0</th><td>49.61%</td><td>49.61%</td><td>28.64%</td><td>28.64%</td></tr>
                 <tr><th scope="row">R1 · 3,000</th><td>59.74%</td><td>56.57%</td><td>43.22%</td><td>37.21%</td></tr>
                 <tr><th scope="row">R2 · 6,000</th><td>62.20%</td><td>60.55%</td><td>47.09%</td><td>42.38%</td></tr>
                 <tr><th scope="row">R3 · 9,000</th><td>65.26%</td><td>62.77%</td><td>51.57%</td><td>46.44%</td></tr>
@@ -297,7 +297,7 @@
               <caption>Review lists scored against errors from the same lane model · 3,000 slots each</caption>
               <thead><tr><th scope="col">Round · model</th><th scope="col">All errors</th><th scope="col">Metric</th><th scope="col">GP</th><th scope="col">Random</th></tr></thead>
               <tbody>
-                <tr><th scope="row">R1 · B0</th><td>3,195</td><td>Precision</td><td>1,764 (58.80%)</td><td>658 (21.93%)</td></tr>
+                <tr><th scope="row">R1 · Baseline</th><td>3,195</td><td>Precision</td><td>1,764 (58.80%)</td><td>658 (21.93%)</td></tr>
                 <tr><th scope="row">R2 · GP1</th><td>1,720</td><td>Recall</td><td>769 (44.71%)</td><td>350 (20.35%)</td></tr>
                 <tr><th scope="row">R3 · GP2</th><td>1,484</td><td>Recall</td><td>718 (48.38%)</td><td>280 (18.87%)</td></tr>
               </tbody>
@@ -307,7 +307,7 @@
               <caption>GP predictions before each update · lower mean absolute error (MAE) is better</caption>
               <thead><tr><th scope="col">Lane model</th><th scope="col">Collection</th><th scope="col">Frames with defined IoU</th><th scope="col">IoU MAE</th></tr></thead>
               <tbody>
-                <tr><th scope="row">B0</th><td>R1</td><td>14,725</td><td>0.0891</td></tr>
+                <tr><th scope="row">Baseline</th><td>R1</td><td>14,725</td><td>0.0891</td></tr>
                 <tr><th scope="row">GP1</th><td>R2</td><td>14,725</td><td>0.0947</td></tr>
                 <tr><th scope="row">GP2</th><td>R3</td><td>14,739</td><td>0.1038</td></tr>
               </tbody>
@@ -328,7 +328,7 @@
             <p>GP selection led in 12 of 12 twilight and night comparisons. The largest gap occurred in the rainy night condition. Lane IoU was 48.08% with random selection and <strong>55.03% with CURVE</strong>. Across all six weather conditions, the largest daylight difference was 0.57 percentage points.</p>
             <details class="result-detail"><summary>See the starting and final IoU by time band</summary><div class="table-wrap"><table>
               <caption>Absolute 30 m lane IoU by time band</caption>
-              <thead><tr><th scope="col">Time band</th><th scope="col">Starting B0</th><th scope="col">Random R3</th><th scope="col">GP R3</th></tr></thead>
+              <thead><tr><th scope="col">Time band</th><th scope="col">Baseline</th><th scope="col">Random R3</th><th scope="col">GP R3</th></tr></thead>
               <tbody>
                 <tr><th scope="row">Day</th><td>72.97%</td><td>76.91%</td><td>76.69%</td></tr>
                 <tr><th scope="row">Twilight</th><td>46.45%</td><td>61.29%</td><td>63.68%</td></tr>
@@ -340,21 +340,21 @@
           </section>
           <section id="lane-comparison" aria-labelledby="lane-comparison-title">
             <h3 id="lane-comparison-title">What changed in the lane predictions?</h3>
-            <p class="figure-intro">Compare the B0 baseline with a lane model retrained on three rounds of GP-selected frames in a separate run. We chose six test scenes with large gains to show which markings changed.</p>
+            <p class="figure-intro">Compare the baseline with a lane model retrained on three rounds of GP-selected frames in a separate run. We chose six test scenes with large gains to show which markings changed.</p>
             <div class="inspector" id="prediction-gallery" hidden>
               <div class="inspector-canvas">
                 <div class="inspector-photo">
                   <img data-image="left" width="640" height="360" loading="lazy" alt="">
                   <div class="inspector-overlay"><img data-image="right" width="640" height="360" loading="lazy" alt=""></div>
-                  <span class="frame-tag" data-tag="left">Baseline (B0)</span>
+                  <span class="frame-tag" data-tag="left">Baseline</span>
                   <span class="frame-tag" data-tag="right">CURVE retrained</span>
                   <span class="frame-divider" aria-hidden="true"><span>↔</span></span>
                   <input type="range" min="0" max="100" value="50" aria-label="Lane prediction comparison divider" aria-describedby="prediction-help">
                 </div>
                 <div class="frame-controls">
                   <label>Compare <select>
-                    <option value="baseline/retrained">Baseline (B0) / CURVE retrained</option>
-                    <option value="baseline/reference">Baseline (B0) / Ground truth</option>
+                    <option value="baseline/retrained">Baseline / CURVE retrained</option>
+                    <option value="baseline/reference">Baseline / Ground truth</option>
                     <option value="retrained/reference">CURVE retrained / Ground truth</option>
                   </select></label>
                 </div>
@@ -364,7 +364,7 @@
                 <fieldset class="frame-gallery">
                   <legend>Choose a scene</legend>
                   <!-- BEGIN prediction-scenes results -->
-                  <button type="button" aria-pressed="true" aria-controls="prediction-cloudy-bend"><img src="assets/retraining/cloudy-bend/thumb.webp" width="192" height="108" loading="lazy" alt=""><span>Cloudy dawn</span></button>
+                  <button type="button" aria-pressed="true" aria-controls="prediction-foggy-road-split"><img src="assets/retraining/foggy-road-split/thumb.webp" width="192" height="108" loading="lazy" alt=""><span>Foggy road split</span></button>
                   <button type="button" aria-pressed="false" aria-controls="prediction-snowy-arrows"><img src="assets/retraining/snowy-arrows/thumb.webp" width="192" height="108" loading="lazy" alt=""><span>Snowy morning</span></button>
                   <button type="button" aria-pressed="false" aria-controls="prediction-foggy-bend"><img src="assets/retraining/foggy-bend/thumb.webp" width="192" height="108" loading="lazy" alt=""><span>Before dawn in fog</span></button>
                   <button type="button" aria-pressed="false" aria-controls="prediction-clear-sunset"><img src="assets/retraining/clear-sunset/thumb.webp" width="192" height="108" loading="lazy" alt=""><span>Clear sunset</span></button>
@@ -374,45 +374,45 @@
                 </fieldset>
                 <div class="frame-decision" aria-live="polite" aria-atomic="true">
                   <!-- BEGIN prediction-scores results -->
-                  <div id="prediction-cloudy-bend">
-                  <h4>Cloudy dawn</h4>
-                  <p>Follow the two lines bending left. B0 misses the near boundaries and marks part of the painted arrow. The retrained model picks up both boundaries.</p>
-                  <dl class="frame-metrics"><div><dt>B0 lane IoU</dt><dd>1.55%</dd></div>
-                  <div><dt>Retrained lane IoU</dt><dd>68.31%</dd></div></dl>
-                  <p class="frame-gain"><strong>+66.76 percentage points</strong> on this frame.</p>
+                  <div id="prediction-foggy-road-split">
+                  <h4>Foggy road split</h4>
+                  <p>Look left of the yellow line. The baseline misses the outer boundary and the nearest white dash. The retrained model traces both as the road splits.</p>
+                  <dl class="frame-metrics"><div><dt>Baseline lane IoU</dt><dd>76.55%</dd></div>
+                  <div><dt>Retrained lane IoU</dt><dd>91.04%</dd></div></dl>
+                  <p class="frame-gain"><strong>+14.48 percentage points</strong> on this frame.</p>
                   </div>
                   <div id="prediction-snowy-arrows" hidden>
                   <h4>Snowy morning</h4>
-                  <p>Look at the straight arrow just above the hood. B0 marks its stem as a lane. The retrained model leaves the arrow clear and keeps the lane line beside it.</p>
-                  <dl class="frame-metrics"><div><dt>B0 lane IoU</dt><dd>54.73%</dd></div>
+                  <p>Look at the straight arrow just above the hood. The baseline marks its stem as a lane. The retrained model leaves the arrow clear and keeps the lane line beside it.</p>
+                  <dl class="frame-metrics"><div><dt>Baseline lane IoU</dt><dd>54.73%</dd></div>
                   <div><dt>Retrained lane IoU</dt><dd>83.97%</dd></div></dl>
                   <p class="frame-gain"><strong>+29.24 percentage points</strong> on this frame.</p>
                   </div>
                   <div id="prediction-foggy-bend" hidden>
                   <h4>Before dawn in fog</h4>
-                  <p>Watch the outer lines on both sides of the headlights. B0 picks up the inner markings, while the retrained model also traces the left and right boundaries.</p>
-                  <dl class="frame-metrics"><div><dt>B0 lane IoU</dt><dd>23.91%</dd></div>
+                  <p>Watch the outer lines on both sides of the headlights. The baseline picks up the inner markings, while the retrained model also traces the left and right boundaries.</p>
+                  <dl class="frame-metrics"><div><dt>Baseline lane IoU</dt><dd>23.91%</dd></div>
                   <div><dt>Retrained lane IoU</dt><dd>77.88%</dd></div></dl>
                   <p class="frame-gain"><strong>+53.97 percentage points</strong> on this frame.</p>
                   </div>
                   <div id="prediction-clear-sunset" hidden>
                   <h4>Clear sunset</h4>
-                  <p>B0 paints a strip of the hood reflection. The retrained model clears that strip and follows the right edge around the bend.</p>
-                  <dl class="frame-metrics"><div><dt>B0 lane IoU</dt><dd>37.12%</dd></div>
+                  <p>The baseline paints a strip of the hood reflection. The retrained model clears that strip and follows the right edge around the bend.</p>
+                  <dl class="frame-metrics"><div><dt>Baseline lane IoU</dt><dd>37.12%</dd></div>
                   <div><dt>Retrained lane IoU</dt><dd>84.74%</dd></div></dl>
                   <p class="frame-gain"><strong>+47.62 percentage points</strong> on this frame.</p>
                   </div>
                   <div id="prediction-stormy-overpass" hidden>
                   <h4>Stormy morning</h4>
                   <p>Follow the line beside the left guardrail toward the overpass. The retrained model traces it much closer to the car and picks up the short dash ahead.</p>
-                  <dl class="frame-metrics"><div><dt>B0 lane IoU</dt><dd>39.70%</dd></div>
+                  <dl class="frame-metrics"><div><dt>Baseline lane IoU</dt><dd>39.70%</dd></div>
                   <div><dt>Retrained lane IoU</dt><dd>78.49%</dd></div></dl>
                   <p class="frame-gain"><strong>+38.79 percentage points</strong> on this frame.</p>
                   </div>
                   <div id="prediction-rainy-night" hidden>
                   <h4>Rainy night</h4>
-                  <p>B0 picks up the two markings in the headlights. The retrained model extends the left curve toward the car and finds the right edge in the dark.</p>
-                  <dl class="frame-metrics"><div><dt>B0 lane IoU</dt><dd>29.70%</dd></div>
+                  <p>The baseline picks up the two markings in the headlights. The retrained model extends the left curve toward the car and finds the right edge in the dark.</p>
+                  <dl class="frame-metrics"><div><dt>Baseline lane IoU</dt><dd>29.70%</dd></div>
                   <div><dt>Retrained lane IoU</dt><dd>77.19%</dd></div></dl>
                   <p class="frame-gain"><strong>+47.49 percentage points</strong> on this frame.</p>
                   </div>
@@ -424,7 +424,7 @@
               <p>Open the two lane predictions and the 30 m ground truth for each scene.</p>
               <!-- BEGIN prediction-links results -->
               <ul>
-              <li>Cloudy dawn · <a href="assets/retraining/cloudy-bend/baseline.webp">Baseline (1.55%)</a> · <a href="assets/retraining/cloudy-bend/retrained.webp">CURVE retrained (68.31%)</a> · <a href="assets/retraining/cloudy-bend/reference.webp">Ground truth</a></li>
+              <li>Foggy road split · <a href="assets/retraining/foggy-road-split/baseline.webp">Baseline (76.55%)</a> · <a href="assets/retraining/foggy-road-split/retrained.webp">CURVE retrained (91.04%)</a> · <a href="assets/retraining/foggy-road-split/reference.webp">Ground truth</a></li>
               <li>Snowy morning · <a href="assets/retraining/snowy-arrows/baseline.webp">Baseline (54.73%)</a> · <a href="assets/retraining/snowy-arrows/retrained.webp">CURVE retrained (83.97%)</a> · <a href="assets/retraining/snowy-arrows/reference.webp">Ground truth</a></li>
               <li>Before dawn in fog · <a href="assets/retraining/foggy-bend/baseline.webp">Baseline (23.91%)</a> · <a href="assets/retraining/foggy-bend/retrained.webp">CURVE retrained (77.88%)</a> · <a href="assets/retraining/foggy-bend/reference.webp">Ground truth</a></li>
               <li>Clear sunset · <a href="assets/retraining/clear-sunset/baseline.webp">Baseline (37.12%)</a> · <a href="assets/retraining/clear-sunset/retrained.webp">CURVE retrained (84.74%)</a> · <a href="assets/retraining/clear-sunset/reference.webp">Ground truth</a></li>
@@ -635,7 +635,7 @@
       </section>
     </article>
   </main>
-  <script src="prediction-gallery.js?v=255ba9dc64d5"></script>
+  <script src="prediction-gallery.js?v=e4219fd3c53b"></script>
   <script src="scene-inspector.js?v=30172f46e095"></script>
   <script>
     const player = document.getElementById("recorder-video");
