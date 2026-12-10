@@ -61,11 +61,11 @@ a:hover { text-decoration-thickness: 2px; }
 .inspector:has(#clear-road[aria-pressed="true"]) .inspector-photo { --detail-origin: 12% 95%; }
 .inspector-overlay { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--cut)); }
 .frame-tag { position: absolute; top: .65rem; left: .65rem; background: #12231ee6; border-radius: .28rem; padding: .24rem .5rem; color: white; font-size: .78rem; font-weight: 600; line-height: 1.35; }
-#right-tag { left: auto; right: .65rem; }
+.frame-tag[data-tag="right"], #right-tag { left: auto; right: .65rem; }
 .frame-divider { position: absolute; inset-block: 0; left: var(--cut); border-left: 2px solid white; filter: drop-shadow(0 1px 2px #172320); }
 .frame-divider span { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 2.1rem; height: 2.1rem; display: grid; place-items: center; border-radius: 50%; background: white; color: #173c32; font-size: 1.2rem; }
-#frame-split { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
-.inspector-photo:has(#frame-split:focus-visible) { outline: 3px solid var(--link); outline-offset: 3px; }
+.inspector-photo input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.inspector-photo:has(input[type="range"]:focus-visible) { outline: 3px solid var(--link); outline-offset: 3px; }
 .frame-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .85rem; margin-top: .7rem; font-size: .87rem; }
 .frame-controls label { display: inline-flex; align-items: center; gap: .35rem; }
 .frame-controls select { max-width: 100%; border: 1px solid #9daaa6; background: white; border-radius: .3rem; padding: .35rem; }
@@ -93,6 +93,7 @@ a:hover { text-decoration-thickness: 2px; }
 .guess-actions button:hover { background: #daeae2; }
 .inspector .frame-text-button { padding: .45rem 0; background: none; border: 0; color: var(--link); text-decoration: underline; text-underline-offset: .16em; font-size: .86rem; }
 .frame-metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-block: 1px solid var(--rule); padding: .65rem 0; margin: .85rem 0 .45rem; }
+.paper .frame-gain strong { color: var(--link); }
 .frame-metrics dt { color: var(--secondary); font-size: .82rem; }
 .frame-metrics dd { color: var(--ink); font-size: 1.48rem; line-height: 1.3; font-weight: 650; font-variant-numeric: tabular-nums; }
 @container (max-width: 43rem) {
