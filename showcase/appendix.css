@@ -51,9 +51,9 @@
 }
 .frame-pair figcaption { grid-column: 1 / -1; }
 .topic figcaption { font-size: .94rem; color: var(--slate); }
-.network-flow, .signal-flow {
+.signal-flow {
   --arrow-gap: 2.45rem;
-  display: grid; grid-template-columns: 1fr 1fr 1.45fr;
+  display: grid; grid-template-columns: 1.6fr .95fr 1.1fr;
   align-items: center; gap: var(--arrow-gap); margin: 1.45rem 0;
 }
 .flow-node, .signal-inputs > div {
@@ -61,14 +61,14 @@
   background: white; line-height: 1.4;
 }
 .flow-node small, .signal-inputs small { display: block; margin-top: .15rem; font-size: .91rem; color: var(--slate); }
-.head-pair, .gp-outputs, .signal-inputs { display: grid; gap: .45rem; }
-.network-flow > :nth-child(n+2), .signal-flow > :nth-child(n+2) { position: relative; }
-.network-flow > :nth-child(n+2)::before, .signal-flow > :nth-child(n+2)::before {
+.gp-outputs, .signal-inputs { display: grid; gap: .45rem; }
+.signal-flow > :nth-child(n+2) { position: relative; }
+.signal-flow > :nth-child(n+2)::before {
   content: "→"; position: absolute; width: var(--arrow-gap); text-align: center;
   right: 100%; top: 50%; transform: translateY(-50%); color: var(--teal); font: 1.35rem/1 sans-serif;
 }
 .signal-figure { padding: clamp(.85rem, 2.2vw, 1.6rem); border: 1px solid var(--line); background: #edf3ef; }
-.signal-flow { grid-template-columns: 1.6fr .95fr 1.1fr; margin: 0 0 .95rem; }
+.signal-flow { margin: 0 0 .95rem; }
 .signal-inputs > div { display: flex; align-items: center; gap: .8rem; }
 .number { font: 600 1.75rem/1 var(--display); color: var(--teal); min-width: 1.25em; text-align: center; }
 .gp-node { background: var(--deep); color: white; }
@@ -89,16 +89,16 @@
   .topic { scroll-margin-top: 7.5rem; }
 }
 @media (max-width: 43rem) {
-  .two-up, .network-flow, .signal-flow, .region-inset { grid-template-columns: minmax(0, 1fr); }
-  .network-flow, .signal-flow { --arrow-gap: 1.75rem; }
-  .network-flow > :nth-child(n+2)::before, .signal-flow > :nth-child(n+2)::before {
+  .two-up, .signal-flow, .region-inset { grid-template-columns: minmax(0, 1fr); }
+  .signal-flow { --arrow-gap: 1.75rem; }
+  .signal-flow > :nth-child(n+2)::before {
     content: "↓"; left: 50%; right: auto; top: calc(-1 * var(--arrow-gap)); height: var(--arrow-gap);
     transform: translateX(-50%); display: grid; place-items: center;
   }
   .region-inset img { max-width: 24rem; }
-  .topic-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 .4rem; }
-  .topic-picker a { font-size: .87rem; line-height: 1.2; }
-  .topic { scroll-margin-top: 6.75rem; }
+  .topic-picker { display: flex; flex-wrap: wrap; gap: 0 .9rem; }
+  .topic-picker a { font-size: .86rem; line-height: 1.2; white-space: nowrap; }
+  .topic, #round-scores { scroll-margin-top: 10rem; }
   .frame-pair span { position: static; display: block; padding: .25rem .4rem; }
   .io-table { font-size: .92rem; }
   .io-table :is(th, td) { padding: .45rem .25rem; overflow-wrap: anywhere; }
@@ -111,4 +111,31 @@
   .topic[hidden] { display: block; }
   .topic { break-before: page; }
   .evidence-card, .signal-figure, .study-list section { break-inside: avoid; }
+}
+
+.protocol-block { margin-block: 1.8rem; }
+.protocol-block h3 { margin: 0 0 .6rem; }
+.protocol-block > p { max-width: 80ch; }
+.pool-mix {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem;
+  margin: 1rem 0 0; padding: .85rem 1rem; border-block: 1px solid var(--line);
+}
+.pool-mix dt, .protocol-facts dt { font-weight: 700; }
+.pool-mix dd, .protocol-facts dd { margin: 0; }
+.pool-mix dd strong { color: var(--teal); }
+.pool-mix small { display: block; color: var(--slate); }
+.protocol-facts { display: grid; grid-template-columns: minmax(8rem, 1fr) 4fr; gap: .75rem 1rem; max-width: 87ch; }
+.protocol-table-wrap { overflow-x: auto; }
+.round-table { min-width: 30rem; }
+.round-table thead th[colspan] { text-align: center; }
+.round-table tr > [scope=colgroup], .round-table tbody td:nth-child(3), .round-table tbody td:nth-child(5) { border-left: 1px solid var(--line); }
+.round-table tbody tr:last-child { background: #eef5f0; font-weight: 650; }
+.architecture-notes { margin-block: 1.2rem; }
+.topic .research-figure { max-width: 60rem; }
+#round-scores { scroll-margin-top: inherit; }
+@media (max-width: 43rem) {
+  .pool-mix { grid-template-columns: 1fr; gap: .6rem; }
+  .pool-mix > div { display: grid; grid-template-columns: 4.5rem 1fr; gap: .7rem; }
+  .protocol-facts { grid-template-columns: 1fr; gap: .2rem; }
+  .protocol-facts dd { margin-bottom: .6rem; }
 }

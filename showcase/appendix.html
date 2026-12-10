@@ -7,8 +7,8 @@
   <meta name="description" content="Explore the feature experiments, datasets, model pipelines and equations behind CURVE’s lane-quality estimates.">
   <link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/showcase/appendix.html">
   <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="style.css?v=7caf0dd755">
-  <link rel="stylesheet" href="appendix.css?v=c9d2180144">
+  <link rel="stylesheet" href="style.css?v=ac925137f6">
+  <link rel="stylesheet" href="appendix.css?v=8f2e7e713e">
   <script src="tabs.js?v=bbf7cde4e5" defer></script>
 </head>
 <body class="supplement">
@@ -20,15 +20,79 @@
 
   <main class="supp-wrap" id="technical">
     <h1>Technical appendix</h1>
-    <p class="intro">How CURVE measures lane quality, which inputs we tested, and what happened when we changed the review pool.</p>
+    <p class="intro">Explore how we selected frames, retrained the lane model and measured the results on a fixed test set.</p>
     <nav class="result-picker topic-picker" data-tabs="technical" data-reveal-panel aria-label="Appendix topics">
-      <a id="tab-features" href="#features">Feature experiments</a>
-      <a id="tab-studies" href="#studies">Datasets &amp; studies</a>
-      <a id="tab-perception" href="#perception">Lane model</a>
-      <a id="tab-estimator" href="#estimator">Quality estimator</a>
+      <a id="tab-protocol" href="#protocol">Study design</a>
+      <a id="tab-features" href="#features">Features</a>
+      <a id="tab-studies" href="#studies">Other studies</a>
+      <a id="tab-perception" href="#perception">TwinLiteNet+</a>
+      <a id="tab-estimator" href="#estimator">GP estimator</a>
       <a id="tab-system" href="#system">System I/O</a>
       <a id="tab-equations" href="#equations">Equations</a>
     </nav>
+
+    <section class="topic" id="protocol" aria-labelledby="protocol-heading">
+      <h2 id="protocol-heading">How we tested CURVE</h2>
+      <p class="topic-lead">Can CURVE find more lane errors with the same review budget? Do those labels help the lane model on another drive? We ran two experiments on the same three collections to answer these questions separately.</p>
+      <section class="protocol-block">
+        <h3>Where the 45,000 candidates came from</h3>
+        <p>Each collection contained 15,000 new MORAI front-camera frames. We sampled the same mix of driving times in each collection. Each method could send 3,000 frames (20%) for review.</p>
+        <dl class="pool-mix" aria-label="Time bands in each candidate collection">
+          <div><dt>Day</dt><dd><strong>80%</strong> · 12,000 frames<small>08:00–15:59</small></dd></div>
+          <div><dt>Twilight</dt><dd><strong>10%</strong> · 1,500 frames<small>05:00–07:59 and 16:00–18:59</small></dd></div>
+          <div><dt>Night</dt><dd><strong>10%</strong> · 1,500 frames<small>19:00–04:59</small></dd></div>
+        </dl>
+      </section>
+      <div class="two-up">
+        <section class="evidence-card"><h3>Independent selection</h3>
+          <p>We held the baseline lane model and its Gaussian process (GP) fixed. On each collection, GP ranking and random sampling each chose 3,000 frames. We locked both lists before opening the simulator labels and counting the important errors each method found.</p>
+        </section>
+        <section class="evidence-card"><h3>Cumulative retraining</h3>
+          <p>Both methods started with the same baseline. Each added its own 3,000 reviewed frames per round and continued training its own lane model. For the next collection, CURVE refitted the GP to the updated lane model and scored the new frames.</p>
+        </section>
+      </div>
+      <section class="protocol-block">
+        <h3>Training and fixed test set</h3>
+        <dl class="protocol-facts">
+          <dt>One update</dt><dd>10,000 optimizer steps per round, or 30,000 per method over three rounds. Each batch of eight paired four newly selected frames with four drawn from the original and previously admitted training data.</dd>
+          <dt>Training setup</dt><dd>TwinLiteNet+ Medium on one NVIDIA GeForce RTX 5070 Ti (16 GB), with PyTorch 2.7.1 and CUDA 12.8. The baseline was trained with 40 m labels. Retraining and evaluation used the 30 m range.</dd>
+          <dt>Held-out frames</dt><dd>3 roads × 6 weather conditions × 24 hours × 5 frames = <strong>2,160</strong>. We evaluated every checkpoint on these same held-out frames. White and yellow lane pixels within 30 m counted toward lane intersection over union (IoU).</dd>
+          <dt>Two test metrics</dt><dd>We pooled pixel counts within each road, weather and hour combination, then averaged the resulting IoUs within each weather/time band. Each of the 18 bands has equal weight. The second metric averages the four lowest bands for each checkpoint.</dd>
+        </dl>
+      </section>
+      <section class="protocol-block" id="round-scores" aria-labelledby="round-scores-heading">
+        <h3 id="round-scores-heading">From the baseline to 9,000 reviewed frames</h3>
+        <p>Each row follows both training runs at the same cumulative review budget. Zero counts the new reviews before round one. The baseline had already been trained on labeled images.</p>
+        <div class="protocol-table-wrap" tabindex="0" role="region" aria-label="Cumulative test results">
+          <table class="round-table">
+            <caption>Held-out lane IoU within 30 m · higher is better</caption>
+            <colgroup span="2"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+            <thead><tr><th scope="col" rowspan="2">Checkpoint</th><th scope="col" rowspan="2">Reviews to date<br>per method</th><th scope="colgroup" colspan="2">18 environments</th><th scope="colgroup" colspan="2">Lowest four</th></tr>
+              <tr><th scope="col">CURVE</th><th scope="col">Random</th><th scope="col">CURVE</th><th scope="col">Random</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Baseline</th><td>0</td><td>49.61%</td><td>49.61%</td><td>28.64%</td><td>28.64%</td></tr>
+              <tr><th scope="row">Round 1</th><td>3,000</td><td>59.74%</td><td>56.57%</td><td>43.22%</td><td>37.21%</td></tr>
+              <tr><th scope="row">Round 2</th><td>6,000</td><td>62.20%</td><td>60.55%</td><td>47.09%</td><td>42.38%</td></tr>
+              <tr><th scope="row">Round 3</th><td>9,000</td><td>65.26%</td><td>62.77%</td><td>51.57%</td><td>46.44%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-links"><a href="results/range30/fixed_test_models.csv" download>Checkpoint scores (CSV)</a><a href="results/range30/fixed_test_18_environments.csv" download>Scores for every environment (CSV)</a></p>
+      </section>
+      <details class="inventory"><summary>How many errors did independent selection uncover?</summary>
+        <p>Each collection below was scored by the same baseline. An important error is a missed or invented lane near the car, or a false marking in the upper image or on the hood.</p>
+        <table><caption>Confirmed error frames after the review lists were fixed</caption>
+          <thead><tr><th scope="col">Pool</th><th scope="col">Reviews per method</th><th scope="col">CURVE found</th><th scope="col">Random found</th></tr></thead>
+          <tbody>
+              <tr><th scope="row">Collection 1</th><td>3,000</td><td>1,764</td><td>658</td></tr>
+              <tr><th scope="row">Collection 2</th><td>3,000</td><td>1,829</td><td>653</td></tr>
+              <tr><th scope="row">Collection 3</th><td>3,000</td><td>1,755</td><td>633</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">All three</th><td>9,000</td><td>5,348</td><td>1,944</td></tr></tfoot>
+        </table>
+        <p class="source-links"><a href="results/range30/independent_selection.csv" download>Review counts and recall (CSV)</a></p>
+      </details>
+    </section>
 
     <section class="topic" id="features" aria-labelledby="features-heading">
       <h2 id="features-heading">Which features helped predict lane quality?</h2>
@@ -100,22 +164,25 @@
     </section>
 
     <section class="topic" id="perception" aria-labelledby="perception-heading">
-      <h2 id="perception-heading">From a camera frame to a lane prediction</h2>
-      <p class="topic-lead">TwinLiteNet+ Medium reads a front-camera image once. Its shared encoder feeds two segmentation heads, so the same road markings can be interpreted alongside the predicted drivable area.</p>
+      <h2 id="perception-heading">How TwinLiteNet+ sees the road</h2>
+      <p class="topic-lead">Segmentation assigns a class to each pixel. TwinLiteNet+ reads one camera image and maps both the drivable road and the lane markings.</p>
+      <figure class="research-figure">
+        <a href="assets/figures/twinlitenet-plus-architecture.png" aria-label="Open the full-size TwinLiteNet+ architecture figure"><img src="assets/figures/twinlitenet-plus-architecture.png" width="1522" height="462" loading="lazy" alt="A camera image enters a shared encoder and attention block. Two decoders turn the shared features into a drivable-area map and a lane map."></a>
+        <figcaption>Figure 2 from Quang-Huy Che, Duc-Tri Le, Minh-Quan Pham, Vinh-Tiep Nguyen and Duc-Khai Lam (2025). <a href="https://arxiv.org/html/2403.16958v5#S2.F2">Original figure and paper</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a></figcaption>
+      </figure>
+      <div class="two-up architecture-notes">
+        <section class="evidence-card"><h3>One encoder, two decoders</h3>
+          <p>Read the figure from left to right. The encoder finds visual patterns in the image. The attention block (PCAA) highlights features relevant to the segmentation tasks. Each decoder then turns those shared features back into a pixel map for its own task.</p>
+        </section>
+        <section class="evidence-card"><h3>What CURVE uses</h3>
+          <p>We use the Medium model. Its first head identifies drivable road. We adapted the second head to predict background, white lane, yellow lane or stop line. White and yellow form the lane mask. CURVE uses the masks and class probabilities to estimate how reliable that prediction is.</p>
+        </section>
+      </div>
       <figure class="frame-pair">
         <div><img src="assets/review/cloudy-dawn/camera.webp" width="640" height="360" loading="lazy" alt="Headlights illuminate the dashed marking on a bend at dawn."><span>Camera input</span></div>
         <div><img src="assets/review/cloudy-dawn/prediction.webp" width="640" height="360" loading="lazy" alt="The baseline lane overlay covers almost none of the visible markings."><span>Baseline lane overlay</span></div>
         <figcaption>Cloudy dawn. The paint is visible in the headlights, yet the model predicts very few lane pixels. CURVE can score this discrepancy from the image and model outputs before review.</figcaption>
       </figure>
-      <div class="network-flow" aria-label="Segmentation pipeline">
-        <div class="flow-node"><strong>Front-camera RGB</strong><small>One frame</small></div>
-        <div class="flow-node"><strong>Shared encoder</strong><small>TwinLiteNet+ Medium</small></div>
-        <div class="head-pair">
-          <div class="flow-node"><strong>Drivable-area head</strong><small>Background or drivable road</small></div>
-          <div class="flow-node"><strong>Road-marking head</strong><small>Background, white lane, yellow lane or stop line</small></div>
-        </div>
-      </div>
-      <p>The lane mask combines pixels classified as white or yellow lane. Per-pixel probabilities preserve how strongly the network favored each class; the estimator uses these as well as the hard masks. During retraining, the selected simulator labels supervise the lane model.</p>
       <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/src/twinlite_morai/tasks.py">Segmentation heads and class definitions</a><a href="https://github.com/ahnsh03/2026-2-ML/tree/main/models/perception/twinlite-medium-gp-r3-30m-20261209">Retrained 30 m model</a></p>
     </section>
 
@@ -145,7 +212,7 @@
 
     <section class="topic" id="system" aria-labelledby="system-heading">
       <h2 id="system-heading">What goes in, and what comes out?</h2>
-      <p class="topic-lead">A drive produces a review queue. Labels enter after selection, when a reviewer can check a prediction and the training loop can learn from it.</p>
+      <p class="topic-lead">A drive produces a review queue. Labels enter after selection, when a reviewer can check a prediction and the training loop can learn from it. <a href="./#system-figure">See the CURVE system figure</a>.</p>
       <table class="io-table"><caption>System inputs and outputs by stage</caption>
         <thead><tr><th scope="col">Stage</th><th scope="col">Input</th><th scope="col">Output</th></tr></thead>
         <tbody>
