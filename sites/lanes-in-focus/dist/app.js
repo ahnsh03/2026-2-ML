@@ -10,32 +10,33 @@ function markPressed(buttons, active) {
 }
 
 const viewNames = {camera: 'Camera image', prediction: 'Baseline prediction', reference: 'Reference markings'};
-const viewButtons = all('[data-view]');
-function showReviewLayer(button) {
-  const layer = button.dataset.view;
-  for (const figure of all('[data-scene]')) {
-    const img = figure.querySelector('img');
-    img.src = 'assets/review/' + figure.dataset.scene + '/' + layer + '.webp';
-    img.alt = viewNames[layer] + ' on the ' + figure.querySelector('h4').textContent.toLowerCase() + ' road';
-  }
-  markPressed(viewButtons, button);
-}
-for (const button of viewButtons) {
-  button.addEventListener('click', () => showReviewLayer(button));
-}
+for (const figure of all('[data-scene]')) {
+  const buttons = [...figure.querySelectorAll('[data-decision]')];
+  const answer = figure.querySelector('.scene-answer');
+  const select = answer.querySelector('select');
+  const expected = figure.dataset.answer;
+  const name = figure.querySelector('h4').textContent;
 
-const pickButtons = all('[data-pick]');
-for (const button of pickButtons) {
-  button.hidden = false;
-  button.addEventListener('click', () => {
-    get('answer').hidden = false;
-    get('verdict').textContent = button.dataset.pick === 'cloudy-dawn'
-      ? 'Good call. Cloudy dawn needed review.'
-      : 'Look again at Cloudy dawn. That was the frame to review.';
-    markPressed(pickButtons, button);
-    showReviewLayer(viewButtons.find(view => view.dataset.view === 'prediction'));
-    get('verdict').focus({preventScroll: true});
-  });
+  function showLayer() {
+    const image = figure.querySelector('img');
+    image.src = 'assets/review/' + figure.dataset.scene + '/' + select.value + '.webp';
+    image.alt = name + ' · ' + viewNames[select.value];
+  }
+
+  figure.querySelector('.scene-decisions').hidden = false;
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const correct = button.dataset.decision === expected;
+      const action = expected === 'review' ? 'Review this frame.' : 'Skip this frame.';
+      figure.querySelector('.scene-verdict').textContent = (correct ? 'Correct. ' : 'Not quite. ') + action;
+      markPressed(buttons, button);
+      if (answer.hidden) {
+        answer.hidden = false;
+        showLayer();
+      }
+    });
+  }
+  select.addEventListener('change', showLayer);
 }
 
 const layerNames = {baseline: 'Baseline', retrained: 'CURVE retrained', gt: 'Ground truth', rgb: 'Camera'};

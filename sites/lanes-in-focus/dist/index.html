@@ -7,8 +7,8 @@
 <meta property="og:title" content="CURVE — Curating Unlabeled Road Video for Evaluation"><meta property="og:description" content="Which scenes are worth labeling? Compare real model predictions and see what changed after three rounds of retraining.">
 <link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/showcase/"><meta property="og:url" content="https://ahnsh03.github.io/2026-2-ML/showcase/">
 <meta property="og:type" content="website"><meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/showcase/assets/range30/foggy-fork/retrained.webp">
-<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=ccd50f7f8c">
-<script defer src="cases.js?v=d9bbfe718b"></script><script defer src="app.js?v=0de55e0f48"></script>
+<meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=2446fc5bec">
+<script defer src="cases.js?v=d9bbfe718b"></script><script defer src="app.js?v=39c159dada"></script>
 </head>
 <body id="top"><a class="skip" href="#main">Skip to research</a>
 <div class="showcase-cover">
@@ -64,22 +64,51 @@
   <h2 id="challenge-title">Abstract</h2>
   <div class="study-chapter-body">
     <p class="chapter-lead">CURVE estimates how closely a lane model follows the road markings before anyone labels a frame. In three simulator collections, selecting frames this way uncovered more errors for the same labeling effort and improved lane recognition most at night.</p>
-    <h3 class="result-subheading">Which scene would you send for review?</h3>
-    <p class="chapter-lead">You have time to check one frame. Pick the scene where you think the lane model missed the road markings.</p>
+    <h3 class="result-subheading">Would you review or skip each scene?</h3>
+    <p class="chapter-lead">Look at each camera frame. Choose Review if you suspect a lane error, or Skip if the markings look easy for the model to follow. Then compare its prediction with the reference.</p>
     <div class="scene-pair">
-      <figure data-scene="cloudy-dawn">
+      <figure data-scene="cloudy-dawn" data-answer="review">
         <img src="assets/review/cloudy-dawn/camera.webp" width="640" height="360" loading="lazy" alt="Headlights light up the lane markings on a bend at dawn.">
-        <figcaption><h4>Cloudy dawn</h4><button type="button" data-pick="cloudy-dawn" hidden>Review this scene<span class="sr">, Cloudy dawn</span></button></figcaption>
+        <figcaption>
+          <h4>Cloudy dawn</h4>
+          <div class="scene-decisions" role="group" aria-label="Your decision for Cloudy dawn" hidden>
+            <button type="button" data-decision="review" aria-pressed="false">Review</button>
+            <button type="button" data-decision="skip" aria-pressed="false">Skip</button>
+          </div>
+          <p class="scene-verdict" role="status"></p>
+          <div class="scene-answer" hidden>
+            <p>The headlights reveal the lane markings, but the baseline missed almost all of them. CURVE flagged this frame.</p>
+            <label>View<span class="sr"> for Cloudy dawn</span>
+              <select>
+                <option value="camera">Camera</option>
+                <option value="prediction" selected>Baseline prediction</option>
+                <option value="reference">Ground truth</option>
+              </select>
+            </label>
+          </div>
+        </figcaption>
       </figure>
-      <figure data-scene="snowy-midday">
+      <figure data-scene="snowy-midday" data-answer="skip">
         <img src="assets/review/snowy-midday/camera.webp" width="640" height="360" loading="lazy" alt="Snow falls across a bright road rising toward an overpass.">
-        <figcaption><h4>Snowy midday</h4><button type="button" data-pick="snowy-midday" hidden>Review this scene<span class="sr">, Snowy midday</span></button></figcaption>
+        <figcaption>
+          <h4>Snowy midday</h4>
+          <div class="scene-decisions" role="group" aria-label="Your decision for Snowy midday" hidden>
+            <button type="button" data-decision="review" aria-pressed="false">Review</button>
+            <button type="button" data-decision="skip" aria-pressed="false">Skip</button>
+          </div>
+          <p class="scene-verdict" role="status"></p>
+          <div class="scene-answer" hidden>
+            <p>Even in the snow, the baseline traced both sides of the lane. The reference confirms the match, and CURVE skipped this frame.</p>
+            <label>View<span class="sr"> for Snowy midday</span>
+              <select>
+                <option value="camera">Camera</option>
+                <option value="prediction" selected>Baseline prediction</option>
+                <option value="reference">Ground truth</option>
+              </select>
+            </label>
+          </div>
+        </figcaption>
       </figure>
-    </div>
-    <div class="reveal" id="answer" hidden>
-      <p id="verdict" tabindex="-1" role="status"></p>
-      <p>At dawn the headlights reveal the stripes, yet the model missed almost all of them. In the snow its prediction followed both sides of the lane. CURVE flagged the dawn frame and passed over the snowy one.</p>
-      <div class="layer-tools" role="group" aria-label="View both scenes"><button type="button" data-view="camera">Camera</button><button type="button" data-view="prediction">Baseline prediction</button><button type="button" data-view="reference">Ground truth</button></div>
     </div>
     <noscript><p>The baseline missed almost all of the markings at dawn. In the snow it traced both sides of the lane. CURVE selected Cloudy dawn for review.</p></noscript>
   </div>
