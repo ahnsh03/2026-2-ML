@@ -125,9 +125,9 @@
           <span class="roi-label hood" aria-hidden="true">Hood</span>
         </div><figcaption>Nine fixed image regions <span>Front camera · model coordinates</span></figcaption></figure>
       <ol class="steps">
-        <li><h3>Read the markings</h3><p>A lane model marks white and yellow lines. CURVE measures 28 features from the image and prediction, including where lane pixels appear and how confident the model is.</p></li>
-        <li><h3>Decide what to review</h3><p>A Gaussian process (GP) learns from earlier labeled examples to estimate lane overlap and locate likely errors. During a drive it can flag a clip before anyone draws a new label.</p></li>
-        <li><h3>Learn from the selected frames</h3><p>We freeze the review list, open the simulator labels, and retrain the lane model. On the next round, CURVE scores new frames using the updated model’s predictions.</p></li>
+        <li><h3>Read the scene</h3><p>A lane model marks white and yellow lines. CURVE measures 28 features from the image and prediction, including where lane pixels appear and how confident the model is.</p></li>
+        <li><h3>Estimate quality and rank frames</h3><p>A Gaussian process (GP) learns from earlier labeled examples to estimate lane overlap and locate likely errors. During a drive it can flag a clip before anyone draws a new label.</p></li>
+        <li><h3>Attach labels and test an update</h3><p>We freeze the review list, open the simulator labels, and retrain the lane model. On the next round, CURVE scores new frames using the updated model’s predictions.</p></li>
       </ol>
     </div>
     <section class="demo-section" id="demo" aria-labelledby="demo-title"><div class="result-section-body"><div class="section-head">
