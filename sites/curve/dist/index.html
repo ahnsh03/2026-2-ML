@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="CURVE prioritizes unlabeled road video for review. We tested error discovery and lane-model retraining on three collections of 15,000 simulator frames.">
+  <meta name="description" content="CURVE prioritizes unlabeled road video for review. The 30 m study compared error discovery and retraining on three collections of 15,000 MORAI frames.">
   <meta property="og:title" content="CURVE: Curating Unlabeled Road Video to Enhance Lane Detection">
   <link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/paper/">
   <meta property="og:url" content="https://ahnsh03.github.io/2026-2-ML/paper/">
-  <meta property="og:description" content="How well did the model draw the lanes? CURVE uses the camera image and the model’s prediction to choose which scenes to review.">
+  <meta property="og:description" content="In the separate 30 m MORAI study, CURVE found 2.75 times as many critical lane-error frames as random sampling with 9,000 reviews per method.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/paper/assets/hood-reflection/prediction.webp">
   <title>CURVE: Curating Unlabeled Road Video to Enhance Lane Detection</title>
@@ -29,7 +29,7 @@
         <p class="affiliation">Smart Mobility Engineering, Inha University</p>
         <p class="project-lead">CURVE estimates how well a model marks the lanes during a drive. It saves clips for review and uses the reviewed frames to retrain the lane model.</p>
         <!-- BEGIN overview results -->
-        <p class="hero-result">CURVE found <strong>2.75×</strong> as many lane-error frames as random sampling.<small>Each method reviewed 9,000 of 45,000 simulator frames.</small></p>
+        <p class="hero-result">In the separate 30 m study, CURVE found <strong>2.75×</strong> as many frames with critical lane errors as random sampling.<small>Each method reviewed 9,000 of 45,000 MORAI frames.</small></p>
         <!-- END overview results -->
         <nav class="resources" aria-label="Project resources">
           <a href="https://github.com/ahnsh03/2026-2-ML"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg>GitHub</a>
@@ -43,7 +43,7 @@
         <a href="#motivation"><span>Motivation</span><small>Which scenes to label</small></a>
         <a href="#approach"><span>Method</span><small>How CURVE scores frames</small></a>
         <a href="#study-results"><span>Results</span><small>Review and retraining</small></a>
-        <a href="#discussion"><span>Discussion</span><small>Next steps for CURVE</small></a>
+        <a href="#discussion"><span>Discussion</span><small>Limits and possible extensions</small></a>
       </nav>
     </header>
 
@@ -53,7 +53,7 @@
         <div class="chapter-body">
           <!-- BEGIN abstract results -->
           <p>Road video is easy to collect. Finding the frames where a lane model made a mistake usually requires someone to inspect its predictions. CURVE uses 28 measurements from the camera image and the predicted lane mask. A Gaussian process (GP) estimates lane quality and ranks unlabeled frames for review.</p>
-          <p>Across three collections, reviewing 20% of the frames recovered <strong>55.25% of all important error frames</strong>, compared with 20.08% for random sampling. We then trained two lane models through three rounds with equal labeling budgets. On 2,160 fixed test frames, the GP-selected model led by <strong>2.49 percentage points</strong> in mean lane overlap within 30 m. Its largest gains came at night.</p>
+          <p>In the 30 m study, reviewing 20% of the candidates recovered <strong>55.25% of all critical lane-error frames</strong>, compared with 20.08% for random sampling. In three retraining rounds, both methods started from the same lane model and each added 9,000 training images. On 2,160 fixed test frames, CURVE led by <strong>2.49 percentage points</strong> across 18 environments. On the four conditions with the lowest baseline IoU, the gap reached <strong>5.20 points</strong>.</p>
           <!-- END abstract results -->
         </div>
       </section>
@@ -219,17 +219,17 @@
             <h3 id="monitor-title">Online · Recording clips when the lane model may be wrong</h3>
             <figure class="recorder">
               <p id="recorded-drive">On a straight multi-lane road, the simulator switches from a clear afternoon to snow before sunrise. Watch the estimated IoU on the right and the recording status at the bottom. During the drive, CURVE has no labels to check whether the lane prediction is correct.</p>
-              <video id="recorder-video" controls playsinline preload="none" width="1280" height="784" poster="assets/monitor/straight-drive-poster.jpg" aria-label="Simulated drive showing when CURVE starts and stops saving a clip" aria-describedby="recorded-drive">
-                <source src="assets/monitor/straight-drive.mp4" type="video/mp4">
+              <video id="recorder-video" controls playsinline preload="none" width="1280" height="784" poster="assets/monitor/straight-drive-poster.jpg" aria-label="MORAI drive showing the quality alert, recording status and camera frames buffered before the alert" aria-describedby="recorded-drive">
+                <source src="assets/monitor/straight-drive-review.mp4" type="video/mp4">
                 <track kind="captions" srclang="en" label="English" src="assets/monitor/straight-drive.vtt">
-                <a href="assets/monitor/straight-drive.mp4">Open the driving video</a>
+                <a href="assets/monitor/straight-drive-review.mp4">Open the driving video</a>
               </video>
               <figcaption><nav class="chapters" aria-label="Video chapters">
-                <a href="assets/monitor/straight-drive.mp4#t=0" data-seconds="0"><time datetime="PT0S">0:00</time> Frames in memory</a>
-                <a href="assets/monitor/straight-drive.mp4#t=8.3" data-seconds="8.3"><time datetime="PT8.3S">0:08.3</time> Recording starts</a>
-                <a href="assets/monitor/straight-drive.mp4#t=33.4" data-seconds="33.4"><time datetime="PT33.4S">0:33.4</time> Recording stops</a>
-              </nav><p>At first, CURVE keeps recent frames in memory. In the snow, estimated lane IoU falls to <strong>0.505</strong>, below the 0.70 cutoff for scenes that look like this one. Two high review scores in a row start the recording. The clip includes the frames already in memory.</p>
-              <p>After daylight returns, recording stops. CURVE saved <strong>79 original camera frames</strong> in this clip. It saved no camera frames to disk outside the clip. The video ends with three frames from that clip.</p>
+                <a href="assets/monitor/straight-drive-review.mp4#t=0" data-seconds="0"><time datetime="PT0S">0:00</time> Frames in memory</a>
+                <a href="assets/monitor/straight-drive-review.mp4#t=8.3" data-seconds="8.3"><time datetime="PT8.3S">0:08.3</time> Recording starts</a>
+                <a href="assets/monitor/straight-drive-review.mp4#t=33.4" data-seconds="33.4"><time datetime="PT33.4S">0:33.4</time> Recording stops</a>
+              </nav><p>In the snow, estimated lane IoU falls to <strong>0.505</strong>, below the 0.70 cutoff for this scene. Two consecutive frames exceed the review threshold and trigger recording.</p>
+              <p>CURVE keeps recent frames in memory, so the saved clip starts before the first alert. After the event closes, CURVE resumes buffering.</p>
               <details class="result-detail" id="monitor-guide"><summary>What triggers recording?</summary>
                 <p>CURVE first compares the GP’s estimated IoU with a cutoff based on how the scene looks. If the estimate is below the cutoff, CURVE uses the GP’s estimates of errors near the car, far ahead and outside the road to score the frame for review. In this clip, two scores in a row (0.771 and 0.875) were above the recording threshold of 0.6995.</p>
                 <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/guides/온라인_녹화_실행.md">Monitor setup guide (Korean)</a></p>
@@ -279,7 +279,7 @@
           <section id="retraining" aria-labelledby="training-title">
             <h3 id="training-title">What changed after retraining?</h3>
             <!-- BEGIN gp-training results -->
-            <p>Across three rounds, each method added 9,000 labels and fine-tuned its lane model for 30,000 steps. Mean lane IoU across 18 environments rose from 49.61% at baseline to <strong>65.26% with GP selection</strong> and 62.77% with random selection.</p>
+            <p>Across three rounds, each method added 9,000 training images and fine-tuned its lane model for 30,000 steps. Mean lane IoU across 18 environments rose from 49.61% at baseline to <strong>65.26% with GP selection</strong> and 62.77% with random selection.</p>
             <p>Lane-model fine-tuning took <strong>31.7 minutes</strong> across all three GP-selected rounds and 32.1 minutes with random selection. These times cover the training loops after the frames were selected.</p>
             <figure class="range-figure trajectory-figure"><figcaption>30 m lane IoU by cumulative labeling budget</figcaption>
             <div class="trajectory-key"><span>● CURVE (GP)</span><span>■ Random</span></div>
@@ -615,14 +615,15 @@
         <h2 id="discussion-heading">Discussion</h2>
         <div class="chapter-body">
           <section aria-labelledby="discussion-title">
-            <h3 id="discussion-title">Next steps for CURVE</h3>
+            <h3 id="discussion-title">What did we verify, and what could transfer?</h3>
+            <p>We evaluated lane segmentation in MORAI. Applying the result to real roads or vehicles would require separate validation.</p>
             <h4 id="training-data-selection">Use GP uncertainty to choose the next frame to label</h4>
             <p>Ten frames in a row can show the same missed lane marking. Our study counts all ten when measuring how many errors a reviewer finds. For training, labeling another view of the same marking may add little.</p>
             <p>The GP selected likely errors in the experiments above. For follow-up labeling, CURVE can also use GP uncertainty. Suppose one frame is already in line for a label. For each other frame that triggered a clip, the GP estimates how uncertain its IoU would still be once that first label arrives. A similar view gets less priority, and a scene whose IoU is still hard to predict can move up the list.</p>
             <h4>Count distinct errors over a whole drive</h4>
             <p>On a continuous drive, we could group consecutive frames showing the same mistake into one event. With the same number of clips to review, we could count how many different errors each method captures. After retraining, we could then measure which of those errors recur on new drives, across weather and time of day.</p>
-            <h4>Adapt the review target to other perception tasks</h4>
-            <p>For lanes, we score markings within 30 m of the car. For a model that marks the drivable area, a useful target might be a road edge that the model misses near the vehicle. We could extract features along the predicted edge, fit the GP to labeled examples of that error and test its estimates on separate drives.</p>
+            <h4>Adapt the error monitor to a new task</h4>
+            <p>With task-specific error monitors, the same feedback loop could support other segmentation tasks and end-to-end driving models. A drivable-area monitor might flag a missed road edge. A driving-policy monitor would need a trajectory error target and its own validation.</p>
           </section>
 
           <section id="scope" aria-labelledby="dataset">
@@ -644,12 +645,42 @@
   <script src="scene-inspector.js?v=30172f46e095"></script>
   <script>
     const player = document.getElementById("recorder-video");
-    document.querySelector(".chapters").addEventListener("click", event => {
+    let chapterClip;
+    let latestChapter = 0;
+    document.querySelector(".chapters").addEventListener("click", async event => {
       const chapter = event.target.closest("a[data-seconds]");
       if (!chapter || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
-      player.currentTime = Number(chapter.dataset.seconds);
-      player.play().catch(() => player.focus());
+      const request = ++latestChapter;
+      const seconds = Number(chapter.dataset.seconds);
+      const ranges = player.seekable;
+      // Static preview servers can return the complete file without supporting byte ranges.
+      if (location.protocol !== "file:" && seconds > 0 &&
+          (!ranges.length || ranges.end(ranges.length - 1) < seconds)) {
+        try {
+          chapterClip ??= fetch(player.querySelector("source").src)
+            .then(response => {
+              if (!response.ok) throw new Error("Video download failed");
+              return response.blob();
+            })
+            .then(blob => URL.createObjectURL(blob));
+          const url = await chapterClip;
+          if (request !== latestChapter) return;
+          if (player.src !== url) player.src = url;
+        } catch {
+          chapterClip = undefined;
+        }
+      }
+      const playChapter = () => {
+        if (request !== latestChapter) return;
+        player.currentTime = seconds;
+        player.play().catch(() => player.focus());
+      };
+      if (player.readyState >= 1) playChapter();
+      else {
+        player.addEventListener("loadedmetadata", playChapter, { once: true });
+        player.load();
+      }
     });
 
     // Reveal examples and chart views when opening a shared link.

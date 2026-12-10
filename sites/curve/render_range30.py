@@ -104,10 +104,23 @@ def build_blocks(site, table, save_svg):
         return 100 * (float(gp3[metric]) - float(rd3[metric]))
 
     mean_gain = difference("primary_mean18")
+    conditions = [(w, p) for w in WEATHER for p in DAYPARTS]
+    baseline_order = sorted(conditions, key=lambda condition: environments[("B0", *condition)])
+    weakest_four_gain = 100 * mean(environments["GP3", w, p] - environments["RD3", w, p]
+                                   for w, p in baseline_order[:4])
+    cumulative_review = read_csv(folder, "selection_audit.csv")
+    audits = sorted((r for r in cumulative_review if r["arm"] == "GP"), key=lambda r: int(r["round"]))
+    rd_budgets = {r["round"]: int(r["budget"]) for r in cumulative_review if r["arm"] == "RD"}
+    added_images = [0]
+    for r in audits:
+        count = int(r["budget"])
+        if rd_budgets.get(r["round"]) != count:
+            raise ValueError(f"Unequal retraining budgets in round {r['round']}")
+        added_images.append(added_images[-1] + count)
     ratio = gp_hits / rd_hits
-    overview = f'<p class="hero-result">CURVE found <strong>{ratio:.2f}×</strong> as many lane-error frames as random sampling.<small>Each method reviewed {budget:,} of {total:,} simulator frames.</small></p>'
+    overview = f'<p class="hero-result">In the separate 30 m study, CURVE found <strong>{ratio:.2f}×</strong> as many frames with critical lane errors as random sampling.<small>Each method reviewed {budget:,} of {total:,} MORAI frames.</small></p>'
     abstract = f"""<p>Road video is easy to collect. Finding the frames where a lane model made a mistake usually requires someone to inspect its predictions. CURVE uses 28 measurements from the camera image and the predicted lane mask. A Gaussian process (GP) estimates lane quality and ranks unlabeled frames for review.</p>
-<p>Across three collections, reviewing {budget / total:.0%} of the frames recovered <strong>{gp_hits / errors:.2%} of all important error frames</strong>, compared with {rd_hits / errors:.2%} for random sampling. We then trained two lane models through three rounds with equal labeling budgets. On {int(gp3['frames']):,} fixed test frames, the GP-selected model led by <strong>{mean_gain:.2f} percentage points</strong> in mean lane overlap within 30 m. Its largest gains came at night.</p>"""
+<p>In the 30 m study, reviewing {budget / total:.0%} of the candidates recovered <strong>{gp_hits / errors:.2%} of all critical lane-error frames</strong>, compared with {rd_hits / errors:.2%} for random sampling. In three retraining rounds, both methods started from the same lane model and each added {added_images[-1]:,} training images. On {int(gp3['frames']):,} fixed test frames, CURVE led by <strong>{mean_gain:.2f} percentage points</strong> across 18 environments. On the four conditions with the lowest baseline IoU, the gap reached <strong>{weakest_four_gain:.2f} points</strong>.</p>"""
 
     bars = []
     for label, hits, css in [("CURVE (GP)", gp_hits, "gp"), ("Random", rd_hits, "rd")]:
@@ -131,10 +144,9 @@ def build_blocks(site, table, save_svg):
     for n in range(4):
         gp = models[f"GP{n}" if n else "B0"]
         rd = models[f"RD{n}" if n else "B0"]
-        endpoint_rows.append((f"R{n} · {n*3000:,}" if n else "Baseline · 0",
+        endpoint_rows.append((f"R{n} · {added_images[n]:,}" if n else "Baseline · 0",
                               *(f'{float(row[metric]):.2%}' for metric in ("primary_mean18", "secondary_mean_worst4") for row in (gp, rd))))
     endpoints = table("Lane IoU after each update", ["Round · new labels to date", "GP mean", "Random mean", "GP lowest four", "Random lowest four"], endpoint_rows)
-    audits = [r for r in read_csv(folder, "selection_audit.csv") if r["arm"] == "GP"]
     matched_rows = []
     for r in audits:
         eligible, slots = int(r["critical"]), int(r["budget"])
@@ -156,7 +168,7 @@ def build_blocks(site, table, save_svg):
     if {(r["optimizer_steps"], r["batch_size"]) for r in timing} != {("10000", "8")}:
         raise ValueError("Both selection methods must use the reported 10,000 steps and batch size of eight")
     minutes = {arm: sum(seconds[f"{arm}{n}"] for n in range(1, 4)) / 60 for arm in ("GP", "RD")}
-    retraining = f"""<p>Across three rounds, each method added {budget:,} labels and fine-tuned its lane model for 30,000 steps. Mean lane IoU across 18 environments rose from {float(models['B0']['primary_mean18']):.2%} at baseline to <strong>{float(gp3['primary_mean18']):.2%} with GP selection</strong> and {float(rd3['primary_mean18']):.2%} with random selection.</p>
+    retraining = f"""<p>Across three rounds, each method added {added_images[-1]:,} training images and fine-tuned its lane model for 30,000 steps. Mean lane IoU across 18 environments rose from {float(models['B0']['primary_mean18']):.2%} at baseline to <strong>{float(gp3['primary_mean18']):.2%} with GP selection</strong> and {float(rd3['primary_mean18']):.2%} with random selection.</p>
 <p>Lane-model fine-tuning took <strong>{minutes['GP']:.1f} minutes</strong> across all three GP-selected rounds and {minutes['RD']:.1f} minutes with random selection. These times cover the training loops after the frames were selected.</p>
 <figure class="range-figure trajectory-figure"><figcaption>30 m lane IoU by cumulative labeling budget</figcaption>
 <div class="trajectory-key"><span>● CURVE (GP)</span><span>■ Random</span></div>

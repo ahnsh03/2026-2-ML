@@ -24,6 +24,8 @@ Motivation에서는 여섯 장면의 원본 RGB와 m-v6 예측을 먼저 비교�
 
 Results의 [차선 예측 비교](https://ahnsh03.github.io/2026-2-ML/paper/#lane-comparison)는 30 m 고정 시험의 같은 RGB에서 실제 B0(`15000-30M-BASE`)와 `20480-MV6-CUM-GP-R3-s18000`를 대조한다. 두 모델은 서로 다른 학습 계보에 속한다. 여섯 장면은 개선 폭과 눈에 보이는 오류 유형을 기준으로 골랐다. [장면별 기록](retraining-scenes.json)에 시험 목록과 가중치 해시, 프레임 ID, 두 모델의 TP·FP·FN을 담았다. B0는 고정 시험의 저장된 예측을 사용했고, GP 모델은 같은 입력에서 재추론했다. 흰색·황색 차선을 합쳐 같은 30 m 유효 마스크에서 채점하고, 색을 겹쳐 그릴 때도 같은 영역을 사용한다. 아래 렌더링 명령이 장면별 점수와 설명을 갱신한다.
 
+대표 시연의 공개용 끝 화면은 두 페이지의 마지막 영어 자막과 같은 문구를 사용한다. 자막 원본은 각 사이트의 `assets/monitor/straight-drive.vtt`다. 두 끝 자막을 맞춘 뒤 저장소 루트에서 `python3 sites/curve/render_monitor_ending.py`를 실행한다(FFmpeg의 drawtext, H.264, VP9와 DejaVu Sans 필요). 원본 MP4와 촬영 기록의 해시를 확인해 별도의 `straight-drive-review` 배포용 MP4·WebM을 만든다. 원본 HUD, JPEG, 촬영 기록과 재현용 시점은 보존한다.
+
 ## 실험 수치 갱신
 
 Paper의 첫 화면과 본 결과는 30 m 평가를 사용한다. [검수 원장](dist/results/range30/independent_selection.csv)은 B0를 고정한 15,000장 × 3묶음의 독립 선별이고, [재학습 점수](dist/results/range30/fixed_test_models.csv)는 각 방식이 자기 모델을 이어 학습한 R3까지의 고정 시험이다. [환경별 원수치](dist/results/range30/fixed_test_18_environments.csv)에서 GP3와 RD3 차이를 구해 히트맵을 그린다. 세 시간대에 같은 가중치를 준다. [30m 렌더러](render_range30.py)는 아래의 기존 렌더링 명령에서 함께 실행된다.

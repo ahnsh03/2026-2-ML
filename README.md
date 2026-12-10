@@ -8,14 +8,16 @@
 
 **CURVE 프로젝트 페이지** · [연구 질문과 제작 순서](docs/project-page/README.md) · [주장별 실험 근거](docs/project-page/evidence.md)
 
-- **CURVE Showcase**는 같은 주행 장면에서 모델별 차선 예측을 겹쳐 보며 비교하는 프로젝트의 기본 페이지다. [페이지 열기](https://ahnsh03.github.io/2026-2-ML/) · [편집 디렉터리](sites/lanes-in-focus/)
+- **CURVE Showcase**는 같은 주행 장면에서 모델별 차선 예측을 겹쳐 보며 비교하는 프로젝트의 기본 페이지다. [프로젝트 메인](https://ahnsh03.github.io/2026-2-ML/showcase/) · [인지 결과 비교](https://ahnsh03.github.io/2026-2-ML/showcase/#frames) · [편집 디렉터리](sites/lanes-in-focus/)
 - **CURVE Paper**는 연구 질문, 방법, 실험 결과를 순서대로 읽는 논문형 버전이다. [페이지 열기](https://ahnsh03.github.io/2026-2-ML/paper/) · [편집 디렉터리](sites/curve/)
 
 [이전 한국어 r4 기록](sites/lanes-in-focus-ko/)
 
 ## 검수와 재학습 결과
 
-새 주행 40,937프레임에서 차선 IoU 추정 MAE는 **GP 0.0623**, RF 0.0707, OLS 0.0875였다. 30m 평가용 주행 영상 45,000장에서는 같은 20%를 검수했을 때 실제 중요 오류를 GP가 **5,348장**, 무작위가 **1,944장** 찾았다(**2.75배**). 각 방식이 선별한 9,000장으로 세 차례 누적 학습한 뒤 고정 시험 2,160장의 18환경 평균 차선 IoU는 GP **65.26%**, 무작위 **62.77%**였다. [데이터셋별 결과와 100장당 검수 정밀도 그림](docs/experiments/study-index/README.md)
+MORAI 전체 프레임 검수 실험에서 후보 61,417장 중 방법별로 12,288장을 검수했다. 중요 차선 오류가 있던 프레임은 CURVE 11,907장, 무작위 4,827장으로 **2.47배**였다. 별도 30 m 실험에서 방법별로 3,000장씩 3회 추가 학습한 뒤 고정 시험 2,160장의 평균 차선 IoU 격차는 18개 환경 전체에서 **+2.49%p**, 초기 모델의 하위 4개 환경에서 **+5.20%p**였다. [데이터셋별 결과와 100장당 검수 정밀도 그림](docs/experiments/study-index/README.md)
+
+별도 품질 추정 비교에서 새 주행 40,937프레임의 차선 IoU 추정 MAE는 GP 0.0623, RF 0.0707, OLS 0.0875였다. [추정 오차 원표](sites/curve/dist/results/independent/quality-diagnostics.csv)
 
 ## 12월 9일 발표 · 12월 8일 확정 결과
 

@@ -2,9 +2,23 @@
 
 [12월 9일 최종 발표 쪽별 검토](../presentations/final/) · [기존 8분 발표 구성안](final-presentation.md) · [모델 가중치와 재현 방법](../experiments/controlled-202612/README.md)
 
-**CURVE — Curating Unlabeled Road Video for Evaluation**
+**CURVE — Curating Unlabeled Road Video to Enhance Lane Detection**
 
 처음 방문한 사람이 답할 질문은 “모아 둔 주행 영상 중 어느 장면에 먼저 정답을 붙일까?”다. 연구 대상은 전방 카메라 영상의 흰색·노란색 차선 인식이다. 목표는 정답 없이 검수 후보를 고르고, 나중에 정답을 연결해 모델을 재학습하고, 별도 도로에서 얻은 결과로 다음 갱신을 결정하는 데이터 플라이휠이다.
+
+## 성과발표회 포스터와 5분 발표
+
+> CURVE found 2.47× as many frames with critical lane errors as random sampling at the same review budget. Its advantage in lane IoU reached 5.20 percentage points in the baseline’s four weakest conditions, more than twice the overall average gap. With task-specific error monitors, the same feedback loop could support other segmentation tasks and end-to-end driving models.
+
+포스터와 5분 발표의 오류 발견 배수는 **2.47×**로 통일한다. 검증한 대상은 MORAI의 차선 분할이다. 다른 영상 분할과 엔드투엔드 주행은 과제별 오류 감지기와 독립 검증이 필요한 응용이다. 실도로·실차에서의 성능과 검증 일정은 확정되지 않았다. 기존 8분 연구 발표의 대본과 시간 배분은 별도로 관리한다. [8분 연구 발표](final-presentation.md)
+
+**발표 전 점검**
+
+- 검수 그래프에는 후보 61,417장과 **방법별 검수 12,288장**을 적는다. 11,907 ÷ 4,827이 2.47×의 근거다. 100장당 97장과 39장은 반올림값이다. 별도 30 m 선별 실험(45,000장 중 방법별 9,000장)의 2.75×는 해당 비교를 소개하는 연구 자료에만 실험명을 붙여 쓴다. [전체 프레임 검수](../../sites/curve/dist/results/independent/selection.csv) · [30 m 검수](../../sites/curve/dist/results/range30/independent_selection.csv)
+- 재학습은 같은 초기 모델에서 방법별 **3,000장씩 3회 추가 학습**한 결과다. 같은 2,160장에서 18환경 평균 차이는 +2.49%p다. 포스터·A6은 초기 IoU 하위 4환경을 고정한 +5.20%p, 본문 12쪽은 초기 IoU 순 3등분 중 하위 6환경의 +5.32%p를 쓴다. 이 시험에서 하위 6개가 야간 6개와 일치했다. 체크포인트마다 다시 고른 하위 4환경의 +5.12%p는 별도 연구 지표다. 야간 일반이나 모든 환경으로 확대하지 않는다. [환경별 점수](../../sites/curve/dist/results/range30/fixed_test_18_environments.csv)
+- 28개 특징은 본문에서 영상 특징 10개, 예측 통계 14개, 픽셀 불확실성 1개, 근·원거리 차이 3개로 설명하고 세부 근거는 A2에 둔다. 5분 발표에서는 보닛 반사의 추정 12%와 실측 5% 대조를 생략한다. 기술 자료에는 실측 IoU 사례와 재현 조건을 유지한다.
+- 예산의 단위를 검수 프레임 수 또는 추가 학습 이미지 수로 표시한다. 작업 시간·인건비·금액 절감률은 측정하지 않았다. 수집 총량 163,370장에 재사용한 후보 45,000장과 고정 시험 2,160장을 더하지 않는다. [집계와 실험 설계](../experiments/study-index/README.md)
+- 포스터 QR과 발표 링크를 용도별로 열어 본다. [프로젝트 메인](https://ahnsh03.github.io/2026-2-ML/showcase/) · [인지 결과 비교](https://ahnsh03.github.io/2026-2-ML/showcase/#frames) · [연구 세부 자료](https://ahnsh03.github.io/2026-2-ML/paper/)
 
 ## 팀 작업의 진입점
 

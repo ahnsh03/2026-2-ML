@@ -34,7 +34,7 @@
 
     <section class="topic" id="protocol" aria-labelledby="protocol-heading">
       <h2 id="protocol-heading">How we tested CURVE</h2>
-      <p class="topic-lead">Can CURVE find more lane errors with the same review budget? Do those labels help the lane model on another drive? We ran two experiments on the same three collections to answer these questions separately.</p>
+      <p class="topic-lead">Can CURVE find more lane errors with the same review budget? Do those labels help the lane model on another drive? This tab describes the two 30 m experiments on three 15,000-frame collections. The full-frame review behind the 2.47× result used 61,417 candidates.</p>
       <section class="protocol-block">
         <h3>Where the 45,000 candidates came from</h3>
         <p>Each collection contained 15,000 new MORAI front-camera frames. We sampled the same mix of driving times in each collection. Each method could send 3,000 frames (20%) for review.</p>
@@ -62,13 +62,13 @@
         </dl>
       </section>
       <section class="protocol-block" id="round-scores" aria-labelledby="round-scores-heading">
-        <h3 id="round-scores-heading">From the baseline to 9,000 reviewed frames</h3>
-        <p>Each row follows both training runs at the same cumulative review budget. Zero counts the new reviews before round one. The baseline had already been trained on labeled images.</p>
+        <h3 id="round-scores-heading">From the baseline to 9,000 added training images</h3>
+        <p>Each row follows both training runs after the same number of images were added. Zero is the starting checkpoint before the first update. The baseline had already been trained on labeled images.</p>
         <div class="protocol-table-wrap" tabindex="0" role="region" aria-label="Cumulative test results">
           <table class="round-table">
             <caption>Held-out lane IoU within 30 m · higher is better</caption>
             <colgroup span="2"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
-            <thead><tr><th scope="col" rowspan="2">Checkpoint</th><th scope="col" rowspan="2">Reviews to date<br>per method</th><th scope="colgroup" colspan="2">18 environments</th><th scope="colgroup" colspan="2">Lowest four</th></tr>
+            <thead><tr><th scope="col" rowspan="2">Checkpoint</th><th scope="col" rowspan="2">Images added<br>per method</th><th scope="colgroup" colspan="2">18 environments</th><th scope="colgroup" colspan="2">Lowest four for each model</th></tr>
               <tr><th scope="col">CURVE</th><th scope="col">Random</th><th scope="col">CURVE</th><th scope="col">Random</th></tr></thead>
             <tbody>
               <tr><th scope="row">Baseline</th><td>0</td><td>49.61%</td><td>49.61%</td><td>28.64%</td><td>28.64%</td></tr>
@@ -78,6 +78,7 @@
             </tbody>
           </table>
         </div>
+        <p>The last two columns rank conditions separately for each checkpoint. The poster follows the baseline’s four weakest conditions throughout. On those same four, CURVE reached 53.01% and random selection reached 47.81% (+5.20 percentage points).</p>
         <p class="source-links"><a href="results/range30/fixed_test_models.csv" download>Checkpoint scores (CSV)</a><a href="results/range30/fixed_test_18_environments.csv" download>Scores for every environment (CSV)</a></p>
       </section>
       <details class="inventory"><summary>How many errors did independent selection uncover?</summary>
@@ -140,7 +141,7 @@
           <p class="source-links"><a href="results/selection.csv">Independent review counts</a><a href="results/cumulative.csv">Cumulative test scores</a></p>
         </section>
         <section><h3>Giving unreviewed frames another chance</h3>
-          <p>Each round added 15,000 frames and kept earlier unreviewed frames eligible. By round three each method could choose its next 3,000 from 39,000 candidates. On the 30 m test, GP led random selection by <strong>2.02 percentage points</strong> across 18 environments and <strong>4.68 points</strong> across each model’s weakest four. This follow-up also used more original training images and more steps per round, so the change from the main study cannot be attributed to pool reuse alone.</p>
+          <p>Each round added 15,000 frames and kept earlier unreviewed frames eligible. By round three each method could choose its next 3,000 from 39,000 candidates. On the 30 m test, GP led random selection by <strong>2.02 percentage points</strong> across 18 environments and <strong>4.68 points</strong> across each model’s weakest four. This follow-up also used more original training images and more steps per round, so the difference from the three separate 30 m pools cannot be attributed to pool reuse alone.</p>
           <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/experiments/study-index/pooled20k-rounds.csv">Scores by round</a><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/experiments/study-index/pooled20k-review.csv">Review counts</a></p>
         </section>
         <section><h3>What if every candidate is from twilight or night?</h3>
@@ -150,16 +151,16 @@
         </section>
       </div>
       <details class="inventory"><summary>Which images make up the project dataset?</summary>
-        <table><caption>Distinct RGB images used across the project</caption>
+        <table><caption>Camera images collected in MORAI for training, selection and evaluation</caption>
           <thead><tr><th scope="col">Role</th><th scope="col">Images</th></tr></thead>
           <tbody>
             <tr><th scope="row">Original training · front, left and right cameras</th><td>26,001</td></tr>
             <tr><th scope="row">Front-camera candidates in the four-selector study</th><td>61,417</td></tr>
             <tr><th scope="row">Additional front-camera images with evaluation records</th><td>75,952</td></tr>
           </tbody>
-          <tfoot><tr><th scope="row">Distinct images</th><td>163,370</td></tr></tfoot>
+          <tfoot><tr><th scope="row">Total collected</th><td>163,370</td></tr></tfoot>
         </table>
-        <p>The 45,000 main-study candidates reuse footage in this inventory. The 2,160 fixed test frames are part of the additional front-camera set.</p>
+        <p>The 45,000 candidates in the separate 30 m study come from this inventory. The 2,160 fixed test frames are part of the additional front-camera set.</p>
         <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-ML/tree/main/docs/experiments/study-index">Dataset inventory and study records</a><a href="./#dataset">Dataset download and sample</a></p>
       </details>
     </section>
@@ -223,7 +224,7 @@
         <tbody>
           <tr><th scope="row">Fit the estimator</th><td>Earlier RGB frames, the matching lane model’s predictions and reference masks</td><td>A fitted GP and calibrated selection policy for that lane model</td></tr>
           <tr><th scope="row">Monitor a drive</th><td>Front-camera RGB, lane-model outputs and image appearance</td><td>Estimated IoU and regional error scores. A sustained alert saves a clip, including buffered frames before the trigger.</td></tr>
-          <tr><th scope="row">Select offline</th><td>Unlabeled candidate frames, their scores and a review budget</td><td>A fixed list of frames to review. In the main study, 3,000 of each 15,000 candidates were selected.</td></tr>
+          <tr><th scope="row">Select offline</th><td>Unlabeled candidate frames, their scores and a review budget</td><td>A fixed list of frames to review. In each 30 m collection, 3,000 of 15,000 candidates were selected.</td></tr>
           <tr><th scope="row">Review and retrain</th><td>Selected frames, their released simulator labels and retained training data</td><td>An updated segmentation model. In a cumulative run its predictions feed the next round.</td></tr>
           <tr><th scope="row">Evaluate</th><td>Predictions and reference markings within 30 m on the same 2,160 held-out frames</td><td>Mean lane IoU across 18 weather/time environments and each model’s four lowest-scoring environments</td></tr>
         </tbody>
@@ -285,7 +286,7 @@
       </section>
       <section class="protocol-block" id="other-models">
         <h3>Where else could this review loop work?</h3>
-        <p>We tested CURVE on lane segmentation. The same idea could help audit human annotations or choose examples for another model. Each new task needs a quality measure and an estimator calibrated on reviewed examples.</p>
+        <p>We tested lane segmentation in MORAI. With task-specific error monitors, the feedback loop could support other segmentation tasks and end-to-end driving models. Each application would need its own reviewed examples and independent validation.</p>
         <dl class="protocol-facts">
           <dt>Human-labeled data</dt><dd>Rank disagreements with the existing annotations. A reviewer checks the source image against a shared labeling rule, then corrects confirmed errors or flags ambiguous cases. Measure how many confirmed inconsistencies reviewers find at a fixed budget.</dd>
           <dt>Other segmentation models</dt><dd>For a drivable-area model, use its predicted mask and pixel confidence to estimate drivable-area IoU. Fit the estimator on labeled roads, then check on unseen roads whether the ranking finds boundary errors.</dd>
@@ -316,10 +317,10 @@
           <p>TP counts correctly predicted lane pixels, FP extra lane pixels and FN missed ones. The main test scores white and yellow lanes within 30 m. MAE averages the absolute gap between estimated and measured IoU over the <var>N</var> frames with a defined score.</p></dd>
         <dt>What does the same review budget buy?</dt>
         <dd><div class="formula">Precision = found / reviewed<br>Recall = found / all important error frames</div>
-          <p>Here “found” counts reviewed frames with an important error. In the main study, GP found 5,348 among 9,000 reviews. That is <strong>59.42% precision</strong> and, out of 9,680 important error frames in the pools, <strong>55.25% recall</strong>.</p></dd>
-        <dt>How is the headline test score averaged?</dt>
+          <p>Here “found” counts reviewed frames with an important error. In the 30 m review experiment, GP found 5,348 among 9,000 reviews. That is <strong>59.42% precision</strong> and, out of 9,680 important error frames in the pools, <strong>55.25% recall</strong>.</p></dd>
+        <dt>How is the 30 m test score averaged?</dt>
         <dd><div class="formula">Mean<sub>18</sub> = (1/18) Σ<sub>g</sub> IoU<sub>g</sub></div>
-          <p>We pool lane pixel counts within each road, weather and hour combination, then average the resulting IoUs within each weather/time band <var>g</var>. All 18 bands carry equal weight. For the weakest-four metric, we take the mean of each model’s four lowest band scores.</p></dd>
+          <p>We pool lane pixel counts within each road, weather and hour combination, then average the resulting IoUs within each weather/time band <var>g</var>. All 18 bands carry equal weight. For the checkpoint table, we rank each model’s bands separately. For the poster, we fix the four lowest bands at baseline and compare both retrained models on those same bands.</p></dd>
       </dl>
       <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/src/quality_estimation/spatial_features.py">Uncertainty calculation</a><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/src/quality_estimation/spatial_gp.py">GP calculation</a><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/models/review/gp-cumulative-joint28-20261208/primary/policy.json">Recorder weights</a><a href="results/range30/independent_selection.csv">Review denominators</a></p>
     </section>

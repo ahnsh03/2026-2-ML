@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CURVE — Curating Unlabeled Road Video to Enhance Lane Detection</title>
-<meta name="description" content="CURVE flags likely lane errors in unlabeled driving video and selects frames for retraining. See how detection improved where the baseline struggled most.">
-<meta property="og:title" content="CURVE — Curating Unlabeled Road Video to Enhance Lane Detection"><meta property="og:description" content="With the same review budget, CURVE found 2.75 times as many lane-error frames as random sampling. Retraining improved detection in the baseline’s weakest conditions.">
+<meta name="description" content="In MORAI, CURVE found 2.47 times as many frames with critical lane errors as random sampling at the same review budget.">
+<meta property="og:title" content="CURVE — Curating Unlabeled Road Video to Enhance Lane Detection"><meta property="og:description" content="In the full-frame MORAI review, CURVE found 2.47 times as many frames with critical lane errors as random sampling. Each method reviewed 12,288 frames.">
 <link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/showcase/"><meta property="og:url" content="https://ahnsh03.github.io/2026-2-ML/showcase/">
 <meta property="og:type" content="website"><meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/showcase/assets/retraining/foggy-road-split/retrained.webp">
 <meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=3d8edeea5a">
@@ -40,18 +40,18 @@
 <div class="review-highlight">
   <div class="review-highlight-inner">
     <p class="review-claim">
-      <span class="review-multiple">CURVE found <strong>2.75<span>×</span></strong></span>
-      <span class="review-description">as many lane-error frames as random sampling.</span>
+      <span class="review-multiple">CURVE found <strong>2.47<span>×</span></strong></span>
+      <span class="review-description">as many frames with critical lane errors as random sampling.</span>
     </p>
     <figure class="review-counts">
-      <figcaption>9,000 of 45,000 frames reviewed per method</figcaption>
+      <figcaption>Full-frame MORAI study · 12,288 of 61,417 frames reviewed per method</figcaption>
       <div class="review-count">
-        <span>CURVE selection</span><b>5,348</b>
-        <meter min="0" max="9000" value="5348" aria-hidden="true"></meter>
+        <span>CURVE selection</span><b>11,907</b>
+        <meter min="0" max="12288" value="11907" aria-hidden="true"></meter>
       </div>
       <div class="review-count">
-        <span>Random sampling</span><b>1,944</b>
-        <meter min="0" max="9000" value="1944" aria-hidden="true"></meter>
+        <span>Random sampling</span><b>4,827</b>
+        <meter min="0" max="12288" value="4827" aria-hidden="true"></meter>
       </div>
     </figure>
   </div>
@@ -63,7 +63,7 @@
 <section class="study-chapter" id="abstract" aria-labelledby="challenge-title">
   <h2 id="challenge-title">Abstract</h2>
   <div class="study-chapter-body">
-    <p class="chapter-lead">CURVE estimates how well a lane model detects road markings in unlabeled video. Across three simulator collections, it found 2.75 times as many frames with lane errors as random sampling for the same review budget. In the four conditions where the baseline struggled most, average overlap with the reference markings rose from 28.6% to 53.0% after retraining on CURVE’s selections. Random selection reached 47.8% with the same number of labels.</p>
+    <p class="chapter-lead">CURVE estimates how well a lane model detects road markings in unlabeled video. In the full-frame MORAI study, it found 2.47 times as many frames with critical lane errors as random sampling at the same review budget. In a separate 30 m study, each method added 9,000 training images. CURVE’s lane IoU advantage reached 5.20 percentage points in the baseline’s four weakest conditions, more than twice the 2.49-point average gap across all 18. With task-specific error monitors, the same feedback loop could support other segmentation tasks and end-to-end driving models.</p>
     <h3 class="result-subheading">Would you review or skip each scene?</h3>
     <p class="chapter-lead">Look at the road markings in each image. Choose Review if you think the model missed a marking or mistook something else for a lane. Make your choice to see the prediction and the reference mask.</p>
     <div class="scene-pair">
@@ -135,12 +135,12 @@
   <div><h3 id="demo-title" class="result-subheading">Watch CURVE decide when to record</h3></div>
   <p>Watch the estimated lane overlap on the right and the recording status at the bottom as the drive changes from daylight to snow.</p>
 </div>
-<div class="demo-grid"><figure><video id="video" controls playsinline preload="none" poster="assets/monitor/straight-drive-poster.jpg" width="1280" height="784" aria-label="Online monitor buffering, recording and saving a clip"><source src="assets/monitor/straight-drive.webm" type="video/webm"><source src="assets/monitor/straight-drive.mp4" type="video/mp4"><track kind="captions" src="assets/monitor/straight-drive.vtt" srclang="en" label="English">Your browser can <a href="assets/monitor/straight-drive.mp4">download the demonstration</a>.</video><figcaption>MORAI simulator drive <span>00:38.3 · 1× playback · English captions</span></figcaption></figure>
+<div class="demo-grid"><figure><video id="video" controls playsinline preload="none" poster="assets/monitor/straight-drive-poster.jpg" width="1280" height="784" aria-label="MORAI monitor showing the lane prediction, quality alert and a saved clip that starts before the alert"><source src="assets/monitor/straight-drive-review.webm" type="video/webm"><source src="assets/monitor/straight-drive-review.mp4" type="video/mp4"><track kind="captions" src="assets/monitor/straight-drive.vtt" srclang="en" label="English">Your browser can <a href="assets/monitor/straight-drive-review.mp4">download the demonstration</a>.</video><figcaption>MORAI simulator drive <span>00:38.3 · 1× playback · English captions</span></figcaption></figure>
 <div class="chapters"><h3>Inside the clip</h3>
 <button type="button" data-seek="0"><time>00:00</time><span>Buffering on a clear road</span></button>
 <button type="button" data-seek="8.3"><time>00:08.3</time><span>Two high review scores start recording</span></button>
 <button type="button" data-seek="33.4"><time>00:33.4</time><span>The clip closes as daylight returns</span></button>
-<p>Two high review scores triggered the recorder. It kept the moments leading up to the alert and saved 79 camera frames for this event.</p>
+<p>CURVE keeps recent frames in memory. When estimated lane IoU falls below the scene cutoff and two consecutive frames meet or exceed the review threshold, it saves a clip that includes the moments before the first alert.</p>
 </div></div></div></section>
   </div>
 </section>
@@ -156,12 +156,12 @@
       </nav>
       <section class="experiment-panel" id="quantitative" aria-labelledby="budget-title">
         <h3 class="result-subheading" id="budget-title">What did 100 reviews buy?</h3>
-        <p class="chapter-lead">In an earlier study of 61,417 frames, about <strong>39</strong> out of every 100 reviews uncovered an important lane error with random sampling. CURVE’s Gaussian process (GP) found about <strong>97</strong> per 100 reviews.</p>
+        <p class="chapter-lead">In the full-frame MORAI study of 61,417 candidates, about <strong>39</strong> out of every 100 reviews uncovered a critical lane error with random sampling. CURVE’s Gaussian process (GP) found about <strong>97</strong> per 100 reviews.</p>
         <div class="outcomes">
           <figure class="trajectory"><img src="results/review-yield.svg" loading="lazy" width="560" height="265" alt="Two grids of 100 frames with 39 colored squares for random sampling and 97 for the GP."><figcaption>Each colored square represents one review that uncovered a lane error. Counts are rounded to the nearest whole frame.</figcaption></figure>
-          <div class="result-reading"><h4>Same budget, different frames</h4><p>Each method reviewed 12,288 frames. Random sampling found <strong>4,827</strong> error frames and the GP found <strong>11,907</strong>. Errors included a missed marking near the car or a false lane drawn on the hood.</p><a href="results/selection.csv" download>Review counts by collection (CSV)</a></div>
+          <div class="result-reading"><h4>Same budget, different frames</h4><p>Each method reviewed 12,288 frames. Random sampling found <strong>4,827</strong> error frames and the GP found <strong>11,907</strong>. Dividing these counts gives <strong>2.47×</strong>. Errors included a missed marking near the car or a false lane drawn on the hood.</p><a href="results/selection.csv" download>Review counts by collection (CSV)</a></div>
         </div>
-        <p class="study-context"><strong>How this relates to the headline.</strong> The separate 30 m study used 45,000 candidates and 9,000 reviews per method. CURVE found 5,348 error frames and random sampling found 1,944, giving the 2.75× result at the top of the page.</p>
+        <p class="study-context"><strong>Separate 30 m review experiment.</strong> Each method reviewed 9,000 of 45,000 candidates. CURVE found 5,348 error frames and random sampling found 1,944 (2.75×).</p>
       </section>
       <section class="experiment-panel" id="estimation" aria-labelledby="estimation-title">
         <h3 class="result-subheading" id="estimation-title">How close was the estimated lane quality?</h3>
@@ -181,7 +181,7 @@
       </section>
       <section class="experiment-panel" id="retraining" aria-labelledby="retraining-title">
         <h3 class="result-subheading" id="retraining-title">Did those labels improve the lane model?</h3>
-        <p class="chapter-lead">Both training runs started from the same lane model and added 3,000 labels per round. On the same 2,160 held-out frames, the model trained on CURVE’s selections achieved higher average lane overlap after each round than the model trained on random selections.</p>
+        <p class="chapter-lead">In the 30 m study, both runs started from the same lane model and added 3,000 selected training images per round. On the same 2,160 held-out frames, the model trained on CURVE’s selections achieved higher average lane overlap after each round than the model trained on random selections.</p>
         <div class="plot-key"><strong>Lane IoU within 30 m (%)</strong><span>CURVE</span><span>Random</span></div>
         <div class="outcomes round-plots">
           <figure class="trajectory round-plot">
@@ -206,7 +206,7 @@
             </tbody>
           </table>
         </div>
-        <p class="result-source"><a href="results/range30/fixed_test_models.csv" download>Test IoU by round (CSV)</a> · <a href="appendix.html#round-scores">Baseline and all three rounds</a></p>
+        <p class="result-source"><a href="results/range30/fixed_test_models.csv" download>Test IoU by round (CSV)</a> · <a href="appendix.html#round-scores">Baseline and all three rounds</a> · <a href="#frames">Compare lane predictions</a></p>
       </section>
       <section class="experiment-panel" id="weather" aria-labelledby="weather-title">
         <h3 class="result-subheading" id="weather-title">Did retraining help where the baseline struggled?</h3>
@@ -233,7 +233,7 @@
                 <tr><th scope="row">CURVE selection</th><td>9,000</td><td><strong>53.01%</strong></td></tr>
               </tbody>
             </table>
-            <p>At the same label budget, CURVE led by <strong>5.20 percentage points</strong> in these four conditions and by <strong>2.49</strong> across all 18. The heatmap shows gains across all six weather types at twilight and at night. In daylight, random selection led by 0.23 points on average.</p>
+            <p>At the same label budget, CURVE led by <strong>5.20 percentage points</strong> in these four conditions and by <strong>2.49</strong> across all 18. When ranked by baseline IoU, the lowest six conditions were the six night conditions in this test. CURVE led by 5.32 points on average in that group. In daylight, random selection led by 0.23 points on average.</p>
             <a href="results/range30/fixed_test_18_environments.csv" download>Scores for each model and condition (CSV)</a>
           </div>
         </div>
@@ -290,11 +290,11 @@
       <a href="appendix.html#perception"><strong>TwinLiteNet+ architecture</strong><span>See how one encoder produces two pixel maps.</span></a>
       <a href="appendix.html#estimator"><strong>Quality estimator</strong><span>Trace 28 inputs to four GP outputs.</span></a>
       <a id="system-figure" href="appendix.html#system"><strong>System inputs &amp; outputs</strong><span>View the system figure and follow each stage from camera input to retraining.</span></a>
-      <a href="appendix.html#label-audit"><strong>Label audits &amp; extensions</strong><span>Inspect a corrected junction and explore the review loop for other segmentation models and end-to-end driving.</span></a>
+      <a href="appendix.html#label-audit"><strong>Label audits &amp; extensions</strong><span>Inspect a corrected junction and explore how task-specific error monitors could support other segmentation tasks and end-to-end driving.</span></a>
       <a href="appendix.html#equations"><strong>Equations</strong><span>Inspect the review score and evaluation metrics.</span></a>
     </nav>
     <div class="resource-grid">
-      <div class="resources" id="dataset"><h3>Dataset</h3><p>The project used 163,370 unique MORAI camera images across training, selection and evaluation. The main study drew its candidates from 45,000 front-camera frames.</p>
+      <div class="resources" id="dataset"><h3>Dataset</h3><p>We collected 163,370 camera images in MORAI for training, selection and evaluation. The full-frame review used 61,417 candidates. The separate 30 m study drew its 45,000 candidates and 2,160 fixed test frames from images already counted in this total.</p>
         <a href="https://drive.google.com/drive/folders/1XQLaabY1dqrUProImYvyRLaRusKkHM_3?usp=drive_link">Full dataset on Google Drive · 1.29 TB</a>
         <a href="assets/curve-six-frame-sample.zip" download>Six sample frames and masks (ZIP)</a></div>
       <div class="resources" id="weights"><h3>Model and results</h3><p>Use the final lane model trained on three rounds of GP-selected frames. The tables give the counts and held-out scores behind the figures.</p>

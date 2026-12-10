@@ -136,7 +136,10 @@ class CorrectedStudyPublicationTests(unittest.TestCase):
             self.assertEqual(set(scores), {row["case"] for row in decisions
                                            if "selected_for_review" in row})
             abstract = page.split("<!-- BEGIN abstract results -->")[1].split("<!-- END abstract results -->")[0]
-            for metric in ("20%", "55.25%", "20.08%", "2.49 percentage points"):
+            overview = page.split("<!-- BEGIN overview results -->")[1].split("<!-- END overview results -->")[0]
+            for label in ("separate 30 m study", "2.75×", "9,000 of 45,000"):
+                self.assertIn(label, overview)
+            for metric in ("20%", "55.25%", "20.08%", "2.49 percentage points", "5.20 points"):
                 self.assertIn(metric, abstract)
             primary = page.split('id="study-results"', 1)[1].split('id="findings"', 1)[0]
             for value in ("5,348", "1,944", "59.42%", "21.60%", "9,680", "+5.12 pp", "65.26%", "62.77%"):
