@@ -4,7 +4,7 @@
   const photo = gallery.querySelector('.inspector-photo');
   const divider = photo.querySelector('input');
   const pair = gallery.querySelector('select');
-  const layers = {baseline: 'Baseline (B0)', retrained: 'CURVE retrained', reference: 'Ground truth'};
+  const layers = {baseline: 'Baseline', retrained: 'CURVE retrained', reference: 'Ground truth'};
   let current = buttons[0];
 
   function moveDivider() {

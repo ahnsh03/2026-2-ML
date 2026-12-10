@@ -23,7 +23,7 @@ def gallery_blocks():
         details.append(f'''<div id="{panel}"{'' if i == 0 else ' hidden'}>
 <h4>{title}</h4>
 <p>{escape(scene["note"])}</p>
-<dl class="frame-metrics"><div><dt>B0 lane IoU</dt><dd>{baseline:.2%}</dd></div>
+<dl class="frame-metrics"><div><dt>Baseline lane IoU</dt><dd>{baseline:.2%}</dd></div>
 <div><dt>Retrained lane IoU</dt><dd>{retrained:.2%}</dd></div></dl>
 <p class="frame-gain"><strong>+{100 * (retrained - baseline):.2f} percentage points</strong> on this frame.</p>
 </div>''')

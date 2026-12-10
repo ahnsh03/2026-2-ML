@@ -33,7 +33,7 @@ def trajectory(folder, models, metric, save_svg):
         ax.annotate(f"{scores[-1]:.2f}", (3, scores[-1]), xytext=(6, offset),
                     textcoords="offset points", color=ink, va="center", fontsize=9, fontweight="bold")
     ax.set(xlim=(-.07, 3.04), ylim=(20, 70), yticks=[20, 30, 40, 50, 60, 70])
-    ax.set_xticks(range(4), ["B0", "3k", "6k", "9k"])
+    ax.set_xticks(range(4), ["Baseline", "3k", "6k", "9k"])
     ax.set_axisbelow(True)
     ax.grid(axis="y", color="#dbe3df", linewidth=.65)
     ax.spines[:].set_visible(False)
@@ -131,7 +131,7 @@ def build_blocks(site, table, save_svg):
     for n in range(4):
         gp = models[f"GP{n}" if n else "B0"]
         rd = models[f"RD{n}" if n else "B0"]
-        endpoint_rows.append((f"R{n} · {n*3000:,}" if n else "B0 · 0",
+        endpoint_rows.append((f"R{n} · {n*3000:,}" if n else "Baseline · 0",
                               *(f'{float(row[metric]):.2%}' for metric in ("primary_mean18", "secondary_mean_worst4") for row in (gp, rd))))
     endpoints = table("Lane IoU after each update", ["Round · new labels to date", "GP mean", "Random mean", "GP lowest four", "Random lowest four"], endpoint_rows)
     audits = [r for r in read_csv(folder, "selection_audit.csv") if r["arm"] == "GP"]
@@ -140,7 +140,7 @@ def build_blocks(site, table, save_svg):
         eligible, slots = int(r["critical"]), int(r["budget"])
         use_precision = eligible >= slots
         divisor = slots if use_precision else eligible
-        parent = "B0" if r["round"] == "1" else f'GP{int(r["round"])-1}'
+        parent = "Baseline" if r["round"] == "1" else f'GP{int(r["round"])-1}'
         matched_rows.append((f'R{r["round"]} · {parent}', f'{eligible:,}', "Precision" if use_precision else "Recall",
                              *(f'{int(r[k]):,} ({int(r[k])/divisor:.2%})' if divisor else '0 (undefined)' for k in ("found", "same_parent_random_found"))))
     matched = table("Review lists scored against errors from the same lane model · 3,000 slots each",
@@ -148,8 +148,8 @@ def build_blocks(site, table, save_svg):
     estimates = read_csv(folder, "quality_prediction.csv")
     calibration = table("GP predictions before each update · lower mean absolute error (MAE) is better",
                         ["Lane model", "Collection", "Frames with defined IoU", "IoU MAE"],
-                        [(r["parent"],r["candidate"],f'{int(r["defined"]):,}', f'{float(r["MAE"]):.4f}') for r in estimates])
-    retraining = f"""<p>Each selector received 3,000 new labels per round and continued training its own lane model. Both started from B0. After {budget:,} labels, mean lane IoU reached <strong>{float(gp3['primary_mean18']):.2%} with GP selection</strong> and {float(rd3['primary_mean18']):.2%} with random selection.</p>
+                        [("Baseline" if r["parent"] == "B0" else r["parent"], r["candidate"],f'{int(r["defined"]):,}', f'{float(r["MAE"]):.4f}') for r in estimates])
+    retraining = f"""<p>Each selector received 3,000 new labels per round and continued training its own lane model. Both started from the same baseline. After {budget:,} labels, mean lane IoU reached <strong>{float(gp3['primary_mean18']):.2%} with GP selection</strong> and {float(rd3['primary_mean18']):.2%} with random selection.</p>
 <figure class="range-figure trajectory-figure"><figcaption>30 m lane IoU by cumulative labeling budget</figcaption>
 <div class="trajectory-key"><span>● CURVE (GP)</span><span>■ Random</span></div>
 <div class="trajectory-grid">{''.join(panels)}</div>
@@ -162,7 +162,7 @@ def build_blocks(site, table, save_svg):
 
     means = {m: [mean(environments[m, w, p] for w in WEATHER) for p in DAYPARTS] for m in ("B0", "GP3", "RD3")}
     day_changes = [100*(g-r) for g,r in zip(means["GP3"], means["RD3"])]
-    absolute_time = table("Absolute 30 m lane IoU by time band", ["Time band", "Starting B0", "Random R3", "GP R3"],
+    absolute_time = table("Absolute 30 m lane IoU by time band", ["Time band", "Baseline", "Random R3", "GP R3"],
                           [(label, *(f"{means[m][i]:.2%}" for m in ("B0", "RD3", "GP3")))
                            for i, label in enumerate(("Day", "Twilight", "Night"))])
     gains = {(w, p): environments["GP3", w, p] - environments["RD3", w, p]
