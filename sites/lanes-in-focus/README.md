@@ -2,6 +2,12 @@
 
 The [public site](https://ahnsh03.github.io/2026-2-ML/showcase/) introduces scene selection with two camera frames, shows the online recorder, and follows a fixed review budget through retraining. Run `python3 -m http.server 8001 --bind 127.0.0.1 --directory dist` from this directory for a standalone preview. The Pages branch serves this directory’s `dist/` under `showcase/`.
 
+## Reading the capstone paper
+
+The [web reader](dist/paper.html) opens in the same tab, including in mobile browsers that download PDF links. It renders the six pages as local SVGs. Tap a column to enlarge it or tap again to fit the page. The PDF button saves the [original file](dist/assets/curve-paper.pdf) for text selection and search.
+
+To update the paper, replace `dist/assets/curve-paper.pdf` and run `python3 sites/lanes-in-focus/render_paper.py` from the repository root with PyMuPDF installed. This refreshes the pages, their order and the cache keys. Check the reader and the download before publishing the staged site.
+
 ## Evidence behind the page
 
 - **Scene choice.** Cloudy dawn and Snowy midday use the camera images, baseline predictions and reference masks from the Paper motivation examples. The GP selected the dawn frame and skipped the snowy one. The [monitor recording](dist/assets/monitor/straight-drive.json) illustrates the online trigger.

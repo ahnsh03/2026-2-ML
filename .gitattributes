@@ -18,3 +18,5 @@ docs/baselines/downstream_validation_20261202/**/*.csv whitespace=trailing-space
 # Preserve published Korean-site evidence bytes and source hashes across checkouts.
 sites/lanes-in-focus-ko/dist/assets/** -text
 sites/lanes-in-focus-ko/dist/assets/**/*.csv whitespace=trailing-space,space-before-tab,cr-at-eol
+# Generated from the capstone PDF by render_paper.py.
+sites/lanes-in-focus/dist/assets/paper/*.svg -text linguist-generated
