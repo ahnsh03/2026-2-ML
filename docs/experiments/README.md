@@ -6,6 +6,7 @@
 
 | 시점 | 질문과 근거 |
 |---|---|
+| **12월 18일 · 주행가능영역과 GP 입력** | [11개 인지모델의 분할 재평가와 28·26·25·27열 선별 비교](drivable-features-20261218/README.md). 논문용 15K-NEW 부모를 고정한 사후 분석이다. 좌우 면적 비율을 뺀 26열과 관련 세 열을 모두 뺀 25열은 독립 검증 후보로 남겼다. |
 | **12월 8일 · m-v6 독립 3회** | 각 묶음에서 같은 m-v6로 시작했다. 같은 검수량에서 GP 11,907장, 무작위 4,827장의 중요 오류를 찾았다. 독립 3회 평균 IoU는 RF 67.07%로 가장 높았다. [회차별 비교](../project-page/independent-study.md) · [독립 원수치](../../scripts/experiments/cumulative_corrected_20261208/results/independent.csv) |
 | **12월 8일 · 방식별 누적 3단계** | 1회차를 재사용한 뒤 각 방식의 직전 모델을 두 번 갱신했다. GP는 마지막 시험 IoU 69.09%, 같은 예산의 무작위는 68.64%였다. [누적 곡선](../../scripts/experiments/cumulative_corrected_20261208/results/cumulative_curve.png) · [최종·기존셋 원수치](../../scripts/experiments/cumulative_corrected_20261208/results/cumulative.csv) |
 | **12월 5일 일반도로 재검증** | [검수 정책·고정 검증셋·회차별 실험 계획](비교차로_환경임계_회차평가_20261205.md). 원 m-v6에서 시작하는 무작위·OLS·RF·GP의 3회 비교, 1회차 GP·무작위 결과와 추가 수집량. |

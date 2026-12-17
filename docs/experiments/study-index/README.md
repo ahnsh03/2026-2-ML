@@ -58,6 +58,7 @@
 - [가중치 색인](weights.csv)은 인지모델, 15,000장 실험의 GP 선별기와 보정 파일에 각각 ID를 부여한다. `perception`은 차선 인지모델이고, `gp_selector`와 `gp_calibration`은 해당 인지모델을 검수할 때 함께 쓰는 파일이다. `parent_or_scored_model_sha256`은 인지모델 행에서는 학습 부모, 검수 파일 행에서는 짝이 되는 인지모델을 가리킨다. 상대경로의 기준 `runs`는 실험 저장 볼륨의 `MORAI-Experiments/runs`, `workspace`는 ML 워크스페이스다. 20,480장 실험의 선별기·가중치 릴리스는 [기존 배포 원장](../controlled-202612/README.md)에서 찾을 수 있다.
 - [독립 검수표](independent-review.csv)에서 `found_error_frames / reviewed_frames`는 **정밀도**, `found_error_frames / all_error_frames`는 **회수율**이다. `15000-30M-IND-GP-R2`는 둘째 후보 묶음에서 B0를 검수한 결과 ID다. `scored_model_id`로 실제 사용한 가중치를 찾을 수 있다.
 - [인지모델 IoU 표](perception-iou.csv)는 모델 ID, SHA-256, 시험셋, 집계 지표를 한 행에 기록한다. 성과발표회 포스터와 A6은 `fixed2160`에서 초기 모델 기준으로 하위 네 조건을 고정한다. 연구용 `worst4`는 체크포인트별 순위로 계산한다. `holdout480`은 별도 보조 시험이다. 기존 15,000장 R1~R3 초기 보고서의 432개 조합 평균도 보존되어 있으므로 그림을 옮길 때 집계 이름을 함께 적는다. CSV의 비율과 IoU는 모두 0~1 단위다.
+- [주행가능영역 분석](../drivable-features-20261218/README.md)은 15K-NEW·20K-MV6의 기존 11개 체크포인트를 재평가했다. GP 입력 제거 비교는 15K-NEW / CUM의 B0·GP1·GP2로 각 회차의 후보를 다시 선별한 결과다. 25·26·27열로 인지모델을 새로 학습한 가중치는 없다.
 
 별도로 수행한 **RD20**은 후보 구성과 학습 스텝을 바꾼 무작위 실험이다. 해당 결과는 두 본 실험의 동일 조건 RD 대조와 구분한다. [RD20 후보 구성 원장](../controlled-202612/rd20-pool-lock.json)
 
