@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121a1d">
+  <title>CURVE · Curating Unlabeled Road Video to Enhance Lane Detection</title>
+  <link rel="icon" href="assets/icon.png?v=8e77ba6a85" type="image/png">
+  <style>
+    @font-face {font-family: "DM Sans"; src: url(assets/body.woff2) format("woff2"); font-display: swap}
+    * {box-sizing: border-box}
+    body {
+      margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column;
+      background: #e4ebe9; font: 600 16px "DM Sans", system-ui, sans-serif;
+    }
+    header, nav, a, button {display: flex; align-items: center}
+    header {
+      background: #121a1d; color: #f8f9f6; gap: .5rem; justify-content: space-between;
+      padding: .5rem clamp(.5rem, 2vw, 2rem); box-shadow: 0 1px 5px #101c2026; z-index: 1;
+    }
+    a, button {justify-content: center; min-height: 44px; gap: .5rem; color: inherit; text-decoration: none; border-radius: 6px}
+    button {width: 44px; background: none; border: 0; cursor: pointer}
+    button:disabled {opacity: .34; cursor: default}
+    button:enabled:hover, button[aria-pressed="true"] {background: #2c393e; color: #60e0cb}
+    :focus-visible {outline: 3px solid #60e0cb; outline-offset: 1px}
+    svg {width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round}
+    .brand {letter-spacing: -.04em; font-size: 1.2rem; font-weight: 760}
+    .brand:hover {color: #ff8959}
+    .download {padding: 0 .9rem; background: #ff8959; color: #121a1d; font-size: .93rem}
+    .download:hover {background: #ffac86}
+    nav[hidden], #fit, [aria-pressed="true"] #enlarge {display: none}
+    [aria-pressed="true"] #fit {display: inline}
+    output {min-width: 3.25rem; text-align: center; font-variant-numeric: tabular-nums}
+    main {flex: 1; overflow: auto; overflow-anchor: none; padding: clamp(6px, 1.6vw, 22px); outline-offset: -3px}
+    .sheets {width: min(100%, 960px); margin: auto; display: grid; gap: 14px}
+    .sheets img {
+      width: 100%; min-width: 0; height: auto; background: white; display: block;
+      box-shadow: 0 1px 4px #1420222e; cursor: zoom-in;
+    }
+    main.zoom .sheets {width: min(240%, 1680px)}
+    main.zoom img {cursor: zoom-out}
+    @media (max-width: 570px) {
+      .download {padding: 0 .6rem; gap: .3rem}
+      .download span, .brand span {display: none}
+      .brand {width: 44px}
+      header {gap: 0; padding: 5px}
+      output {min-width: 2.6rem; font-size: .92rem}
+    }
+    @media print {
+      body, main, .sheets, main.zoom .sheets {display: block; width: 100%; height: auto; overflow: visible; padding: 0}
+      header {display: none}
+      .sheets img {box-shadow: none; break-inside: avoid}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="./" class="brand" aria-label="Back to CURVE project" title="Back to project">
+      <img src="assets/icon.png?v=8e77ba6a85" width="30" height="30" alt=""><span>CURVE</span>
+    </a>
+    <nav aria-label="Paper pages" hidden>
+      <button id="previous" aria-label="Previous page" title="Previous page" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>
+      </button>
+      <output aria-label="Current page"></output>
+      <button id="next" aria-label="Next page" title="Next page">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+      <button id="zoom" aria-pressed="false" title="Zoom in" aria-label="Zoom in">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <g id="enlarge"><circle cx="10" cy="10" r="7"/><path d="M10 7v6m-3-3h6m2 5 6 6"/></g>
+          <path id="fit" d="M2 5v14m20-14v14M5 12h14m-4-4 4 4-4 4M9 8l-4 4 4 4"/>
+        </svg>
+      </button>
+    </nav>
+    <a class="download" href="assets/curve-paper.pdf?v=9ca779137a" download="CURVE.pdf" aria-label="Download original PDF" title="Download original PDF">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+      <span>Download</span>PDF
+    </a>
+  </header>
+  <main tabindex="0" aria-label="CURVE paper in Korean">
+    <div class="sheets" lang="ko">
+      <!-- pages -->
+      <img src="assets/paper/page-1.svg?v=9ca779137a" width="59528" height="84189" fetchpriority="high" alt="CURVE 논문 1쪽">
+      <img src="assets/paper/page-2.svg?v=9ca779137a" width="59528" height="84189" loading="lazy" alt="CURVE 논문 2쪽">
+      <img src="assets/paper/page-3.svg?v=9ca779137a" width="59528" height="84189" loading="lazy" alt="CURVE 논문 3쪽">
+      <img src="assets/paper/page-4.svg?v=9ca779137a" width="59528" height="84189" loading="lazy" alt="CURVE 논문 4쪽">
+      <img src="assets/paper/page-5.svg?v=9ca779137a" width="59528" height="84189" loading="lazy" alt="CURVE 논문 5쪽">
+      <img src="assets/paper/page-6.svg?v=9ca779137a" width="59528" height="84189" loading="lazy" alt="CURVE 논문 6쪽">
+      <!-- end pages -->
+    </div>
+  </main>
+  <script>
+    const reader = document.querySelector('main');
+    const pages = [...reader.querySelectorAll('img')];
+    const previous = document.querySelector('#previous');
+    const next = document.querySelector('#next');
+    const zoom = document.querySelector('#zoom');
+    const counter = document.querySelector('output');
+    let current = -1;
+
+    function updatePage() {
+      const midpoint = Math.min(reader.clientHeight, pages[0].clientHeight) / 2;
+      const line = reader.getBoundingClientRect().top + midpoint;
+      let index = 0;
+      while (index + 1 < pages.length && pages[index + 1].getBoundingClientRect().top <= line) index++;
+      if (reader.scrollTop + reader.clientHeight >= reader.scrollHeight - 1) index = pages.length - 1;
+      if (current === index) return;
+      current = index;
+      counter.textContent = (index + 1) + ' / ' + pages.length;
+      previous.disabled = index === 0;
+      next.disabled = index === pages.length - 1;
+    }
+    function focusColumn(page, right) {
+      // Column centres in the two-column A4 layout, including outer margins.
+      const centre = page.offsetLeft + page.clientWidth * (right ? .71 : .29);
+      reader.scrollLeft = centre - reader.clientWidth / 2;
+    }
+    function go(index) {
+      const page = pages[index];
+      if (!page) return;
+      reader.scrollTop = page.offsetTop - pages[0].offsetTop;
+      if (reader.classList.contains('zoom')) focusColumn(page, false);
+    }
+    function toggleZoom(page, clientX, clientY) {
+      // Anchor the tapped column when enlarging a two-column page.
+      const before = page.getBoundingClientRect();
+      const y = (clientY - before.top) / before.height;
+      const right = clientX > before.left + before.width / 2;
+      const enlarged = reader.classList.toggle('zoom');
+      const after = page.getBoundingClientRect();
+      reader.scrollTop += after.top + y * after.height - clientY;
+      if (enlarged) focusColumn(page, right);
+      else reader.scrollLeft = 0;
+      zoom.setAttribute('aria-pressed', String(enlarged));
+      zoom.title = enlarged ? 'Fit page width' : 'Zoom in';
+      zoom.setAttribute('aria-label', zoom.title);
+    }
+    pages.forEach(page => page.addEventListener('click', event => toggleZoom(page, event.clientX, event.clientY)));
+    zoom.onclick = () => {
+      const top = reader.getBoundingClientRect().top;
+      const page = pages.find(p => p.getBoundingClientRect().bottom > top) || pages[current];
+      toggleZoom(page, 0, Math.max(top, page.getBoundingClientRect().top));
+    };
+    previous.onclick = () => go(current - 1);
+    next.onclick = () => go(current + 1);
+    reader.addEventListener('scroll', updatePage, {passive: true});
+    window.addEventListener('resize', updatePage);
+    document.querySelector('nav').hidden = false;
+    updatePage();
+  </script>
+</body>
+</html>
