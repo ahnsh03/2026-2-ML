@@ -1,4 +1,4 @@
-// Source: sites/curve/retraining-scenes.json (30 m fixed test).
+// Source: sites/paper/retraining-scenes.json (30 m fixed test).
 const studyCases = [
   {
     "slug": "foggy-road-split",
