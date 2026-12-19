@@ -110,7 +110,7 @@ def replay(releases, output):
         found = sum(critical[key] for key in members)
         results[method] = dict(reviewed=budget, errors_found=found, precision=found/budget,
                                recall=found/total, selection_sha256=digest(json_bytes(members)))
-    with (ROOT / "sites/curve/dist/results/rd20-rounds.csv").open() as fp:
+    with (ROOT / "sites/paper/dist/results/rd20-rounds.csv").open() as fp:
         rd = next(r for r in csv.DictReader(fp) if r["round"] == "1")
     if (len(pool), total, results["Random"]["errors_found"]) != tuple(int(rd[k]) for k in ("available", "pool_errors", "errors_found")):
         raise ValueError("Random control differs from the published RD20 audit")

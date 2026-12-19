@@ -14,7 +14,7 @@ def main():
     args = parser.parse_args()
     sites = Path(__file__).resolve().parents[1]
     paper, showcase = (sites / edition / "dist/assets/monitor"
-                       for edition in ("curve", "lanes-in-focus"))
+                       for edition in ("paper", "showcase"))
     master = paper / "straight-drive.mp4"
     report = json.loads((paper / "straight-drive.json").read_text())
     if hashlib.sha256(master.read_bytes()).hexdigest() != report["movie_sha256"]:

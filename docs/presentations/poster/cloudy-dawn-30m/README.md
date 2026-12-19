@@ -23,6 +23,6 @@ At dawn, the baseline missed 96.8% of labeled lane pixels within 30 m. Its measu
 | ---: | ---: | ---: | ---: | ---: |
 | 54 px | 1 px | 1,628 px | 54 / 1,683 = **0.0321** | 1,628 / 1,682 = **96.8%** |
 
-기존 GP는 **전체 화면 차선 IoU를 0.1144로 추정**해 이 프레임을 2회차 검수 목록에 넣었다. 포스터에서 30 m 점수 옆에 이 값을 쓸 때는 각각 *Measured lane IoU (within 30 m)*와 *GP-estimated lane IoU (full frame)*로 표기한다. [원래 선별 기록](../../../../sites/curve/dist/results/independent/scene-decisions.json)
+기존 GP는 **전체 화면 차선 IoU를 0.1144로 추정**해 이 프레임을 2회차 검수 목록에 넣었다. 포스터에서 30 m 점수 옆에 이 값을 쓸 때는 각각 *Measured lane IoU (within 30 m)*와 *GP-estimated lane IoU (full frame)*로 표기한다. [원래 선별 기록](../../../../sites/paper/dist/results/independent/scene-decisions.json)
 
 [30 m 클래스 정답](gt-classes-30m.png)은 1280 × 720에서 배경 0, 흰 차선 1, 노란 차선 2, 정지선 3, 평가 제외 255로 저장했다. [유효구간 마스크](valid-30m.png)는 같은 해상도에서 유효 255, 제외 0이다. 정답을 최근접 이웃으로 640 × 360에 맞춘 뒤 [이진 예측 마스크](prediction-mask-30m.png)의 차선 1, 배경 0, 제외 255와 비교하면 위 집계가 재현된다. [프레임 식별자·원본 해시·채점 수치](score.json)

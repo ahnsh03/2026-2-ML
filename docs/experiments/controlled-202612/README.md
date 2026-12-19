@@ -21,7 +21,7 @@
 
 | 확인할 자료 | 위치 |
 |---|---|
-| 교정 GT 독립 12건, 선별·시험 점수와 해시 | [공식 결과 원장](../../../scripts/experiments/three_round_corrected_20261207/results/), [품질 추정 결과](../../../sites/lanes-in-focus/dist/results/quality-diagnostics.csv) |
+| 교정 GT 독립 12건, 선별·시험 점수와 해시 | [공식 결과 원장](../../../scripts/experiments/three_round_corrected_20261207/results/), [품질 추정 결과](../../../sites/showcase/dist/results/quality-diagnostics.csv) |
 | 누적 12개 평가 지점, 검수 당시 부모별 오류와 기존셋 유지 성능 | [누적 시험·유지 성능](../../../scripts/experiments/cumulative_corrected_20261208/results/cumulative.csv) · [부모별 선별 결과](../../../scripts/experiments/cumulative_corrected_20261208/results/cumulative_selection.csv) · [체크포인트 계보](cumulative-weights.csv) |
 | m-v6 원본, 12개 최종본, 12개 10k 중간본 | [인지 가중치 ZIP](https://github.com/ahnsh03/2026-2-CURVE/releases/download/curve-independent-20261208/independent-perception.zip), [모델별 SHA-256와 ZIP 안의 경로](independent-weights.csv) |
 | 도로 5분할 × OLS·RF·GP, 학습 및 보정 ID, 순위 보정값 | [선별기 ZIP](https://github.com/ahnsh03/2026-2-CURVE/releases/download/curve-independent-20261208/independent-selectors.zip) |
@@ -44,9 +44,9 @@ python3 scripts/experiments/curve_release/analyze_quality.py \
   --evidence curve-artifacts/independent-evidence.zip \
   --selectors curve-artifacts/independent-selectors.zip \
   --protocol curve-artifacts/independent-protocol.zip \
-  --selection-csv sites/curve/dist/results/independent/selection.csv \
+  --selection-csv sites/paper/dist/results/independent/selection.csv \
   --out curve-artifacts/quality
-diff -u sites/curve/dist/results/independent/quality-diagnostics.csv curve-artifacts/quality/quality-diagnostics.csv
+diff -u sites/paper/dist/results/independent/quality-diagnostics.csv curve-artifacts/quality/quality-diagnostics.csv
 ```
 
 각 ZIP을 별도 디렉터리에 풀면 그 안에서도 `sha256sum -c SHA256SUMS`로 내부 파일을 확인할 수 있다. 선별 목록 확정 시점의 점수와 나중에 연결한 정답은 별도 NPZ로 보존했다. 특징 수 개발 비교에는 교정 이전 라벨을 사용했다. 최종 성능 표에는 교정 GT로 재평가한 독립 실험을 사용한다.
@@ -70,7 +70,7 @@ unzip -q curve-artifacts/independent-perception.zip -d curve-artifacts/perceptio
 digest=$(awk -F, '$1=="round2" && $2=="GP" && $3==18000 {print $5}' docs/experiments/controlled-202612/independent-weights.csv)
 PYTHONPATH=src TWINLITE_ROOT="$PWD/third_party/TwinLiteNetPlus" python3 scripts/experiments/curve_release/preview_checkpoint.py \
   curve-artifacts/perception/round2/GP/checkpoint.pt "$digest" \
-  sites/curve/dist/assets/storm-approach/RGB.png curve-artifacts/lane-classes.png
+  sites/paper/dist/assets/storm-approach/RGB.png curve-artifacts/lane-classes.png
 ```
 
 ### 공개 가중치로 직접 점수 재현하기
@@ -90,12 +90,12 @@ PYTHONPATH=src python3 scripts/experiments/curve_release/replay_selectors.py cur
 
 [누적 실험 릴리스](https://github.com/ahnsh03/2026-2-CURVE/releases/tag/curve-cumulative-20261208)에는 부모별 10k·18k 인지 가중치, 재보정 선별기, 부모 계보와 평가를 방식·단계별로 묶었다. 1단계 가중치는 독립 릴리스의 같은 파일을 사용한다.
 
-후보 GT는 **네 방식의 선택 목록을 모두 동결한 뒤** 열었다. 예측 점수, 정답, 부모 신원, 선택 목록 해시를 대조한 [부모별 IoU 추정·회수 결과](../../../sites/curve/dist/results/independent/cumulative-parent-quality.csv)에서 각 방식은 자기 직전 차선 모델을 기준으로 평가한다. 이 표는 선별 시점의 검수 결과다. 동일 최종 시험의 재학습 성능은 별도의 단계 표에 둔다.
+후보 GT는 **네 방식의 선택 목록을 모두 동결한 뒤** 열었다. 예측 점수, 정답, 부모 신원, 선택 목록 해시를 대조한 [부모별 IoU 추정·회수 결과](../../../sites/paper/dist/results/independent/cumulative-parent-quality.csv)에서 각 방식은 자기 직전 차선 모델을 기준으로 평가한다. 이 표는 선별 시점의 검수 결과다. 동일 최종 시험의 재학습 성능은 별도의 단계 표에 둔다.
 
 ```bash
 python3 scripts/experiments/curve_release/analyze_trajectories.py \
   curve-artifacts/cumulative-evidence.zip curve-artifacts/cumulative-parent-quality.csv
-diff -u sites/curve/dist/results/independent/cumulative-parent-quality.csv curve-artifacts/cumulative-parent-quality.csv
+diff -u sites/paper/dist/results/independent/cumulative-parent-quality.csv curve-artifacts/cumulative-parent-quality.csv
 ```
 
 ### 실제 학습에 들어간 표본과 단계별 로그

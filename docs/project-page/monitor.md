@@ -2,7 +2,7 @@
 
 12월 8일 온라인 기본 설정은 GP가 고른 데이터로 세 차례 누적 재학습한 차선 인지모델과, 그 가중치의 출력으로 다시 적합·보정한 통합 28열 GP를 사용한다. 화면과 녹화기는 같은 GP의 결과를 사용한다.
 
-공개 영상은 MORAI의 직선 다차로 구간 88.8 m를 달리면서 맑은 13시 → 눈 오는 05시 → 맑은 13시로 전환한 실제 시뮬레이터 주행이다. 카메라 원본을 GPU 추론 서비스와 이벤트 녹화기에 연결했다. 8.3초에 추정 IoU가 0.505이고 최근 검수 점수가 연속 0.771·0.875로 진입 임계 0.6995를 넘겨 녹화를 시작했다. 33.4초에 클립이 닫혔다. 원본 JPEG 79장의 해시와 바이트 수를 저장 기록에 대조했고 대기 중 기록은 0장이었다. [공개 시연](../../sites/curve/dist/assets/monitor/straight-drive-review.mp4) · [원본 영상](../../sites/curve/dist/assets/monitor/straight-drive.mp4) · [촬영·검증 기록](../../sites/curve/dist/assets/monitor/straight-drive.json)
+공개 영상은 MORAI의 직선 다차로 구간 88.8 m를 달리면서 맑은 13시 → 눈 오는 05시 → 맑은 13시로 전환한 실제 시뮬레이터 주행이다. 카메라 원본을 GPU 추론 서비스와 이벤트 녹화기에 연결했다. 8.3초에 추정 IoU가 0.505이고 최근 검수 점수가 연속 0.771·0.875로 진입 임계 0.6995를 넘겨 녹화를 시작했다. 33.4초에 클립이 닫혔다. 원본 JPEG 79장의 해시와 바이트 수를 저장 기록에 대조했고 대기 중 기록은 0장이었다. [공개 시연](../../sites/paper/dist/assets/monitor/straight-drive-review.mp4) · [원본 영상](../../sites/paper/dist/assets/monitor/straight-drive.mp4) · [촬영·검증 기록](../../sites/paper/dist/assets/monitor/straight-drive.json)
 
 [현재 실행 설정](../../models/online/current.json) · [녹화 정책](../../models/review/gp-cumulative-joint28-20261208/recording_policy.json) · [별도 ROS 재생 검증](../../models/review/gp-cumulative-joint28-20261208/ros_replay.json) · [온라인 실행 안내](../guides/온라인_녹화_실행.md)
 
@@ -35,4 +35,4 @@
 
 당시 분할 0의 보류 프레임 4,087장에서 화면용 GP의 예상 IoU·검수 백분위·외관 그룹을 대조했다. 실제 RGB 9장도 JPEG90부터 다시 실행해 같은 그룹과 백분위, 최대 0.00000006 미만의 IoU 차이를 확인했다. 영상에서 39.3초의 검수 후보 표시는 화면용 GP에서, 45초의 저장 시작은 별도 r4 녹화기에서 나왔다.
 
-[영상 촬영 당시 화면용 GP](../../models/review/curve-joint28/primary/display.json) · [당시 r4 녹화기](../../models/online/gp-downstream-20261202.json) · [촬영 및 프레임 증빙](../../sites/curve/dist/assets/monitor/joint28-pid.json)
+[영상 촬영 당시 화면용 GP](../../models/review/curve-joint28/primary/display.json) · [당시 r4 녹화기](../../models/online/gp-downstream-20261202.json) · [촬영 및 프레임 증빙](../../sites/paper/dist/assets/monitor/joint28-pid.json)

@@ -10,7 +10,7 @@ from zipfile import ZipFile
 import numpy as np
 
 BASE = Path(__file__).resolve().parents[3]
-DATA = BASE/'sites/curve/dist/results/independent'
+DATA = BASE/'sites/paper/dist/results/independent'
 ARMS = ('Random','OLS','RF','GP')
 
 

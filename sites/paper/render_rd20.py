@@ -63,4 +63,4 @@ def render(results, save_svg):
 if __name__ == "__main__":
     from render_results import save_svg
 
-    render(Path(__file__).resolve().parents[1] / "lanes-in-focus/dist/results", save_svg)
+    render(Path(__file__).resolve().parents[1] / "showcase/dist/results", save_svg)

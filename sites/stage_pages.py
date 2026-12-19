@@ -10,7 +10,7 @@ from string import Template
 
 
 SITES = Path(__file__).resolve().parent
-EDITIONS = {"paper": SITES / "curve/dist", "showcase": SITES / "lanes-in-focus/dist"}
+EDITIONS = {name: SITES / name / "dist" for name in ("showcase", "paper")}
 REDIRECTS = (
     ("index.html", "showcase/", "CURVE"),
     ("curve/index.html", "showcase/", "CURVE"),

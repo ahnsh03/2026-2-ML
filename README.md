@@ -8,7 +8,7 @@ CURVE는 아직 라벨을 붙이지 않은 주행 영상에서 **모델이 차�
 
 | 전방 카메라 | 모델이 예측한 차선 | 검수 시 확인한 정답 |
 |:---:|:---:|:---:|
-| ![흐린 새벽에 전조등이 비추는 곡선 도로](sites/lanes-in-focus/dist/assets/review/cloudy-dawn/camera.webp) | ![왼쪽 차선 일부만 청록색으로 표시한 모델 예측](sites/lanes-in-focus/dist/assets/review/cloudy-dawn/prediction.webp) | ![도로 양쪽 경계와 점선을 청록색으로 표시한 정답](sites/lanes-in-focus/dist/assets/review/cloudy-dawn/reference.webp) |
+| ![흐린 새벽에 전조등이 비추는 곡선 도로](sites/showcase/dist/assets/review/cloudy-dawn/camera.webp) | ![왼쪽 차선 일부만 청록색으로 표시한 모델 예측](sites/showcase/dist/assets/review/cloudy-dawn/prediction.webp) | ![도로 양쪽 경계와 점선을 청록색으로 표시한 정답](sites/showcase/dist/assets/review/cloudy-dawn/reference.webp) |
 
 흐린 새벽, 전조등에 차선이 선명하게 보이지만 모델은 대부분을 놓쳤습니다. CURVE는 오른쪽의 정답 마스크를 보기 전에 이 장면을 검수 대상으로 골랐습니다.
 
@@ -21,9 +21,9 @@ CURVE는 아직 라벨을 붙이지 않은 주행 영상에서 **모델이 차�
 
 ## MORAI 시뮬레이터 실험 결과
 
-**정답 없이 차선 인식 품질을 얼마나 정확히 추정할까요?** 새로 수집한 주행 영상 40,937프레임에서 GP가 추정한 차선 IoU와 실제 IoU의 평균 절대오차는 **0.0623**이었습니다. IoU는 0부터 1까지의 값으로, 예측한 차선 영역과 정답이 완전히 겹치면 1입니다. [추정 모델별 오차](sites/lanes-in-focus/dist/results/quality-diagnostics.csv)
+**정답 없이 차선 인식 품질을 얼마나 정확히 추정할까요?** 새로 수집한 주행 영상 40,937프레임에서 GP가 추정한 차선 IoU와 실제 IoU의 평균 절대오차는 **0.0623**이었습니다. IoU는 0부터 1까지의 값으로, 예측한 차선 영역과 정답이 완전히 겹치면 1입니다. [추정 모델별 오차](sites/showcase/dist/results/quality-diagnostics.csv)
 
-**같은 수의 프레임을 검수하면 오류를 얼마나 더 찾을 수 있을까요?** 후보 61,417장 중 각 방식으로 12,288장을 골랐습니다. CURVE는 주요 차선 오류가 있는 프레임을 **11,907장** 찾아냈습니다. 무작위 선별로 찾은 **4,827장**의 **2.47배**입니다. [회차별 검수 결과](sites/lanes-in-focus/dist/results/selection.csv)
+**같은 수의 프레임을 검수하면 오류를 얼마나 더 찾을 수 있을까요?** 후보 61,417장 중 각 방식으로 12,288장을 골랐습니다. CURVE는 주요 차선 오류가 있는 프레임을 **11,907장** 찾아냈습니다. 무작위 선별로 찾은 **4,827장**의 **2.47배**입니다. [회차별 검수 결과](sites/showcase/dist/results/selection.csv)
 
 **선별한 장면으로 학습하면 차선 인식이 개선될까요?** 별도의 전방 30 m 실험에서 두 방식 모두 같은 초기 모델에 매회 3,000장씩 총 9,000장을 추가해 재학습했습니다. 고정 시험 영상 2,160장에서 측정한 차선 IoU는 다음과 같습니다.
 
@@ -32,7 +32,7 @@ CURVE는 아직 라벨을 붙이지 않은 주행 영상에서 **모델이 차�
 | 날씨 6종 × 시간대 3개 구간 평균 | 49.61% | 62.77% | 65.26% | **+2.49%p** |
 | 초기 모델의 성능이 가장 낮았던 4개 조건 평균 | 28.64% | 47.81% | 53.01% | **+5.20%p** |
 
-하위 4개 조건은 비 오는 밤, 눈 오는 밤, 폭풍이 부는 밤, 흐린 밤입니다. 초기 모델을 기준으로 이 네 조건을 고정해 비교했습니다. [환경별 IoU](sites/lanes-in-focus/dist/results/range30/fixed_test_18_environments.csv) · [실험 설계와 모델별 결과](docs/experiments/study-index/README.md)
+하위 4개 조건은 비 오는 밤, 눈 오는 밤, 폭풍이 부는 밤, 흐린 밤입니다. 초기 모델을 기준으로 이 네 조건을 고정해 비교했습니다. [환경별 IoU](sites/showcase/dist/results/range30/fixed_test_18_environments.csv) · [실험 설계와 모델별 결과](docs/experiments/study-index/README.md)
 
 ## 주행 중 품질 모니터 실행
 
