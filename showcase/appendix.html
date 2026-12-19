@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Technical appendix · CURVE</title>
   <meta name="description" content="Explore the feature experiments, datasets, model pipelines and equations behind CURVE’s lane-quality estimates.">
-  <link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/showcase/appendix.html">
+  <link rel="canonical" href="https://ahnsh03.github.io/2026-2-CURVE/showcase/appendix.html">
   <link rel="icon" href="assets/icon.png">
   <link rel="stylesheet" href="style.css?v=c4aee2333e">
   <link rel="stylesheet" href="appendix.css?v=ac62aaf812">
@@ -111,7 +111,7 @@
               <tr class="highlight"><th scope="row">Both sources</th><td>260</td><td>0.0629</td></tr>
             </tbody>
           </table>
-          <a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/baselines/roi9_features_20261124/development_comparisons.json">Input comparison results</a>
+          <a href="https://github.com/ahnsh03/2026-2-CURVE/blob/main/docs/baselines/roi9_features_20261124/development_comparisons.json">Input comparison results</a>
         </section>
         <section class="evidence-card">
           <h3>How many features?</h3>
@@ -125,7 +125,7 @@
               <tr><th scope="row">69 features</th><td>0.0852</td></tr>
             </tbody>
           </table>
-          <a href="https://github.com/ahnsh03/2026-2-ML/blob/main/scripts/experiments/curve_feature_width_20261207/comparison.json">Feature-count comparison</a>
+          <a href="https://github.com/ahnsh03/2026-2-CURVE/blob/main/scripts/experiments/curve_feature_width_20261207/comparison.json">Feature-count comparison</a>
         </section>
       </div>
       <p class="finding">We kept 28 features. On two new driving collections totaling 40,937 frames, the frozen GP estimated lane IoU with a mean absolute error of <strong>0.0623</strong>. With the same inputs, random forest reached 0.0707 and linear regression reached 0.0875. <a href="results/quality-diagnostics.csv">Estimation results by collection (CSV)</a></p>
@@ -142,12 +142,12 @@
         </section>
         <section><h3>Giving unreviewed frames another chance</h3>
           <p>Each round added 15,000 frames and kept earlier unreviewed frames eligible. By round three each method could choose its next 3,000 from 39,000 candidates. On the 30 m test, GP led random selection by <strong>2.02 percentage points</strong> across 18 environments and <strong>4.68 points</strong> across each model’s weakest four. This follow-up also used more original training images and more steps per round, so the difference from the three separate 30 m pools cannot be attributed to pool reuse alone.</p>
-          <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/experiments/study-index/pooled20k-rounds.csv">Scores by round</a><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/experiments/study-index/pooled20k-review.csv">Review counts</a></p>
+          <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-CURVE/blob/main/docs/experiments/study-index/pooled20k-rounds.csv">Scores by round</a><a href="https://github.com/ahnsh03/2026-2-CURVE/blob/main/docs/experiments/study-index/pooled20k-review.csv">Review counts</a></p>
         </section>
         <section><h3>What if every candidate is from twilight or night?</h3>
           <p>We used 5,000 transition-time frames and 5,000 night frames. All were new to the pool, though 9,995 came from previously sampled driving sessions. Starting from the same round-three model, each method chose 2,000 frames. GP found <strong>1,052</strong> important errors and random sampling found <strong>559</strong>.</p>
           <p>Finding more errors did not yield the best retrained model in this follow-up. On the 12 transition and night environments, mean lane IoU rose from 60.60% to <strong>63.14%</strong> with GP selection and to <strong>64.52%</strong> with random selection.</p>
-          <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/experiments/study-index/extra-tn10k-review.csv">Error counts by time band</a><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/experiments/study-index/extra-tn10k-fixed_test.csv">Same-parent retraining scores</a></p>
+          <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-CURVE/blob/main/docs/experiments/study-index/extra-tn10k-review.csv">Error counts by time band</a><a href="https://github.com/ahnsh03/2026-2-CURVE/blob/main/docs/experiments/study-index/extra-tn10k-fixed_test.csv">Same-parent retraining scores</a></p>
         </section>
       </div>
       <details class="inventory"><summary>Which images make up the project dataset?</summary>
@@ -161,7 +161,7 @@
           <tfoot><tr><th scope="row">Total collected</th><td>163,370</td></tr></tfoot>
         </table>
         <p>The 45,000 candidates in the separate 30 m study come from this inventory. The 2,160 fixed test frames are part of the additional front-camera set.</p>
-        <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-ML/tree/main/docs/experiments/study-index">Dataset inventory and study records</a><a href="./#dataset">Dataset download and sample</a></p>
+        <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-CURVE/tree/main/docs/experiments/study-index">Dataset inventory and study records</a><a href="./#dataset">Dataset download and sample</a></p>
       </details>
     </section>
 
@@ -185,7 +185,7 @@
         <div><img src="assets/review/cloudy-dawn/prediction.webp" width="640" height="360" loading="lazy" alt="The baseline lane overlay covers almost none of the visible markings."><span>Baseline lane overlay</span></div>
         <figcaption>Cloudy dawn. The paint is visible in the headlights, yet the model predicts very few lane pixels. CURVE can score this discrepancy from the image and model outputs before review.</figcaption>
       </figure>
-      <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/src/twinlite_morai/tasks.py">Segmentation heads and class definitions</a><a href="https://github.com/ahnsh03/2026-2-ML/tree/main/models/perception/twinlite-medium-gp-r3-30m-20261209">Retrained 30 m model</a></p>
+      <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-CURVE/blob/main/src/twinlite_morai/tasks.py">Segmentation heads and class definitions</a><a href="https://github.com/ahnsh03/2026-2-CURVE/tree/main/models/perception/twinlite-medium-gp-r3-30m-20261209">Retrained 30 m model</a></p>
     </section>
 
     <section class="topic" id="estimator" aria-labelledby="estimator-heading">
@@ -209,7 +209,7 @@
         <img src="assets/frames/sunny-midday-regions.webp" width="640" height="360" loading="lazy" alt="Nine regions over the same road image, splitting the upper image, horizon, far and near road into left and right, with a separate hood region.">
         <div><h3>Why retain location?</h3><p>A short white stripe can be a lane near the car or a false marking on the hood. The nine-region layout preserves where evidence occurs before selected summaries are combined into the feature vector.</p></div>
       </div>
-      <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/scripts/experiments/curve_feature_width_20261207/feature_columns.csv">Feature definitions and column order</a><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/src/quality_estimation/joint_review.py">GP outputs and review policy</a></p>
+      <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-CURVE/blob/main/scripts/experiments/curve_feature_width_20261207/feature_columns.csv">Feature definitions and column order</a><a href="https://github.com/ahnsh03/2026-2-CURVE/blob/main/src/quality_estimation/joint_review.py">GP outputs and review policy</a></p>
     </section>
 
     <section class="topic" id="system" aria-labelledby="system-heading">
@@ -267,7 +267,7 @@
             <tr><th scope="row">Random sample (one draw)</th><td>446</td><td>22.4%</td></tr>
           </tbody>
         </table>
-        <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/project-page/evidence.md">Frame measurements and ranking</a><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/experiments/controlled-202612/gt-audit.json">Dataset correction counts</a></p>
+        <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-CURVE/blob/main/docs/project-page/evidence.md">Frame measurements and ranking</a><a href="https://github.com/ahnsh03/2026-2-CURVE/blob/main/docs/experiments/controlled-202612/gt-audit.json">Dataset correction counts</a></p>
       </section>
       <section class="protocol-block" id="corrected-training">
         <h3>What happened when we trained with the corrected labels?</h3>
@@ -282,7 +282,7 @@
           </tbody>
         </table>
         <p>This comparison measures two selection methods using the corrected dataset. Isolating the gain from relabeling alone would require training on identical frames twice, once with each label version.</p>
-        <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/scripts/experiments/three_round_corrected_20261207/results/admission_provenance.json">Corrected masks used in training</a><a href="results/cumulative.csv" download>Full-frame test scores by round (CSV)</a></p>
+        <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-CURVE/blob/main/scripts/experiments/three_round_corrected_20261207/results/admission_provenance.json">Corrected masks used in training</a><a href="results/cumulative.csv" download>Full-frame test scores by round (CSV)</a></p>
       </section>
       <section class="protocol-block" id="other-models">
         <h3>Where else could this review loop work?</h3>
@@ -322,7 +322,7 @@
         <dd><div class="formula">Mean<sub>18</sub> = (1/18) Σ<sub>g</sub> IoU<sub>g</sub></div>
           <p>We pool lane pixel counts within each road, weather and hour combination, then average the resulting IoUs within each weather/time band <var>g</var>. All 18 bands carry equal weight. For the checkpoint table, we rank each model’s bands separately. For the poster, we fix the four lowest bands at baseline and compare both retrained models on those same bands.</p></dd>
       </dl>
-      <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/src/quality_estimation/spatial_features.py">Uncertainty calculation</a><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/src/quality_estimation/spatial_gp.py">GP calculation</a><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/models/review/gp-cumulative-joint28-20261208/primary/policy.json">Recorder weights</a><a href="results/range30/independent_selection.csv">Review denominators</a></p>
+      <p class="source-links"><a href="https://github.com/ahnsh03/2026-2-CURVE/blob/main/src/quality_estimation/spatial_features.py">Uncertainty calculation</a><a href="https://github.com/ahnsh03/2026-2-CURVE/blob/main/src/quality_estimation/spatial_gp.py">GP calculation</a><a href="https://github.com/ahnsh03/2026-2-CURVE/blob/main/models/review/gp-cumulative-joint28-20261208/primary/policy.json">Recorder weights</a><a href="results/range30/independent_selection.csv">Review denominators</a></p>
     </section>
   </main>
 </body>

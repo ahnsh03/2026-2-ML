@@ -105,7 +105,7 @@
   "quality_diagnostics": {
     "scope": "Post-hoc CPU analysis of frozen predictions; new_sessions pools rounds 2 and 3. The fold-median reference uses only the same 1,400 labeled R1 fit IDs as each regressor.",
     "density": "32 × 32 equal-width bins, x estimated IoU and y measured IoU; 1.0 included in last bin.",
-    "source": "https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208"
+    "source": "https://github.com/ahnsh03/2026-2-CURVE/releases/tag/curve-independent-20261208"
   },
   "cumulative_parent_quality": {
     "source": "Per-parent candidate audit after sealing all four selection lists; values compare each estimator with its own parent perception mask.",

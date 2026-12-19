@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="CURVE prioritizes unlabeled road video for review. We tested error discovery and lane-model retraining on three collections of 15,000 simulator frames.">
   <meta property="og:title" content="CURVE: Curating Unlabeled Road Video to Enhance Lane Detection">
-  <link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/paper/">
-  <meta property="og:url" content="https://ahnsh03.github.io/2026-2-ML/paper/">
+  <link rel="canonical" href="https://ahnsh03.github.io/2026-2-CURVE/paper/">
+  <meta property="og:url" content="https://ahnsh03.github.io/2026-2-CURVE/paper/">
   <meta property="og:description" content="How well did the model draw the lanes? CURVE uses the camera image and the model’s prediction to choose which scenes to review.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/paper/assets/hood-reflection/prediction.webp">
+  <meta property="og:image" content="https://ahnsh03.github.io/2026-2-CURVE/paper/assets/hood-reflection/prediction.webp">
   <title>CURVE: Curating Unlabeled Road Video to Enhance Lane Detection</title>
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=bb6e4e43e594">
@@ -32,9 +32,9 @@
         <p class="hero-result">CURVE found <strong>2.75×</strong> as many lane-error frames as random sampling.<small>Each method reviewed 9,000 of 45,000 simulator frames.</small></p>
         <!-- END overview results -->
         <nav class="resources" aria-label="Project resources">
-          <a href="https://github.com/ahnsh03/2026-2-ML"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg>GitHub</a>
+          <a href="https://github.com/ahnsh03/2026-2-CURVE"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg>GitHub</a>
           <a href="#dataset"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v13c0 4 16 4 16 0V5M4 11c0 4 16 4 16 0"/></svg>Dataset</a>
-          <a href="https://raw.githubusercontent.com/ahnsh03/2026-2-ML/main/models/perception/twinlite-medium-gp-r3-30m-20261209/checkpoint.pt"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg>Model weights</a>
+          <a href="https://raw.githubusercontent.com/ahnsh03/2026-2-CURVE/main/models/perception/twinlite-medium-gp-r3-30m-20261209/checkpoint.pt"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg>Model weights</a>
         </nav>
       </div>
 
@@ -232,7 +232,7 @@
               <p>After daylight returns, recording stops. CURVE saved <strong>79 original camera frames</strong> in this clip. It saved no camera frames to disk outside the clip. The video ends with three frames from that clip.</p>
               <details class="result-detail" id="monitor-guide"><summary>What triggers recording?</summary>
                 <p>CURVE first compares the GP’s estimated IoU with a cutoff based on how the scene looks. If the estimate is below the cutoff, CURVE uses the GP’s estimates of errors near the car, far ahead and outside the road to score the frame for review. In this clip, two scores in a row (0.771 and 0.875) were above the recording threshold of 0.6995.</p>
-                <p class="source"><a href="https://github.com/ahnsh03/2026-2-ML/blob/main/docs/guides/온라인_녹화_실행.md">Monitor setup guide (Korean)</a></p>
+                <p class="source"><a href="https://github.com/ahnsh03/2026-2-CURVE/blob/main/docs/guides/온라인_녹화_실행.md">Monitor setup guide (Korean)</a></p>
               </details>
               </figcaption>
             </figure>
@@ -467,7 +467,7 @@
               </tbody>
             </table></div>
             <p>We split the data by road. For each split, all three models trained on the same 1,400 earlier labeled frames and used the same 28 features. For a simple comparison after the experiment, we also used the median training IoU as the estimate for every frame in that split. We tested the trained models on collections 2 and 3, two new drives on the same 69 road links.</p></details>
-            <p class="source"><a href="results/independent/quality-diagnostics.csv" download>Estimation metrics (CSV)</a> · <a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208">Fitted models and frame-level evidence</a></p><details class="result-detail" id="quality-bands"><summary>Prediction error by estimated quality</summary>
+            <p class="source"><a href="results/independent/quality-diagnostics.csv" download>Estimation metrics (CSV)</a> · <a href="https://github.com/ahnsh03/2026-2-CURVE/releases/tag/curve-independent-20261208">Fitted models and frame-level evidence</a></p><details class="result-detail" id="quality-bands"><summary>Prediction error by estimated quality</summary>
             <p>We grouped all 40,937 frames in collections 2 and 3 by their estimated IoU, then opened the reference labels. The average individual error was 0.110 in the middle band and 0.025 in the highest band. The display estimates mask overlap for one frame.</p>
             <div class="table-wrap"><table>
               <caption>Frame-level GP estimates on the two new collections</caption>
@@ -628,13 +628,13 @@
           <section id="scope" aria-labelledby="dataset">
             <h3 id="dataset">CURVE Dataset</h3>
             <p><strong>Public sample.</strong> Explore 12 fixed MORAI camera frames from one site with simulator masks and predictions from the earlier r3 and r4 models. The experiments focus on white and yellow lane markings.</p>
-            <p class="source"><a href="https://raw.githubusercontent.com/ahnsh03/2026-2-ML/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/cases/SiteA_cloudy_h13_wide.png">View a sample with its markings and predictions</a> · <a href="https://github.com/ahnsh03/2026-2-ML/tree/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/frames">Browse all 12 sample folders on GitHub</a></p>
+            <p class="source"><a href="https://raw.githubusercontent.com/ahnsh03/2026-2-CURVE/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/cases/SiteA_cloudy_h13_wide.png">View a sample with its markings and predictions</a> · <a href="https://github.com/ahnsh03/2026-2-CURVE/tree/bd87f3c8ef35b76c00ec87992d8599d88c032787/docs/baselines/downstream_validation_20261202/frames">Browse all 12 sample folders on GitHub</a></p>
             <p><strong>Full MORAI dataset · 1.29 TB.</strong> The archive includes sensor recordings, simulator labels and lists of the files used for training. The main 30 m comparison used three 15,000-frame candidate pools and a fixed test of 2,160 frames. Start with <code>START_HERE.txt</code> to find the files for each experiment.</p>
             <p class="source"><a href="https://drive.google.com/drive/folders/1XQLaabY1dqrUProImYvyRLaRusKkHM_3?usp=drive_link">Open the dataset folder on Google Drive</a></p>
             <h4 id="study-files">Study data and code</h4>
             <p>The lane model below used 9,000 frames selected by the GP over three rounds. The two tables give the error counts from independent selection and the lane IoU after each round of retraining.</p>
             <p class="source"><a href="results/range30/independent_selection.csv" download>Review counts (CSV)</a> · <a href="results/range30/fixed_test_models.csv" download>Test IoU by round (CSV)</a></p>
-            <p class="source"><a href="https://raw.githubusercontent.com/ahnsh03/2026-2-ML/main/models/perception/twinlite-medium-gp-r3-30m-20261209/checkpoint.pt">Download round 3 lane model weights</a> · <a href="https://github.com/ahnsh03/2026-2-ML">Source code</a></p>
+            <p class="source"><a href="https://raw.githubusercontent.com/ahnsh03/2026-2-CURVE/main/models/perception/twinlite-medium-gp-r3-30m-20261209/checkpoint.pt">Download round 3 lane model weights</a> · <a href="https://github.com/ahnsh03/2026-2-CURVE">Source code</a></p>
           </section>
         </div>
       </section>

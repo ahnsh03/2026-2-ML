@@ -5,8 +5,8 @@
 <title>CURVE — Curating Unlabeled Road Video to Enhance Lane Detection</title>
 <meta name="description" content="In MORAI, CURVE found 2.47 times as many frames with critical lane errors as random sampling at the same review budget.">
 <meta property="og:title" content="CURVE — Curating Unlabeled Road Video to Enhance Lane Detection"><meta property="og:description" content="In the full-frame MORAI review, CURVE found 2.47 times as many frames with critical lane errors as random sampling. Each method reviewed 12,288 frames.">
-<link rel="canonical" href="https://ahnsh03.github.io/2026-2-ML/showcase/"><meta property="og:url" content="https://ahnsh03.github.io/2026-2-ML/showcase/">
-<meta property="og:type" content="website"><meta property="og:image" content="https://ahnsh03.github.io/2026-2-ML/showcase/assets/retraining/foggy-road-split/retrained.webp">
+<link rel="canonical" href="https://ahnsh03.github.io/2026-2-CURVE/showcase/"><meta property="og:url" content="https://ahnsh03.github.io/2026-2-CURVE/showcase/">
+<meta property="og:type" content="website"><meta property="og:image" content="https://ahnsh03.github.io/2026-2-CURVE/showcase/assets/retraining/foggy-road-split/retrained.webp">
 <meta name="theme-color" content="#141b20"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png?v=8e77ba6a85"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=c4aee2333e">
 <script defer src="tabs.js?v=658d09dbdb"></script><script defer src="cases.js?v=648c32c8fb"></script><script defer src="app.js?v=34a463d839"></script>
 </head>
@@ -33,7 +33,7 @@
   <p class="dek">An hour of driving at 30 frames per second produces 108,000 images. CURVE uses the camera view and the lane model’s own predictions to choose which frames deserve a closer look.</p>
   <nav class="paper-links" aria-label="Project resources">
     <a class="primary" href="paper.html">Read paper<span class="sr"> in Korean</span></a>
-    <a class="secondary" href="https://github.com/ahnsh03/2026-2-ML">GitHub</a>
+    <a class="secondary" href="https://github.com/ahnsh03/2026-2-CURVE">GitHub</a>
     <a class="secondary" href="#dataset">Dataset</a>
     <a class="secondary" href="#weights">Model weights</a>
   </nav>
@@ -299,7 +299,7 @@
         <a href="https://drive.google.com/drive/folders/1XQLaabY1dqrUProImYvyRLaRusKkHM_3?usp=drive_link">Full dataset on Google Drive · 1.29 TB</a>
         <a href="assets/curve-six-frame-sample.zip" download>Six sample frames and masks (ZIP)</a></div>
       <div class="resources" id="weights"><h3>Model and results</h3><p>Use the final lane model trained on three rounds of GP-selected frames. The tables give the counts and held-out scores behind the figures.</p>
-        <a href="https://raw.githubusercontent.com/ahnsh03/2026-2-ML/main/models/perception/twinlite-medium-gp-r3-30m-20261209/checkpoint.pt">Download retrained lane model (.pt)</a>
+        <a href="https://raw.githubusercontent.com/ahnsh03/2026-2-CURVE/main/models/perception/twinlite-medium-gp-r3-30m-20261209/checkpoint.pt">Download retrained lane model (.pt)</a>
         <a href="results/range30/independent_selection.csv" download>Review counts by collection (CSV)</a>
         <a href="results/range30/fixed_test_models.csv" download>Test IoU by round (CSV)</a>
         <a href="results/range30/fixed_test_18_environments.csv" download>Results by weather and time (CSV)</a></div>
