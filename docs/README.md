@@ -2,7 +2,7 @@
 
 CURVE는 전방 영상과 차선 모델의 예측에서 검수가 필요한 장면을 찾고, 정답을 연결한 뒤 모델을 재학습해 별도 도로에서 평가한다.
 
-[프로젝트 페이지](https://ahnsh03.github.io/2026-2-ML/showcase/) · [실험 설계와 주요 결과](experiments/study-index/README.md) · [온라인 녹화 실행](guides/온라인_녹화_실행.md) · [페이지 편집과 근거 자료](project-page/README.md)
+[프로젝트 페이지](https://ahnsh03.github.io/2026-2-CURVE/showcase/) · [실험 설계와 주요 결과](experiments/study-index/README.md) · [온라인 녹화 실행](guides/온라인_녹화_실행.md) · [페이지 편집과 근거 자료](project-page/README.md)
 
 ## 12월 18일 · 주행가능영역 특징 점검
 

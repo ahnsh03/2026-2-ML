@@ -1,6 +1,6 @@
 # CURVE Project Page
 
-The [project page](https://ahnsh03.github.io/2026-2-ML/showcase/) introduces scene selection with two camera frames, shows the online recorder, and follows a fixed review budget through retraining. Run `python3 -m http.server 8001 --bind 127.0.0.1 --directory dist` from this directory for a standalone preview.
+The [project page](https://ahnsh03.github.io/2026-2-CURVE/showcase/) introduces scene selection with two camera frames, shows the online recorder, and follows a fixed review budget through retraining. Run `python3 -m http.server 8001 --bind 127.0.0.1 --directory dist` from this directory for a standalone preview.
 
 ## Reading the paper
 

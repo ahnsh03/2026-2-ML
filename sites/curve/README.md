@@ -1,6 +1,6 @@
 # CURVE 논문형 페이지 (레거시)
 
-현재 [프로젝트 페이지](https://ahnsh03.github.io/2026-2-ML/showcase/)는 [별도 디렉터리](../lanes-in-focus/README.md)에서 관리한다. 이 디렉터리에는 기존 링크와 실험 자료를 보존하기 위해 [레거시 논문형 페이지](https://ahnsh03.github.io/2026-2-ML/paper/)의 소스를 유지한다. [근거 색인](../../docs/project-page/evidence.md)에서 수치와 그림의 출처를 확인할 수 있다.
+현재 [프로젝트 페이지](https://ahnsh03.github.io/2026-2-CURVE/showcase/)는 [별도 디렉터리](../lanes-in-focus/README.md)에서 관리한다. 이 디렉터리에는 기존 링크와 실험 자료를 보존하기 위해 [레거시 논문형 페이지](https://ahnsh03.github.io/2026-2-CURVE/paper/)의 소스를 유지한다. [근거 색인](../../docs/project-page/evidence.md)에서 수치와 그림의 출처를 확인할 수 있다.
 
 | 경로 | 역할 |
 |---|---|
@@ -22,7 +22,7 @@ GitHub Pages의 기본 주소와 `/curve/`, `/team/`은 프로젝트 페이지�
 
 Motivation에서는 여섯 장면의 원본 RGB와 m-v6 예측을 먼저 비교한다. 검수 여부를 고른 뒤 GP가 어떤 프레임을 골랐는지 확인하고 정답 마스크와 대조할 수 있다. Cloudy dawn과 Cloudy dusk에서는 날씨가 똑같이 흐려도 한 장면은 검수가 필요하고 다른 장면은 보류할 수 있었던 이유를 볼 수 있다. Results의 이전 실험 상세에서는 같은 교차로 예측에 원본·교정 라벨을 번갈아 적용한다. [프레임별 근거](dist/results/independent/scene-decisions.json) · [선별과 라벨 검수 근거](../../docs/project-page/evidence.md#신규-장면-선별과-기존-라벨-검수)
 
-Results의 [차선 예측 비교](https://ahnsh03.github.io/2026-2-ML/paper/#lane-comparison)는 30 m 고정 시험의 같은 RGB에서 실제 B0(`15000-30M-BASE`)와 `20480-MV6-CUM-GP-R3-s18000`를 대조한다. 두 모델은 서로 다른 학습 계보에 속한다. 여섯 장면은 개선 폭과 눈에 보이는 오류 유형을 기준으로 골랐다. [장면별 기록](retraining-scenes.json)에 시험 목록과 가중치 해시, 프레임 ID, 두 모델의 TP·FP·FN을 담았다. B0는 고정 시험의 저장된 예측을 사용했고, GP 모델은 같은 입력에서 재추론했다. 흰색·황색 차선을 합쳐 같은 30 m 유효 마스크에서 채점하고, 색을 겹쳐 그릴 때도 같은 영역을 사용한다. 아래 렌더링 명령이 장면별 점수와 설명을 갱신한다.
+Results의 [차선 예측 비교](https://ahnsh03.github.io/2026-2-CURVE/paper/#lane-comparison)는 30 m 고정 시험의 같은 RGB에서 실제 B0(`15000-30M-BASE`)와 `20480-MV6-CUM-GP-R3-s18000`를 대조한다. 두 모델은 서로 다른 학습 계보에 속한다. 여섯 장면은 개선 폭과 눈에 보이는 오류 유형을 기준으로 골랐다. [장면별 기록](retraining-scenes.json)에 시험 목록과 가중치 해시, 프레임 ID, 두 모델의 TP·FP·FN을 담았다. B0는 고정 시험의 저장된 예측을 사용했고, GP 모델은 같은 입력에서 재추론했다. 흰색·황색 차선을 합쳐 같은 30 m 유효 마스크에서 채점하고, 색을 겹쳐 그릴 때도 같은 영역을 사용한다. 아래 렌더링 명령이 장면별 점수와 설명을 갱신한다.
 
 대표 시연의 공개용 끝 화면은 두 페이지의 마지막 영어 자막과 같은 문구를 사용한다. 자막 원본은 각 사이트의 `assets/monitor/straight-drive.vtt`다. 두 끝 자막을 맞춘 뒤 저장소 루트에서 `python3 sites/curve/render_monitor_ending.py`를 실행한다(FFmpeg의 drawtext, H.264, VP9와 DejaVu Sans 필요). 원본 MP4와 촬영 기록의 해시를 확인해 별도의 `straight-drive-review` 배포용 MP4·WebM을 만든다. 원본 HUD, JPEG, 촬영 기록과 재현용 시점은 보존한다.
 

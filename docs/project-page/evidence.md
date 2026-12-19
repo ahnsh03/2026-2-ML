@@ -1,6 +1,6 @@
 # CURVE 페이지에 사용할 근거
 
-[최종 발표의 주장과 한계](final-presentation.md) · [교정 GT 실험·가중치](../experiments/controlled-202612/README.md) · [동결한 GP의 새 세션 추정 오차](https://ahnsh03.github.io/2026-2-ML/paper/#quality)
+[최종 발표의 주장과 한계](final-presentation.md) · [교정 GT 실험·가중치](../experiments/controlled-202612/README.md) · [동결한 GP의 새 세션 추정 오차](https://ahnsh03.github.io/2026-2-CURVE/paper/#quality)
 
 [페이지 준비 시작점](README.md) · [팀 실험 목차](../experiments/README.md)
 
@@ -31,7 +31,7 @@ Paper의 보닛 반사 사례와 기존 8분 연구 발표 첫 두 장의 사진
 
 주간 16,384장·박명 2,048장·야간 2,048장으로 만든 RD20의 원래 후보와 1회차 무작위 목록을 해시로 확인했다. 후보는 앞선 개발 묶음 6,811장과 다음 두 묶음 6,845장·6,824장으로 구성된다. 같은 m-v6가 낸 예측에 당시 GP의 28열 특징, 환경별 IoU 기준, 검수 점수와 순위 규칙을 그대로 적용했다. GP와 무작위가 각각 4,096장을 확정한 뒤 교정 GT를 연결했다. 전체 중요 오류 3,547장 중 GP가 2,856장, 무작위가 695장을 회수했다. 이에 따른 검수 정밀도는 69.7%와 17.0%, 후보 오류의 회수율은 80.5%와 19.6%다. 이 결과는 초기 인지모델의 첫 선별에 해당한다. RD20의 누적 시험 IoU는 기존 무작위 학습에서 측정한 값이다. [선별 결과와 목록 해시](../../sites/curve/dist/results/rd20-selection-replay.json) · [기존 후보 구성](../experiments/controlled-202612/rd20-pool-lock.json)
 
-재현하려면 독립 실험 릴리스의 `independent-protocol.zip`과 `independent-evidence.zip`을 같은 디렉터리에 놓고 팀 저장소 루트에서 아래 명령을 실행한다. 결과 디렉터리에 두 선별 목록과 집계가 생성된다. [공개 실험 자료](https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208) · [재현 코드](../../scripts/experiments/curve_release/replay_rd20_selection.py)
+재현하려면 독립 실험 릴리스의 `independent-protocol.zip`과 `independent-evidence.zip`을 같은 디렉터리에 놓고 팀 저장소 루트에서 아래 명령을 실행한다. 결과 디렉터리에 두 선별 목록과 집계가 생성된다. [공개 실험 자료](https://github.com/ahnsh03/2026-2-CURVE/releases/tag/curve-independent-20261208) · [재현 코드](../../scripts/experiments/curve_release/replay_rd20_selection.py)
 
 ```bash
 PYTHONPATH=src python scripts/experiments/curve_release/replay_rd20_selection.py RELEASE_DIR OUTPUT_DIR
@@ -67,11 +67,11 @@ PYTHONPATH=src python scripts/experiments/curve_release/replay_rd20_selection.py
 | 이번 검수에서 보류 | 17시 흐린 해질녘, `A2256W000320` | 0.717 | 0.706. 1회차 GP 목록 밖. 근거리 누락·오검출 등 중요 오류 없음 |
 | 근거리 누락·오검출 선별 | 10시 폭풍우 속 고가도로, `A2256W001164` | 0.318 | 0.323. 2회차 GP 목록 안 |
 
-**교차로 검수의 재현.** 교정 전 파일럿의 `joint28_quality`와 원래 픽셀 집계로 20,480장의 차이를 다시 계산했다. 교차로는 추정 0.50345, 원 GT 실측 0.12448이었다. 추정값이 실측을 웃돈 순서로는 151번째, 차이의 절댓값으로는 185번째다. 리뷰어가 원 라벨의 정지선 분류를 확인하고 유도 점선 10개를 차선으로 바꿨다. 같은 예측에서 TP/FP/FN은 210/1,051/426에서 1,216/45/596으로 바뀌어 IoU가 0.65482가 됐다. 검수 마스크 해시는 `4fcb6e0a29890910e4fa834849b0eec27323fa58400f5e700fae1caebbef4306`이다. [교정 전 점수·픽셀 원장](https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-feature-development-20261205) · [검수 오버레이](../../sites/curve/dist/assets/sunny-junction/reviewed-lanes.png)
+**교차로 검수의 재현.** 교정 전 파일럿의 `joint28_quality`와 원래 픽셀 집계로 20,480장의 차이를 다시 계산했다. 교차로는 추정 0.50345, 원 GT 실측 0.12448이었다. 추정값이 실측을 웃돈 순서로는 151번째, 차이의 절댓값으로는 185번째다. 리뷰어가 원 라벨의 정지선 분류를 확인하고 유도 점선 10개를 차선으로 바꿨다. 같은 예측에서 TP/FP/FN은 210/1,051/426에서 1,216/45/596으로 바뀌어 IoU가 0.65482가 됐다. 검수 마스크 해시는 `4fcb6e0a29890910e4fa834849b0eec27323fa58400f5e700fae1caebbef4306`이다. [교정 전 점수·픽셀 원장](https://github.com/ahnsh03/2026-2-CURVE/releases/tag/curve-feature-development-20261205) · [검수 오버레이](../../sites/curve/dist/assets/sunny-junction/reviewed-lanes.png)
 
 **기존 라벨의 오프라인 우선순위.** 추정값에서 원 GT 실측을 뺀 값이 큰 순으로 4,096장을 골라 전수검사 결과와 사후 대조하면 확정 교정 1,988장 중 638장이 포함된다. 원 실측 IoU가 낮은 순으로 같은 수를 고르면 549장이다. 이 결과는 시뮬레이터의 특정 점선 오류를 대상으로 한다. 사람이 붙인 라벨의 일관성을 검토할 때에도 후보를 정렬할 수 있고 실제 오류 여부는 검수자가 판단한다. [원래 검수 조건·대조군](../experiments/비교차로_환경임계_회차평가_20261205.md#12월-7일-교차로-점선-gt-교정과-오프라인-라벨-검수)
 
-**신규 영상의 우선순위.** Motivation의 여섯 장면은 교정 독립 실험의 `scores.npz`·`corrected_targets.npz`·`GP.json`에서 RGB ID를 맞췄다. 원본 m-v6와 같은 640×360 격자에서 공개 오버레이의 픽셀을 대조했다. 폭풍우 진입로의 TP/FP/FN은 3,130/90/317이고 흐린 해질녘은 1,121/64/403이다. 두 흐린 장면은 도로와 시각이 달라 같은 날씨에서 검수 판단이 달라지는 예시로 쓴다. [독립 실험 선별·평가 원장](https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208)
+**신규 영상의 우선순위.** Motivation의 여섯 장면은 교정 독립 실험의 `scores.npz`·`corrected_targets.npz`·`GP.json`에서 RGB ID를 맞췄다. 원본 m-v6와 같은 640×360 격자에서 공개 오버레이의 픽셀을 대조했다. 폭풍우 진입로의 TP/FP/FN은 3,130/90/317이고 흐린 해질녘은 1,121/64/403이다. 두 흐린 장면은 도로와 시각이 달라 같은 날씨에서 검수 판단이 달라지는 예시로 쓴다. [독립 실험 선별·평가 원장](https://github.com/ahnsh03/2026-2-CURVE/releases/tag/curve-independent-20261208)
 
 ## 검수 챌린지와 연구 결과에 쓸 기존 자료
 

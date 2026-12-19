@@ -1,8 +1,8 @@
 # Lanes in Focus · 한국어 r4
 
-이 디렉터리는 이전 한국어 공개본을 보존한다. 현재 [프로젝트 페이지](https://ahnsh03.github.io/2026-2-ML/showcase/)는 [별도 디렉터리](../lanes-in-focus/README.md)에서 관리한다.
+이 디렉터리는 이전 한국어 공개본을 보존한다. 현재 [프로젝트 페이지](https://ahnsh03.github.io/2026-2-CURVE/showcase/)는 [별도 디렉터리](../lanes-in-focus/README.md)에서 관리한다.
 
-[공개 한국어 사이트](https://raw.githack.com/ahnsh03/2026-2-ML/main/sites/lanes-in-focus-ko/dist/index.html)
+[공개 한국어 사이트](https://raw.githack.com/ahnsh03/2026-2-CURVE/main/sites/lanes-in-focus-ko/dist/index.html)
 
 현재 한국어판은 r4·2,160장 평가와 대응하는 GP/RF 검증을 설명합니다.
 기존 영어판의 디자인과 섹션 구성을 유지하고, 처음 읽는 사람에게 맞춰 한국어로 설명합니다.

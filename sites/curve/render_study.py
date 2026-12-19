@@ -308,7 +308,7 @@ def build(site, table, save_svg):
 <details class="result-detail"><summary>Scores by collection, including a simple median estimate</summary>
 {quality_table}
 <p>We split the data by road. For each split, all three models trained on the same 1,400 earlier labeled frames and used the same 28 features. For a simple comparison after the experiment, we also used the median training IoU as the estimate for every frame in that split. We tested the trained models on collections 2 and 3, two new drives on the same 69 road links.</p></details>
-<p class="source"><a href="{FILES}quality-diagnostics.csv" download>Estimation metrics (CSV)</a> · <a href="https://github.com/ahnsh03/2026-2-ML/releases/tag/curve-independent-20261208">Fitted models and frame-level evidence</a></p>"""
+<p class="source"><a href="{FILES}quality-diagnostics.csv" download>Estimation metrics (CSV)</a> · <a href="https://github.com/ahnsh03/2026-2-CURVE/releases/tag/curve-independent-20261208">Fitted models and frame-level evidence</a></p>"""
     bin_source = [r for r in load_rows(folder / "quality-bins.csv") if r["selector"] == "GP"]
     bins = []
     for band in range(5):

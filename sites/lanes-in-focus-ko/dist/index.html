@@ -5,13 +5,13 @@
 <title>Lanes in Focus — 차선 인식 오류를 찾아내는 학습</title>
 <meta name="description" content="인하대학교의 카메라 기반 차선 인식 연구. 실제 시뮬레이터 장면과 모델 예측을 비교하고 정해진 검수량의 효과를 확인하세요.">
 <meta property="og:title" content="Lanes in Focus"><meta property="og:description" content="정답 없이 오류를 찾다. 인하대학교의 인터랙티브 차선 인식 연구.">
-<meta property="og:type" content="website"><meta property="og:image" content="https://raw.githack.com/ahnsh03/2026-2-ML/main/sites/lanes-in-focus-ko/dist/assets/r4/SiteA_sunny_h13/RGB.png"><meta property="og:url" content="https://raw.githack.com/ahnsh03/2026-2-ML/main/sites/lanes-in-focus-ko/dist/index.html">
+<meta property="og:type" content="website"><meta property="og:image" content="https://raw.githack.com/ahnsh03/2026-2-CURVE/main/sites/lanes-in-focus-ko/dist/assets/r4/SiteA_sunny_h13/RGB.png"><meta property="og:url" content="https://raw.githack.com/ahnsh03/2026-2-CURVE/main/sites/lanes-in-focus-ko/dist/index.html">
 <meta name="theme-color" content="#141b20"><link rel="icon" href="assets/icon.png"><link rel="preload" href="assets/headline.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">
 <script defer src="datasets.js"></script><script defer src="cases.js"></script><script defer src="app.js"></script>
 <script id="main-version">
 (async () => {
   if (location.hostname !== 'raw.githack.com') return;
-  const repo = '/ahnsh03/2026-2-ML/';
+  const repo = '/ahnsh03/2026-2-CURVE/';
   const dir = 'sites/lanes-in-focus-ko/dist/';
   const path = location.pathname;
   const stableDir = repo + 'main/' + dir;
@@ -36,7 +36,7 @@
   }
   if (!path.startsWith(stableDir)) return;
   try {
-    const api = 'https://api.github.com/repos/ahnsh03/2026-2-ML/commits?sha=main&path=sites/lanes-in-focus-ko/dist&per_page=1';
+    const api = 'https://api.github.com/repos/ahnsh03/2026-2-CURVE/commits?sha=main&path=sites/lanes-in-focus-ko/dist&per_page=1';
     const response = await fetch(api, {cache: 'no-store'});
     if (!response.ok) throw Error('version');
     const [latest] = await response.json();
@@ -55,14 +55,14 @@
 </script>
 </head>
 <body id="top"><a class="skip" href="#main">본문으로 이동</a>
-<header class="mast"><div class="wrap nav"><a class="brand" href="#top"><i class="brandmark" aria-hidden="true"></i>Lanes in Focus</a><a class="repo" href="https://github.com/ahnsh03/2026-2-ML">저장소</a></div></header>
+<header class="mast"><div class="wrap nav"><a class="brand" href="#top"><i class="brandmark" aria-hidden="true"></i>Lanes in Focus</a><a class="repo" href="https://github.com/ahnsh03/2026-2-CURVE">저장소</a></div></header>
 <main id="main">
 <section class="opening" aria-labelledby="title"><div class="wrap">
 <div class="paper-head">
 <h1 id="title">주행 영상에서 차선 인식 오류를 찾아 <br>재학습할 장면 고르기</h1>
 <p class="paper-authors">장원태 · 손재호 · 안승현</p>
 <p class="paper-affiliation">인하대학교 스마트모빌리티공학과</p>
-<div class="paper-actions"><a href="https://github.com/ahnsh03/2026-2-ML">프로젝트 코드 ↗</a><a href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/baselines/downstream_validation_20261202/METHOD.md">실험 방법 ↗</a><a href="#results">실험 결과 ↓</a></div></div>
+<div class="paper-actions"><a href="https://github.com/ahnsh03/2026-2-CURVE">프로젝트 코드 ↗</a><a href="https://github.com/ahnsh03/2026-2-CURVE/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/baselines/downstream_validation_20261202/METHOD.md">실험 방법 ↗</a><a href="#results">실험 결과 ↓</a></div></div>
 <figure class="monitor"><div class="monitor-head"><span><i class="camera-icon" aria-hidden="true"></i> 전방 카메라</span><span>MORAI / 26R1</span></div>
 <div class="teaser-pair"><div class="hero-picture"><img id="hero-rgb" src="assets/r4/SiteA_sunny_h13/RGB.png" width="640" height="360" alt="맑은 낮의 원본 전방 영상"><span class="overlay-key">입력 · 원본 영상</span></div><div class="hero-picture"><img id="hero-image" src="assets/r4/SiteA_sunny_h13/after_lane_overlay.png" fetchpriority="high" width="640" height="360" alt="맑은 낮의 시뮬레이터 장면. r4가 예측한 차선을 표시했습니다."><span class="cross tl"></span><span class="cross tr"></span><span class="cross bl"></span><span class="cross br"></span><span class="overlay-key"><i></i>r4가 예측한 차선</span></div></div>
 <figcaption><div class="view-name"><b id="hero-name">맑은 낮</b><small id="hero-time">PM 01:00 · r4 성능 평가용 장면</small></div><div class="switches" aria-label="카메라 예시"><button type="button" data-hero="0" aria-pressed="true">맑은 낮</button><button type="button" data-hero="9" aria-pressed="false">비 오는 밤</button><button type="button" data-hero="11" aria-pressed="false">눈 오는 밤</button></div></figcaption></figure>
@@ -107,7 +107,7 @@
 <h3 class="data-title">왜 GP를 기본 모델로 썼나?</h3>
 <p class="data-takeaway">GP는 같은 검수량에서 랜덤 샘플링의 <strong>약 2.06배</strong>에 해당하는 가중 오류 점수를 회수했습니다. RF와 비교하면 가중 오류 회수율이 <strong>1.04%p 높고</strong>, 평균 IoU 예측 오차도 <strong>0.12점 낮았습니다</strong>. GP는 예상 IoU와 함께 예측 범위도 제공해 주행 중 품질을 모니터링하는 데 쓸 수 있습니다.</p>
 <p class="data-note">근거리 오류만 집계하면 RF가 131장, GP가 126장을 찾았습니다. 두 검수 모델의 입력 구성이 일부 달라 수치 차이에는 입력의 영향도 포함됩니다. 재학습용 영상을 고른 별도 실험에서는 랜덤 샘플링의 전체 IoU가 가장 높았고, 해당 모델이 r4로 채택됐습니다.</p>
-<p class="dataset-sources"><a href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/archive/회귀학습_선별평가.md">초기 OLS 비교</a> · <a href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/baselines/downstream_validation_20261202/PROJECT_PAGE_HANDOFF.md">r4 검수·재학습 결과</a></p>
+<p class="dataset-sources"><a href="https://github.com/ahnsh03/2026-2-CURVE/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/archive/회귀학습_선별평가.md">초기 OLS 비교</a> · <a href="https://github.com/ahnsh03/2026-2-CURVE/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/baselines/downstream_validation_20261202/PROJECT_PAGE_HANDOFF.md">r4 검수·재학습 결과</a></p>
 </div></section>
 <section class="section wrap" id="results"><div class="section-head"><div><h2 class="numbered-heading"><span>IV</span> 실험 결과</h2></div></div>
 <article class="outcome" id="result-training">
@@ -153,7 +153,7 @@
 <h4>참고 문헌 및 구현 자료</h4>
 <a href="https://gaussianprocess.org/gpml/chapters/RW2.pdf">Gaussian Processes for Machine Learning · 2장<small>GP 회귀에서 예측 평균과 분산을 계산하는 원리</small></a>
 <a href="https://github.com/chequanghuy/TwinLiteNetPlus/tree/90f1b8695ae311d5123b05f8534b2e11e42499d2">TwinLiteNet+ 공식 구현</a>
-<a href="https://github.com/ahnsh03/2026-2-ML/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/baselines/참고논문_베이스라인.md">전체 참고 목록과 프로젝트 적용 기록</a>
-<a href="https://github.com/ahnsh03/2026-2-ML">프로젝트 저장소<small>팀의 구현 코드와 실험 기록</small></a></div></section>
+<a href="https://github.com/ahnsh03/2026-2-CURVE/blob/689c20a4cdfc918268ebb156049cdcbeffa3a039/docs/baselines/참고논문_베이스라인.md">전체 참고 목록과 프로젝트 적용 기록</a>
+<a href="https://github.com/ahnsh03/2026-2-CURVE">프로젝트 저장소<small>팀의 구현 코드와 실험 기록</small></a></div></section>
 </main>
 <footer><div class="wrap footer"><a class="brand" href="#top"><i class="brandmark" aria-hidden="true"></i>Lanes in Focus</a><p>인하대학교 기계학습 Final Project</p><a href="#top">맨 위로</a></div></footer></body></html>
