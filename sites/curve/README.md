@@ -8,7 +8,7 @@
 | [sites/curve/dist](dist/) | 빌드 없이 게시하는 레거시 페이지. [본문](dist/index.html), [스타일](dist/style.css), 공개 이미지와 글꼴을 포함한다. |
 | [sites/curve/demo](demo/) | 본문 확정 후 보조자료를 검토할 때 사용하는 조사 메모. |
 
-[한국어판](../lanes-in-focus-ko/README.md)은 이전 실험을 정리한 스냅샷이다.
+[한국어 실험 요약](dist/results/independent/brief-ko.html)은 2026년 12월 8일의 교정 GT 독립 실험 12건을 정리한 인쇄용 자료다. 차선 IoU 추정 오차, 검수 결과, 재학습 성능과 라벨 교정 사례를 담고 있다.
 
 저장소 루트에서 다음 명령으로 로컬 미리보기를 연다. 주소는 `http://127.0.0.1:8000/`이다.
 
