@@ -1,4 +1,6 @@
-# CURVE 프로젝트 페이지 준비
+# CURVE 프로젝트 페이지
+
+[프로젝트 페이지](https://ahnsh03.github.io/2026-2-ML/showcase/)에서 장면 선별을 체험하고 주행 중 클립 녹화와 재학습 전후의 차선 예측을 확인할 수 있다. [소스와 미리보기 안내](../../sites/lanes-in-focus/README.md)
 
 [12월 9일 최종 발표 쪽별 검토](../presentations/final/) · [기존 8분 발표 구성안](final-presentation.md) · [모델 가중치와 재현 방법](../experiments/controlled-202612/README.md)
 
@@ -18,19 +20,17 @@
 - 재학습은 같은 초기 모델에서 방법별 **3,000장씩 3회 추가 학습**한 결과다. 같은 2,160장에서 18환경 평균 차이는 +2.49%p다. 포스터·A6은 초기 IoU 하위 4환경을 고정한 +5.20%p, 본문 12쪽은 초기 IoU 순 3등분 중 하위 6환경의 +5.32%p를 쓴다. 이 시험에서 하위 6개가 야간 6개와 일치했다. 체크포인트마다 다시 고른 하위 4환경의 +5.12%p는 별도 연구 지표다. 야간 일반이나 모든 환경으로 확대하지 않는다. [환경별 점수](../../sites/curve/dist/results/range30/fixed_test_18_environments.csv)
 - 28개 특징은 본문에서 영상 특징 10개, 예측 통계 14개, 픽셀 불확실성 1개, 근·원거리 차이 3개로 설명하고 세부 근거는 A2에 둔다. 5분 발표에서는 보닛 반사의 추정 12%와 실측 5% 대조를 생략한다. 기술 자료에는 실측 IoU 사례와 재현 조건을 유지한다.
 - 예산의 단위를 검수 프레임 수 또는 추가 학습 이미지 수로 표시한다. 작업 시간·인건비·금액 절감률은 측정하지 않았다. 수집 총량 163,370장에 재사용한 후보 45,000장과 고정 시험 2,160장을 더하지 않는다. [집계와 실험 설계](../experiments/study-index/README.md)
-- 포스터 QR과 발표 링크를 용도별로 열어 본다. [프로젝트 메인](https://ahnsh03.github.io/2026-2-ML/showcase/) · [인지 결과 비교](https://ahnsh03.github.io/2026-2-ML/showcase/#frames) · [연구 세부 자료](https://ahnsh03.github.io/2026-2-ML/paper/)
+- 포스터 QR과 발표 링크가 프로젝트 페이지의 [차선 예측 비교](https://ahnsh03.github.io/2026-2-ML/showcase/#frames) 등 의도한 위치로 연결되는지 확인한다.
 
-## 팀 작업의 진입점
+## 페이지 편집 자료
 
 | 할 일 | 사용할 위치 |
 |---|---|
 | 모니터 우측·하단의 점수와 실제 저장 상태 읽기 | [화면 항목과 운영 진단 해설](monitor.md) |
-| 첫 화면의 연구 질문과 논문형 목차 검토 | [절별 시각 자료, 선택 근거와 회차별 갱신안](outline.md) |
 | 이번에 적용한 사진·영상·그래프의 근거와 갱신 기준 확인 | [레퍼런스와 CURVE의 편집 결정](references.md) |
 | 검수·라벨링 부담, 검수 수율, 재학습 효과를 설명할 자료 찾기 | [실험별 수치와 자료 원본](evidence.md) |
-| 현재 개발 범위, 결과와 한계 확인 | [팀 문서 시작점](../README.md) · [실험 목차](../experiments/README.md) |
-| CURVE Paper · 논문형 페이지 편집 | [소스와 미리보기 안내](../../sites/curve/README.md) · [공개 페이지](https://ahnsh03.github.io/2026-2-ML/paper/) |
-| CURVE Showcase · 시각 중심 페이지 편집 | [소스와 미리보기 안내](../../sites/lanes-in-focus/README.md) · [공개 페이지](https://ahnsh03.github.io/2026-2-ML/showcase/) |
+| 현재 개발 범위, 결과와 한계 확인 | [기술 문서](../README.md) · [실험 목차](../experiments/README.md) |
+| 프로젝트 페이지 편집 | [소스와 미리보기 안내](../../sites/lanes-in-focus/README.md) |
 
 ## 합의한 설명 방향
 
@@ -41,11 +41,15 @@
 ## 발표와 공개본
 
 1. **독립 3회.** 같은 m-v6에서 각 묶음을 학습한 결과와 단계별 검수 예산은 [발표용 비교표와 영어 문장](independent-study.md)에 있다. 별도 도로에서 RF가 평균 67.07%, 무작위가 64.82%였다. [독립 비교 그림](../../scripts/experiments/cumulative_corrected_20261208/results/independent_table.png)
-2. **누적 실험.** [단계별 누적 표](https://ahnsh03.github.io/2026-2-ML/paper/#cumulative)의 시작 모델과 1단계를 독립 실험과 공유한다. 2·3단계는 각 방식의 직전 모델에서 이어갔다. 공통 시험 2,160장에서 마지막 GP의 차선 IoU는 69.09%, 무작위는 68.64%였다. [수치 갱신 절차](../../sites/curve/README.md#실험-수치-갱신)
+2. **누적 실험.** [단계별 누적 표](../../sites/curve/dist/results/independent/cumulative-endpoints.csv)의 시작 모델과 1단계를 독립 실험과 공유한다. 2·3단계는 각 방식의 직전 모델에서 이어갔다. 공통 시험 2,160장에서 마지막 GP의 차선 IoU는 69.09%, 무작위는 68.64%였다.
 3. **시연과 원자료.** 모니터 영상은 실제 기록 과정, 맑은 교차로는 라벨 검수의 의미를 보여준다. 라벨 오류 사례는 인지모델의 실패 사례와 구분한다. [장면의 원본과 기록](evidence.md) · [시연 화면 해설](monitor.md)
 
 ## 전체 데이터셋 공개
 
-전체판은 `MORAI-Dataset/`의 디렉터리 구조를 그대로 사용한다. 2026년 12월 9일 기준 폴더 안의 파일 크기 합계는 **1,291,556,190,272바이트(약 1.29 TB)**다. 같은 내용을 가리키는 하드링크도 경로별로 집계했다. Paper와 Showcase는 Google Drive 링크에 이 용량을 표시한다. 실험에 쓴 파일은 전체판의 `START_HERE.txt`와 `releases/`에서 찾을 수 있다. [전체판 Google Drive 폴더](https://drive.google.com/drive/folders/1XQLaabY1dqrUProImYvyRLaRusKkHM_3?usp=drive_link)
+전체판은 `MORAI-Dataset/`의 디렉터리 구조를 그대로 사용한다. 2026년 12월 9일 기준 폴더 안의 파일 크기 합계는 **1,291,556,190,272바이트(약 1.29 TB)**다. 같은 내용을 가리키는 하드링크도 경로별로 집계했다. 프로젝트 페이지의 Google Drive 링크에 이 용량을 표시한다. 실험에 쓴 파일은 전체판의 `START_HERE.txt`와 `releases/`에서 찾을 수 있다. [전체판 Google Drive 폴더](https://drive.google.com/drive/folders/1XQLaabY1dqrUProImYvyRLaRusKkHM_3?usp=drive_link)
 
 최초 수집 목표 61,440장 중 교정 실험에 사용한 후보 RGB 61,417장과 최종 시험 2,160장을 구분하고, 별도 고정 검증 1,260장은 재현에 사용할 분할로 명시한다. 각 회차의 `candidate_rgb.jsonl`에는 선별 입력을 두고, GT·날씨·시각은 선별 후 동일 ID로 `evaluation_join.jsonl`과 연결한다. 배포 README에는 분할별 파일과 크기, 해시, 이용 조건, 시뮬레이터 원본 라벨의 알려진 교차로 점선 문제를 적는다. 이후 보정본은 별도 버전과 변경 기록으로 구분한다.
+
+## 레거시
+
+이전 논문형 페이지는 기존 링크와 실험 자료를 보존하기 위해 유지한다. [이전 목차](outline.md) · [소스와 수치 갱신 절차](../../sites/curve/README.md#실험-수치-갱신)

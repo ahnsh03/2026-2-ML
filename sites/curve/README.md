@@ -1,11 +1,11 @@
-# CURVE Paper
+# CURVE 논문형 페이지 (레거시)
 
-논문형 버전 [CURVE Paper](https://ahnsh03.github.io/2026-2-ML/paper/)의 소스는 이 디렉터리에 있다. [페이지 준비 문서](../../docs/project-page/README.md)에서 목차와 본문을 정하고 [근거 색인](../../docs/project-page/evidence.md)에서 수치와 그림의 출처를 확인한다.
+현재 [프로젝트 페이지](https://ahnsh03.github.io/2026-2-ML/showcase/)는 [별도 디렉터리](../lanes-in-focus/README.md)에서 관리한다. 이 디렉터리에는 기존 링크와 실험 자료를 보존하기 위해 [레거시 논문형 페이지](https://ahnsh03.github.io/2026-2-ML/paper/)의 소스를 유지한다. [근거 색인](../../docs/project-page/evidence.md)에서 수치와 그림의 출처를 확인할 수 있다.
 
 | 경로 | 역할 |
 |---|---|
 | [docs/project-page](../../docs/project-page/) | 합의한 연구 범위와 근거 색인. 실험별 원본은 기존 `docs/baselines/`와 `docs/experiments/`에서 관리한다. |
-| [sites/curve/dist](dist/) | 빌드 없이 게시하는 영어 초안. [본문](dist/index.html), [스타일](dist/style.css), 공개 이미지와 글꼴을 포함한다. |
+| [sites/curve/dist](dist/) | 빌드 없이 게시하는 레거시 페이지. [본문](dist/index.html), [스타일](dist/style.css), 공개 이미지와 글꼴을 포함한다. |
 | [sites/curve/demo](demo/) | 본문 확정 후 보조자료를 검토할 때 사용하는 조사 메모. |
 
 [한국어판](../lanes-in-focus-ko/README.md)은 이전 실험을 정리한 스냅샷이다.
@@ -16,7 +16,7 @@
 python3 -m http.server 8000 --bind 127.0.0.1 --directory sites/curve/dist
 ```
 
-GitHub Pages에서 논문형은 `/paper/`, 시각 중심형은 `/showcase/`를 사용한다. 기본 주소와 `/curve/`, `/team/`은 Showcase로 연결된다. 기존 기본 주소에서 Paper에만 있는 섹션을 가리키는 링크는 Paper로 연결하며 쿼리도 전달한다.
+GitHub Pages의 기본 주소와 `/curve/`, `/team/`은 프로젝트 페이지로 연결된다. 기본 주소에서 레거시 페이지에만 있는 섹션을 가리키는 링크는 `/paper/`로 연결하며 쿼리도 전달한다.
 
 게시할 때는 소스 저장소 루트에서 `python3 sites/stage_pages.py /path/to/gh-pages-checkout`을 실행한다. 최신 `gh-pages` 체크아웃에 두 사이트와 이전 주소의 연결 파일을 배치한다. 이전에 공유한 이미지·영상·CSV는 기존 주소에서도 열 수 있도록 배포 브랜치에 보존한다. 같은 명령에 빈 미리보기 디렉터리를 주고 그 폴더에서 `python3 -m http.server`를 실행하면 두 버전의 경로를 함께 확인할 수 있다.
 
@@ -28,7 +28,7 @@ Results의 [차선 예측 비교](https://ahnsh03.github.io/2026-2-ML/paper/#lan
 
 ## 실험 수치 갱신
 
-Paper의 첫 화면과 본 결과는 30 m 평가를 사용한다. [검수 원장](dist/results/range30/independent_selection.csv)은 B0를 고정한 15,000장 × 3묶음의 독립 선별이고, [재학습 점수](dist/results/range30/fixed_test_models.csv)는 각 방식이 자기 모델을 이어 학습한 R3까지의 고정 시험이다. [환경별 원수치](dist/results/range30/fixed_test_18_environments.csv)에서 GP3와 RD3 차이를 구해 히트맵을 그린다. 세 시간대에 같은 가중치를 준다. [30m 렌더러](render_range30.py)는 아래의 기존 렌더링 명령에서 함께 실행된다.
+레거시 페이지의 첫 화면과 본 결과는 30 m 평가를 사용한다. [검수 원장](dist/results/range30/independent_selection.csv)은 B0를 고정한 15,000장 × 3묶음의 독립 선별이고, [재학습 점수](dist/results/range30/fixed_test_models.csv)는 각 방식이 자기 모델을 이어 학습한 R3까지의 고정 시험이다. [환경별 원수치](dist/results/range30/fixed_test_18_environments.csv)에서 GP3와 RD3 차이를 구해 히트맵을 그린다. 세 시간대에 같은 가중치를 준다. [30m 렌더러](render_range30.py)는 아래의 기존 렌더링 명령에서 함께 실행된다.
 
 공개 CSV는 워크스페이스의 `outputs/curve_30m_independent_r4_20261209/results/`에 있는 동명 파일에서 독립 세 묶음과 B0~R3을 가져왔다. 누적 선별·추정 오차는 `outputs/b0_40m_rd_gp_30m_15k_20261209/results/`의 `selection_audit.csv`, `quality_prediction.csv`다. R4 및 전체 후보 재선별 후속 실험은 본표 범위 밖이다.
 
@@ -46,7 +46,7 @@ Paper의 첫 화면과 본 결과는 30 m 평가를 사용한다. [검수 원장
 
 
 
-누적 결과 영역은 RD20 추가 실험을 보여 준다. 두 사이트의 `results/rd20-rounds.csv`는 RD20의 회차·시간대별 원수치이고, `results/cumulative-rd-follow-up.csv`에는 실험 조건과 GPr3 참조값이 있다. Paper 그래프와 표는 기존 `render_results.py` 명령으로, Showcase에 보관된 이전 RD20 그래프 파일은 저장소 루트에서 `python3 sites/curve/render_rd20.py`로 재생성한다.
+누적 결과 영역은 RD20 추가 실험을 보여 준다. 두 사이트의 `results/rd20-rounds.csv`는 RD20의 회차·시간대별 원수치이고, `results/cumulative-rd-follow-up.csv`에는 실험 조건과 GPr3 참조값이 있다. 레거시 페이지의 그래프와 표는 기존 `render_results.py` 명령으로, 프로젝트 페이지에 보관된 이전 RD20 그래프 파일은 저장소 루트에서 `python3 sites/curve/render_rd20.py`로 재생성한다.
 
 ## 최종 발표의 품질 추정 근거
 

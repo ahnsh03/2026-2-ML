@@ -1,6 +1,6 @@
 # Lanes in Focus · 한국어 r4
 
-`main`의 이 디렉터리는 기존 공개본의 경로다. 초안을 수정할 때는 [팀원용 초안 브랜치](https://github.com/ahnsh03/2026-2-ML/blob/lanes-in-focus-draft/sites/README.md)를 사용한다. 메인 프로젝트 페이지는 [CURVE](../curve/README.md)에서 준비한다.
+이 디렉터리는 이전 한국어 공개본을 보존한다. 현재 [프로젝트 페이지](https://ahnsh03.github.io/2026-2-ML/showcase/)는 [별도 디렉터리](../lanes-in-focus/README.md)에서 관리한다.
 
 [공개 한국어 사이트](https://raw.githack.com/ahnsh03/2026-2-ML/main/sites/lanes-in-focus-ko/dist/index.html)
 
